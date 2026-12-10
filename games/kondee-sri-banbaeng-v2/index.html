@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>คนดีศรีบ้านแบง V2 (3D) | คลังสื่อครูโดฟเดฟ</title>
+<title>คนดีศรีบ้านแบง V2 ออนไลน์ (3D) | คลังสื่อครูโดฟเดฟ</title>
 <meta name="description" content="เกมต้านทุจริตศึกษา 3 มิติ สำรวจโรงเรียนบ้านแบง เล่นมินิเกมกับคุณครูครบทุกท่าน และฝึกตัดสินใจอย่างซื่อสัตย์ — คลังสื่อครูโดฟเดฟ">
 <link rel="canonical" href="https://krudovedave.netlify.app/games/kondee-sri-banbaeng-v2/">
-<meta property="og:title" content="คนดีศรีบ้านแบง V2 (3D) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:title" content="คนดีศรีบ้านแบง V2 ออนไลน์ (3D) | คลังสื่อครูโดฟเดฟ">
 <meta property="og:description" content="เกมต้านทุจริตศึกษา 3 มิติ สำรวจโรงเรียนบ้านแบง เล่นมินิเกมกับคุณครูครบทุกท่าน — คลังสื่อครูโดฟเดฟ">
 <meta property="og:image" content="https://krudovedave.netlify.app/img/games/kondee-sri-banbaeng-v2.jpg">
 <meta property="og:url" content="https://krudovedave.netlify.app/games/kondee-sri-banbaeng-v2/">
@@ -2319,6 +2319,9 @@ canvas.addEventListener('pointerup', e => {
     pointer.x = (pt.x / vs.w) * 2 - 1;
     pointer.y = -(pt.y / vs.h) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
+    // คลิกที่ตัวเพื่อนออนไลน์ใน 3 มิติ เพื่อคุยส่วนตัวหรือชวนทำกิจกรรม!
+    const fHit = typeof MP !== 'undefined' && MP.hitPeer ? MP.hitPeer(raycaster) : null;
+    if (fHit) { MP.openFriendMenu(fHit); return; }
     // คลิกที่ประตูอาคาร 3 มิติเพื่อเข้าห้องได้เลย! (หรือแจ้งถ้าเข้าไม่ได้)
     if (currentRoom === 'out') {
       const dHit = raycaster.intersectObjects(doorMeshes);
@@ -3366,7 +3369,30 @@ const MP = (() => {
   const urlRoom = new URLSearchParams(location.search).get('room') || '';
   const id = 'kd_' + Math.random().toString(36).slice(2, 9);
   const peers = new Map();
+  const dmLogs = new Map();
+  let activeDmPeer = null;
   let client = null, room = urlRoom || 'BANBAENG-ALL', connected = false, lastPub = 0, bIdx = 0;
+
+  const COOP_ACTS = {
+    pk: { label: '⚽ ดวลยิงจุดโทษด้วยกัน', pos: [19, 15.9], run: () => startPK3D() },
+    volley: { label: '🏐 เล่นวอลเลย์บอลด้วยกัน', pos: [31, 14.5], run: () => startVolley3D() },
+    petanque: { label: '🪨 เล่นเปตองด้วยกัน', pos: [31, 21.15], run: () => startPetanque3D() },
+    futsal: { label: '⚽ เล่นฟุตซอลด้วยกัน', pos: [38.5, 21.0], run: () => startFutsal3D() },
+    takraw: { label: '🏸 เล่นตะกร้อด้วยกัน', pos: [44, 21.0], run: () => startTakraw3D() },
+    race: { label: '♻️ แข่งเก็บขยะ 3D ด้วยกัน', pos: [35.6, 21.5], run: () => startRace3D() },
+    pond: { label: '🪷 นั่งพักริมหนองน้ำด้วยกัน', pos: [53.8, 8.2], run: () => { burst3D(player.x, player.z, '#38bdf8', 16); toast('🪷 นั่งพักชมดอกบัวกับเพื่อน! ความสุข +4'); } }
+  };
+
+  const launchCoop = (actKey, partnerName) => {
+    const act = COOP_ACTS[actKey]; if (!act) return;
+    if (currentRoom !== 'out') enterRoom('out');
+    const [wx, wz] = toW(act.pos[0], act.pos[1]);
+    player.x = wx; player.z = wz; playerMesh.position.set(wx, 0, wz);
+    st.m += 10; st.p = cl(st.p + 3); st.h = cl(st.h + 4); hud();
+    closeModal();
+    toast(`🤝 เล่น "${act.label}" กับ ${partnerName}! โบนัสเพื่อนซี้ +฿10`);
+    act.run();
+  };
 
   const updateCount = () => {
     const cnt = 1 + peers.size;
@@ -3448,6 +3474,7 @@ const MP = (() => {
       updateCount();
       client.subscribe(`kd-banbaeng-v2/${room}/state/+`);
       client.subscribe(`kd-banbaeng-v2/${room}/chat`);
+      client.subscribe(`kd-banbaeng-v2/${room}/dm/${id}`);
       pubState(true);
       addChatLine('ระบบ', `เชื่อมต่อห้อง ${room} แล้ว! ชวนเพื่อนเข้าห้องเดียวกันได้เลย`);
       toast(`🌐 เชื่อมต่อห้องออนไลน์ "${room}" แล้ว!`);
@@ -3464,6 +3491,40 @@ const MP = (() => {
       let d = null;
       try { d = JSON.parse(buf.toString()); } catch { return; }
       if (!d || d.id === id) return;
+
+      if (topic.endsWith(`/dm/${id}`)) {
+        if (d.type === 'invite' && COOP_ACTS[d.act]) {
+          beep([523, 659, 784], .07);
+          openModal(`<h2 class="mh">🤝 คำชวนทำกิจกรรมจากเพื่อน!</h2>
+            <p class="tag"><b>${esc(d.n || 'เพื่อน')}</b> ชวนคุณไปทำกิจกรรมด้วยกัน:</p>
+            <div style="background:var(--hilite);border:2px solid var(--sun);border-radius:12px;padding:12px;text-align:center;font:600 18px Mitr,sans-serif;margin:8px 0">${esc(d.label || COOP_ACTS[d.act].label)}</div>
+            <div class="row" style="justify-content:center;gap:10px;margin-top:10px">
+              <button class="go" id="coop-ok" type="button">✅ ตอบรับ & ไปเล่นด้วยกัน!</button>
+              <button class="go ghost" id="coop-no" type="button">ไว้ทีหลัง</button>
+            </div>`);
+          $('coop-ok').onclick = () => {
+            try { client.publish(`kd-banbaeng-v2/${room}/dm/${d.id}`, JSON.stringify({ type: 'accept', id, n: st.name, act: d.act, label: d.label })); } catch {}
+            launchCoop(d.act, d.n || 'เพื่อน');
+          };
+          $('coop-no').onclick = closeModal;
+        } else if (d.type === 'accept' && COOP_ACTS[d.act]) {
+          beep([659, 880], .08);
+          launchCoop(d.act, d.n || 'เพื่อน');
+        } else if (d.msg) {
+          if (!dmLogs.has(d.id)) dmLogs.set(d.id, []);
+          dmLogs.get(d.id).push({ self: false, n: d.n || 'เพื่อน', msg: d.msg });
+          tone(720, 0, 0.08);
+          if (activeDmPeer === d.id && $('mp-dm-log')) {
+            const box = $('mp-dm-log');
+            const row = document.createElement('div');
+            row.innerHTML = `<b style="color:#0369a1">${esc(d.n || 'เพื่อน')}:</b> ${esc(d.msg)}`;
+            box.appendChild(row); box.scrollTop = box.scrollHeight;
+          } else {
+            toast(`📩 ${d.n || 'เพื่อน'} (ส่วนตัว): ${d.msg}`);
+          }
+        }
+        return;
+      }
 
       if (topic.endsWith('/chat')) {
         addChatLine(d.n || 'เพื่อน', d.msg || '');
@@ -3556,7 +3617,7 @@ const MP = (() => {
       <div style="max-height:200px;overflow-y:auto;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px">
         ${list.map((u, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)">
           <span><b>${i + 1}. ${esc(u.n)}</b>${u.self ? ' (ฉัน)' : ''} <small style="color:var(--mut)">· ${u.pt} แต้ม · ${u.rm === 'out' ? 'ลานโรงเรียน' : 'ในอาคาร'}</small></span>
-          ${!u.self && u.rm === 'out' && currentRoom === 'out' ? `<button class="go ghost sm mp-tp" data-id="${u.id}" type="button">📍 ไปหา</button>` : ''}
+          ${!u.self ? `<span style="display:flex;gap:4px"><button class="go ghost sm mp-dm-btn" data-id="${u.id}" type="button">💬 คุย/ชวน</button>${u.rm === 'out' && currentRoom === 'out' ? `<button class="go ghost sm mp-tp" data-id="${u.id}" type="button">📍 ไปหา</button>` : ''}</span>` : ''}
         </div>`).join('')}
       </div>
       <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="go" id="mp-mx">ปิด</button></div>`);
@@ -3567,9 +3628,85 @@ const MP = (() => {
       toast('คัดลอกลิงก์ชวนเพื่อนแล้ว! ส่งให้เพื่อนเปิดเล่นห้องเดียวกันได้เลย');
     };
     $('mp-open-chat').onclick = () => { closeModal(); $('mp-chat-box').classList.add('on'); };
-    panel().querySelectorAll('.mp-tp').forEach(b => b.onclick = () => {
+    $('panel').querySelectorAll('.mp-dm-btn').forEach(b => b.onclick = () => openFriendMenu(b.dataset.id));
+    $('panel').querySelectorAll('.mp-tp').forEach(b => b.onclick = () => {
       const p = peers.get(b.dataset.id);
       if (p) { player.x = p.x + 1.5; player.z = p.z + 1.5; playerMesh.position.set(player.x, 0, player.z); closeModal(); toast(`วาร์ปมาหา ${p.n} แล้ว!`); }
+    });
+  };
+
+  const hitPeer = ray => {
+    const meshes = [];
+    for (const [pid, p] of peers.entries()) {
+      if (p.mesh && p.mesh.visible) { p.mesh.userData.peerId = pid; meshes.push(p.mesh); }
+    }
+    if (!meshes.length) return null;
+    const hits = ray.intersectObjects(meshes, true);
+    if (!hits.length) return null;
+    let obj = hits[0].object;
+    while (obj && !obj.userData?.peerId) obj = obj.parent;
+    return obj?.userData?.peerId || null;
+  };
+
+  const openFriendMenu = pid => {
+    const p = peers.get(pid);
+    if (!p) { toast('ไม่พบเพื่อนคนนี้ในห้องแล้ว'); return; }
+    activeDmPeer = pid;
+    const logs = dmLogs.get(pid) || [];
+    openModal(`<h2 class="mh">👤 ${esc(p.n)} <small style="font-size:13px;color:var(--mut)">(${esc(p.cls || 'เพื่อนในโรงเรียน')} · ${p.pt || 0} แต้ม)</small></h2>
+      <div style="margin-bottom:8px">
+        <label style="font-weight:700;font-size:13px;color:#0369a1">💬 แชทส่วนตัวกับ ${esc(p.n)} (เห็นกันแค่ 2 คน)</label>
+        <div id="mp-dm-log" style="max-height:110px;overflow-y:auto;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin:4px 0;background:#f8fafc;font-size:13px">
+          ${logs.length ? logs.map(l => `<div><b style="color:${l.self ? '#15803d' : '#0369a1'}">${esc(l.n)}:</b> ${esc(l.msg)}</div>`).join('') : '<div style="color:var(--mut)">ยังไม่มีข้อความส่วนตัว ลองทักทายเพื่อนดูสิ!</div>'}
+        </div>
+        <div style="display:flex;gap:6px">
+          <input id="mp-dm-in" maxlength="80" placeholder="พิมพ์ข้อความส่วนตัว..." style="flex:1;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px">
+          <button class="go sm" id="mp-dm-send" type="button">ส่ง</button>
+        </div>
+      </div>
+      <div style="margin-bottom:8px">
+        <label style="font-weight:700;font-size:13px;color:#b45309">🙌 ส่งท่าทาง & 🤝 ชวนทำกิจกรรมด้วยกัน</label>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px">
+          <button class="go ghost sm mp-fem" data-em="wave" type="button">👋 โบกมือ</button>
+          <button class="go ghost sm mp-fem" data-em="wai" type="button">🙏 ไหว้</button>
+          <button class="go ghost sm mp-fem" data-em="67" type="button">🙌 ท่า 67</button>
+          ${Object.entries(COOP_ACTS).map(([k, a]) => `<button class="go sm mp-coop" data-act="${k}" type="button" style="background:#0284c7">${a.label}</button>`).join('')}
+        </div>
+      </div>
+      <div class="row" style="justify-content:flex-end"><button class="go ghost" id="mp-fclose" type="button">ปิด</button></div>`);
+    $('mp-fclose').onclick = () => { activeDmPeer = null; closeModal(); };
+    const sendDm = () => {
+      const inp = $('mp-dm-in'), txt = (inp.value || '').trim().slice(0, 80);
+      if (!txt) return;
+      inp.value = '';
+      if (!dmLogs.has(pid)) dmLogs.set(pid, []);
+      dmLogs.get(pid).push({ self: true, n: st.name || 'ฉัน', msg: txt });
+      const box = $('mp-dm-log');
+      if (box) {
+        if (box.textContent.includes('ยังไม่มีข้อความส่วนตัว')) box.innerHTML = '';
+        const row = document.createElement('div');
+        row.innerHTML = `<b style="color:#15803d">${esc(st.name || 'ฉัน')}:</b> ${esc(txt)}`;
+        box.appendChild(row); box.scrollTop = box.scrollHeight;
+      }
+      if (client && connected) {
+        try { client.publish(`kd-banbaeng-v2/${room}/dm/${pid}`, JSON.stringify({ type: 'dm', id, n: st.name || 'เพื่อน', msg: txt })); } catch {}
+      }
+    };
+    $('mp-dm-send').onclick = sendDm;
+    $('mp-dm-in').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendDm(); } });
+    $('panel').querySelectorAll('.mp-fem').forEach(b => b.onclick = () => {
+      playEmote(b.dataset.em);
+      if (client && connected) {
+        try { client.publish(`kd-banbaeng-v2/${room}/dm/${pid}`, JSON.stringify({ type: 'dm', id, n: st.name || 'เพื่อน', msg: `ส่งท่า ${EMOTE_LABELS[b.dataset.em]} ให้คุณ` })); } catch {}
+      }
+    });
+    $('panel').querySelectorAll('.mp-coop').forEach(b => b.onclick = () => {
+      const k = b.dataset.act, act = COOP_ACTS[k];
+      if (client && connected && act) {
+        try { client.publish(`kd-banbaeng-v2/${room}/dm/${pid}`, JSON.stringify({ type: 'invite', id, n: st.name || 'เพื่อน', act: k, label: act.label })); } catch {}
+        closeModal(); activeDmPeer = null;
+        toast(`📨 ส่งคำชวน "${act.label}" ไปหา ${p.n} แล้ว รอเพื่อนกดตอบรับนะ!`);
+      }
     });
   };
 
@@ -3577,7 +3714,7 @@ const MP = (() => {
     if (client && connected) { try { client.publish(`kd-banbaeng-v2/${room}/state/${id}`, JSON.stringify({ id, leave: true })); } catch {} }
   });
 
-  return { connect, tick, pubState, sendChat, openOnlineModal, get room() { return room; }, get urlRoom() { return urlRoom; } };
+  return { connect, tick, pubState, sendChat, openOnlineModal, hitPeer, openFriendMenu, get room() { return room; }, get urlRoom() { return urlRoom; } };
 })();
 
 const EMOTE_LABELS = { wave: '👋 โบกมือทักทาย!', wai: '🙏 ไหว้สวัสดี!', dance: '💃 เต้นโชว์!', '67': '🙌 ท่า 67!' };
@@ -3603,7 +3740,7 @@ function showTitle() {
   mode = 'title'; questGroup.visible = false; $('mmap-wrap').classList.remove('on');
   const sv = loadGame();
   openModal(`<div style="text-align:center">
-    <h1 style="font-size:clamp(26px,6vw,34px);color:var(--navy)">คนดีศรีบ้านแบง <span class="badge-v2">V2 · 3D</span></h1>
+    <h1 style="font-size:clamp(26px,6vw,34px);color:var(--navy)">คนดีศรีบ้านแบง <span class="badge-v2">V2 · 3D ออนไลน์</span></h1>
     <p class="tag">สำรวจโรงเรียนบ้านแบงแบบ 3 มิติเต็มรูปแบบ เล่นต่อเนื่องยาว ๆ และเล่นมินิเกม 3D กับคุณครูครบทุกท่าน!</p>
   </div>
   ${sv ? `<div style="background:var(--hilite);border:2.5px solid var(--sun);border-radius:12px;padding:10px 12px;margin:10px 0;text-align:center">
