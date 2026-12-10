@@ -206,7 +206,7 @@ body.kd-fs-on .qbtn{padding:4px 10px;font-size:12px;white-space:nowrap}
 
 <div class="mini3d" id="mini3d"></div>
 <div class="mp-chat" id="mp-chat-box">
-  <div class="mp-chat-hd"><span id="mp-chat-title">💬 แชทห้องออนไลน์</span><button type="button" id="mp-chat-close" style="background:none;border:0;color:#fff;font-size:16px;cursor:pointer">✕</button></div>
+  <div class="mp-chat-hd"><span id="mp-chat-title">💬 แชทห้องออนไลน์</span><span style="display:flex;gap:6px;align-items:center"><button type="button" id="mp-dm-hist-btn" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fef08a;border-radius:6px;padding:2px 7px;font:600 11.5px Mitr,sans-serif;cursor:pointer">📩 ประวัติส่วนตัว</button><button type="button" id="mp-chat-close" style="background:none;border:0;color:#fff;font-size:16px;cursor:pointer">✕</button></span></div>
   <div class="mp-chat-log" id="mp-chat-log"><div>ระบบ: ยินดีต้อนรับสู่โหมดออนไลน์!</div></div>
   <div class="mp-quick" id="mp-quick">
     <button type="button" data-m="👋 สวัสดีทุกคน!">👋 สวัสดี!</button>
@@ -2632,6 +2632,7 @@ function end3DMini(rewardKey, pts, hp, msg) {
   playerMesh.position.set(player.x, 0, player.z);
   m3State = null; mode = 'walk';
   if (rewardKey) mgReward(rewardKey, pts, hp, msg);
+  if (typeof MP !== 'undefined' && MP.onCoopDone) MP.onCoopDone(pts || 0);
   updateHint();
 }
 function startPK3D() {
@@ -3369,9 +3370,63 @@ const MP = (() => {
   const urlRoom = new URLSearchParams(location.search).get('room') || '';
   const id = 'kd_' + Math.random().toString(36).slice(2, 9);
   const peers = new Map();
-  const dmLogs = new Map();
-  let activeDmPeer = null;
+  const DM_STORE = 'kd_dm_history_v1';
+  const loadDmHist = () => { try { return JSON.parse(localStorage.getItem(DM_STORE) || '{}'); } catch { return {}; } };
+  const saveDmHist = obj => { try { localStorage.setItem(DM_STORE, JSON.stringify(obj)); } catch {} };
+  const dmHistory = loadDmHist();
+  let activeDmName = null;
+  let activeCoop = null;
   let client = null, room = urlRoom || 'BANBAENG-ALL', connected = false, lastPub = 0, bIdx = 0;
+
+  const pushDmRecord = (friendName, self, senderName, msg) => {
+    const key = (friendName || 'เพื่อน').trim();
+    if (!dmHistory[key]) dmHistory[key] = [];
+    const hm = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+    dmHistory[key].push({ self, n: senderName, msg, t: hm, ts: Date.now() });
+    if (dmHistory[key].length > 50) dmHistory[key] = dmHistory[key].slice(-50);
+    saveDmHist(dmHistory);
+  };
+
+  const showCoopSummary = () => {
+    if (!activeCoop) return;
+    const c = activeCoop;
+    const partnerTxt = c.partnerPts != null ? `<b>${c.partnerPts} แต้ม</b>` : '<span style="color:var(--mut)">กำลังรอเพื่อนเล่นจบ...</span>';
+    const total = c.myPts + (c.partnerPts || 0);
+    openModal(`<h2 class="mh">🏆 สรุปแต้มกิจกรรมร่วมกัน!</h2>
+      <p class="tag" style="text-align:center;font-weight:700;color:#0369a1">${esc(c.label)}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
+        <div style="background:var(--okbg);border:2px solid #16a34a;border-radius:12px;padding:10px;text-align:center">
+          <div style="font-size:12.5px;color:var(--mut)">${esc(st.name || 'ฉัน')} (ฉัน)</div>
+          <div style="font:700 26px Mitr,sans-serif;color:#15803d">${c.myPts} <small style="font-size:13px">แต้ม</small></div>
+        </div>
+        <div style="background:#eff6ff;border:2px solid #2563eb;border-radius:12px;padding:10px;text-align:center">
+          <div style="font-size:12.5px;color:var(--mut)">${esc(c.partnerName)}</div>
+          <div style="font:700 26px Mitr,sans-serif;color:#1d4ed8">${partnerTxt}</div>
+        </div>
+      </div>
+      <div style="background:var(--hilite);border:2px solid var(--sun);border-radius:12px;padding:10px;text-align:center;margin-bottom:10px">
+        <div style="font-size:13px;color:var(--mut)">รวมแต้มทีมเพื่อนซี้</div>
+        <div style="font:700 28px Mitr,sans-serif;color:#b45309">${total} แต้ม</div>
+        <div style="font-size:12.5px;color:#15803d">โบนัสร่วมกิจกรรมกับเพื่อน: +฿10 · +5 แต้มความดี</div>
+      </div>
+      <div class="row" style="justify-content:center"><button class="go" id="coop-sum-ok" type="button">เยี่ยมเลย! ปิดหน้าต่าง</button></div>`);
+    $('coop-sum-ok').onclick = () => { activeCoop = null; closeModal(); };
+  };
+
+  const onCoopDone = (rawPts = 0) => {
+    if (!activeCoop || activeCoop.myDone) return;
+    activeCoop.myDone = true;
+    activeCoop.myPts = Math.max(rawPts || 0, (st.pt || 0) - (activeCoop.startPt || 0), 2);
+    st.pt += 5; hud(); saveGame();
+    if (client && connected && activeCoop.partnerId) {
+      try {
+        client.publish(`kd-banbaeng-v2/${room}/dm/${activeCoop.partnerId}`, JSON.stringify({
+          type: 'coop_done', id, n: st.name || 'เพื่อน', act: activeCoop.act, label: activeCoop.label, pts: activeCoop.myPts
+        }));
+      } catch {}
+    }
+    showCoopSummary();
+  };
 
   const COOP_ACTS = {
     pk: { label: '⚽ ดวลยิงจุดโทษด้วยกัน', pos: [19, 15.9], run: () => startPK3D() },
@@ -3380,15 +3435,16 @@ const MP = (() => {
     futsal: { label: '⚽ เล่นฟุตซอลด้วยกัน', pos: [38.5, 21.0], run: () => startFutsal3D() },
     takraw: { label: '🏸 เล่นตะกร้อด้วยกัน', pos: [44, 21.0], run: () => startTakraw3D() },
     race: { label: '♻️ แข่งเก็บขยะ 3D ด้วยกัน', pos: [35.6, 21.5], run: () => startRace3D() },
-    pond: { label: '🪷 นั่งพักริมหนองน้ำด้วยกัน', pos: [53.8, 8.2], run: () => { burst3D(player.x, player.z, '#38bdf8', 16); toast('🪷 นั่งพักชมดอกบัวกับเพื่อน! ความสุข +4'); } }
+    pond: { label: '🪷 นั่งพักริมหนองน้ำด้วยกัน', pos: [53.8, 8.2], run: () => { burst3D(player.x, player.z, '#38bdf8', 16); onCoopDone(5); } }
   };
 
-  const launchCoop = (actKey, partnerName) => {
+  const launchCoop = (actKey, partnerId, partnerName) => {
     const act = COOP_ACTS[actKey]; if (!act) return;
     if (currentRoom !== 'out') enterRoom('out');
     const [wx, wz] = toW(act.pos[0], act.pos[1]);
     player.x = wx; player.z = wz; playerMesh.position.set(wx, 0, wz);
     st.m += 10; st.p = cl(st.p + 3); st.h = cl(st.h + 4); hud();
+    activeCoop = { act: actKey, label: act.label, partnerId, partnerName, startPt: st.pt || 0, myPts: 0, partnerPts: null, myDone: false };
     closeModal();
     toast(`🤝 เล่น "${act.label}" กับ ${partnerName}! โบนัสเพื่อนซี้ +฿10`);
     act.run();
@@ -3504,23 +3560,31 @@ const MP = (() => {
             </div>`);
           $('coop-ok').onclick = () => {
             try { client.publish(`kd-banbaeng-v2/${room}/dm/${d.id}`, JSON.stringify({ type: 'accept', id, n: st.name, act: d.act, label: d.label })); } catch {}
-            launchCoop(d.act, d.n || 'เพื่อน');
+            launchCoop(d.act, d.id, d.n || 'เพื่อน');
           };
           $('coop-no').onclick = closeModal;
         } else if (d.type === 'accept' && COOP_ACTS[d.act]) {
           beep([659, 880], .08);
-          launchCoop(d.act, d.n || 'เพื่อน');
+          launchCoop(d.act, d.id, d.n || 'เพื่อน');
+        } else if (d.type === 'coop_done') {
+          if (activeCoop && activeCoop.partnerId === d.id) {
+            activeCoop.partnerPts = d.pts || 0;
+            if (activeCoop.myDone) showCoopSummary();
+            else toast(`🏆 ${d.n || 'เพื่อน'} ทำกิจกรรมเสร็จแล้ว ได้ ${d.pts || 0} แต้ม!`);
+          } else {
+            toast(`🏆 ${d.n || 'เพื่อน'} ทำ "${d.label || 'กิจกรรม'}" เสร็จ ได้ ${d.pts || 0} แต้ม!`);
+          }
         } else if (d.msg) {
-          if (!dmLogs.has(d.id)) dmLogs.set(d.id, []);
-          dmLogs.get(d.id).push({ self: false, n: d.n || 'เพื่อน', msg: d.msg });
+          const fn = d.n || 'เพื่อน';
+          pushDmRecord(fn, false, fn, d.msg);
           tone(720, 0, 0.08);
-          if (activeDmPeer === d.id && $('mp-dm-log')) {
+          if (activeDmName === fn && $('mp-dm-log')) {
             const box = $('mp-dm-log');
             const row = document.createElement('div');
-            row.innerHTML = `<b style="color:#0369a1">${esc(d.n || 'เพื่อน')}:</b> ${esc(d.msg)}`;
+            row.innerHTML = `<b style="color:#0369a1">${esc(fn)}:</b> ${esc(d.msg)}`;
             box.appendChild(row); box.scrollTop = box.scrollHeight;
           } else {
-            toast(`📩 ${d.n || 'เพื่อน'} (ส่วนตัว): ${d.msg}`);
+            toast(`📩 ${fn} (ส่วนตัว): ${d.msg}`);
           }
         }
         return;
@@ -3612,7 +3676,8 @@ const MP = (() => {
       </div>
       <div style="display:flex;gap:6px;margin-bottom:10px">
         <button class="go ghost" id="mp-copy-url" type="button" style="flex:1">🔗 คัดลอกลิงก์ชวนเพื่อน</button>
-        <button class="go ghost" id="mp-open-chat" type="button">💬 เปิดแชท</button>
+        <button class="go ghost" id="mp-open-chat" type="button">💬 แชทห้อง</button>
+        <button class="go ghost" id="mp-open-dmhist" type="button">📩 ประวัติแชท</button>
       </div>
       <div style="max-height:200px;overflow-y:auto;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px">
         ${list.map((u, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)">
@@ -3628,6 +3693,7 @@ const MP = (() => {
       toast('คัดลอกลิงก์ชวนเพื่อนแล้ว! ส่งให้เพื่อนเปิดเล่นห้องเดียวกันได้เลย');
     };
     $('mp-open-chat').onclick = () => { closeModal(); $('mp-chat-box').classList.add('on'); };
+    $('mp-open-dmhist').onclick = () => openDmHistory();
     $('panel').querySelectorAll('.mp-dm-btn').forEach(b => b.onclick = () => openFriendMenu(b.dataset.id));
     $('panel').querySelectorAll('.mp-tp').forEach(b => b.onclick = () => {
       const p = peers.get(b.dataset.id);
@@ -3648,23 +3714,53 @@ const MP = (() => {
     return obj?.userData?.peerId || null;
   };
 
-  const openFriendMenu = pid => {
-    const p = peers.get(pid);
-    if (!p) { toast('ไม่พบเพื่อนคนนี้ในห้องแล้ว'); return; }
-    activeDmPeer = pid;
-    const logs = dmLogs.get(pid) || [];
-    openModal(`<h2 class="mh">👤 ${esc(p.n)} <small style="font-size:13px;color:var(--mut)">(${esc(p.cls || 'เพื่อนในโรงเรียน')} · ${p.pt || 0} แต้ม)</small></h2>
-      <div style="margin-bottom:8px">
-        <label style="font-weight:700;font-size:13px;color:#0369a1">💬 แชทส่วนตัวกับ ${esc(p.n)} (เห็นกันแค่ 2 คน)</label>
-        <div id="mp-dm-log" style="max-height:110px;overflow-y:auto;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin:4px 0;background:#f8fafc;font-size:13px">
-          ${logs.length ? logs.map(l => `<div><b style="color:${l.self ? '#15803d' : '#0369a1'}">${esc(l.n)}:</b> ${esc(l.msg)}</div>`).join('') : '<div style="color:var(--mut)">ยังไม่มีข้อความส่วนตัว ลองทักทายเพื่อนดูสิ!</div>'}
-        </div>
-        <div style="display:flex;gap:6px">
-          <input id="mp-dm-in" maxlength="80" placeholder="พิมพ์ข้อความส่วนตัว..." style="flex:1;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px">
-          <button class="go sm" id="mp-dm-send" type="button">ส่ง</button>
-        </div>
+  const findPeerByName = name => {
+    for (const [pid, p] of peers.entries()) { if (p.n === name) return pid; }
+    return null;
+  };
+
+  const openDmHistory = () => {
+    const entries = Object.entries(dmHistory).sort((a, b) => {
+      const ta = a[1].length ? (a[1][a[1].length - 1].ts || 0) : 0;
+      const tb = b[1].length ? (b[1][b[1].length - 1].ts || 0) : 0;
+      return tb - ta;
+    });
+    openModal(`<h2 class="mh">📩 ประวัติแชทส่วนตัวทั้งหมด</h2>
+      <p class="tag">กดที่ชื่อเพื่อนเพื่อดูประวัติข้อความย้อนหลังได้ตลอด (บันทึกอัตโนมัติ)</p>
+      <div style="max-height:240px;overflow-y:auto;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px">
+        ${entries.length ? entries.map(([fn, arr]) => {
+          const last = arr[arr.length - 1] || {};
+          const onlinePid = findPeerByName(fn);
+          return `<div class="mp-hist-row" data-fn="${esc(fn)}" style="display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px dashed var(--line);cursor:pointer">
+            <div style="min-width:0;flex:1"><b>${onlinePid ? '🟢 ' : '⚪ '}${esc(fn)}</b> <small style="color:var(--mut)">(${arr.length} ข้อความ · ${esc(last.t || '')})</small><div style="font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(last.n || '')}: ${esc(last.msg || '')}</div></div>
+            <button class="go ghost sm" type="button">เปิดดู</button>
+          </div>`;
+        }).join('') : '<p class="tag" style="text-align:center;padding:16px 0">ยังไม่มีประวัติแชทส่วนตัวกับเพื่อนเลย</p>'}
       </div>
+      <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="go" id="mp-hclose" type="button">ปิด</button></div>`);
+    $('mp-hclose').onclick = closeModal;
+    $('panel').querySelectorAll('.mp-hist-row').forEach(row => row.onclick = () => {
+      const fn = row.dataset.fn;
+      const pid = findPeerByName(fn);
+      openFriendMenu(pid || fn, fn);
+    });
+  };
+
+  const openFriendMenu = (pidOrName, fallbackName = null) => {
+    const p = peers.get(pidOrName) || null;
+    const pid = p ? pidOrName : findPeerByName(fallbackName || pidOrName);
+    const friendName = p ? p.n : (fallbackName || pidOrName);
+    activeDmName = friendName;
+    const logs = dmHistory[friendName] || [];
+    openModal(`<h2 class="mh">👤 ${esc(friendName)} <small style="font-size:13px;color:var(--mut)">${p ? `(${esc(p.cls || 'เพื่อนในโรงเรียน')} · ${p.pt || 0} แต้ม)` : '(ออฟไลน์ · ดูประวัติย้อนหลัง)'}</small></h2>
       <div style="margin-bottom:8px">
+        <label style="font-weight:700;font-size:13px;color:#0369a1">💬 แชทส่วนตัวกับ ${esc(friendName)} (บันทึกประวัติตลอด)</label>
+        <div id="mp-dm-log" style="max-height:130px;overflow-y:auto;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin:4px 0;background:#f8fafc;font-size:13px">
+          ${logs.length ? logs.map(l => `<div><b style="color:${l.self ? '#15803d' : '#0369a1'}">${esc(l.n)}:</b> ${esc(l.msg)} <small style="color:#94a3b8;font-size:11px">${esc(l.t || '')}</small></div>`).join('') : '<div style="color:var(--mut)">ยังไม่มีข้อความส่วนตัว ลองทักทายเพื่อนดูสิ!</div>'}
+        </div>
+        ${pid ? `<div style="display:flex;gap:6px"><input id="mp-dm-in" maxlength="80" placeholder="พิมพ์ข้อความส่วนตัว..." style="flex:1;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px"><button class="go sm" id="mp-dm-send" type="button">ส่ง</button></div>` : '<p class="tag" style="margin:2px 0;color:var(--mut)">เพื่อนคนนี้ยังไม่ได้ออนไลน์ในขณะนี้</p>'}
+      </div>
+      ${pid ? `<div style="margin-bottom:8px">
         <label style="font-weight:700;font-size:13px;color:#b45309">🙌 ส่งท่าทาง & 🤝 ชวนทำกิจกรรมด้วยกัน</label>
         <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px">
           <button class="go ghost sm mp-fem" data-em="wave" type="button">👋 โบกมือ</button>
@@ -3672,49 +3768,54 @@ const MP = (() => {
           <button class="go ghost sm mp-fem" data-em="67" type="button">🙌 ท่า 67</button>
           ${Object.entries(COOP_ACTS).map(([k, a]) => `<button class="go sm mp-coop" data-act="${k}" type="button" style="background:#0284c7">${a.label}</button>`).join('')}
         </div>
-      </div>
-      <div class="row" style="justify-content:flex-end"><button class="go ghost" id="mp-fclose" type="button">ปิด</button></div>`);
-    $('mp-fclose').onclick = () => { activeDmPeer = null; closeModal(); };
-    const sendDm = () => {
-      const inp = $('mp-dm-in'), txt = (inp.value || '').trim().slice(0, 80);
-      if (!txt) return;
-      inp.value = '';
-      if (!dmLogs.has(pid)) dmLogs.set(pid, []);
-      dmLogs.get(pid).push({ self: true, n: st.name || 'ฉัน', msg: txt });
-      const box = $('mp-dm-log');
-      if (box) {
-        if (box.textContent.includes('ยังไม่มีข้อความส่วนตัว')) box.innerHTML = '';
-        const row = document.createElement('div');
-        row.innerHTML = `<b style="color:#15803d">${esc(st.name || 'ฉัน')}:</b> ${esc(txt)}`;
-        box.appendChild(row); box.scrollTop = box.scrollHeight;
-      }
-      if (client && connected) {
-        try { client.publish(`kd-banbaeng-v2/${room}/dm/${pid}`, JSON.stringify({ type: 'dm', id, n: st.name || 'เพื่อน', msg: txt })); } catch {}
-      }
-    };
-    $('mp-dm-send').onclick = sendDm;
-    $('mp-dm-in').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendDm(); } });
-    $('panel').querySelectorAll('.mp-fem').forEach(b => b.onclick = () => {
-      playEmote(b.dataset.em);
-      if (client && connected) {
-        try { client.publish(`kd-banbaeng-v2/${room}/dm/${pid}`, JSON.stringify({ type: 'dm', id, n: st.name || 'เพื่อน', msg: `ส่งท่า ${EMOTE_LABELS[b.dataset.em]} ให้คุณ` })); } catch {}
-      }
-    });
-    $('panel').querySelectorAll('.mp-coop').forEach(b => b.onclick = () => {
-      const k = b.dataset.act, act = COOP_ACTS[k];
-      if (client && connected && act) {
-        try { client.publish(`kd-banbaeng-v2/${room}/dm/${pid}`, JSON.stringify({ type: 'invite', id, n: st.name || 'เพื่อน', act: k, label: act.label })); } catch {}
-        closeModal(); activeDmPeer = null;
-        toast(`📨 ส่งคำชวน "${act.label}" ไปหา ${p.n} แล้ว รอเพื่อนกดตอบรับนะ!`);
-      }
-    });
+      </div>` : ''}
+      <div class="row" style="justify-content:space-between">
+        <button class="go ghost sm" id="mp-back-hist" type="button">📩 ประวัติทั้งหมด</button>
+        <button class="go ghost" id="mp-fclose" type="button">ปิด</button>
+      </div>`);
+    $('mp-fclose').onclick = () => { activeDmName = null; closeModal(); };
+    $('mp-back-hist').onclick = () => { activeDmName = null; openDmHistory(); };
+    if (pid) {
+      const sendDm = () => {
+        const inp = $('mp-dm-in'), txt = (inp.value || '').trim().slice(0, 80);
+        if (!txt) return;
+        inp.value = '';
+        pushDmRecord(friendName, true, st.name || 'ฉัน', txt);
+        const box = $('mp-dm-log');
+        if (box) {
+          if (box.textContent.includes('ยังไม่มีข้อความส่วนตัว')) box.innerHTML = '';
+          const row = document.createElement('div');
+          row.innerHTML = `<b style="color:#15803d">${esc(st.name || 'ฉัน')}:</b> ${esc(txt)}`;
+          box.appendChild(row); box.scrollTop = box.scrollHeight;
+        }
+        if (client && connected) {
+          try { client.publish(`kd-banbaeng-v2/${room}/dm/${pid}`, JSON.stringify({ type: 'dm', id, n: st.name || 'เพื่อน', msg: txt })); } catch {}
+        }
+      };
+      $('mp-dm-send').onclick = sendDm;
+      $('mp-dm-in').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendDm(); } });
+      $('panel').querySelectorAll('.mp-fem').forEach(b => b.onclick = () => {
+        playEmote(b.dataset.em);
+        if (client && connected) {
+          try { client.publish(`kd-banbaeng-v2/${room}/dm/${pid}`, JSON.stringify({ type: 'dm', id, n: st.name || 'เพื่อน', msg: `ส่งท่า ${EMOTE_LABELS[b.dataset.em]} ให้คุณ` })); } catch {}
+        }
+      });
+      $('panel').querySelectorAll('.mp-coop').forEach(b => b.onclick = () => {
+        const k = b.dataset.act, act = COOP_ACTS[k];
+        if (client && connected && act) {
+          try { client.publish(`kd-banbaeng-v2/${room}/dm/${pid}`, JSON.stringify({ type: 'invite', id, n: st.name || 'เพื่อน', act: k, label: act.label })); } catch {}
+          closeModal(); activeDmName = null;
+          toast(`📨 ส่งคำชวน "${act.label}" ไปหา ${friendName} แล้ว รอเพื่อนกดตอบรับนะ!`);
+        }
+      });
+    }
   };
 
   window.addEventListener('beforeunload', () => {
     if (client && connected) { try { client.publish(`kd-banbaeng-v2/${room}/state/${id}`, JSON.stringify({ id, leave: true })); } catch {} }
   });
 
-  return { connect, tick, pubState, sendChat, openOnlineModal, hitPeer, openFriendMenu, get room() { return room; }, get urlRoom() { return urlRoom; } };
+  return { connect, tick, pubState, sendChat, openOnlineModal, openDmHistory, onCoopDone, hitPeer, openFriendMenu, get room() { return room; }, get urlRoom() { return urlRoom; } };
 })();
 
 const EMOTE_LABELS = { wave: '👋 โบกมือทักทาย!', wai: '🙏 ไหว้สวัสดี!', dance: '💃 เต้นโชว์!', '67': '🙌 ท่า 67!' };
@@ -3730,6 +3831,7 @@ function playEmote(kind) {
 $('btn-emote').onclick = () => $('mp-emotes').classList.toggle('on');
 $('mp-emotes').querySelectorAll('button').forEach(b => b.onclick = () => playEmote(b.dataset.em));
 $('btn-online').onclick = () => MP.openOnlineModal();
+if ($('mp-dm-hist-btn')) $('mp-dm-hist-btn').onclick = () => MP.openDmHistory();
 $('btn-chat').onclick = () => $('mp-chat-box').classList.toggle('on');
 $('mp-chat-close').onclick = () => $('mp-chat-box').classList.remove('on');
 $('mp-chat-send').onclick = () => { const inp = $('mp-chat-in'); MP.sendChat(inp.value); inp.value = ''; };
