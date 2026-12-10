@@ -1450,10 +1450,15 @@ addBuilding(38, 25, 8, 3.8, '#5a944a', 'ศูนย์กีฬา', 2, 'sport'
 function addCar(mx, my, col) {
   const [wx, wz] = toW(mx, my);
   const g = new THREE.Group(); g.position.set(wx, 0, wz);
-  const body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.58, 2.4), new THREE.MeshLambertMaterial({ color: col }));
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.52, 2.4), new THREE.MeshStandardMaterial({ color: col, roughness: 0.35, metalness: 0.25 }));
   body.position.y = 0.45; body.castShadow = true; g.add(body);
-  const top = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.48, 1.3), new THREE.MeshLambertMaterial({ color: '#dbeafe' }));
-  top.position.set(0, 0.95, -0.05); top.castShadow = true; g.add(top);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.46, 1.3), new THREE.MeshStandardMaterial({ color: '#dbeafe', roughness: 0.2, metalness: 0.1 }));
+  top.position.set(0, 0.92, -0.05); top.castShadow = true; g.add(top);
+  const whMat = new THREE.MeshLambertMaterial({ color: '#1e293b' });
+  [-0.64, 0.64].forEach(wx2 => [-0.75, 0.75].forEach(wz2 => {
+    const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.16, 12), whMat);
+    wh.rotation.z = Math.PI / 2; wh.position.set(wx2, 0.24, wz2); g.add(wh);
+  }));
   outdoorGroup.add(g);
 }
 addCar(24.9, 3.2, '#3b82f6'); addCar(25.9, 3.2, '#f1f5f9'); addCar(26.9, 3.2, '#ef4444');
@@ -1478,15 +1483,19 @@ let flagMesh = null;
   outdoorGroup.add(flagMesh);
 }
 
-// ต้นไม้ Low-Poly 3 มิติ + สวนป่า (รดน้ำต้นไม้ 3D ได้!)
+// ต้นไม้ทรงพุ่มกลมมน 3 มิติ + สวนป่า (รดน้ำต้นไม้ 3D ได้!)
 const gardenTrees = [];
 function addTree(mx, my, inGarden = false) {
   const [wx, wz] = toW(mx, my);
   const g = new THREE.Group(); g.position.set(wx, 0, wz);
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.28, 1.5, 7), new THREE.MeshLambertMaterial({ color: '#7c4a2d' }));
-  trunk.position.y = 0.75; trunk.castShadow = true; g.add(trunk);
-  const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.25, 0), new THREE.MeshLambertMaterial({ color: '#2f8f46' }));
-  crown.position.y = 2.3; crown.castShadow = true; g.add(crown);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 1.6, 12), new THREE.MeshLambertMaterial({ color: '#7c4a2d' }));
+  trunk.position.y = 0.8; trunk.castShadow = true; g.add(trunk);
+  const c1 = new THREE.Mesh(new THREE.SphereGeometry(1.15, 14, 12), new THREE.MeshLambertMaterial({ color: '#2f8f46' }));
+  c1.position.y = 2.25; c1.castShadow = true; g.add(c1);
+  const c2 = new THREE.Mesh(new THREE.SphereGeometry(0.82, 12, 10), new THREE.MeshLambertMaterial({ color: '#22c55e' }));
+  c2.position.set(0.45, 2.65, 0.32); c2.castShadow = true; g.add(c2);
+  const c3 = new THREE.Mesh(new THREE.SphereGeometry(0.76, 12, 10), new THREE.MeshLambertMaterial({ color: '#15803d' }));
+  c3.position.set(-0.42, 2.45, -0.28); c3.castShadow = true; g.add(c3);
   outdoorGroup.add(g);
   if (inGarden) gardenTrees.push(g);
 }
@@ -1506,10 +1515,10 @@ function addTree(mx, my, inGarden = false) {
   [49.0, 51.0, 53.0, 55.0, 57.0, 59.0].forEach(mx => [17.2, 19.1, 21.0, 22.9, 24.8].forEach(my => {
     const [tx, tz] = toW(mx, my);
     const t = new THREE.Group(); t.position.set(tx - rx0, 0, tz - rz0);
-    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 2.8, 8), barkM);
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.29, 2.8, 12), barkM);
     tr.position.y = 1.4; tr.castShadow = true; t.add(tr);
-    const cr = new THREE.Mesh(new THREE.DodecahedronGeometry(1.45, 0), leafM);
-    cr.position.y = 3.4; cr.castShadow = true; t.add(cr);
+    const cr = new THREE.Mesh(new THREE.SphereGeometry(1.38, 14, 10), leafM);
+    cr.position.y = 3.4; cr.scale.set(1.05, 0.88, 1.05); cr.castShadow = true; t.add(cr);
     const cut = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.08, 0.46), cutM);
     cut.position.set(0, 1.15, 0.06); cut.rotation.z = -0.35; t.add(cut);
     const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.22, 8), cupM);
@@ -1622,6 +1631,68 @@ const vegPlants = [];
   outSpots.push({ type: 'veg', wx: vx - 6.0, wz: vz, r: 9.5, label: 'แปลงปลูกผักของโรงเรียน' });
 }
 
+// เล้าไก่โรงเรียน (อยู่ระหว่างอาคาร 4 กับอาคารดนตรี ติดกับแปลงผัก!)
+{
+  const [cx, cz] = toW(42.5, 8.6);
+  const cGrp = new THREE.Group(); cGrp.position.set(cx, 0, cz);
+  const woodM = new THREE.MeshLambertMaterial({ color: '#92400e' });
+  const roofM = new THREE.MeshLambertMaterial({ color: '#b91c1c' });
+  const meshM = new THREE.MeshBasicMaterial({ color: '#94a3b8', wireframe: true });
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.14, 7.2), new THREE.MeshLambertMaterial({ color: '#d6c7a9' }));
+  pad.position.y = 0.07; pad.receiveShadow = true; cGrp.add(pad);
+  const coop = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.2, 2.6), woodM);
+  coop.position.set(-1.6, 1.15, -1.6); coop.castShadow = true; cGrp.add(coop);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.5, 1.3, 4), roofM);
+  roof.rotation.y = Math.PI / 4; roof.position.set(-1.6, 2.9, -1.6); roof.castShadow = true; cGrp.add(roof);
+  const pen = new THREE.Mesh(new THREE.BoxGeometry(6.6, 1.4, 6.6), meshM);
+  pen.position.set(0, 0.75, 0); cGrp.add(pen);
+  const wM = new THREE.MeshLambertMaterial({ color: '#ffffff' });
+  const bM = new THREE.MeshLambertMaterial({ color: '#f97316' });
+  const combM = new THREE.MeshLambertMaterial({ color: '#ef4444' });
+  [[-0.6, 1.0], [1.4, -0.4], [0.8, 1.8], [1.9, 1.2]].forEach(([kx, kz], i) => {
+    const ch = new THREE.Group(); ch.position.set(kx, 0.14, kz); ch.rotation.y = i * 1.4;
+    const bd = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), i === 1 ? new THREE.MeshLambertMaterial({ color: '#b45309' }) : wM);
+    bd.position.y = 0.26; bd.scale.set(0.9, 0.85, 1.2); ch.add(bd);
+    const hd = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), i === 1 ? new THREE.MeshLambertMaterial({ color: '#b45309' }) : wM);
+    hd.position.set(0, 0.5, 0.2); ch.add(hd);
+    const bk = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.14, 6), bM);
+    bk.rotation.x = Math.PI / 2; bk.position.set(0, 0.48, 0.36); ch.add(bk);
+    const cm = new THREE.Mesh(new THREE.SphereGeometry(0.07, 6, 6), combM);
+    cm.position.set(0, 0.66, 0.2); ch.add(cm);
+    cGrp.add(ch);
+  });
+  const cSign = makeSign('🐔 เล้าไก่โรงเรียน (กด A ให้อาหาร/เก็บไข่!)', 'rgba(180,83,9,.92)', '#fef3c7', 7.0);
+  cSign.position.set(0, 3.8, 0); cGrp.add(cSign);
+  outdoorGroup.add(cGrp);
+  outColliders.push({ x1: cx - 3.3, x2: cx + 3.3, z1: cz - 3.3, z2: cz + 3.3 });
+  outSpots.push({ type: 'chicken', wx: cx, wz: cz, r: 6.2, label: 'เล้าไก่โรงเรียน' });
+}
+
+// โรงเห็ดโรงเรียน (ติดกับเล้าไก่ฝั่งขวา!)
+{
+  const [mx0, mz0] = toW(45.1, 8.6);
+  const mGrp = new THREE.Group(); mGrp.position.set(mx0, 0, mz0);
+  const mBase = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.14, 7.0), new THREE.MeshLambertMaterial({ color: '#cbd5e1' }));
+  mBase.position.y = 0.07; mBase.receiveShadow = true; mGrp.add(mBase);
+  const mHouse = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.3, 5.8), new THREE.MeshLambertMaterial({ color: '#334155', transparent: true, opacity: 0.85 }));
+  mHouse.position.y = 1.2; mHouse.castShadow = true; mGrp.add(mHouse);
+  const mRoof = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 2.8, 6.2, 14, 1, false, 0, Math.PI), new THREE.MeshLambertMaterial({ color: '#1e293b' }));
+  mRoof.rotation.z = Math.PI / 2; mRoof.rotation.y = Math.PI / 2; mRoof.position.y = 2.35; mRoof.castShadow = true; mGrp.add(mRoof);
+  const stemM = new THREE.MeshLambertMaterial({ color: '#f8fafc' });
+  const capM = new THREE.MeshLambertMaterial({ color: '#fde68a' });
+  [-1.6, 1.6].forEach(sx => [-1.5, 0, 1.5].forEach(sz => {
+    const st2 = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 0.45, 8), stemM);
+    st2.position.set(sx, 0.35, sz); mGrp.add(st2);
+    const cp = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), capM);
+    cp.position.set(sx, 0.56, sz); mGrp.add(cp);
+  }));
+  const mSign = makeSign('🍄 โรงเห็ดโรงเรียน (กด A เก็บเห็ด!)', 'rgba(51,65,85,.92)', '#fef08a', 6.8);
+  mSign.position.set(0, 4.4, 0); mGrp.add(mSign);
+  outdoorGroup.add(mGrp);
+  outColliders.push({ x1: mx0 - 2.8, x2: mx0 + 2.8, z1: mz0 - 3.0, z2: mz0 + 3.0 });
+  outSpots.push({ type: 'mushroom', wx: mx0, wz: mz0, r: 6.0, label: 'โรงเห็ดโรงเรียน' });
+}
+
 // หนองน้ำโรงเรียน 3 มิติ รูปทรงสี่เหลี่ยม (ถัดจากแปลงผักไปทางขวา!)
 {
   const [px, pz] = toW(56.5, 8.2);
@@ -1699,31 +1770,31 @@ const COS_3D = [
 ];
 function makeChar({ shirt = '#ffffff', pants = '#1d3a7a', skin = '#f2c29b', hair = '#1b1b1b', girl = false, label = '', labelBg = 'rgba(29,58,122,.88)', wear = null }, parent = scene) {
   const g = new THREE.Group();
-  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.56, 0.24), new THREE.MeshLambertMaterial({ color: pants }));
+  const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.11, 0.56, 12), new THREE.MeshLambertMaterial({ color: pants }));
   legL.position.set(-0.15, 0.28, 0); legL.castShadow = true; g.add(legL);
   const legR = legL.clone(); legR.position.x = 0.15; g.add(legR);
 
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.66, 0.36), new THREE.MeshLambertMaterial({ color: shirt }));
-  body.position.y = 0.88; body.castShadow = true; g.add(body);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.28, 0.66, 14), new THREE.MeshLambertMaterial({ color: shirt }));
+  body.position.y = 0.88; body.scale.set(1, 1, 0.68); body.castShadow = true; g.add(body);
 
-  const armL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.54, 0.2), new THREE.MeshLambertMaterial({ color: skin }));
-  armL.position.set(-0.42, 0.88, 0); armL.castShadow = true; g.add(armL);
-  const armR = armL.clone(); armR.position.x = 0.42; g.add(armR);
+  const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.085, 0.54, 12), new THREE.MeshLambertMaterial({ color: skin }));
+  armL.position.set(-0.4, 0.88, 0); armL.castShadow = true; g.add(armL);
+  const armR = armL.clone(); armR.position.x = 0.4; g.add(armR);
 
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.56, 0.54), new THREE.MeshLambertMaterial({ color: skin }));
-  head.position.y = 1.52; head.castShadow = true; g.add(head);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.31, 16, 14), new THREE.MeshLambertMaterial({ color: skin }));
+  head.position.y = 1.54; head.castShadow = true; g.add(head);
 
-  const hMesh = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.24, 0.58), new THREE.MeshLambertMaterial({ color: hair }));
-  hMesh.position.y = 1.78; g.add(hMesh);
+  const hMesh = new THREE.Mesh(new THREE.SphereGeometry(0.325, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), new THREE.MeshLambertMaterial({ color: hair }));
+  hMesh.position.y = 1.56; g.add(hMesh);
   if (girl) {
-    const side = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.4, 0.24), new THREE.MeshLambertMaterial({ color: hair }));
-    side.position.set(0, 1.54, -0.2); g.add(side);
-    const bow = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.16), new THREE.MeshLambertMaterial({ color: '#ef4444' }));
-    bow.position.set(0.24, 1.9, 0.06); g.add(bow);
+    const side = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.42, 12, 1, false, Math.PI * 0.65, Math.PI * 0.7), new THREE.MeshLambertMaterial({ color: hair }));
+    side.position.set(0, 1.48, -0.02); g.add(side);
+    const bow = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshLambertMaterial({ color: '#ef4444' }));
+    bow.position.set(0.24, 1.84, 0.05); bow.scale.set(1.2, 0.8, 0.8); g.add(bow);
   }
   const eyeMat = new THREE.MeshBasicMaterial({ color: '#111827' });
-  [-0.13, 0.13].forEach(ex => {
-    const eye = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 0.04), eyeMat);
+  [-0.11, 0.11].forEach(ex => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), eyeMat);
     eye.position.set(ex, 1.54, 0.28); g.add(eye);
   });
 
@@ -1769,14 +1840,14 @@ function makeChar({ shirt = '#ffffff', pants = '#1d3a7a', skin = '#f2c29b', hair
 }
 
 // ตัวผู้เล่น 3 มิติ
-let playerMesh = makeChar({ shirt: '#ffffff', pants: '#1d3a7a', girl: false, wear: st.wear }, scene);
+let playerMesh = makeChar({ shirt: '#ffffff', pants: '#1d3a7a', girl: false, label: st.name || 'ฉัน', labelBg: 'rgba(29,58,122,.92)', wear: st.wear }, scene);
 const [initPX, initPZ] = toW(4, 7);
 const player = { x: initPX, z: initPZ, rot: Math.PI / 2, walkT: 0, moving: false, emote: '', emoteUntil: 0 };
 playerMesh.position.set(player.x, 0, player.z);
 
 function rebuildPlayer() {
   scene.remove(playerMesh);
-  playerMesh = makeChar({ shirt: '#ffffff', pants: '#1d3a7a', girl: st.ch === 'girl', wear: st.wear }, scene);
+  playerMesh = makeChar({ shirt: '#ffffff', pants: '#1d3a7a', girl: st.ch === 'girl', label: st.name || 'ฉัน', labelBg: 'rgba(29,58,122,.92)', wear: st.wear }, scene);
   playerMesh.position.set(player.x, 0, player.z);
   playerMesh.rotation.y = player.rot;
 }
@@ -2496,6 +2567,20 @@ function interact() {
       vegPlants.forEach(pl => { const s = Math.min(1.38, pl.scale.x + 0.08); pl.scale.setScalar(s); });
       burst3D(player.x, player.z, '#38bdf8', 14); beep([523, 659, 784], .07);
       toast('🥬 รดน้ำแปลงปลูกผักของโรงเรียนแล้ว! จิตสาธารณะ +2 · ความสุข +2 (วันละ 1 ครั้ง)');
+      return;
+    }
+    if (sp.type === 'chicken') {
+      if (!canDoDaily('chicken', 'ให้อาหารและเก็บไข่ไก่')) return;
+      st.p = cl(st.p + 2); st.h = cl(st.h + 3); st.m += 10; hud(); saveGame();
+      burst3D(player.x, player.z, '#fef08a', 14); beep([523, 659, 784], .07);
+      toast('🐔 ให้อาหารไก่และเก็บไข่ที่เล้าไก่แล้ว! +฿10 · จิตสาธารณะ +2 · ความสุข +3 (วันละ 1 ครั้ง)');
+      return;
+    }
+    if (sp.type === 'mushroom') {
+      if (!canDoDaily('mushroom', 'เก็บเห็ดโรงเห็ด')) return;
+      st.p = cl(st.p + 2); st.r = cl(st.r + 2); st.m += 12; hud(); saveGame();
+      burst3D(player.x, player.z, '#fde68a', 14); beep([523, 659, 784], .07);
+      toast('🍄 รดน้ำและเก็บเห็ดที่โรงเห็ดโรงเรียนแล้ว! +฿12 · รับผิดชอบ +2 (วันละ 1 ครั้ง)');
       return;
     }
     if (sp.type === 'pond' && !canDoDaily('pond', 'นั่งเล่นริมหนองน้ำ')) return;
@@ -3230,16 +3315,36 @@ function openBank() {
   $('b-mg').onclick = () => startMini('eco', 'สภานักเรียน (ธนาคารความดี)');
   $('mx').onclick = closeModal;
 }
+const CANTEEN_MENU = [
+  { id: 'chicken', nm: 'ข้าวมันไก่', price: 20, full: 35, en: 20, h: 6, bot: 0, bg: '#fff7ed', bd: '#fb923c', ico: '🍗', desc: 'อิ่ม +35 · พลัง +20' },
+  { id: 'noodle', nm: 'ก๋วยเตี๋ยวเรือ', price: 20, full: 32, en: 22, h: 6, bot: 0, bg: '#fef2f2', bd: '#f87171', ico: '🍜', desc: 'อิ่ม +32 · พลัง +22' },
+  { id: 'kaprao', nm: 'ข้าวผัดกะเพรา', price: 25, full: 42, en: 25, h: 8, bot: 0, bg: '#fefce8', bd: '#facc15', ico: '🍛', desc: 'อิ่ม +42 · พลัง +25' },
+  { id: 'sandwich', nm: 'แซนด์วิชไข่', price: 15, full: 24, en: 18, h: 4, bot: 0, bg: '#fffbeb', bd: '#fbbf24', ico: '🥪', desc: 'อิ่ม +24 · พลัง +18' },
+  { id: 'ice', nm: 'น้ำแข็งใส', price: 10, full: 12, en: 18, h: 8, bot: 0, bg: '#fdf2f8', bd: '#f472b6', ico: '🍧', desc: 'สุข +8 · พลัง +18' },
+  { id: 'milk', nm: 'นมสดโรงเรียน', price: 10, full: 16, en: 22, h: 4, bot: 0, bg: '#eff6ff', bd: '#60a5fa', ico: '🥛', desc: 'อิ่ม +16 · พลัง +22' },
+  { id: 'banana', nm: 'กล้วยหอม', price: 10, full: 18, en: 20, h: 4, bot: 0, bg: '#fef9c3', bd: '#eab308', ico: '🍌', desc: 'อิ่ม +18 · พลัง +20' },
+  { id: 'water', nm: 'น้ำดื่มขวด', price: 5, full: 10, en: 25, h: 2, bot: 1, bg: '#ecfeff', bd: '#22d3ee', ico: '💧', desc: 'พลัง +25 · ขวด +1' }
+];
 function openCoop() {
   mode = 'menu';
-  openModal(`<h3 class="mh">🍽️ โรงอาหาร · สหกรณ์</h3>
+  openModal(`<h3 class="mh">🍽️ โรงอาหาร · สหกรณ์โรงเรียนบ้านแบง</h3>
     <p class="tag">เงินคงเหลือ <b>฿${st.m}</b> · ความอิ่ม <b>${Math.round(st.full ?? 85)}%</b> · พลังงาน <b>${Math.round(st.en ?? 100)}%</b></p>
-    <button class="btn" id="c-eat" ${st.m >= 20 ? '' : 'disabled'}>🍗 ซื้อข้าวมันไก่ (20 บาท · ความอิ่ม +35 · พลังงาน +20 · ความสุข +6)</button>
-    <button class="btn" id="c-wat" ${st.m >= 5 ? '' : 'disabled'}>💧 ซื้อน้ำดื่มขวด (5 บาท · พลังงาน +25 · ความอิ่ม +10 · ได้ขวด +1)</button>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:270px;overflow-y:auto;margin:6px 0">
+      ${CANTEEN_MENU.map(it => `<button type="button" class="c-buy" data-id="${it.id}" ${st.m >= it.price ? '' : 'disabled'} style="display:flex;align-items:center;gap:8px;padding:8px;border:2px solid ${it.bd};background:${it.bg};border-radius:12px;text-align:left;cursor:pointer;opacity:${st.m >= it.price ? 1 : 0.5}">
+        <span style="width:44px;height:44px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.08)">${it.ico}</span>
+        <span style="min-width:0;flex:1"><b style="display:block;font-size:13.5px;color:var(--ink)">${it.nm}</b><small style="display:block;font-size:11px;color:var(--mut)">${it.desc}</small><span style="display:inline-block;margin-top:2px;background:${it.bd};color:#fff;font:700 11px Mitr,sans-serif;padding:1px 7px;border-radius:999px">฿${it.price}</span></span>
+      </button>`).join('')}
+    </div>
     <button class="btn" id="c-mg">🎮 เล่นมินิเกมทอนเงินให้เป๊ะกับครูสหกรณ์</button>
     <div class="row" style="justify-content:flex-end"><button class="go" id="mx">ปิด</button></div>`);
-  $('c-eat').onclick = () => { st.m -= 20; st.h = cl(st.h + 6); st.full = cl((st.full ?? 85) + 35); st.en = cl((st.en ?? 100) + 20); hud(); toast('อิ่มอร่อย! ความอิ่ม +35 · พลังงาน +20'); openCoop(); };
-  $('c-wat').onclick = () => { st.m -= 5; st.bot++; st.h = cl(st.h + 2); st.full = cl((st.full ?? 85) + 10); st.en = cl((st.en ?? 100) + 25); hud(); toast('สดชื่น! พลังงาน +25 · ได้ขวดเปล่า 1 ใบ'); openCoop(); };
+  $('panel').querySelectorAll('.c-buy').forEach(b => b.onclick = () => {
+    const it = CANTEEN_MENU.find(x => x.id === b.dataset.id); if (!it || st.m < it.price) return;
+    st.m -= it.price; st.h = cl(st.h + it.h); st.full = cl((st.full ?? 85) + it.full); st.en = cl((st.en ?? 100) + it.en);
+    if (it.bot) st.bot += it.bot;
+    hud(); saveGame(); beep([660, 880], .06);
+    toast(`${it.ico} ซื้อ${it.nm}แล้ว! ${it.desc}`);
+    openCoop();
+  });
   $('c-mg').onclick = () => startMini('change', 'ครูสหกรณ์');
   $('mx').onclick = closeModal;
 }
@@ -3259,7 +3364,7 @@ $('btn-map').onclick = () => {
     ['🏀 เข้าศูนย์กีฬา (สนามบาส 3D)', 'sport', 0, 0], ['🎡 สนามเด็กเล่น 3D', 'out', 15.2, 23.2],
     ['⚽ สนามฟุตบอล (ยิงจุดโทษ 3D)', 'out', 14, 15.5], ['🏐 สนามวอลเลย์บอล 3D', 'out', 31.0, 19.5],
     ['🪨 สนามเปตอง 3D', 'out', 31.0, 21.2], ['🏸 สนามตะกร้อ 3D', 'out', 41.2, 21.0], ['⚽ สนามฟุตซอล', 'out', 36.0, 21.0], ['🌱 สวนป่า 3D (รดน้ำต้นไม้)', 'out', 25.5, 22.8],
-    ['🥬 แปลงปลูกผักของโรงเรียน', 'out', 45.8, 8.2], ['🪷 หนองน้ำโรงเรียน', 'out', 52.8, 8.2], ['🌳 สวนยางพารา', 'out', 48.0, 21.0], ['🙏 หอพระ · ประตูโรงเรียน', 'out', 3.5, 7.5]
+    ['🥬 แปลงปลูกผักของโรงเรียน', 'out', 45.8, 8.2], ['🐔 เล้าไก่โรงเรียน', 'out', 40.5, 8.6], ['🍄 โรงเห็ดโรงเรียน', 'out', 45.1, 10.6], ['🪷 หนองน้ำโรงเรียน', 'out', 52.8, 8.2], ['🌳 สวนยางพารา', 'out', 48.0, 21.0], ['🙏 หอพระ · ประตูโรงเรียน', 'out', 3.5, 7.5]
   ];
   openModal(`<h3 class="mh">🗺️ แผนที่โรงเรียนบ้านแบง 3D</h3>
     <p class="tag">เลือกวาร์ปเข้าห้องเรียนหรือจุดต่าง ๆ ในโรงเรียนได้เลย</p>
