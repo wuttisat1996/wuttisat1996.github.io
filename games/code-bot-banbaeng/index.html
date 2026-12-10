@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>หุ่นยนต์ส่งของบ้านแบง | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมวิทยาการคำนวณ เขียนโค้ดแบบบล็อก วนซ้ำ และฝึกดีบัก — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://krudovedave.netlify.app/games/code-bot-banbaeng/">
+<meta property="og:title" content="หุ่นยนต์ส่งของบ้านแบง | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมวิทยาการคำนวณ เขียนโค้ดแบบบล็อก วนซ้ำ และฝึกดีบัก — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://krudovedave.netlify.app/img/games/code-bot-banbaeng.jpg">
+<meta property="og:url" content="https://krudovedave.netlify.app/games/code-bot-banbaeng/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* หุ่นยนต์ส่งของบ้านแบง — ชุดเกมการเรียนรู้โรงเรียนบ้านแบง โดยครูวุฒิศาสตร์ เทพอินแดง */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1424);--card:light-dark(#fff,#161f36);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--line:light-dark(#d3dbe9,#2a3658);--acc:#26468c;--sun:#ffc531;--red:#d9412b;--green:#1f9d61}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:12px 10px 40px}
+.box{background:var(--acc);border-radius:26px;padding:12px;box-shadow:0 12px 30px rgba(20,33,61,.3)}
+.panel{background:var(--card);border-radius:16px;padding:16px;border:3px solid rgba(0,0,0,.25)}
+h1,h2,h3{font-family:Mitr,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+.go{display:inline-block;min-height:48px;font:600 17px Mitr,sans-serif;color:#14213d;background:var(--sun);border:3px solid #14213d;border-radius:8px;padding:8px 20px;cursor:pointer;box-shadow:4px 4px 0 #14213d}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #14213d}.go:disabled{opacity:.5;cursor:not-allowed}
+.go.ghost{background:var(--card);color:var(--ink)}.go.sm{min-height:44px;font-size:15px;padding:6px 14px}
+.btn{display:block;width:100%;min-height:48px;text-align:left;font:600 16px/1.45 Sarabun,sans-serif;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:hover{border-color:var(--acc)}.btn:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ttl{text-align:center}.ttl h1{font-size:clamp(28px,7.5vw,42px);color:var(--acc);text-shadow:3px 3px 0 var(--sun)}
+:root[data-theme=dark] .ttl h1{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ttl h1{color:#fff}}
+.sub{color:var(--mut);margin:8px 0 14px}.tag{font-size:14px;color:var(--mut);margin:6px 0 0}.tag b{color:var(--ink)}.note{font-size:14px;color:var(--mut);text-align:center;margin:10px 0 0}
+.txt{font-size:17px;margin:6px 0 10px}.who{font:500 14px Mitr,sans-serif;color:var(--red)}
+.form{display:grid;gap:12px;text-align:left;max-width:420px;margin:0 auto}
+label{font-weight:600;font-size:15px}
+input,textarea{width:100%;font:16px Sarabun,sans-serif;padding:10px 12px;border-radius:6px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.seg button{min-height:44px;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:500 14px/1.2 Mitr,sans-serif;cursor:pointer;padding:4px}
+.seg button[aria-checked=true]{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:22px;height:22px;margin:0;flex:none}
+.lnk{background:none;border:0;color:var(--acc);text-decoration:underline;font:500 15px Mitr,sans-serif;cursor:pointer;min-height:40px}
+:root[data-theme=dark] .lnk{color:#8fb0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lnk{color:#8fb0ff}}
+.credit{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.fb{border-radius:8px;padding:12px;border:3px solid transparent;margin-top:10px}.fb h3{font-size:19px;margin-bottom:4px}
+.fb.good{background:light-dark(#e3f6ec,#123526);border-color:var(--green)}.fb.mid{background:light-dark(#fff4d6,#3a3014);border-color:#e0a100}.fb.bad{background:light-dark(#fde6e2,#3d1a16);border-color:var(--red)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);max-width:min(560px,92vw);background:rgba(14,32,80,.95);color:#fff;border:2px solid #fff;padding:8px 14px;font:500 15px/1.4 Mitr,sans-serif;opacity:0;transition:.2s;pointer-events:none;z-index:50;border-radius:8px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.big{font:600 50px/1 Mitr,sans-serif;margin:6px 0 2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:14px}.sum div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--mut);text-align:center}.sum b{display:block;font:600 24px Mitr,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{font:500 13px Mitr,sans-serif;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}
+.qa{border:2px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}.qh{font:500 14px Mitr,sans-serif;color:var(--red);margin-bottom:4px}
+.board{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.board li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.board li.top{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}.board .no{font:600 22px Mitr,sans-serif;text-align:center}.board .nm{font:500 17px Mitr,sans-serif}.board small{display:block;font:400 12px Sarabun,sans-serif;color:var(--mut)}.board .pt{font:600 24px Mitr,sans-serif;text-align:right}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 10px;margin-top:8px;font-size:14px}.grow .bar{grid-column:1;height:8px;background:var(--line)}.grow .bar i{display:block;height:100%}.grow b{grid-row:1/3;grid-column:2;align-self:center;font:600 18px Mitr,sans-serif;text-align:right}.grow small{color:var(--mut)}
+.cert{border:6px double #c9952e;background:light-dark(#fffaf0,#2a2416);padding:8px;margin-top:8px;text-align:center}.ci{border:2px solid #c9952e;padding:18px 12px}.ci h2{font-size:34px;color:#b07d1e;margin:4px 0 8px}.ci p{margin:6px 0}
+.cn{font:600 clamp(24px,7vw,32px)/1.2 Mitr,sans-serif;color:var(--acc)}:root[data-theme=dark] .cn{color:#ffd45e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cn{color:#ffd45e}}
+.cs{font-size:13px;color:var(--mut)}.sig{margin:18px auto 0;width:min(240px,90%);font-size:14px}.sig span{display:block;border-bottom:1px dotted var(--mut);height:28px;margin-bottom:4px}
+.code{font-size:12px;overflow-wrap:anywhere;background:var(--bg);padding:2px 6px;border-radius:4px;display:inline-block;max-width:100%}
+.spk{float:right;font:500 13px Mitr,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:2px 10px;min-height:32px;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.hint{color:#fff;font:500 14px/1.4 Mitr,sans-serif;padding:8px 4px 6px;min-height:30px}
+body.tv .game{display:none}
+.stage{border:4px solid #101d3b;border-radius:12px;overflow:hidden;background:#162547}
+.stage svg{display:block;width:100%;height:auto}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cmd{min-height:44px;padding:6px 12px;border-radius:8px;border:3px solid #14213d;font:600 15px Mitr,sans-serif;color:#fff;cursor:pointer;box-shadow:0 3px 0 #14213d}
+.cmd:active{transform:translateY(2px);box-shadow:0 1px 0 #14213d}.cmd:disabled{opacity:.45;cursor:not-allowed}
+.cF{background:#2f8fe8}.cL{background:#9b59b6}.cR{background:#e67e22}.cG{background:#1f9d61}.cLP{background:#d9412b}.cOUT{background:#566079}
+.prog{min-height:74px;background:var(--bg);border:3px solid var(--line);border-radius:10px;padding:8px;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:7px;font:600 14px Mitr,sans-serif;color:#fff;border:2px solid rgba(0,0,0,.25);cursor:pointer}
+.chip.act{outline:3px solid var(--sun);transform:scale(1.06)}
+.lp-box{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;padding:5px 8px;border-radius:10px;border:3px solid #d9412b;background:light-dark(#fff0ed,#331817)}
+.lp-box.ed{box-shadow:0 0 0 3px var(--sun)}
+.lp-hd{font:600 13px Mitr,sans-serif;color:#d9412b;cursor:pointer;padding:2px 4px}
+:root[data-theme=dark] .lp-hd{color:#ff8f82}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lp-hd{color:#ff8f82}}
+.lg{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.lg li{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font:600 14px Mitr,sans-serif;display:grid;place-items:center}
+</style>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap"><div class="box">
+  <div class="game"><div class="stage" id="stage"></div><div class="hint" id="hint"></div></div>
+  <div class="panel" id="panel"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* ---------- ส่วนกลาง ---------- */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tT=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2600)}
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function tone(f,t0,d,type='square',v=.06){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.03)}
+const beep=(fs,d=.08)=>fs.forEach((f,i)=>tone(f,i*d,d*1.2));
+const good=()=>beep([523,659,784,1047]),bad=()=>beep([392,330,262],.12);
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak){toast('อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function stopSpeak(){try{canSpeak&&speechSynthesis.cancel()}catch(e){}}
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LVN=['','ป.1–3','ป.4–6','ม.1 ขึ้นไป / ทั่วไป'];
+function mkCodec(P){return{enc:o=>P+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+ dec:c=>{try{let b=c.slice(P.length).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}},
+ re:new RegExp(P.replace('-','\\-')+'[A-Za-z0-9_-]+','g')}}
+const memGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+const memSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const panel=()=>$('panel');
+function formFields(mem,extra=''){return `
+  <label>ชื่อผู้เล่น<input id="nm" maxlength="40" required value="${esc(mem.name||'')}" placeholder="ชื่อหรือชื่อเล่นก็ได้"></label>
+  <label>ชั้นเรียน / กลุ่ม <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="cl" maxlength="30" list="cls" value="${esc(mem.cls||'')}" placeholder="เช่น ป.4, ม.2/1, ครู, ผู้ปกครอง"></label>
+  <datalist id="cls">${['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6','ครู','ผู้ปกครอง','บุคคลทั่วไป'].map(c=>`<option value="${c}">`).join('')}</datalist>
+  <div><label>ระดับ</label><div class="seg" role="radiogroup">${[1,2,3].map(l=>`<button type="button" role="radio" data-l="${l}" aria-checked="${(mem.lv||3)===l}">${LVN[l]}</button>`).join('')}</div></div>
+  <label>รหัสห้องเรียน <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="rc" maxlength="30" value="${esc(mem.rc||'')}" placeholder="ครูกำหนด ใส่เหมือนกันทั้งห้องจะได้โจทย์ชุดเดียวกัน"></label>${extra}`}
+function bindSeg(root,cb){root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{root.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));cb&&cb(+b.dataset.l)})}
+const segVal=root=>+(root.querySelector('.seg button[aria-checked=true]')||{dataset:{l:3}}).dataset.l;
+function certHTML(game,subj,name,cls,line){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+ return `<div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+ <p class="cn">${esc(name)}</p><p>${esc(cls)}</p><p>ผ่านการเรียนรู้วิชา${subj}ด้วยเกม "${game}"<br>${line}</p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
+ <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div><p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>`}
+function copyBlock(text,code){return `<div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
+ <p class="note" id="msg">กดคัดลอกผล แล้ววางส่งครูในไลน์ได้เลย</p><p class="tag" style="text-align:center">รหัสผล: <code class="code">${code}</code></p>`}
+function bindCopy(text,again){$('again').onclick=again;$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('msg').textContent='คัดลอกแล้ว นำไปวางส่งครูในไลน์ได้เลย'}catch(e){$('msg').textContent=text}}}
+function teacherView(cfg){stopSpeak();document.body.classList.add('tv');let saved='';try{saved=localStorage.getItem(cfg.store)||''}catch(e){}
+ if(location.hash!=='#teacher')try{history.replaceState(null,'','#teacher')}catch(e){}
+ panel().innerHTML=`<h2 style="font-size:26px">${esc(cfg.title)} · สรุปผลทั้งห้อง</h2>
+ <p class="tag">ให้นักเรียนกด "คัดลอกผลส่งครู" ตอนจบเกม แล้วส่งในไลน์ ครูคัดลอกข้อความทั้งหมดมาวางในช่องนี้ ระบบจะดึงเฉพาะรหัสผลของเกมนี้ให้เอง</p>
+ <textarea id="ta" rows="6" placeholder="วางข้อความหรือรหัสผลของนักเรียนที่นี่">${esc(saved)}</textarea>
+ <div class="row" style="justify-content:flex-start"><button class="go" id="run">ประมวลผล</button><button class="go ghost sm" id="clr">ล้างข้อมูล</button><button class="go ghost sm" id="back">กลับไปหน้าเกม</button></div><div id="out"></div>`;
+ const run=txt=>{const rows=[...new Set(txt.match(cfg.codec.re)||[])].map(cfg.codec.dec).filter(r=>r&&r.n!=null);
+  if(!rows.length){$('out').innerHTML='<p class="note">ยังไม่พบรหัสผล ลองวางข้อความที่นักเรียนส่งมาอีกครั้ง</p>';return}
+  rows.sort((a,b)=>b.sc-a.sc);const avg=Math.round(rows.reduce((a,r)=>a+r.sc,0)/rows.length);
+  const gp={};rows.forEach(r=>{const k=(r.rc?r.rc+' · ':'')+(r.c||'-');const o=gp[k]=gp[k]||{n:0,t:0};o.n++;o.t+=r.sc});const gs=Object.entries(gp).map(([k,o])=>({k,n:o.n,a:Math.round(o.t/o.n)})).sort((a,b)=>b.a-a.a);
+  const qs={};rows.forEach(r=>(r.ch||[]).forEach(([id,q])=>{const o=qs[id]=qs[id]||{n:0,g:0};o.n++;if(q===2)o.g++}));
+  const qa=Object.entries(qs).map(([id,o])=>({id,...o,pc:Math.round(o.g/o.n*100)})).sort((a,b)=>a.pc-b.pc);
+  const cnt={};rows.forEach(r=>{const k=cfg.rank(r.sc);cnt[k]=(cnt[k]||0)+1});
+  $('out').innerHTML=`<div class="sum"><div><b>${rows.length}</b>ผู้เล่น</div><div><b>${avg}</b>คะแนนเฉลี่ย</div>${Object.entries(cnt).map(([k,v])=>`<div><b>${v}</b>${esc(k)}</div>`).join('')}</div>
+  <h3 style="margin-top:16px">บอร์ดอันดับประจำสัปดาห์</h3><ol class="board">${rows.slice(0,10).map((r,i)=>`<li class="${i<3?'top':''}"><span class="no">${i+1}</span><span class="nm">${esc(r.n)}<small>${esc(r.c||'')}</small></span><span class="pt">${+r.sc}</span></li>`).join('')}</ol>
+  ${gs.length>1?`<h3 style="margin-top:16px">เปรียบเทียบแต่ละห้อง</h3>${gs.map((g,i)=>`<div class="grow"><span>${i+1}. ${esc(g.k)} <small>(${g.n} คน)</small></span><div class="bar"><i style="width:${g.a}%;background:${i===0?'#ffc531':'#7fb0ff'}"></i></div><b>${g.a}</b></div>`).join('')}`:''}
+  <h3 style="margin-top:16px">คะแนนรายคน</h3><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>ชื่อ</th><th>ชั้น/กลุ่ม</th><th>รหัสห้อง</th><th>ระดับ</th><th class="n">คะแนน</th>${cfg.cols.map(c=>`<th${c[2]?' class="n"':''}>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td>${esc(r.c||'')}</td><td>${esc(r.rc||'-')}</td><td>${esc(LVN[r.l]||'-')}</td><td class="n"><b>${+r.sc}</b></td>${cfg.cols.map(c=>`<td${c[2]?' class="n"':''}>${esc(c[1](r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${qa.length?`<h3 style="margin-top:16px">ด่าน/หัวข้อที่ควรทบทวนในห้อง</h3><p class="tag">เรียงจากข้อที่ทำได้เต็มคะแนนน้อยที่สุด</p>${qa.slice(0,10).map(o=>{const q=cfg.qtext(o.id);if(!q)return'';return `<div class="qa"><div class="qh"><b>${o.pc}%</b> ทำได้ดีเยี่ยม · ${o.n} ครั้ง · ${esc(q[1])}</div><div>${esc(q[0])}</div></div>`}).join('')}`:''}
+  <div class="row" style="justify-content:flex-start"><button class="go" id="tsv">คัดลอกเป็นตาราง</button></div><p class="note" id="tmsg">วางใน Excel หรือ Google Sheets ได้ทันที</p>`;
+  $('tsv').onclick=async()=>{const t=[['ลำดับ','ชื่อ','ชั้น/กลุ่ม','รหัสห้อง','ระดับ','คะแนน',...cfg.cols.map(c=>c[0])].join('\t'),...rows.map((r,i)=>[i+1,r.n,r.c||'',r.rc||'',LVN[r.l]||'',r.sc,...cfg.cols.map(c=>c[1](r))].join('\t'))].join('\n');
+   try{await navigator.clipboard.writeText(t);$('tmsg').textContent='คัดลอกแล้ว วางในตารางได้เลย'}catch(e){$('tmsg').textContent='คัดลอกไม่ได้ในอุปกรณ์นี้ ลองใช้คอมพิวเตอร์'}}};
+ $('run').onclick=()=>{try{localStorage.setItem(cfg.store,$('ta').value)}catch(e){}run($('ta').value)};
+ $('clr').onclick=()=>{$('ta').value='';$('out').innerHTML='';try{localStorage.removeItem(cfg.store)}catch(e){}};
+ $('back').onclick=()=>{document.body.classList.remove('tv');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}cfg.back()};if(saved)run(saved)}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+
+/* ---------- หุ่นยนต์ส่งของบ้านแบง ---------- */
+const CODEC=mkCodec('KR1-'),MK='kd-rb';let mem=memGet(MK);
+const DX=[1,0,-1,0],DY=[0,1,0,-1]; // 0=E, 1=S, 2=W, 3=N
+const CMD={F:{t:'⬆ เดินหน้า',c:'cF'},L:{t:'↺ หันซ้าย',c:'cL'},R:{t:'↻ หันขวา',c:'cR'},G:{t:'📦 เก็บของ',c:'cG'}};
+const LEVELS=[
+ {id:'L1',lv:1,cat:'ลำดับคำสั่ง',n:'ส่งหนังสือเข้าห้องสมุด',desc:'เขียนคำสั่งให้เจ้าแบงบอทเดินตรงไปยังจุดหมายธงเขียว',
+  s:[0,2,0],g:[4,2],w:[[2,1],[2,3]],pk:[],par:4,hint:'เดินตรงไปข้างหน้า 4 ช่อง (กด ⬆ เดินหน้า 4 ครั้ง)'},
+ {id:'L2',lv:1,cat:'การเลี้ยว',n:'เลี้ยวหลบโต๊ะครูโอม',desc:'เดินอ้อมสิ่งกีดขวางไปส่งใบงานที่โต๊ะธงเขียว',
+  s:[1,3,3],g:[3,1],w:[[1,1],[2,3]],pk:[],par:6,hint:'เดินหน้า 1 ช่อง → หันขวา → เดินหน้า 2 ช่อง → หันซ้าย → เดินหน้า 1 ช่อง'},
+ {id:'L3',lv:1,cat:'เก็บของและส่ง',n:'เก็บขวดส่งธนาคารความดี',desc:'เดินไปถึงกล่องพัสดุ กด "📦 เก็บของ" แล้วเดินไปส่งที่ธงเขียว',
+  s:[0,4,0],g:[4,2],w:[[2,3],[3,3]],pk:[[2,4]],par:8,hint:'เดินหน้า 2 ช่อง → เก็บของ → เดินหน้า 2 ช่อง → หันซ้าย → เดินหน้า 2 ช่อง'},
+ {id:'L4',lv:1,cat:'วางแผนเส้นทาง',n:'อ้อมแอ่งน้ำสนามฟุตบอล',desc:'หลบแอ่งน้ำกลางสนามแล้วเดินไปให้ถึงธงเขียว',
+  s:[0,2,0],g:[4,2],w:[[2,2],[3,2],[2,1]],pk:[],par:9,hint:'ลองอ้อมลงด้านล่าง: เดินหน้า 1 → หันขวา → เดินหน้า 1 → หันซ้าย → เดินหน้า 3 → หันซ้าย → เดินหน้า 1'},
+ {id:'L5',lv:1,cat:'รูปแบบซ้ำ (Pattern)',n:'ขึ้นบันไดสู่ห้องคอม',desc:'เส้นทางเป็นขั้นบันไดซ้ำกัน 3 รอบ ลองสังเกตรูปแบบดูสิ!',
+  s:[0,4,0],g:[3,1],w:[[0,3],[1,2],[2,1],[2,4],[3,3],[4,2]],pk:[],par:6,par1:12,hint:'รูปแบบ 1 ขั้นคือ: เดินหน้า → หันซ้าย → เดินหน้า → หันขวา (ทำซ้ำ 3 รอบ!)'},
+ {id:'L6',lv:2,cat:'คำสั่งวนซ้ำ (Loop)',n:'เก็บสมุด 3 กองด้วย Loop',desc:'ใช้คำสั่ง "🔁 วนซ้ำ ×3" เพื่อเก็บสมุดทั้ง 3 กองด้วยโค้ดสั้นที่สุด',
+  s:[0,2,0],g:[4,2],w:[[0,1],[1,1],[2,1],[3,1],[4,1],[0,3],[1,3],[2,3],[3,3],[4,3]],pk:[[1,2],[2,2],[3,2]],par:4,hint:'กด 🔁 วนซ้ำ ×3 → ใส่ ⬆ เดินหน้า + 📦 เก็บของ → ออกจากวนซ้ำ → ⬆ เดินหน้า'},
+ {id:'L7',lv:2,cat:'การหาข้อผิดพลาด (Debug)',n:'ดีบัก! แก้โค้ดเจ้าแบงบอท',desc:'โค้ดนี้มีข้อผิดพลาด 1 จุด! ลองกด "รันโค้ด" ดูก่อน แล้วแตะลบคำสั่งที่ผิดเพื่อแก้ไข',
+  s:[0,1,0],g:[3,3],w:[[4,1],[2,2],[2,3],[4,2]],pk:[[3,1]],par:7,bug:['F','F','F','G','L','F','F'],hint:'เจ้าแบงบอทหันผิดด้านหลังเก็บของ! เปลี่ยน ↺ หันซ้าย เป็น ↻ หันขวา'},
+ {id:'L8',lv:3,cat:'อัลกอริทึมขั้นสูง',n:'วิ่งรอบโดมส่งอุปกรณ์กีฬา',desc:'เก็บอุปกรณ์ทั้ง 2 จุดแล้วไปถึงเส้นชัย ลองใช้ Loop ให้โค้ดสั้นและเป็นระเบียบ',
+  s:[1,4,3],g:[4,4],w:[[2,2],[3,2],[2,3],[3,3]],pk:[[1,1],[4,1]],par:10,hint:'วนซ้ำ ×3 [เดินหน้า] → เก็บของ → หันขวา → วนซ้ำ ×3 [เดินหน้า] → เก็บของ → หันขวา → วนซ้ำ ×3 [เดินหน้า]'}
+];
+const CTQ=[
+ {id:'Q0',lv:1,q:'การเรียงคำสั่งให้คอมพิวเตอร์ทำตามทีละขั้น เรียกว่าอะไร',c:[['ลำดับขั้นตอน (Sequence)',2,'อัลกอริทึมคือขั้นตอนการทำงานอย่างเป็นลำดับชัดเจน'],['การสุ่มเดาแบบไม่มีแบบแผน',0,'คอมพิวเตอร์ทำงานตามคำสั่งที่ชัดเจน ไม่ใช่การเดา'],['การปิดเครื่องคอมพิวเตอร์',0,'ไม่ใช่ความหมายของการเรียงคำสั่ง']]},
+ {id:'Q1',lv:1,q:'เมื่อรันโค้ดแล้วหุ่นยนต์เดินชนกำแพง เราควรทำอย่างไร',c:[['ตรวจหาจุดผิดแล้วแก้ไข (Debug)',2,'การดีบักคือทักษะสำคัญของนักเขียนโปรแกรมทุกคน'],['หยุดเขียนโค้ดแล้วเลิกทำทันที',0,'ข้อผิดพลาดเป็นเรื่องปกติในการเขียนโปรแกรม แก้ไขได้เสมอ'],['กดรันโค้ดเดิมซ้ำ ๆ เผื่อผ่าน',0,'โค้ดเดิมจะให้ผลลัพธ์เหมือนเดิมทุกครั้ง']]},
+ {id:'Q2',lv:2,q:'คำสั่ง "วนซ้ำ (Loop)" มีประโยชน์อย่างไร',c:[['ช่วยให้โค้ดสั้นลงและแก้ได้ง่าย',2,'Loop ช่วยประหยัดเวลา ลดความผิดพลาด และทำให้อ่านโค้ดง่าย'],['ทำให้หุ่นยนต์เดินช้าลงกว่าเดิม',0,'Loop ไม่ได้ทำให้ช้าลง'],['ใช้ได้เฉพาะการสร้างเกมเท่านั้น',0,'Loop ใช้ในโปรแกรมและแอปพลิเคชันเกือบทุกชนิด']]},
+ {id:'Q3',lv:3,q:'การแบ่งปัญหาใหญ่ที่ซับซ้อนออกเป็นงานย่อย ๆ ที่แก้ได้ง่ายขึ้น เรียกว่าแนวคิดใด',c:[['แยกส่วนประกอบ (Decomposition)',2,'เป็นหนึ่งใน 4 เสาหลักของแนวคิดเชิงคำนวณ (Computational Thinking)'],['การคัดลอกผลงานของผู้อื่นมาใช้',0,'ไม่ใช่แนวคิดเชิงคำนวณ'],['การลบไฟล์ข้อมูลทั้งหมดออกไป',0,'ไม่เกี่ยวข้องกัน']]}
+];
+
+let S=null,runTok=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function gridSVG(lv,bot,got,crash=false){
+ const W=6,H=5,cs=84,ox=48,oy=18;
+ const cells=[];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const X=ox+x*cs,Y=oy+y*cs,isW=lv.w.some(w=>w[0]===x&&w[1]===y),isG=lv.g[0]===x&&lv.g[1]===y;
+  const fill=isW?'#334155':isG?'#d4f7e4':(x+y)%2?'#e2e8f0':'#f1f5f9';
+  cells.push(`<rect x="${X+2}" y="${Y+2}" width="${cs-4}" height="${cs-4}" rx="10" fill="${fill}" stroke="#94a3b8" stroke-width="2"/>`);
+  if(isW)cells.push(`<rect x="${X+14}" y="${Y+16}" width="${cs-28}" height="${cs-32}" rx="6" fill="#64748b" stroke="#1e293b" stroke-width="2"/><line x1="${X+20}" y1="${Y+30}" x2="${X+cs-20}" y2="${Y+30}" stroke="#94a3b8" stroke-width="3"/><line x1="${X+20}" y1="${Y+46}" x2="${X+cs-20}" y2="${Y+46}" stroke="#94a3b8" stroke-width="3"/>`);
+  if(isG)cells.push(`<line x1="${X+30}" y1="${Y+66}" x2="${X+30}" y2="${Y+20}" stroke="#14213d" stroke-width="4"/><polygon points="${X+32},${Y+20} ${X+64},${Y+32} ${X+32},${Y+44}" fill="#1f9d61"/>`);
+  const pi=lv.pk.findIndex(p=>p[0]===x&&p[1]===y);
+  if(pi>=0&&!got.has(pi))cells.push(`<rect x="${X+22}" y="${Y+24}" width="40" height="36" rx="6" fill="#f2b705" stroke="#7c4a03" stroke-width="3"/><line x1="${X+42}" y1="${Y+24}" x2="${X+42}" y2="${Y+60}" stroke="#d9412b" stroke-width="5"/><line x1="${X+22}" y1="${Y+42}" x2="${X+62}" y2="${Y+42}" stroke="#d9412b" stroke-width="5"/>`);
+ }
+ const bx=ox+bot.x*cs+cs/2,by=oy+bot.y*cs+cs/2,ang=bot.d*90;
+ const botSVG=`<g transform="translate(${bx} ${by})">
+  <circle r="27" fill="${crash?'#d9412b':'#2f8fe8'}" stroke="#14213d" stroke-width="3.5"/>
+  <rect x="-15" y="-12" width="30" height="22" rx="6" fill="#fff"/>
+  <circle cx="-6" cy="-2" r="3.5" fill="#14213d"/><circle cx="6" cy="-2" r="3.5" fill="#14213d"/>
+  <g transform="rotate(${ang})"><polygon points="24,0 38,-9 38,9" fill="#ffc531" stroke="#14213d" stroke-width="2" transform="translate(-4 0) scale(-1 1) translate(-34 0)"/></g>
+ </g>`;
+ /* Arrow pointing in direction of travel */
+ const arr=`<g transform="translate(${bx} ${by}) rotate(${ang})"><polygon points="33,0 19,-9 19,9" fill="#ffc531" stroke="#14213d" stroke-width="2.5"/></g>`;
+ return `<svg viewBox="0 0 600 456" role="img" aria-label="แผนที่หุ่นยนต์ส่งของ">
+  <rect width="600" height="456" fill="#162547"/>
+  ${cells.join('')}
+  <g transform="translate(${bx} ${by})">
+   <circle r="24" fill="${crash?'#d9412b':'#2f8fe8'}" stroke="#14213d" stroke-width="3.5"/>
+   <rect x="-13" y="-10" width="26" height="19" rx="5" fill="#fff"/>
+   <circle cx="-5" cy="-1" r="3" fill="#14213d"/><circle cx="5" cy="-1" r="3" fill="#14213d"/>
+  </g>
+  ${arr}
+ </svg>`}
+
+function title(){runTok++;S=null;stopSpeak();mem=memGet(MK);
+ $('stage').innerHTML=gridSVG(LEVELS[0],{x:0,y:2,d:0},new Set());
+ $('hint').textContent='เกมเขียนโค้ดแบบบล็อก · สื่อการเรียนรู้วิทยาการคำนวณ';
+ panel().innerHTML=`<div class="ttl"><h1>หุ่นยนต์ส่งของบ้านแบง</h1><p class="sub">เขียนโปรแกรมแบบบล็อกสั่งการ <b>"เจ้าแบงบอท"</b> เดินหลบสิ่งกีดขวาง เก็บพัสดุ และส่งให้ถึงธงเขียว! เรียนรู้ลำดับขั้นตอน (Sequence) คำสั่งวนซ้ำ (Loop) และการหาข้อผิดพลาด (Debug)<br>แตะบล็อกคำสั่งเพื่อเรียงโค้ด แล้วกด "รันโค้ด ▶" ดูหุ่นยนต์ทำงานทีละขั้น</p></div>
+ <form class="form" id="f">${formFields(mem,`
+  <p class="tag">ป.1–3 เล่น 5 ด่าน (ลำดับคำสั่ง) · ป.4–6 เล่น 7 ด่าน (+วนซ้ำและดีบัก) · ม.1 ขึ้นไป เล่นครบ 8 ด่าน</p>
+  <label class="chk"><input type="checkbox" id="au" ${mem.auto?'checked':''}> อ่านโจทย์ออกเสียงอัตโนมัติ</label>`)}
+  <div style="text-align:center"><button class="go" type="submit">เริ่มเขียนโค้ด ▶</button></div></form>
+ <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ const f=$('f');bindSeg(f);$('tl').onclick=teacher;
+ f.onsubmit=e=>{e.preventDefault();ac();const lv=segVal(f),name=$('nm').value.trim()||'ผู้เล่น',cls=$('cl').value.trim()||'บุคคลทั่วไป',rc=$('rc').value.trim();
+  memSet(MK,mem={name,cls,lv,rc,auto:$('au').checked});
+  const rnd=rc?mulberry(hashStr(rc.toLowerCase()+'|'+lv)):Math.random;
+  const list=LEVELS.filter(x=>x.lv<=lv);
+  const qs=shuffle(CTQ.filter(q=>q.lv<=lv),rnd).slice(0,2);
+  S={name,cls,lv,rc,auto:mem.auto,rnd,list,qs,i:0,qi:0,log:[],stars:0,pts:0,maxPts:0};
+  loadLevel()}}
+
+function countBlocks(prog){let n=0;prog.forEach(it=>{n++;if(it.t==='LP')n+=it.b.length});return n}
+function flatten(prog){const out=[];prog.forEach((it,idx)=>{if(it.t==='LP'){for(let k=0;k<it.n;k++)it.b.forEach((sub,si)=>out.push({op:sub,tag:`${idx}-${si}`}))}else out.push({op:it.t,tag:`${idx}`})});return out}
+
+function loadLevel(){if(S.i>=S.list.length)return askCT();
+ const L=S.list[S.i];
+ const prog=L.bug?L.bug.map(t=>({t})):[];
+ let editLp=-1,tries=0,usedHint=false,running=false;
+ const resetBot=()=>({x:L.s[0],y:L.s[1],d:L.s[2]});
+ let bot=resetBot(),got=new Set(),activeTag=null;
+
+ const drawBoard=(crash=false)=>{$('stage').innerHTML=gridSVG(L,bot,got,crash)};
+ const drawProg=()=>{
+  const el=$('prog');if(!el)return;
+  if(!prog.length){el.innerHTML='<span class="tag" style="margin:0">ยังไม่มีคำสั่ง แตะปุ่มสีด้านบนเพื่อเพิ่มบล็อก</span>';return}
+  el.innerHTML=prog.map((it,idx)=>{
+   if(it.t==='LP'){
+    return `<div class="lp-box${editLp===idx?' ed':''}" data-lp="${idx}">
+     <span class="lp-hd" data-del="${idx}" title="แตะเพื่อลบวนซ้ำ">🔁 ×${it.n} [✕]</span>
+     ${it.b.length?it.b.map((sub,si)=>`<button type="button" class="chip ${CMD[sub].c}${activeTag===`${idx}-${si}`?' act':''}" data-sub="${idx}-${si}">${CMD[sub].t}</button>`).join(''):'<span class="tag" style="margin:0;font-size:12px">เพิ่มคำสั่งข้างใน</span>'}
+    </div>`}
+   return `<button type="button" class="chip ${CMD[it.t].c}${activeTag===`${idx}`?' act':''}" data-del="${idx}">${CMD[it.t].t}</button>`
+  }).join('');
+  if(!running){
+   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const idx=+b.dataset.del;prog.splice(idx,1);if(editLp===idx)editLp=-1;else if(editLp>idx)editLp--;tone(360,0,.04);drawProg();updateMeta()});
+   el.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{const[idx,si]=b.dataset.sub.split('-').map(Number);prog[idx].b.splice(si,1);tone(360,0,.04);drawProg();updateMeta()});
+   el.querySelectorAll('.lp-box').forEach(b=>b.onclick=e=>{if(e.target.closest('button,.lp-hd'))return;editLp=+b.dataset.lp;drawProg();updateMeta()});
+  }};
+ const updateMeta=()=>{
+  const nb=countBlocks(prog),par=(S.lv===1&&L.par1)?L.par1:L.par;
+  const m=$('meta');if(m)m.textContent=`ใช้ ${nb} บล็อก (เป้าหมาย 3 ดาว ≤ ${par} บล็อก)${editLp>=0?' · กำลังใส่คำสั่งใน "วนซ้ำ"':''}`;
+  const outBtn=$('outlp');if(outBtn)outBtn.style.display=editLp>=0?'inline-block':'none'};
+
+ $('hint').textContent=`ด่านที่ ${S.i+1}/${S.list.length} · ${L.n}`;
+ panel().innerHTML=`<div class="who">${esc(L.cat)} · ด่านที่ ${S.i+1}/${S.list.length}<button class="spk" id="hn">คำใบ้</button></div>
+  <h3>${esc(L.n)}</h3><p class="txt">${esc(L.desc)}</p>
+  <div class="pal">
+   <button type="button" class="cmd cF" data-op="F">⬆ เดินหน้า</button>
+   <button type="button" class="cmd cL" data-op="L">↺ หันซ้าย</button>
+   <button type="button" class="cmd cR" data-op="R">↻ หันขวา</button>
+   ${L.pk.length?'<button type="button" class="cmd cG" data-op="G">📦 เก็บของ</button>':''}
+   ${S.lv>=2?'<button type="button" class="cmd cLP" data-lp="2">🔁 ×2</button><button type="button" class="cmd cLP" data-lp="3">🔁 ×3</button><button type="button" class="cmd cLP" data-lp="4">🔁 ×4</button>':''}
+   <button type="button" class="cmd cOUT" id="outlp" style="display:none">✓ ออกจากวนซ้ำ</button>
+  </div>
+  <p class="tag" id="meta"></p>
+  <div class="prog" id="prog"></div>
+  <p class="tag" style="font-size:13px">แตะบล็อกในกล่องโค้ดเพื่อลบออก</p>
+  <div class="row">
+   <button class="go" id="run">▶ รันโค้ด</button>
+   <button class="go ghost sm" id="clr">ล้างโค้ด</button>
+  </div><div id="fb"></div>`;
+
+ drawBoard();drawProg();updateMeta();
+ if(S.auto)speak(L.n+' '+L.desc);
+ $('hn').onclick=()=>{usedHint=true;toast('คำใบ้: '+L.hint)};
+ $('outlp').onclick=()=>{editLp=-1;drawProg();updateMeta()};
+ $('clr').onclick=()=>{if(running)return;prog.length=0;editLp=-1;bot=resetBot();got=new Set();activeTag=null;drawBoard();drawProg();updateMeta();$('fb').innerHTML=''};
+
+ panel().querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
+  if(running)return;if(countBlocks(prog)>=24){toast('บล็อกเยอะเกินไปแล้ว ลองย่อให้สั้นลงนะ');return}
+  const op=b.dataset.op;tone(580,0,.04);
+  if(editLp>=0&&prog[editLp]&&prog[editLp].t==='LP')prog[editLp].b.push(op);
+  else prog.push({t:op});
+  drawProg();updateMeta()});
+ panel().querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{
+  if(running)return;if(countBlocks(prog)>=22)return;
+  const n=+b.dataset.lp;tone(680,0,.05);
+  prog.push({t:'LP',n,b:[]});editLp=prog.length-1;drawProg();updateMeta()});
+
+ $('run').onclick=async()=>{
+  if(running)return;const steps=flatten(prog);
+  if(!steps.length){toast('ยังไม่ได้ใส่บล็อกคำสั่งเลย ลองกดเพิ่มด้านบนนะ');return}
+  running=true;editLp=-1;const tok=++runTok;tries++;
+  $('run').disabled=$('clr').disabled=true;panel().querySelectorAll('.cmd').forEach(x=>x.disabled=true);
+  bot=resetBot();got=new Set();activeTag=null;$('fb').innerHTML='';drawBoard();drawProg();
+  let crash=false,errMsg='';
+  for(const st of steps){
+   if(tok!==runTok)return;
+   activeTag=st.tag;drawProg();
+   if(st.op==='F'){
+    const nx=bot.x+DX[bot.d],ny=bot.y+DY[bot.d];
+    if(nx<0||nx>=6||ny<0||ny>=5||L.w.some(w=>w[0]===nx&&w[1]===ny)){crash=true;errMsg='ชนสิ่งกีดขวางหรือขอบสนาม! ลองปรับทิศทางหรือลดจำนวนก้าวดูนะ';break}
+    bot.x=nx;bot.y=ny;tone(520,0,.05,'triangle',.09);
+   }else if(st.op==='L'){bot.d=(bot.d+3)%4;tone(420,0,.05,'sine',.08)}
+   else if(st.op==='R'){bot.d=(bot.d+1)%4;tone(460,0,.05,'sine',.08)}
+   else if(st.op==='G'){
+    const pi=L.pk.findIndex(p=>p[0]===bot.x&&p[1]===bot.y);
+    if(pi>=0&&!got.has(pi)){got.add(pi);beep([659,988],.06)}
+    else{tone(240,0,.08);toast('ตรงนี้ไม่มีพัสดุให้เก็บ')}
+   }
+   drawBoard();await sleep(340);
+  }
+  if(tok!==runTok)return;
+  activeTag=null;running=false;$('run').disabled=$('clr').disabled=false;panel().querySelectorAll('.cmd').forEach(x=>x.disabled=false);
+  const atGoal=bot.x===L.g[0]&&bot.y===L.g[1],allPk=got.size===L.pk.length;
+  if(!crash&&atGoal&&allPk){
+   const nb=countBlocks(prog),par=(S.lv===1&&L.par1)?L.par1:L.par;
+   const st=(nb<=par&&!usedHint)?3:tries<=2?2:1,q=st===3?2:st===2?1:0;
+   S.stars+=st;S.pts+=q;S.maxPts+=2;S.log.push([L.id,q]);good();drawProg();
+   $('fb').innerHTML=`<div class="fb good"><h3>ภารกิจสำเร็จ! ${'★'.repeat(st)}${'☆'.repeat(3-st)}</h3><div>ใช้ไป ${nb} บล็อก · ลองรัน ${tries} ครั้ง${nb<=par?' · โค้ดกระชับยอดเยี่ยม!':` · (ถ้าใช้ ≤ ${par} บล็อกจะได้ 3 ดาว)`}</div></div>
+    <div class="row" style="justify-content:flex-end"><button class="go" id="nx">${S.i+1<S.list.length?'ด่านต่อไป →':'คำถามสรุปความรู้ →'}</button></div>`;
+   $('run').disabled=$('clr').disabled=true;panel().querySelectorAll('.cmd').forEach(x=>x.disabled=true);
+   $('nx').onclick=()=>{S.i++;loadLevel()};$('nx').focus({preventScroll:true});
+  }else{
+   bad();drawBoard(crash);drawProg();
+   if(!errMsg)errMsg=!allPk?`ยังเก็บพัสดุไม่ครบ (${got.size}/${L.pk.length}) ต้องเดินไปทับกล่องแล้วใช้คำสั่ง 📦 เก็บของ`:'ยังเดินไม่ถึงธงเขียว ลองดีบักเพิ่มหรือลดคำสั่งดูนะ';
+   $('fb').innerHTML=`<div class="fb bad"><h3>ยังไม่ผ่าน! มาดีบักกัน</h3><div>${esc(errMsg)}</div></div>`;
+  }}}
+
+function askCT(){if(S.qi>=S.qs.length)return end();
+ const q=S.qs[S.qi],ord=shuffle([0,1,2],S.rnd);
+ $('hint').textContent=`คำถามวิทยาการคำนวณ ${S.qi+1}/${S.qs.length}`;
+ panel().innerHTML=`<div class="who">ทบทวนแนวคิดวิทยาการคำนวณ · ข้อ ${S.qi+1}/${S.qs.length}<button class="spk" id="sp">ฟัง</button></div>
+  <p class="txt"><b>${esc(q.q)}</b></p>
+  <div id="chs">${ord.map((k,n)=>`<button class="btn" data-k="${k}">${'กขค'[n]}. ${esc(q.c[k][0])}</button>`).join('')}</div><div id="fb"></div>`;
+ const rd=()=>speak(q.q+' '+ord.map((k,n)=>'กขค'[n]+' '+q.c[k][0]).join(' '));
+ $('sp').onclick=rd;if(S.auto)rd();
+ panel().querySelectorAll('#chs .btn').forEach(b=>b.onclick=()=>{stopSpeak();const k=+b.dataset.k,c=q.c[k];
+  S.pts+=c[1];S.maxPts+=2;S.log.push([q.id,c[1]]);c[1]===2?good():bad();
+  $('chs').innerHTML=`<p class="tag">คุณตอบ: <b>${esc(c[0])}</b></p>`;
+  $('fb').innerHTML=`<div class="fb ${c[1]===2?'good':'bad'}"><h3>${c[1]===2?'ถูกต้อง!':'ยังไม่ถูกนะ'}</h3><div>${esc(c[2])}</div>${c[1]<2?`<p class="tag">คำตอบที่ถูก: <b>${esc(q.c.find(x=>x[1]===2)[0])}</b></p>`:''}</div>
+   <div class="row" style="justify-content:flex-end"><button class="go" id="nx">${S.qi+1<S.qs.length?'ข้อต่อไป →':'ดูผลสรุป →'}</button></div>`;
+  $('nx').onclick=()=>{S.qi++;askCT()};$('nx').focus({preventScroll:true})})}
+
+const scoreOf=()=>S.maxPts?Math.round(S.pts/S.maxPts*100):0;
+const rankOf=sc=>sc>=85?'โปรแกรมเมอร์รุ่นเยาว์':sc>=65?'นักเขียนโค้ดฝีมือดี':sc>=45?'นักโค้ดฝึกหัด':'ต้องฝึกอีกนิด';
+function end(){stopSpeak();const sc=scoreOf(),rk=rankOf(sc),mxSt=S.list.length*3;
+ const code=CODEC.enc({n:S.name,c:S.cls,l:S.lv,rc:S.rc,sc,lvp:S.list.length,st:S.stars,ms:mxSt,ch:S.log});
+ const text=`เกมหุ่นยนต์ส่งของบ้านแบง\nชื่อ: ${S.name} ชั้น/กลุ่ม: ${S.cls}\nคะแนน: ${sc}/100 (${rk}) · ผ่านครบ ${S.list.length} ด่าน · ดาว ${S.stars}/${mxSt}${S.rc?`\nรหัสห้อง: ${S.rc}`:''}\nรหัสผล: ${code}`;
+ $('hint').textContent='ผ่านภารกิจโค้ดดิ้งครบทุกด่านแล้ว!';beep([523,659,784,1047,1319],.12);
+ panel().innerHTML=`<div class="ttl"><div class="who">${esc(S.name)} · ${esc(S.cls)}</div><h1 style="font-size:clamp(26px,7vw,36px)">${rk}</h1><div class="big">${sc}<span style="font-size:22px">/100</span></div></div>
+  <div class="sum"><div><b>${S.list.length}</b>ด่านที่ผ่าน</div><div><b>${S.stars}/${mxSt}</b>ดาวโค้ดดิ้ง</div><div><b>${S.log.filter(l=>l[0][0]==='Q'&&l[1]===2).length}/${S.qs.length}</b>ตอบคำถามถูก</div></div>
+  <ul class="lg">${S.log.filter(l=>l[0][0]==='L').map(([id,q])=>{const L=LEVELS.find(x=>x.id===id);return`<li><span class="dot" style="background:${['var(--red)','#e0a100','var(--green)'][q]}">${['1★','2★','3★'][q]}</span><div><b>${esc(L.n)}</b> (${esc(L.cat)})</div></li>`}).join('')}</ul>
+  ${certHTML('หุ่นยนต์ส่งของบ้านแบง','คอมพิวเตอร์ (วิทยาการคำนวณ)',S.name,S.cls,`ผ่านครบ ${S.list.length} ด่าน ได้คะแนน ${sc} คะแนน ระดับ <b>${rk}</b>`)}${copyBlock(text,code)}`;
+ bindCopy(text,title);window.scrollTo({top:0})}
+
+function teacher(){teacherView({codec:CODEC,store:'kd-rb-t',title:'หุ่นยนต์ส่งของบ้านแบง',rank:rankOf,back:title,
+ cols:[['ด่านที่ผ่าน',r=>r.lvp,1],['ดาว',r=>`${r.st}/${r.ms}`,1],['ผล',r=>rankOf(r.sc)]],
+ qtext:id=>{const L=LEVELS.find(x=>x.id===id);if(L)return[L.n,L.cat];const Q=CTQ.find(x=>x.id===id);return Q?[Q.q,'วิทยาการคำนวณ']:null}})}
+window.__rb={get S(){return S},LEVELS,CODEC};
+addEventListener('hashchange',()=>{if(location.hash==='#teacher')teacher();else{document.body.classList.remove('tv');title()}});
+if(location.hash==='#teacher')teacher();else title();
+}
+</script>
+
+<!-- FULLSCREEN_TOGGLE -->
+<style>
+#kd-fs-btn{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:9999;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(15,23,42,.84);color:#fff;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.28);touch-action:manipulation}
+#kd-fs-btn:hover{background:rgba(15,23,42,.98)}
+body.kd-fs-on .wrap,body.kd-fs-on .shell,body.kd-fs-on main,:fullscreen .wrap,:fullscreen .shell,:fullscreen main{max-width:100%!important;width:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important}
+body.kd-fs-on .box,body.kd-fs-on .frame,:fullscreen .box,:fullscreen .frame{border-radius:0!important;min-height:100dvh!important;padding:8px 10px 14px!important;box-shadow:none!important}
+body.kd-fs-on .hud,:fullscreen .hud{padding-right:108px}
+@media(max-width:520px){#kd-fs-btn{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));min-height:32px;padding:0 10px;font-size:12px}body.kd-fs-on .hud,:fullscreen .hud{padding-right:96px}}
+</style>
+<button type="button" id="kd-fs-btn" aria-label="สลับโหมดเต็มจอ">⛶ เต็มจอ</button>
+<script>
+(()=>{
+ const b=document.getElementById('kd-fs-btn');if(!b)return;
+ const doc=document,el=doc.documentElement;
+ const nativeFs=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement||doc.msFullscreenElement);
+ const isFs=()=>nativeFs()||doc.body.classList.contains('kd-fs-on');
+ const sync=()=>{const on=isFs();b.textContent=on?'✕ ออกเต็มจอ':'⛶ เต็มจอ';b.setAttribute('aria-pressed',on)};
+ b.addEventListener('click',async()=>{
+  if(!isFs()){
+   doc.body.classList.add('kd-fs-on');sync();
+   try{
+    if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen());
+    else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    else if(el.msRequestFullscreen)el.msRequestFullscreen();
+   }catch(_){}
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(_){}
+   window.scrollTo(0,1);
+  }else{
+   doc.body.classList.remove('kd-fs-on');sync();
+   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_){}
+   try{
+    if(doc.fullscreenElement&&doc.exitFullscreen)await doc.exitFullscreen();
+    else if(doc.webkitFullscreenElement&&doc.webkitExitFullscreen)doc.webkitExitFullscreen();
+    else if(doc.msFullscreenElement&&doc.msExitFullscreen)doc.msExitFullscreen();
+   }catch(_){}
+  }
+  sync();
+ });
+ const onChg=()=>{if(!nativeFs())doc.body.classList.remove('kd-fs-on');sync()};
+ doc.addEventListener('fullscreenchange',onChg);
+ doc.addEventListener('webkitfullscreenchange',onChg);
+ doc.addEventListener('msfullscreenchange',onChg);
+ sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ช่างน้อยบ้านแบง | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมวิชาการงานอาชีพ ซ่อมแซมของใช้ เลือกเครื่องมืออย่างปลอดภัย — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://krudovedave.netlify.app/games/fix-banbaeng/">
+<meta property="og:title" content="ช่างน้อยบ้านแบง | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมวิชาการงานอาชีพ ซ่อมแซมของใช้ เลือกเครื่องมืออย่างปลอดภัย — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://krudovedave.netlify.app/img/games/fix-banbaeng.jpg">
+<meta property="og:url" content="https://krudovedave.netlify.app/games/fix-banbaeng/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ช่างน้อยบ้านแบง — ชุดเกมการเรียนรู้โรงเรียนบ้านแบง โดยครูวุฒิศาสตร์ เทพอินแดง */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1424);--card:light-dark(#fff,#161f36);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--line:light-dark(#d3dbe9,#2a3658);--acc:#b5541a;--sun:#ffc531;--red:#d9412b;--green:#1f9d61}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:12px 10px 40px}
+.box{background:var(--acc);border-radius:26px;padding:12px;box-shadow:0 12px 30px rgba(20,33,61,.3)}
+.panel{background:var(--card);border-radius:16px;padding:16px;border:3px solid rgba(0,0,0,.25)}
+h1,h2,h3{font-family:Mitr,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+.go{display:inline-block;min-height:48px;font:600 17px Mitr,sans-serif;color:#14213d;background:var(--sun);border:3px solid #14213d;border-radius:8px;padding:8px 20px;cursor:pointer;box-shadow:4px 4px 0 #14213d}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #14213d}.go:disabled{opacity:.5;cursor:not-allowed}
+.go.ghost{background:var(--card);color:var(--ink)}.go.sm{min-height:44px;font-size:15px;padding:6px 14px}
+.btn{display:block;width:100%;min-height:48px;text-align:left;font:600 16px/1.45 Sarabun,sans-serif;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:hover{border-color:var(--acc)}.btn:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ttl{text-align:center}.ttl h1{font-size:clamp(30px,8vw,44px);color:var(--acc);text-shadow:3px 3px 0 var(--sun)}
+:root[data-theme=dark] .ttl h1{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ttl h1{color:#fff}}
+.sub{color:var(--mut);margin:8px 0 14px}.tag{font-size:14px;color:var(--mut);margin:6px 0 0}.tag b{color:var(--ink)}.note{font-size:14px;color:var(--mut);text-align:center;margin:10px 0 0}
+.txt{font-size:17px;margin:6px 0 10px}.who{font:500 14px Mitr,sans-serif;color:var(--red)}
+.form{display:grid;gap:12px;text-align:left;max-width:420px;margin:0 auto}
+label{font-weight:600;font-size:15px}
+input,textarea{width:100%;font:16px Sarabun,sans-serif;padding:10px 12px;border-radius:6px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.seg button{min-height:44px;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:500 14px/1.2 Mitr,sans-serif;cursor:pointer;padding:4px}
+.seg button[aria-checked=true]{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:22px;height:22px;margin:0;flex:none}
+.lnk{background:none;border:0;color:var(--acc);text-decoration:underline;font:500 15px Mitr,sans-serif;cursor:pointer;min-height:40px}
+:root[data-theme=dark] .lnk{color:#ffaf7a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lnk{color:#ffaf7a}}
+.credit{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.fb{border-radius:8px;padding:12px;border:3px solid transparent;margin-top:10px}.fb h3{font-size:19px;margin-bottom:4px}
+.fb.good{background:light-dark(#e3f6ec,#123526);border-color:var(--green)}.fb.mid{background:light-dark(#fff4d6,#3a3014);border-color:#e0a100}.fb.bad{background:light-dark(#fde6e2,#3d1a16);border-color:var(--red)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);max-width:min(560px,92vw);background:rgba(14,32,80,.95);color:#fff;border:2px solid #fff;padding:8px 14px;font:500 15px/1.4 Mitr,sans-serif;opacity:0;transition:.2s;pointer-events:none;z-index:50;border-radius:8px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.big{font:600 50px/1 Mitr,sans-serif;margin:6px 0 2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:14px}.sum div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--mut);text-align:center}.sum b{display:block;font:600 24px Mitr,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{font:500 13px Mitr,sans-serif;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}
+.qa{border:2px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}.qh{font:500 14px Mitr,sans-serif;color:var(--red);margin-bottom:4px}
+.board{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.board li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.board li.top{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}.board .no{font:600 22px Mitr,sans-serif;text-align:center}.board .nm{font:500 17px Mitr,sans-serif}.board small{display:block;font:400 12px Sarabun,sans-serif;color:var(--mut)}.board .pt{font:600 24px Mitr,sans-serif;text-align:right}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 10px;margin-top:8px;font-size:14px}.grow .bar{grid-column:1;height:8px;background:var(--line)}.grow .bar i{display:block;height:100%}.grow b{grid-row:1/3;grid-column:2;align-self:center;font:600 18px Mitr,sans-serif;text-align:right}.grow small{color:var(--mut)}
+.cert{border:6px double #c9952e;background:light-dark(#fffaf0,#2a2416);padding:8px;margin-top:8px;text-align:center}.ci{border:2px solid #c9952e;padding:18px 12px}.ci h2{font-size:34px;color:#b07d1e;margin:4px 0 8px}.ci p{margin:6px 0}
+.cn{font:600 clamp(24px,7vw,32px)/1.2 Mitr,sans-serif;color:var(--acc)}:root[data-theme=dark] .cn{color:#ffd45e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cn{color:#ffd45e}}
+.cs{font-size:13px;color:var(--mut)}.sig{margin:18px auto 0;width:min(240px,90%);font-size:14px}.sig span{display:block;border-bottom:1px dotted var(--mut);height:28px;margin-bottom:4px}
+.code{font-size:12px;overflow-wrap:anywhere;background:var(--bg);padding:2px 6px;border-radius:4px;display:inline-block;max-width:100%}
+.spk{float:right;font:500 13px Mitr,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:2px 10px;min-height:32px;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.hint{color:#fff;font:500 14px/1.4 Mitr,sans-serif;padding:8px 4px 6px;min-height:30px}
+body.tv .game{display:none}
+.bench{border:4px solid #4a230a;border-radius:12px;overflow:hidden;background:#3a2214}
+.bench svg{display:block;width:100%;height:auto}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.stepper span{text-align:center;font:500 13px Mitr,sans-serif;padding:6px 4px;border-radius:8px;background:var(--bg);border:2px solid var(--line);color:var(--mut)}
+.stepper span.on{border-color:var(--acc);color:var(--ink);background:light-dark(#fff1e6,#3a2315)}
+.stepper span.dn{border-color:var(--green);color:var(--green);background:light-dark(#e3f6ec,#123526)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:86px;padding:8px 6px;border-radius:10px;border:3px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1.25 Mitr,sans-serif;cursor:pointer;text-align:center;box-shadow:0 3px 0 var(--line)}
+.tbtn:hover{border-color:var(--acc)}.tbtn:disabled{opacity:.5;cursor:default}
+.tbtn.ok{border-color:var(--green);background:light-dark(#e3f6ec,#123526)}.tbtn.no{border-color:var(--red);background:light-dark(#fde6e2,#3d1a16)}
+.tbtn svg{width:38px;height:38px}
+.lg{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.lg li{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font:600 14px Mitr,sans-serif;display:grid;place-items:center}
+@media(max-width:420px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap"><div class="box">
+  <div class="game"><div class="bench" id="bench"></div><div class="hint" id="hint"></div></div>
+  <div class="panel" id="panel"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* ---------- ส่วนกลาง ---------- */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tT=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2600)}
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function tone(f,t0,d,type='square',v=.06){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.03)}
+const beep=(fs,d=.08)=>fs.forEach((f,i)=>tone(f,i*d,d*1.2));
+const good=()=>beep([523,659,784,1047]),bad=()=>beep([392,330,262],.12);
+const fixSfx=()=>{tone(240,0,.07,'triangle',.12);tone(360,.09,.07,'triangle',.12);beep([659,880,1175],.07)};
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak){toast('อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function stopSpeak(){try{canSpeak&&speechSynthesis.cancel()}catch(e){}}
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LVN=['','ป.1–3','ป.4–6','ม.1 ขึ้นไป / ทั่วไป'];
+function mkCodec(P){return{enc:o=>P+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+ dec:c=>{try{let b=c.slice(P.length).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}},
+ re:new RegExp(P.replace('-','\\-')+'[A-Za-z0-9_-]+','g')}}
+const memGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+const memSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const panel=()=>$('panel');
+function formFields(mem,extra=''){return `
+  <label>ชื่อผู้เล่น<input id="nm" maxlength="40" required value="${esc(mem.name||'')}" placeholder="ชื่อหรือชื่อเล่นก็ได้"></label>
+  <label>ชั้นเรียน / กลุ่ม <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="cl" maxlength="30" list="cls" value="${esc(mem.cls||'')}" placeholder="เช่น ป.4, ม.2/1, ครู, ผู้ปกครอง"></label>
+  <datalist id="cls">${['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6','ครู','ผู้ปกครอง','บุคคลทั่วไป'].map(c=>`<option value="${c}">`).join('')}</datalist>
+  <div><label>ระดับ</label><div class="seg" role="radiogroup">${[1,2,3].map(l=>`<button type="button" role="radio" data-l="${l}" aria-checked="${(mem.lv||3)===l}">${LVN[l]}</button>`).join('')}</div></div>
+  <label>รหัสห้องเรียน <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="rc" maxlength="30" value="${esc(mem.rc||'')}" placeholder="ครูกำหนด ใส่เหมือนกันทั้งห้องจะได้โจทย์ชุดเดียวกัน"></label>${extra}`}
+function bindSeg(root,cb){root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{root.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));cb&&cb(+b.dataset.l)})}
+const segVal=root=>+(root.querySelector('.seg button[aria-checked=true]')||{dataset:{l:3}}).dataset.l;
+function certHTML(game,subj,name,cls,line){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+ return `<div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+ <p class="cn">${esc(name)}</p><p>${esc(cls)}</p><p>ผ่านการเรียนรู้วิชา${subj}ด้วยเกม "${game}"<br>${line}</p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
+ <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div><p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>`}
+function copyBlock(text,code){return `<div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
+ <p class="note" id="msg">กดคัดลอกผล แล้ววางส่งครูในไลน์ได้เลย</p><p class="tag" style="text-align:center">รหัสผล: <code class="code">${code}</code></p>`}
+function bindCopy(text,again){$('again').onclick=again;$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('msg').textContent='คัดลอกแล้ว นำไปวางส่งครูในไลน์ได้เลย'}catch(e){$('msg').textContent=text}}}
+function teacherView(cfg){stopSpeak();document.body.classList.add('tv');let saved='';try{saved=localStorage.getItem(cfg.store)||''}catch(e){}
+ if(location.hash!=='#teacher')try{history.replaceState(null,'','#teacher')}catch(e){}
+ panel().innerHTML=`<h2 style="font-size:26px">${esc(cfg.title)} · สรุปผลทั้งห้อง</h2>
+ <p class="tag">ให้นักเรียนกด "คัดลอกผลส่งครู" ตอนจบเกม แล้วส่งในไลน์ ครูคัดลอกข้อความทั้งหมดมาวางในช่องนี้ ระบบจะดึงเฉพาะรหัสผลของเกมนี้ให้เอง</p>
+ <textarea id="ta" rows="6" placeholder="วางข้อความหรือรหัสผลของนักเรียนที่นี่">${esc(saved)}</textarea>
+ <div class="row" style="justify-content:flex-start"><button class="go" id="run">ประมวลผล</button><button class="go ghost sm" id="clr">ล้างข้อมูล</button><button class="go ghost sm" id="back">กลับไปหน้าเกม</button></div><div id="out"></div>`;
+ const run=txt=>{const rows=[...new Set(txt.match(cfg.codec.re)||[])].map(cfg.codec.dec).filter(r=>r&&r.n!=null);
+  if(!rows.length){$('out').innerHTML='<p class="note">ยังไม่พบรหัสผล ลองวางข้อความที่นักเรียนส่งมาอีกครั้ง</p>';return}
+  rows.sort((a,b)=>b.sc-a.sc);const avg=Math.round(rows.reduce((a,r)=>a+r.sc,0)/rows.length);
+  const gp={};rows.forEach(r=>{const k=(r.rc?r.rc+' · ':'')+(r.c||'-');const o=gp[k]=gp[k]||{n:0,t:0};o.n++;o.t+=r.sc});const gs=Object.entries(gp).map(([k,o])=>({k,n:o.n,a:Math.round(o.t/o.n)})).sort((a,b)=>b.a-a.a);
+  const qs={};rows.forEach(r=>(r.ch||[]).forEach(([id,q])=>{const o=qs[id]=qs[id]||{n:0,g:0};o.n++;if(q===2)o.g++}));
+  const qa=Object.entries(qs).map(([id,o])=>({id,...o,pc:Math.round(o.g/o.n*100)})).sort((a,b)=>a.pc-b.pc);
+  const cnt={};rows.forEach(r=>{const k=cfg.rank(r.sc);cnt[k]=(cnt[k]||0)+1});
+  $('out').innerHTML=`<div class="sum"><div><b>${rows.length}</b>ผู้เล่น</div><div><b>${avg}</b>คะแนนเฉลี่ย</div>${Object.entries(cnt).map(([k,v])=>`<div><b>${v}</b>${esc(k)}</div>`).join('')}</div>
+  <h3 style="margin-top:16px">บอร์ดอันดับประจำสัปดาห์</h3><ol class="board">${rows.slice(0,10).map((r,i)=>`<li class="${i<3?'top':''}"><span class="no">${i+1}</span><span class="nm">${esc(r.n)}<small>${esc(r.c||'')}</small></span><span class="pt">${+r.sc}</span></li>`).join('')}</ol>
+  ${gs.length>1?`<h3 style="margin-top:16px">เปรียบเทียบแต่ละห้อง</h3>${gs.map((g,i)=>`<div class="grow"><span>${i+1}. ${esc(g.k)} <small>(${g.n} คน)</small></span><div class="bar"><i style="width:${g.a}%;background:${i===0?'#ffc531':'#7fb0ff'}"></i></div><b>${g.a}</b></div>`).join('')}`:''}
+  <h3 style="margin-top:16px">คะแนนรายคน</h3><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>ชื่อ</th><th>ชั้น/กลุ่ม</th><th>รหัสห้อง</th><th>ระดับ</th><th class="n">คะแนน</th>${cfg.cols.map(c=>`<th${c[2]?' class="n"':''}>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td>${esc(r.c||'')}</td><td>${esc(r.rc||'-')}</td><td>${esc(LVN[r.l]||'-')}</td><td class="n"><b>${+r.sc}</b></td>${cfg.cols.map(c=>`<td${c[2]?' class="n"':''}>${esc(c[1](r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${qa.length?`<h3 style="margin-top:16px">งานซ่อมที่ควรทบทวนในห้อง</h3><p class="tag">เรียงจากงานที่ทำได้เต็มคะแนนน้อยที่สุด</p>${qa.slice(0,10).map(o=>{const q=cfg.qtext(o.id);if(!q)return'';return `<div class="qa"><div class="qh"><b>${o.pc}%</b> ทำได้ดีเยี่ยม · ${o.n} ครั้ง · ${esc(q[1])}</div><div>${esc(q[0])}</div></div>`}).join('')}`:''}
+  <div class="row" style="justify-content:flex-start"><button class="go" id="tsv">คัดลอกเป็นตาราง</button></div><p class="note" id="tmsg">วางใน Excel หรือ Google Sheets ได้ทันที</p>`;
+  $('tsv').onclick=async()=>{const t=[['ลำดับ','ชื่อ','ชั้น/กลุ่ม','รหัสห้อง','ระดับ','คะแนน',...cfg.cols.map(c=>c[0])].join('\t'),...rows.map((r,i)=>[i+1,r.n,r.c||'',r.rc||'',LVN[r.l]||'',r.sc,...cfg.cols.map(c=>c[1](r))].join('\t'))].join('\n');
+   try{await navigator.clipboard.writeText(t);$('tmsg').textContent='คัดลอกแล้ว วางในตารางได้เลย'}catch(e){$('tmsg').textContent='คัดลอกไม่ได้ในอุปกรณ์นี้ ลองใช้คอมพิวเตอร์'}}};
+ $('run').onclick=()=>{try{localStorage.setItem(cfg.store,$('ta').value)}catch(e){}run($('ta').value)};
+ $('clr').onclick=()=>{$('ta').value='';$('out').innerHTML='';try{localStorage.removeItem(cfg.store)}catch(e){}};
+ $('back').onclick=()=>{document.body.classList.remove('tv');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}cfg.back()};if(saved)run(saved)}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+
+/* ---------- ช่างน้อยบ้านแบง ---------- */
+const CODEC=mkCodec('KF1-'),MK='kd-fx';let mem=memGet(MK);
+const TOOLS={
+ needle:{n:'เข็มกับด้าย',ic:'<svg viewBox="0 0 40 40"><line x1="8" y1="32" x2="32" y2="8" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="10" r="2" fill="#fff"/><path d="M30 10 C38 14 28 28 16 32" fill="none" stroke="#e8453c" stroke-width="2.5"/></svg>'},
+ tape:{n:'เทปผ้า/กาวซ่อมหนังสือ',ic:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#f2c230" stroke="#14213d" stroke-width="2.5"/><circle cx="20" cy="20" r="5" fill="#fff" stroke="#14213d" stroke-width="2"/></svg>'},
+ screw:{n:'ไขควง',ic:'<svg viewBox="0 0 40 40"><rect x="6" y="24" width="12" height="8" rx="3" fill="#e8453c" transform="rotate(-45 12 28)"/><line x1="17" y1="23" x2="33" y2="7" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/></svg>'},
+ hammer:{n:'ค้อน',ic:'<svg viewBox="0 0 40 40"><line x1="10" y1="32" x2="24" y2="18" stroke="#a87549" stroke-width="5" stroke-linecap="round"/><rect x="18" y="8" width="16" height="9" rx="2" fill="#64748b" transform="rotate(45 26 12)"/></svg>'},
+ wrench:{n:'ประแจ',ic:'<svg viewBox="0 0 40 40"><line x1="10" y1="30" x2="26" y2="14" stroke="#64748b" stroke-width="6" stroke-linecap="round"/><circle cx="28" cy="12" r="7" fill="#64748b"/><circle cx="31" cy="9" r="3.5" fill="#eef2f8"/></svg>'},
+ oil:{n:'น้ำมันหล่อลื่น',ic:'<svg viewBox="0 0 40 40"><rect x="12" y="16" width="16" height="18" rx="3" fill="#2f8fe8" stroke="#14213d" stroke-width="2"/><path d="M20 16 L24 7 L27 8" stroke="#14213d" stroke-width="2.5" fill="none"/><circle cx="29" cy="11" r="2.5" fill="#ffc531"/></svg>'},
+ sand:{n:'กระดาษทรายและน้ำมัน',ic:'<svg viewBox="0 0 40 40"><rect x="7" y="11" width="26" height="18" rx="3" fill="#c48a52" stroke="#5c3615" stroke-width="2"/><circle cx="14" cy="18" r="1.5" fill="#5c3615"/><circle cx="21" cy="22" r="1.5" fill="#5c3615"/><circle cx="27" cy="16" r="1.5" fill="#5c3615"/></svg>'},
+ scis:{n:'กรรไกร/คัตเตอร์',ic:'<svg viewBox="0 0 40 40"><circle cx="12" cy="28" r="5" fill="none" stroke="#e8453c" stroke-width="3"/><circle cx="12" cy="14" r="5" fill="none" stroke="#e8453c" stroke-width="3"/><line x1="16" y1="16" x2="33" y2="26" stroke="#64748b" stroke-width="3"/><line x1="16" y1="26" x2="33" y2="16" stroke="#64748b" stroke-width="3"/></svg>'},
+ glove:{n:'ถุงมือและไม้เขี่ยโซ่',ic:'<svg viewBox="0 0 40 40"><path d="M12 32 V18 a3 3 0 0 1 6 0 V13 a3 3 0 0 1 6 0 V15 a3 3 0 0 1 6 0 V28 a6 6 0 0 1 -6 6 H14 z" fill="#2fb36a" stroke="#14213d" stroke-width="2"/></svg>'},
+ adult:{n:'แจ้งผู้ใหญ่/ช่างไฟฟ้า',ic:'<svg viewBox="0 0 40 40"><polygon points="20,6 35,33 5,33" fill="#ffc531" stroke="#14213d" stroke-width="2.5"/><text x="20" y="29" text-anchor="middle" font-family="Mitr" font-size="18" fill="#14213d">!</text></svg>'},
+ plunger:{n:'ยางปั๊มท่อ/ที่ตักเศษอาหาร',ic:'<svg viewBox="0 0 40 40"><line x1="20" y1="6" x2="20" y2="24" stroke="#a87549" stroke-width="4" stroke-linecap="round"/><path d="M10 33 C10 22 30 22 30 33 Z" fill="#d9412b" stroke="#14213d" stroke-width="2"/></svg>'},
+ rope:{n:'เชือกมัด/ลวดรัด',ic:'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="12" ry="8" fill="none" stroke="#c48a52" stroke-width="5"/><ellipse cx="20" cy="20" rx="7" ry="4" fill="none" stroke="#8a5a2b" stroke-width="2"/></svg>'}
+};
+const JOBS=[
+ {id:0,lv:1,cat:'งานเย็บปัก',n:'กระดุมเสื้อนักเรียนหลุด',desc:'กระดุมเม็ดที่ 2 ของเสื้อนักเรียนหลุดออก เสื้อยังใหม่เอี่ยมอยู่เลย',save:180,icon:'shirt',
+  safe:{q:'ก่อนเริ่มเย็บกระดุม ควรทำอย่างไรให้ปลอดภัยและเรียบร้อย',c:[['จัดแสงให้พอและเตรียมหมอนเข็ม',2,'แสงสว่างช่วยให้เห็นรูเข็มชัด และหมอนปักเข็มป้องกันเข็มตกหายตำเท้า'],['วางเข็มไว้บนเก้าอี้ข้างตัว',0,'อันตรายมาก อาจเผลอนั่งทับเข็มได้'],['วิ่งไปเย็บไปจะได้เสร็จเร็ว',0,'เสี่ยงเข็มทิ่มมือหรือตา']]},
+  tool:'needle',opts:['needle','hammer','wrench','oil','scis','adult'],
+  care:{q:'เย็บกระดุมเสร็จแล้ว ควรเก็บเข็มอย่างไร และซ่อมเองช่วยอะไรได้บ้าง',c:[['เก็บเข็มใส่กล่อง ช่วยประหยัด',2,'ปลอดภัย เป็นระเบียบ และใช้ของคุ้มค่าตามหลักพอเพียง'],['วางเข็มทิ้งไว้บนโต๊ะได้เลย',0,'อันตรายต่อคนในบ้าน'],['โยนเสื้อทิ้งแล้วซื้อใหม่ดีกว่า',0,'สิ้นเปลืองทั้งเงินและทรัพยากร']]}},
+ {id:1,lv:1,cat:'งานซ่อมของใช้',n:'หนังสือห้องสมุดสันขาด',desc:'หนังสือนิทานเล่มโปรดสันปกฉีกเล็กน้อย หน้ากระดาษยังอยู่ครบทุกหน้า',save:120,icon:'book',
+  safe:{q:'ก่อนซ่อมหนังสือ ควรเตรียมพื้นที่อย่างไร',c:[['เช็ดโต๊ะแห้งและเรียงหน้าให้ตรง',2,'ช่วยให้ติดเทปเรียบสนิท ไม่เปียกชื้นและไม่เบี้ยว'],['ทากาวลงบนโต๊ะโดยไม่รองกระดาษ',0,'ทำให้โต๊ะเลอะและหนังสือติดโต๊ะ'],['ฉีกหน้ากระดาษที่ขาดทิ้งไปเลย',0,'ทำให้หนังสือไม่สมบูรณ์และเสียหายหนักขึ้น']]},
+  tool:'tape',opts:['tape','hammer','oil','wrench','plunger','needle'],
+  care:{q:'วิธีถนอมหนังสือไม่ให้สันขาดอีก คือข้อใด',c:[['ใช้ที่คั่นและวางตั้งตรงบนชั้น',2,'ช่วยให้หนังสือใช้งานได้นานขึ้นอีกหลายปี'],['กางหนังสือหักสันแรง ๆ ให้แบนราบ',0,'ทำให้กาวที่สันหนังสือแตกขาดง่าย'],['วางหนังสือทับกันเป็นกองสูงมาก',0,'ทำให้สันหนังสือบิดงอ']]}},
+ {id:2,lv:1,cat:'งานประดิษฐ์',n:'ขวดน้ำพลาสติกเหลือใช้',desc:'มีขวดน้ำดื่มเปล่าจำนวนมากที่บ้าน อยากนำมาดัดแปลงเป็นกระถางปลูกผักสวนครัว',save:60,icon:'bottle',
+  safe:{q:'จะตัดขวดพลาสติกทำกระถาง ควรปฏิบัติอย่างไรให้ปลอดภัย',c:[['ขีดเส้นแล้วค่อยตัดห่างนิ้ว',2,'ช่วยป้องกันใบมีดบาดมือและได้ทรงสวยงาม'],['ใช้มีดกรีดแรง ๆ เข้าหาตัว',0,'เสี่ยงมีดลื่นบาดตัวอันตรายมาก'],['นำไปเผาไฟทิ้งแทนการตัด',0,'ก่อควันพิษและมลพิษทางอากาศ']]},
+  tool:'scis',opts:['scis','hammer','oil','wrench','needle','plunger'],
+  care:{q:'การนำขวดพลาสติกมาทำกระถางปลูกผัก ตรงกับหลัก 3R ข้อใดมากที่สุด',c:[['Reuse นำกลับมาใช้ซ้ำคุ้มค่า',2,'ช่วยลดปริมาณขยะและประหยัดค่าซื้อกระถางใหม่'],['โยนขวดทิ้งลงไปในแม่น้ำเลย',0,'ทำลายสิ่งแวดล้อม'],['ซื้อกระถางพลาสติกใหม่ทุกเดือน',0,'เพิ่มขยะและสิ้นเปลือง']]}},
+ {id:3,lv:1,cat:'งานบ้าน',n:'หัวไม้กวาดดอกหญ้าหลวม',desc:'ด้ามไม้กวาดในห้องเรียนเริ่มโยกคลอน กวาดแล้วหลุดง่าย',save:45,icon:'broom',
+  safe:{q:'ก่อนซ่อมไม้กวาด ควรตรวจดูอะไรเป็นอันดับแรก',c:[['ตรวจดูเสี้ยนไม้หรือลวดที่โผล่',2,'ตรวจสภาพก่อนซ่อมช่วยป้องกันอุบัติเหตุ'],['เอาไม้กวาดฟาดพื้นแรง ๆ ให้แน่น',0,'จะยิ่งพังและอาจกระเด็นใส่เพื่อน'],['ทิ้งไว้ให้เพื่อนกวาดต่อทั้งที่พัง',0,'อาจหลุดใส่เพื่อนและไม่รับผิดชอบส่วนรวม']]},
+  tool:'rope',opts:['rope','needle','oil','sand','plunger','adult'],
+  care:{q:'ใช้ไม้กวาดดอกหญ้าเสร็จแล้ว ควรเก็บอย่างไรให้ขนไม่เสียทรง',c:[['แขวนไว้หรือเอาด้ามลงตั้งขึ้น',2,'ช่วยไม่ให้ปลายดอกหญ้างอ ใช้งานได้ทนทาน'],['วางเอาดอกหญ้ากดลงกับพื้นตลอด',0,'ดอกหญ้าจะงอเสียทรง กวาดไม่สะอาด'],['นำไปวางตากฝนไว้นอกตัวอาคาร',0,'ไม้จะผุและดอกหญ้าขึ้นรา']]}},
+ {id:4,lv:1,cat:'งานบ้าน/ประหยัดน้ำ',n:'ก๊อกน้ำในโรงเรียนหยดติ๋ง ๆ',desc:'ก๊อกน้ำอ่างล้างมือมีน้ำหยดตลอดเวลาเพราะนอตหัวก๊อกคลายหลวม',save:150,icon:'faucet',
+  safe:{q:'ก่อนจะขันนอตหรือซ่อมก๊อกน้ำ ต้องทำอะไรก่อนเสมอ',c:[['ปิดวาล์วน้ำหลักก่อนไม่ให้น้ำพุ่ง',2,'ตัดทางน้ำก่อนซ่อม ปลอดภัยและไม่เปลืองน้ำ'],['เปิดก๊อกให้น้ำไหลแรง ๆ ระหว่างซ่อม',0,'น้ำจะพุ่งเปียกหมดและซ่อมไม่ได้'],['ปล่อยให้น้ำหยดไปเรื่อย ๆ ไม่เป็นไร',0,'น้ำหยดทั้งวันทั้งเดือนสูญเสียน้ำหลายร้อยลิตร']]},
+  tool:'wrench',opts:['wrench','needle','tape','scis','oil','sand'],
+  care:{q:'หากปิดก๊อกน้ำแน่นแล้วแต่น้ำยังรั่วซึม ควรทำอย่างไร',c:[['แจ้งครูให้ช่วยเปลี่ยนยางรอง',2,'แก้ปัญหาได้ตรงจุดและช่วยโรงเรียนประหยัดค่าน้ำ'],['เอาดินน้ำมันมาอุดไว้เฉย ๆ',0,'อุดไม่อยู่และทำให้น้ำสกปรก'],['หมุนก๊อกสุดแรงจนเกลียวพัง',0,'ทำให้ก๊อกแตกเสียหายหนักกว่าเดิม']]}},
+ {id:5,lv:2,cat:'งานช่างไม้',n:'เก้าอี้ไม้ห้องเรียนสกรูหลวม',desc:'เก้าอี้นักเรียนโยกเยกเพราะนอตสกรูยึดพนักพิงคลายตัว',save:350,icon:'chair',
+  safe:{q:'ก่อนซ่อมเก้าอี้ ควรทำอย่างไรเพื่อความปลอดภัย',c:[['วางเก้าอี้ให้มั่นคงและเลือกไขควง',2,'เครื่องมือพอดีขนาดจะไม่ลื่นไถลบาดมือและไม่ทำหัวสกรูรูด'],['ใช้กรรไกรแทนไขควงหมุนสกรูเลย',0,'กรรไกรอาจหักหรือลื่นแทงมือได้'],['ให้เพื่อนมานั่งทับขณะกำลังขันนอต',0,'อันตราย เก้าอี้อาจพังล้มลงได้']]},
+  tool:'screw',opts:['screw','needle','oil','plunger','tape','sand'],
+  care:{q:'ซ่อมเก้าอี้เสร็จแล้ว ต้องจัดการกับไขควงอย่างไร',c:[['เช็ดสะอาดแล้วเก็บเข้ากล่อง',2,'ช่วยป้องกันสนิมและหยิบใช้สะดวกครั้งต่อไป'],['วางทิ้งไว้ใต้โต๊ะเรียนเลย',0,'อาจหายหรือเกิดอุบัติเหตุ'],['ล้างน้ำแล้วปล่อยให้เปียก',0,'โลหะจะขึ้นสนิมเร็ว']]}},
+ {id:6,lv:2,cat:'งานช่างพื้นฐาน',n:'บานพับประตูฝืดมีเสียงเอี๊ยด',desc:'ประตูห้องสมุดเปิดปิดยากและส่งเสียงดังรบกวนคนอ่านหนังสือ',save:200,icon:'hinge',
+  safe:{q:'ก่อนบำรุงรักษาบานพับประตู ควรทำอะไรก่อน',c:[['เช็ดฝุ่นบานพับและหาผ้ารองพื้น',2,'ช่วยให้น้ำมันซึมเข้าแกนได้ดีและพื้นไม่ลื่น'],['เอาน้ำเปล่ามาราดบานพับเยอะ ๆ',0,'น้ำทำให้บานพับเหล็กขึ้นสนิมหนักกว่าเดิม'],['ผลักประตูแรง ๆ จนกว่าจะลื่น',0,'บานพับอาจหลุดหรือประตูพัง']]},
+  tool:'oil',opts:['oil','hammer','needle','tape','plunger','scis'],
+  care:{q:'หลังหยอดน้ำมันบานพับแล้ว ควรทำอะไรต่อ',c:[['ขยับประตูแล้วเช็ดน้ำมันส่วนเกิน',2,'น้ำมันจะกระจายทั่วแกนและไม่เลอะเสื้อผ้าคนเดินผ่าน'],['เทราดน้ำมันลงพื้นหน้าประตูด้วย',0,'อันตราย คนเดินอาจลื่นหกล้ม'],['ไม่เช็ด ปล่อยให้น้ำมันไหลเยิ้ม',0,'ฝุ่นจะเกาะจับตัวเป็นก้อนและเลอะเทอะ']]}},
+ {id:7,lv:2,cat:'งานช่าง/ซ่อมบำรุง',n:'โซ่จักรยานหลุดจากจานปั่น',desc:'ปั่นจักรยานมาโรงเรียนแล้วโซ่หลุดจากเฟือง แต่โซ่ยังไม่ขาด',save:100,icon:'bike',
+  safe:{q:'ก่อนใส่โซ่จักรยานกลับเข้าเฟือง ควรเตรียมตัวอย่างไร',c:[['จอดรถให้มั่นคงและใส่ถุงมือจับโซ่',2,'ป้องกันคราบน้ำมันเครื่องและอุบัติเหตุจากซี่เฟือง'],['ปั่นบันไดเร็ว ๆ ทั้งที่โซ่หลุด',0,'โซ่อาจพันแกนล้อจนจักรยานเสียหายหนัก'],['จับโซ่ขณะเพื่อนกำลังหมุนล้อเร็ว ๆ',0,'เสี่ยงนิ้วถูกเฟืองหนีบบาดเจ็บ']]},
+  tool:'glove',opts:['glove','hammer','needle','tape','sand','plunger'],
+  care:{q:'การบำรุงรักษาจักรยานให้ใช้งานได้นาน ควรทำอย่างไร',c:[['เช็กลมยาง หยอดโซ่ จอดในร่ม',2,'ลดการเกิดสนิม ปั่นลื่น และปลอดภัยในการเดินทาง'],['จอดตากฝนทุกวันให้ฝุ่นหลุด',0,'โซ่และโครงเหล็กจะขึ้นสนิม'],['ไม่เคยตรวจเบรกและลมยางเลย',0,'เสี่ยงเกิดอุบัติเหตุขณะขี่']]}},
+ {id:8,lv:2,cat:'งานบำรุงรักษาเครื่องมือ',n:'กรรไกรงานประดิษฐ์ขึ้นสนิม',desc:'กรรไกรเหล็กในห้องงานประดิษฐ์มีคราบสนิมเกาะ ทำให้ตัดกระดาษไม่คม',save:80,icon:'rust',
+  safe:{q:'การขัดสนิมกรรไกรให้ปลอดภัยควรทำอย่างไร',c:[['จับด้ามมั่นคง ขัดออกห่างคม',2,'ป้องกันใบกรรไกรบาดมือขณะออกแรงขัด'],['ใช้นิ้วถูไปตามคมกรรไกรแรง ๆ',0,'ถูกคมกรรไกรบาดแน่นอน'],['นำกรรไกรไปต้มในน้ำเดือดจัด',0,'ไม่ช่วยขจัดสนิมและอาจทำให้ด้ามพลาสติกละลาย']]},
+  tool:'sand',opts:['sand','hammer','needle','plunger','rope','adult'],
+  care:{q:'หลังขัดสนิมออกแล้ว ทำอย่างไรไม่ให้กรรไกรกลับมาขึ้นสนิมอีก',c:[['เช็ดแห้งและทาน้ำมันบาง ๆ',2,'น้ำมันช่วยกันความชื้นและออกซิเจน ไม่ให้เกิดสนิมใหม่'],['แช่น้ำเก็บไว้ในถังตลอด',0,'ความชื้นทำให้สนิมขึ้นเร็วกว่าเดิม'],['วางทิ้งไว้ข้างอ่างล้างมือ',0,'โดนน้ำกระเด็นและขึ้นสนิมง่าย']]}},
+ {id:9,lv:3,cat:'ความปลอดภัยไฟฟ้า',n:'สายปลั๊กไฟพัดลมฉนวนขาดเห็นทองแดง',desc:'สายไฟพัดลมในห้องเรียนถูกขาโต๊ะทับจนเปลือกขาด เห็นลวดทองแดงด้านในและมีประกายไฟ',save:450,icon:'wire',
+  safe:{q:'พบสายไฟชำรุดเห็นลวดทองแดงขณะเสียบปลั๊กอยู่ ขั้นแรกต้องทำอะไร',c:[['ปิดสวิตช์ไฟโดยไม่แตะจุดขาด',2,'ตัดแหล่งจ่ายไฟก่อนคือความปลอดภัยอันดับหนึ่ง ป้องกันไฟดูดและไฟไหม้'],['จับตรงลวดทองแดงดึงปลั๊กออก',0,'อันตรายถึงชีวิต อาจถูกไฟฟ้าดูดได้'],['ใช้มือเปียกน้ำจับสายไฟตรงนั้น',0,'น้ำเป็นตัวนำไฟฟ้า อันตรายมาก']]},
+  tool:'adult',opts:['adult','needle','oil','hammer','sand','plunger'],
+  care:{q:'ทำไมงานซ่อมสายไฟชำรุดหรือตู้ไฟฟ้า นักเรียนจึงควรแจ้งครูหรือช่างไฟฟ้า',c:[['เพราะไฟแรงสูงอันตรายถึงชีวิต',2,'การรู้จักประเมินขอบเขตความปลอดภัย รู้ว่างานใดควรเรียกช่าง คือทักษะสำคัญของการงานอาชีพ'],['เพราะขี้เกียจทำเองทั้งหมด',0,'ไม่ใช่เหตุผลด้านความปลอดภัย'],['แค่เอาเทปใสติดทับก็พอแล้ว',0,'เทปใสไม่ทนความร้อนและไม่เป็นฉนวนไฟฟ้า เสี่ยงไฟช็อตไฟไหม้']]}},
+ {id:10,lv:3,cat:'งานช่างไม้',n:'หัวตะปูโผล่ที่ขอบโต๊ะไม้',desc:'โต๊ะไม้หน้าห้องสมุดมีหัวตะปูโผล่ขึ้นมาเล็กน้อย อาจเกี่ยวเสื้อผ้าหรือขูดแขนนักเรียน',save:300,icon:'nail',
+  safe:{q:'ก่อนใช้ค้อนตอกตะปูลงให้เรียบ ควรระวังอะไรเป็นพิเศษ',c:[['ดูระยะเหวี่ยงและจับด้ามให้แน่น',2,'ป้องกันหัวค้อนหลุดหรือเหวี่ยงไปโดนผู้อื่นและนิ้วตัวเอง'],['ใช้สันหนังสือหรือรองเท้าตอกแทน',0,'ของพังและอาจพลาดโดนมือ'],['จับหัวตะปูค้างไว้จนตอกจมมิดเลย',0,'ค้อนจะตอกโดนนิ้วมือบาดเจ็บ']]},
+  tool:'hammer',opts:['hammer','needle','oil','plunger','scis','tape'],
+  care:{q:'หากโต๊ะไม้ราคาใหม่ 900 บาท ซ่อมเองเสียค่าใช้จ่าย 0 บาท เราประหยัดเงินได้เท่าไรและได้ประโยชน์อะไร',c:[['ประหยัด 900 บาท ลดขยะและฝึกช่าง',2,'สอดคล้องกับหลักปรัชญาของเศรษฐกิจพอเพียง ใช้ทรัพยากรคุ้มค่า'],['ไม่ช่วยประหยัดเงินเลยสักบาท',0,'การซ่อมแซมช่วยประหยัดงบประมาณได้จริง'],['ซื้อใหม่ทุกครั้งที่ตะปูโผล่ดี',0,'สิ้นเปลืองงบประมาณและตัดไม้เพิ่มโดยไม่จำเป็น']]}},
+ {id:11,lv:3,cat:'งานบ้าน/สุขาภิบาล',n:'อ่างล้างมือระบายน้ำช้าและอุดตัน',desc:'อ่างล้างมือโรงอาหารน้ำขังไม่ไหลลงท่อเพราะมีเศษอาหารและใบไม้อุดตัน',save:250,icon:'sink',
+  safe:{q:'ก่อนแก้ไขท่ออ่างล้างมืออุดตัน ควรทำอย่างไรก่อน',c:[['ใส่ถุงมือเก็บเศษอาหารทิ้งขยะ',2,'ป้องกันเชื้อโรคและไม่ดันเศษขยะลงไปอุดลึกกว่าเดิม'],['เทน้ำมันทอดที่เหลือลงไปหล่อลื่น',0,'น้ำมันจะจับตัวเป็นไขแข็ง อุดตันหนักกว่าเดิมมาก'],['ปล่อยน้ำเปิดทิ้งไว้จนล้นพื้น',0,'ทำให้น้ำท่วมพื้นลื่นอันตราย']]},
+  tool:'plunger',opts:['plunger','hammer','needle','screw','sand','oil'],
+  care:{q:'วิธีป้องกันอ่างล้างมืออุดตันในระยะยาว คือข้อใด',c:[['ติดตะแกรงกรองและกวาดเศษอาหาร',2,'การป้องกันที่ต้นเหตุช่วยยืดอายุระบบท่อและรักษาสุขอนามัย'],['เทเศษข้าวลงท่อระบายทุกวันเลย',0,'ทำให้ท่อตันและเกิดกลิ่นเหม็น'],['ถอดตะแกรงออกน้ำจะได้ไหลเร็ว',0,'ขยะจะหลุดลงท่อไปตันด้านใน']]}}
+];
+
+function itemArt(icon,fixed){
+ const fx=fixed?`<g fill="#ffc531"><path d="M90 22 l4 10 10 4 -10 4 -4 10 -4-10 -10-4 10-4z"/><path d="M250 30 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z"/></g>`:`<g fill="#ff5c5c"><circle cx="242" cy="36" r="14"/><text x="242" y="42" text-anchor="middle" font-family="Mitr" font-size="18" fill="#fff">!</text></g>`;
+ const arts={
+  shirt:`<path d="M135 28 L155 24 Q170 36 185 24 L205 28 L220 48 L205 56 L198 46 V92 H142 V46 L135 56 L120 48 Z" fill="#fff" stroke="#14213d" stroke-width="3"/><circle cx="170" cy="44" r="3" fill="#2f8fe8"/>${fixed?'<circle cx="170" cy="58" r="3" fill="#2f8fe8"/>':'<circle cx="208" cy="84" r="5" fill="#2f8fe8" stroke="#d9412b" stroke-width="2"/>'}<circle cx="170" cy="72" r="3" fill="#2f8fe8"/>`,
+  book:`<rect x="132" y="28" width="76" height="62" rx="4" fill="#2f8fe8" stroke="#14213d" stroke-width="3"/><rect x="142" y="34" width="58" height="50" fill="#fff"/>${fixed?'<rect x="130" y="28" width="12" height="62" fill="#f2c230"/>':'<path d="M138 30 L146 48 L136 62 L145 86" stroke="#d9412b" stroke-width="4" fill="none"/>'}`,
+  bottle:`<rect x="150" y="42" width="40" height="48" rx="6" fill="#9fd3f5" stroke="#14213d" stroke-width="3"/>${fixed?'<path d="M170 42 Q160 22 152 28 Q162 36 170 42 Q180 20 190 26 Q180 36 170 42" fill="#2fb36a"/><rect x="152" y="54" width="36" height="34" rx="4" fill="#7c5230"/>':'<rect x="160" y="24" width="20" height="18" fill="#9fd3f5" stroke="#14213d" stroke-width="2"/><rect x="158" y="20" width="24" height="6" fill="#2f8fe8"/>'}`,
+  broom:`<line x1="145" y1="22" x2="185" y2="70" stroke="#a87549" stroke-width="6" stroke-linecap="round"/><polygon points="${fixed?'176,62 205,54 218,88 182,92':'182,70 212,66 220,94 188,96'}" fill="#d9a55b" stroke="#14213d" stroke-width="2.5"/>${fixed?'<line x1="176" y1="64" x2="196" y2="58" stroke="#2fb36a" stroke-width="5"/>':''}`,
+  faucet:`<path d="M135 50 H185 Q198 50 198 64 V70 H184 V62 H135 Z" fill="#94a3b8" stroke="#14213d" stroke-width="3"/><rect x="154" y="34" width="24" height="8" rx="3" fill="#e8453c"/>${fixed?'':'<path d="M191 74 Q196 84 191 90 Q186 84 191 74" fill="#4dabf7"/>'}`,
+  chair:`<rect x="145" y="26" width="50" height="24" rx="3" fill="#c48a52" stroke="#14213d" stroke-width="3"/><rect x="142" y="54" width="56" height="10" rx="2" fill="#a87549" stroke="#14213d" stroke-width="2.5"/><line x1="148" y1="64" x2="148" y2="92" stroke="#8a5a2b" stroke-width="6"/><line x1="192" y1="64" x2="${fixed?192:202}" y2="92" stroke="#8a5a2b" stroke-width="6"/>`,
+  hinge:`<rect x="136" y="28" width="28" height="60" rx="3" fill="#94a3b8" stroke="#14213d" stroke-width="3"/><rect x="176" y="28" width="28" height="60" rx="3" fill="#94a3b8" stroke="#14213d" stroke-width="3"/><rect x="164" y="24" width="12" height="68" rx="4" fill="#64748b"/>${fixed?'<circle cx="170" cy="58" r="6" fill="#ffc531"/>':'<text x="214" y="52" font-family="Mitr" font-size="16" fill="#ff8f8f">เอี๊ยด!</text>'}`,
+  bike:`<circle cx="144" cy="68" r="20" fill="none" stroke="#94a3b8" stroke-width="4"/><circle cx="204" cy="68" r="20" fill="none" stroke="#94a3b8" stroke-width="4"/>${fixed?'<line x1="144" y1="68" x2="204" y2="68" stroke="#14213d" stroke-width="4"/>':'<path d="M144 68 Q174 96 204 78" fill="none" stroke="#d9412b" stroke-width="4" stroke-dasharray="5 3"/>'}`,
+  rust:`<circle cx="148" cy="76" r="10" fill="none" stroke="#e8453c" stroke-width="4"/><circle cx="148" cy="46" r="10" fill="none" stroke="#e8453c" stroke-width="4"/><line x1="156" y1="50" x2="210" y2="76" stroke="${fixed?'#cbd5e1':'#a35527'}" stroke-width="5"/><line x1="156" y1="72" x2="210" y2="46" stroke="${fixed?'#cbd5e1':'#a35527'}" stroke-width="5"/>`,
+  wire:`<path d="M126 62 Q150 40 172 62 T218 62" fill="none" stroke="#222" stroke-width="8"/>${fixed?'<rect x="154" y="50" width="36" height="24" rx="4" fill="#1f9d61"/><text x="172" y="67" text-anchor="middle" font-family="Mitr" font-size="12" fill="#fff">ช่างดูแล้ว</text>':'<path d="M168 56 L176 44 M174 68 L184 74" stroke="#ffc531" stroke-width="3"/><circle cx="172" cy="62" r="5" fill="#d97706"/>'}`,
+  nail:`<rect x="128" y="64" width="90" height="24" rx="3" fill="#a87549" stroke="#14213d" stroke-width="3"/>${fixed?'<rect x="166" y="62" width="14" height="4" fill="#64748b"/>':'<line x1="173" y1="38" x2="173" y2="64" stroke="#64748b" stroke-width="5"/><rect x="164" y="34" width="18" height="5" fill="#64748b"/>'}`,
+  sink:`<path d="M134 46 H212 L202 74 H144 Z" fill="#e2e8f0" stroke="#14213d" stroke-width="3"/><rect x="166" y="74" width="14" height="18" fill="#94a3b8"/>${fixed?'':'<ellipse cx="173" cy="52" rx="32" ry="7" fill="#60a5fa"/><circle cx="173" cy="52" r="5" fill="#7c5230"/>'}`
+ };
+ return `${arts[icon]||arts.chair}${fx}`}
+
+let S=null;
+function benchSVG(job,fixed=false){
+ const done=S?S.i+(fixed?1:0):0,tot=S?S.list.length:0,saved=S?S.saved:0;
+ return `<svg viewBox="0 0 600 130" role="img" aria-label="โต๊ะช่างน้อยบ้านแบง">
+  <rect width="600" height="130" fill="#4f2e18"/>
+  <rect y="94" width="600" height="36" fill="#9c6b3f"/><rect y="94" width="600" height="5" fill="#c79563"/>
+  <rect x="16" y="16" width="180" height="62" rx="10" fill="#2d190c" stroke="#ffc531" stroke-width="2.5"/>
+  <text x="106" y="40" text-anchor="middle" font-family="Mitr" font-size="14" fill="#ffd98c">ศูนย์ซ่อมพอเพียงบ้านแบง</text>
+  <text x="106" y="64" text-anchor="middle" font-family="Mitr" font-size="18" fill="#fff">${S?`งานที่ ${Math.min(S.i+1,tot)} / ${tot}`:'ซ่อมใช้ใหม่ ใส่ใจปลอดภัย'}</text>
+  <g transform="translate(185 6)">${job?itemArt(job.icon,fixed):`<text x="180" y="62" text-anchor="middle" font-family="Mitr" font-size="24" fill="#ffe6c7">🛠️ ช่างน้อยบ้านแบง</text>`}</g>
+  <text x="582" y="118" text-anchor="end" font-family="Mitr" font-size="15" fill="#fff">ประหยัดแล้ว ฿${saved}</text>
+  <text x="18" y="118" font-family="Mitr" font-size="15" fill="#fff">${job?(fixed?'สถานะ: ซ่อมเรียบร้อย!':'สถานะ: ชำรุดรอซ่อม'):'การงานอาชีพ'}</text>
+ </svg>`}
+
+function title(){S=null;stopSpeak();mem=memGet(MK);$('bench').innerHTML=benchSVG(null);$('hint').textContent='เกมซ่อมแซมและงานช่างพอเพียง · สื่อการเรียนรู้การงานอาชีพ';
+ panel().innerHTML=`<div class="ttl"><h1>ช่างน้อยบ้านแบง</h1><p class="sub">ซ่อมแซมของใช้ในบ้านและโรงเรียนแทนการซื้อใหม่! แต่ละงานต้องผ่าน 3 ขั้น: <b>1) เช็กความปลอดภัย</b> · <b>2) หยิบเครื่องมือให้ตรงงาน</b> · <b>3) บำรุงรักษาอย่างพอเพียง</b><br>ฝึกทักษะงานบ้าน งานช่าง งานประดิษฐ์ และรู้ขอบเขตงานที่ต้องเรียกผู้ใหญ่</p></div>
+ <form class="form" id="f">${formFields(mem,`
+  <p class="tag">ป.1–3 ซ่อม 5 งาน · ป.4–6 ซ่อม 7 งาน · ม.1 ขึ้นไป ซ่อม 9 งาน</p>
+  <label class="chk"><input type="checkbox" id="au" ${mem.auto?'checked':''}> อ่านคำถามออกเสียงอัตโนมัติ</label>`)}
+  <div style="text-align:center"><button class="go" type="submit">เปิดกล่องเครื่องมือ ▶</button></div></form>
+ <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ const f=$('f');bindSeg(f);$('tl').onclick=teacher;
+ f.onsubmit=e=>{e.preventDefault();ac();const lv=segVal(f),name=$('nm').value.trim()||'ผู้เล่น',cls=$('cl').value.trim()||'บุคคลทั่วไป',rc=$('rc').value.trim();
+  memSet(MK,mem={name,cls,lv,rc,auto:$('au').checked});
+  const rnd=rc?mulberry(hashStr(rc.toLowerCase()+'|'+lv)):Math.random;
+  const cnt=[5,7,9][lv-1],pool=shuffle(JOBS.filter(j=>j.lv<=lv),rnd).slice(0,cnt);
+  S={name,cls,lv,rc,auto:mem.auto,rnd,list:pool,i:0,saved:0,fixed:0,log:[],pts:0,maxPts:0};
+  runJob()}}
+
+function stepperHTML(st){return `<div class="stepper"><span class="${st>1?'dn':st===1?'on':''}">1. ปลอดภัย</span><span class="${st>2?'dn':st===2?'on':''}">2. เลือกเครื่องมือ</span><span class="${st>3?'dn':st===3?'on':''}">3. ดูแลรักษา</span></div>`}
+
+function runJob(){if(S.i>=S.list.length)return end();
+ const J=S.list[S.i],jobRes={p:0};
+ $('bench').innerHTML=benchSVG(J,false);$('hint').textContent=`งานที่ ${S.i+1}/${S.list.length} · ${J.n}`;
+ stepSafe(J,jobRes)}
+
+function stepSafe(J,jobRes){
+ const ord=shuffle([0,1,2],S.rnd);
+ panel().innerHTML=`${stepperHTML(1)}<div class="who">${esc(J.cat)} · ${esc(J.n)}<button class="spk" id="sp">ฟัง</button></div>
+  <p class="tag" style="margin-bottom:6px">${esc(J.desc)}</p>
+  <p class="txt"><b>${esc(J.safe.q)}</b></p>
+  <div id="chs">${ord.map((k,n)=>`<button class="btn" data-k="${k}">${'กขค'[n]}. ${esc(J.safe.c[k][0])}</button>`).join('')}</div><div id="fb"></div>`;
+ const rd=()=>speak(J.n+' '+J.desc+' '+J.safe.q+' '+ord.map((k,n)=>'กขค'[n]+' '+J.safe.c[k][0]).join(' '));
+ $('sp').onclick=rd;if(S.auto)rd();
+ panel().querySelectorAll('#chs .btn').forEach(b=>b.onclick=()=>{stopSpeak();const k=+b.dataset.k,c=J.safe.c[k];
+  jobRes.p+=c[1];S.pts+=c[1];S.maxPts+=2;c[1]===2?good():bad();
+  $('chs').innerHTML=`<p class="tag">คุณเลือก: <b>${esc(c[0])}</b></p>`;
+  $('fb').innerHTML=`<div class="fb ${c[1]===2?'good':'bad'}"><h3>${c[1]===2?'ปลอดภัยถูกต้อง!':'ยังไม่ปลอดภัยนะ'}</h3><div>${esc(c[2])}</div>${c[1]<2?`<p class="tag">วิธีที่ปลอดภัย: <b>${esc(J.safe.c.find(x=>x[1]===2)[0])}</b></p>`:''}</div>
+   <div class="row" style="justify-content:flex-end"><button class="go" id="nx">เลือกเครื่องมือ →</button></div>`;
+  $('nx').onclick=()=>stepTool(J,jobRes);$('nx').focus({preventScroll:true})})}
+
+function stepTool(J,jobRes){
+ const opts=shuffle(J.opts,S.rnd);let tries=0;
+ panel().innerHTML=`${stepperHTML(2)}<div class="who">${esc(J.n)} · กล่องเครื่องมือ</div>
+  <p class="txt">เลือกเครื่องมือ (หรือการจัดการ) ที่เหมาะกับงาน <b>"${esc(J.n)}"</b></p>
+  <div class="tgrid">${opts.map(id=>`<button type="button" class="tbtn" data-id="${id}">${TOOLS[id].ic}<span>${esc(TOOLS[id].n)}</span></button>`).join('')}</div><div id="fb"></div>`;
+ panel().querySelectorAll('.tbtn').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.id;
+  if(id===J.tool){
+   panel().querySelectorAll('.tbtn').forEach(x=>x.disabled=true);b.classList.add('ok');
+   const pts=tries===0?2:tries===1?1:0;jobRes.p+=pts;S.pts+=pts;S.maxPts+=2;S.fixed++;S.saved+=J.save;
+   fixSfx();$('bench').innerHTML=benchSVG(J,true);
+   $('fb').innerHTML=`<div class="fb good"><h3>ซ่อมเรียบร้อย! ประหยัดไป ${J.save} บาท</h3><div>เลือกใช้ <b>${esc(TOOLS[id].n)}</b> ได้เหมาะสมกับงานมาก</div></div>
+    <div class="row" style="justify-content:flex-end"><button class="go" id="nx">ขั้นสุดท้าย: การดูแลรักษา →</button></div>`;
+   $('nx').onclick=()=>stepCare(J,jobRes);$('nx').focus({preventScroll:true});
+  }else{
+   tries++;b.classList.add('no');b.disabled=true;bad();toast(`${TOOLS[id].n} ยังไม่เหมาะกับงานนี้ ลองดูชิ้นอื่นนะ`);
+  }})}
+
+function stepCare(J,jobRes){
+ const ord=shuffle([0,1,2],S.rnd);
+ panel().innerHTML=`${stepperHTML(3)}<div class="who">${esc(J.n)} · บำรุงรักษาและความพอเพียง<button class="spk" id="sp">ฟัง</button></div>
+  <p class="txt"><b>${esc(J.care.q)}</b></p>
+  <div id="chs">${ord.map((k,n)=>`<button class="btn" data-k="${k}">${'กขค'[n]}. ${esc(J.care.c[k][0])}</button>`).join('')}</div><div id="fb"></div>`;
+ const rd=()=>speak(J.care.q+' '+ord.map((k,n)=>'กขค'[n]+' '+J.care.c[k][0]).join(' '));
+ $('sp').onclick=rd;if(S.auto)rd();
+ panel().querySelectorAll('#chs .btn').forEach(b=>b.onclick=()=>{stopSpeak();const k=+b.dataset.k,c=J.care.c[k];
+  jobRes.p+=c[1];S.pts+=c[1];S.maxPts+=2;const q=jobRes.p>=5?2:jobRes.p>=3?1:0;S.log.push([J.id,q]);
+  c[1]===2?good():bad();
+  $('chs').innerHTML=`<p class="tag">คุณเลือก: <b>${esc(c[0])}</b></p>`;
+  $('fb').innerHTML=`<div class="fb ${c[1]===2?'good':'bad'}"><h3>${c[1]===2?'เยี่ยมมาก! รู้จักดูแลและใช้ของคุ้มค่า':'ยังไม่ใช่คำตอบที่ดีที่สุด'}</h3><div>${esc(c[2])}</div>${c[1]<2?`<p class="tag">แนวทางที่ดี: <b>${esc(J.care.c.find(x=>x[1]===2)[0])}</b></p>`:''}</div>
+   <div class="row" style="justify-content:flex-end"><button class="go" id="nx">${S.i+1<S.list.length?'งานซ่อมต่อไป →':'ดูผลสรุป →'}</button></div>`;
+  $('nx').onclick=()=>{S.i++;runJob()};$('nx').focus({preventScroll:true})})}
+
+const scoreOf=()=>S.maxPts?Math.round(S.pts/S.maxPts*100):0;
+const rankOf=sc=>sc>=85?'ยอดช่างพอเพียง':sc>=65?'ช่างน้อยฝีมือดี':sc>=45?'ช่างฝึกหัด':'ต้องฝึกอีกนิด';
+function end(){stopSpeak();const sc=scoreOf(),rk=rankOf(sc),perf=S.log.filter(l=>l[1]===2).length;
+ const code=CODEC.enc({n:S.name,c:S.cls,l:S.lv,rc:S.rc,sc,fx:S.fixed,tot:S.list.length,sv:S.saved,ch:S.log});
+ const text=`เกมช่างน้อยบ้านแบง\nชื่อ: ${S.name} ชั้น/กลุ่ม: ${S.cls}\nคะแนน: ${sc}/100 (${rk}) · ซ่อมครบ ${S.fixed}/${S.list.length} ชิ้น · ประหยัดเงิน ${S.saved} บาท${S.rc?`\nรหัสห้อง: ${S.rc}`:''}\nรหัสผล: ${code}`;
+ $('bench').innerHTML=benchSVG(null);$('hint').textContent='ซ่อมครบทุกชิ้นแล้ว!';beep([523,659,784,1047,1319],.12);
+ panel().innerHTML=`<div class="ttl"><div class="who">${esc(S.name)} · ${esc(S.cls)}</div><h1 style="font-size:clamp(26px,7vw,36px)">${rk}</h1><div class="big">${sc}<span style="font-size:22px">/100</span></div></div>
+  <div class="sum"><div><b>${S.fixed}</b>ชิ้นที่ซ่อมสำเร็จ</div><div><b>${perf}/${S.list.length}</b>ทำได้ดีเยี่ยม</div><div><b>฿${S.saved}</b>เงินที่ประหยัดได้</div><div><b>${S.fixed}</b>ขยะที่ลดลง</div></div>
+  <p class="tag">อาชีพที่เกี่ยวข้อง: ช่างซ่อมบำรุง ช่างไม้ ช่างไฟฟ้า นักออกแบบผลิตภัณฑ์รีไซเคิล นักคหกรรมศาสตร์</p>
+  <ul class="lg">${S.log.map(([id,q])=>{const j=JOBS.find(x=>x.id===id);return`<li><span class="dot" style="background:${['var(--red)','#e0a100','var(--green)'][q]}">${['✕','~','✓'][q]}</span><div><b>${esc(j.n)}</b> (${esc(j.cat)})<br><small style="color:var(--mut)">เครื่องมือ: ${esc(TOOLS[j.tool].n)} · ประหยัด ${j.save} บาท</small></div></li>`}).join('')}</ul>
+  ${certHTML('ช่างน้อยบ้านแบง','การงานอาชีพ',S.name,S.cls,`ได้คะแนน ${sc} คะแนน ระดับ <b>${rk}</b>`)}${copyBlock(text,code)}`;
+ bindCopy(text,title);window.scrollTo({top:0})}
+
+function teacher(){teacherView({codec:CODEC,store:'kd-fx-t',title:'ช่างน้อยบ้านแบง',rank:rankOf,back:title,
+ cols:[['ซ่อมสำเร็จ',r=>`${r.fx}/${r.tot}`,1],['ประหยัด(฿)',r=>r.sv,1],['ผล',r=>rankOf(r.sc)]],
+ qtext:id=>{const j=JOBS.find(x=>x.id===+id);return j?[j.n,j.cat]:null}})}
+window.__fx={get S(){return S},JOBS,TOOLS,CODEC};
+addEventListener('hashchange',()=>{if(location.hash==='#teacher')teacher();else{document.body.classList.remove('tv');title()}});
+if(location.hash==='#teacher')teacher();else title();
+}
+</script>
+
+<!-- FULLSCREEN_TOGGLE -->
+<style>
+#kd-fs-btn{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:9999;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(15,23,42,.84);color:#fff;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.28);touch-action:manipulation}
+#kd-fs-btn:hover{background:rgba(15,23,42,.98)}
+body.kd-fs-on .wrap,body.kd-fs-on .shell,body.kd-fs-on main,:fullscreen .wrap,:fullscreen .shell,:fullscreen main{max-width:100%!important;width:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important}
+body.kd-fs-on .box,body.kd-fs-on .frame,:fullscreen .box,:fullscreen .frame{border-radius:0!important;min-height:100dvh!important;padding:8px 10px 14px!important;box-shadow:none!important}
+body.kd-fs-on .hud,:fullscreen .hud{padding-right:108px}
+@media(max-width:520px){#kd-fs-btn{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));min-height:32px;padding:0 10px;font-size:12px}body.kd-fs-on .hud,:fullscreen .hud{padding-right:96px}}
+</style>
+<button type="button" id="kd-fs-btn" aria-label="สลับโหมดเต็มจอ">⛶ เต็มจอ</button>
+<script>
+(()=>{
+ const b=document.getElementById('kd-fs-btn');if(!b)return;
+ const doc=document,el=doc.documentElement;
+ const nativeFs=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement||doc.msFullscreenElement);
+ const isFs=()=>nativeFs()||doc.body.classList.contains('kd-fs-on');
+ const sync=()=>{const on=isFs();b.textContent=on?'✕ ออกเต็มจอ':'⛶ เต็มจอ';b.setAttribute('aria-pressed',on)};
+ b.addEventListener('click',async()=>{
+  if(!isFs()){
+   doc.body.classList.add('kd-fs-on');sync();
+   try{
+    if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen());
+    else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    else if(el.msRequestFullscreen)el.msRequestFullscreen();
+   }catch(_){}
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(_){}
+   window.scrollTo(0,1);
+  }else{
+   doc.body.classList.remove('kd-fs-on');sync();
+   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_){}
+   try{
+    if(doc.fullscreenElement&&doc.exitFullscreen)await doc.exitFullscreen();
+    else if(doc.webkitFullscreenElement&&doc.webkitExitFullscreen)doc.webkitExitFullscreen();
+    else if(doc.msFullscreenElement&&doc.msExitFullscreen)doc.msExitFullscreen();
+   }catch(_){}
+  }
+  sync();
+ });
+ const onChg=()=>{if(!nativeFs())doc.body.classList.remove('kd-fs-on');sync()};
+ doc.addEventListener('fullscreenchange',onChg);
+ doc.addEventListener('webkitfullscreenchange',onChg);
+ doc.addEventListener('msfullscreenchange',onChg);
+ sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>วงดนตรีบ้านแบง | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมวิชาดนตรี RPG เดินตามหาสมาชิกให้ครบวงดนตรี — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://krudovedave.netlify.app/games/band-banbaeng/">
+<meta property="og:title" content="วงดนตรีบ้านแบง | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมวิชาดนตรี RPG เดินตามหาสมาชิกให้ครบวงดนตรี — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://krudovedave.netlify.app/img/games/band-banbaeng.jpg">
+<meta property="og:url" content="https://krudovedave.netlify.app/games/band-banbaeng/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: เกม RPG พิกเซลยุค 16 บิต สดใส อบอุ่น ข้อคิดชัด
+   IDEA: เครื่องเกมพกพา — จอพิกเซลด้านบน ปุ่มกดด้านล่าง
+   PICTURE: แผนที่โรงเรียนบ้านแบงแบบมองจากด้านบน เดินได้ทั่ว มีอาคาร เสาธง โรงอาหาร สนาม
+   COLOUR and TYPE: กรมท่าชุดนักเรียน + เหลืองแดด + แดงหลังคา / Mitr หัวเรื่อง, Sarabun เนื้อหา
+   LAYOUT: กรอบเครื่องเกม จอบน แผงควบคุมหรือกล่องสนทนาล่าง */
+:root{color-scheme:light dark;--bg:light-dark(#dfe7f5,#0b1222);--card:light-dark(#fff,#151f38);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--navy:#1d3a7a;--sun:#ffc531;--red:#d9412b;--green:#1f9d61;--line:light-dark(#cfd8e8,#2a3658)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+.wrap{max-width:600px;margin:0 auto;padding:12px 10px 40px}
+.box{background:var(--navy);border-radius:26px;padding:12px;box-shadow:0 12px 30px rgba(20,33,61,.3)}
+h1,h2,h3{font-family:Mitr,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px 4px 10px;color:#fff}
+.st{font-size:13px;opacity:.95}.st b{float:right}
+.bar{height:8px;background:#0e2050;margin-top:2px;border:2px solid #0e2050}.bar i{display:block;height:100%;transition:width .5s}
+.view{position:relative;border:4px solid #0e2050;border-radius:8px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none}
+.chip{position:absolute;top:8px;left:8px;background:#fff;color:#14213d;padding:2px 10px;font:500 14px Mitr,sans-serif;border:2px solid #14213d;box-shadow:2px 2px 0 #14213d}
+.money{left:auto;right:8px}
+.hint{color:#ffe7a0;font:500 14px/1.4 Mitr,sans-serif;padding:8px 4px 4px;min-height:30px}
+.panel{background:var(--card);border-radius:16px;padding:14px;margin-top:6px;border:3px solid #0e2050}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:10px;user-select:none;-webkit-user-select:none;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:2px}
+.dpad button{background:#2b3550;color:#fff;border:0;font-size:20px;border-radius:8px;box-shadow:0 4px 0 #11182b;touch-action:none;cursor:pointer}
+.dpad button:active,.dpad button.on{transform:translateY(3px);box-shadow:0 1px 0 #11182b}
+.abtn{width:84px;height:84px;border-radius:50%;background:var(--red);color:#fff;border:0;font:600 18px/1.1 Mitr,sans-serif;box-shadow:0 5px 0 #8e2516;touch-action:none;cursor:pointer}
+.abtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8e2516}
+.keys{font-size:13px;color:var(--mut);text-align:center;flex:1}
+.who{font:500 14px Mitr,sans-serif;color:var(--red)}
+.txt{font-size:17px;margin:6px 0 12px}
+.btn{display:block;width:100%;min-height:48px;text-align:left;font:600 16px/1.45 Sarabun,sans-serif;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:8px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:hover{border-color:var(--navy)}
+.btn:focus-visible,.go:focus-visible,input:focus-visible,select:focus-visible,.pick button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{display:inline-block;min-height:48px;font:600 17px Mitr,sans-serif;color:#14213d;background:var(--sun);border:3px solid #14213d;border-radius:6px;padding:8px 22px;cursor:pointer;box-shadow:4px 4px 0 #14213d}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #14213d}
+.ghost{background:var(--card);color:var(--ink)}
+.fb{border-radius:8px;padding:12px;border:3px solid transparent}
+.fb.good{background:light-dark(#e3f6ec,#123526);border-color:var(--green)}.fb.mid{background:light-dark(#fff4d6,#3a3014);border-color:#e0a100}.fb.bad{background:light-dark(#fde6e2,#3d1a16);border-color:var(--red)}
+.fb h3{font-size:19px;margin-bottom:6px}
+.delta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.delta span{font-size:13px;font-weight:700;border-radius:4px;padding:1px 8px;background:var(--card);white-space:nowrap}
+.tag{font-size:14px;color:var(--mut);margin:6px 0 0}.tag b{color:var(--ink)}
+.ttl{text-align:center}
+.ttl h1{font-size:clamp(32px,8vw,44px);color:var(--navy);text-shadow:3px 3px 0 var(--sun)}
+:root[data-theme=dark] .ttl h1{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ttl h1{color:#fff}}
+.sub{color:var(--mut);margin:8px 0 14px}
+.form{display:grid;gap:12px;text-align:left;max-width:400px;margin:0 auto}
+label{font-weight:600;font-size:15px}
+input,select{width:100%;font:16px Sarabun,sans-serif;padding:10px 12px;border-radius:6px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.pick button{background:var(--bg);border:3px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;color:var(--ink);font:500 15px Mitr,sans-serif}
+.pick button[aria-pressed=true]{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}
+.pick canvas{width:64px;margin:0 auto 4px}
+.credit{font-size:13px;color:var(--mut);margin-top:14px;text-align:center}
+.big{font:600 50px/1 Mitr,sans-serif;margin:6px 0 2px}
+.log{list-style:none;padding:0;margin:10px 0 0}
+.log li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-top:2px dashed var(--line);font-size:15px}
+.dot{width:22px;height:22px;color:#fff;font:700 13px/22px Sarabun;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.note{font-size:14px;color:var(--mut);text-align:center;margin:10px 0 0}
+.toast{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(14,32,80,.94);color:#fff;border:2px solid #fff;padding:6px 10px;font:500 15px/1.4 Mitr,sans-serif;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.mid{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
+.go.sm{min-height:44px;font-size:15px;padding:6px 14px}
+.tip{font-size:13px;color:var(--mut);margin:10px 0 0;text-align:center}
+.mh{font-size:20px}.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.spk{float:right;font:500 13px Mitr,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:2px 10px;min-height:32px;cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.seg button{min-height:44px;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:500 14px/1.2 Mitr,sans-serif;cursor:pointer;padding:4px}
+.seg button[aria-checked=true]{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:22px;height:22px;margin:0;flex:none}
+.lnk{background:none;border:0;color:var(--navy);text-decoration:underline;font:500 15px Mitr,sans-serif;cursor:pointer;min-height:40px}
+:root[data-theme=dark] .lnk{color:#8fb0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lnk{color:#8fb0ff}}
+.box.tv .hud,.box.tv .view,.box.tv .hint{display:none}.box.tv .panel{margin-top:0}
+textarea{width:100%;font:15px/1.5 Sarabun,sans-serif;padding:10px;border-radius:6px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:14px}.sum div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--mut);text-align:center}.sum b{display:block;font:600 26px Mitr,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{font:500 13px Mitr,sans-serif;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.qa{border:2px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}.qh{font:500 14px Mitr,sans-serif;color:var(--red);margin-bottom:4px}
+.bdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:8px}.bdg div{border:2px dashed var(--line);border-radius:8px;padding:8px;opacity:.5}.bdg div.on{opacity:1;border:3px solid var(--sun);background:light-dark(#fff8e0,#2e2810)}.bdg b{display:block;font:600 15px Mitr,sans-serif}.bdg span{font-size:13px;color:var(--mut)}
+.code{font-size:12px;overflow-wrap:anywhere;background:var(--bg);padding:2px 6px;border-radius:4px;display:inline-block;max-width:100%}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}}
+.resume{border:3px solid var(--sun);border-radius:10px;padding:12px;margin:0 auto 14px;max-width:400px;text-align:center;background:light-dark(#fff8e0,#2e2810)}
+.goal{display:grid;grid-template-columns:repeat(3,1fr);height:110px;border:6px solid #fff;border-bottom:0;background:repeating-linear-gradient(45deg,#2c6b3a 0 6px,#2f7a40 6px 12px);margin:10px 0;outline:3px solid #14213d}
+.goal div{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:6px;gap:4px;flex-wrap:wrap}
+.kp{background:#ffc531;color:#14213d;font:500 12px Mitr,sans-serif;padding:2px 6px;border:2px solid #14213d}
+.bl{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #222}
+.cert{border:6px double #c9952e;background:light-dark(#fffaf0,#2a2416);padding:8px;margin-top:8px;text-align:center;color:var(--ink)}
+.ci{border:2px solid #c9952e;padding:18px 12px}.ci h2{font-size:34px;color:#b07d1e;margin:4px 0 8px}.ci p{margin:6px 0}
+.cn{font:600 clamp(24px,7vw,32px)/1.2 Mitr,sans-serif;color:var(--navy)}
+:root[data-theme=dark] .cn{color:#ffd45e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cn{color:#ffd45e}}
+.cs{font-size:13px;color:var(--mut)}.sig{margin:18px auto 0;width:min(240px,90%);font-size:14px}.sig span{display:block;border-bottom:1px dotted var(--mut);height:28px;margin-bottom:4px}
+.rk{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0 8px;font-size:14px}.rk b{font:600 16px Mitr,sans-serif}.rk span{font-size:13px;color:var(--mut)}.rk .bar{border-color:var(--line);background:var(--line);margin:4px 0}
+.xp{margin-top:12px}.up{font:600 20px Mitr,sans-serif;color:#b07d1e;text-align:center;margin:6px 0}
+.board{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.board li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.board li.top{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}.board .no{font:600 22px Mitr,sans-serif;text-align:center}.board .nm{font:500 17px Mitr,sans-serif}.board small{display:block;font:400 12px Sarabun,sans-serif;color:var(--mut)}.board .pt{font:600 24px Mitr,sans-serif;text-align:right}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 10px;margin-top:8px;font-size:14px}.grow .bar{grid-column:1;border-color:var(--line);background:var(--line)}.grow b{grid-row:1/3;grid-column:2;align-self:center;font:600 18px Mitr,sans-serif;text-align:right}.grow small{color:var(--mut)}
+.tips{margin-top:14px;border:2px solid var(--line);border-radius:8px;padding:10px 12px}.tips summary{font:500 15px Mitr,sans-serif;cursor:pointer}.tips ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+@media(max-width:420px){.dpad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}.abtn{width:76px;height:76px}.keys{display:none}.st{font-size:12px}.chip{font-size:12px;padding:1px 6px;top:6px}.chip:first-of-type{left:6px}.money{right:6px}}
+.box{background:#3d2266}.hint{color:#ffd6f5}.ttl h1{color:#6a2bb0;text-shadow:3px 3px 0 #ffc531}
+.mus{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.staff{background:#fffdf5;color:#14213d;border:3px solid var(--line);border-radius:10px;max-width:360px;margin:8px auto}.staff svg{width:100%;height:auto;display:block}
+.keys8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:10px 0}.ky{height:96px;border:3px solid #14213d;border-radius:0 0 10px 10px;background:#fff;color:#14213d;font:600 14px Mitr,sans-serif;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;box-shadow:inset 0 -10px 0 var(--c);cursor:pointer;touch-action:none}
+.ky.on{background:var(--c);transform:translateY(3px)}.ky:disabled{opacity:.6}
+.rbar{display:flex;gap:4px;margin:10px 0}.rc{background:#6a2bb0;color:#fff;font:600 15px Mitr,sans-serif;text-align:center;padding:14px 0;border-radius:8px}.rc.rest{background:var(--line);color:var(--mut)}
+.tap{display:block;width:100%;height:120px;margin-top:10px;border-radius:20px;border:4px solid #14213d;background:#ffc531;color:#14213d;font:600 34px Mitr,sans-serif;box-shadow:0 6px 0 #14213d;touch-action:none;cursor:pointer}
+.tap:disabled{background:var(--line);color:var(--mut);box-shadow:none}.tap.on{transform:translateY(5px);box-shadow:0 1px 0 #14213d;background:#ff8fb1}
+.bandbox{border:3px solid #9775fa;border-radius:12px;padding:12px;margin-top:14px;background:light-dark(#f3ecff,#2a1f40);text-align:center}.bandbox h3{font-size:20px}
+.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:6px;margin:10px 0}.bl span{background:var(--card);border-radius:8px;padding:6px;font-size:13px;color:var(--mut)}.bl b{display:block;font:600 15px Mitr,sans-serif;color:var(--ink)}
+@media(max-width:420px){.ky{height:84px;font-size:12px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap"><div class="box">
+ <div class="hud" id="hud"></div>
+ <div class="view"><canvas id="cv" aria-label="แผนที่โรงเรียนบ้านแบง"></canvas><span class="chip" id="cday">โรงเรียนบ้านแบง</span><span class="chip money" id="cmon">฿20</span><div class="toast" id="toast" role="status"></div></div>
+ <div class="hint" id="hint">ยินดีต้อนรับสู่โรงเรียนบ้านแบง</div>
+ <div class="panel" id="panel"></div>
+</div></div>
+
+<script>
+{
+const DAYS=["วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์"];
+const TINT={"เช้า": "rgba(255,190,110,.13)", "คาบเรียน": "rgba(0,0,0,0)", "พักเที่ยง": "rgba(255,255,200,.06)", "หลังเลิกเรียน": "rgba(255,100,30,.24)"};
+const STRONG={"LIS": "การฟัง", "THAI": "ดนตรีไทยและดนตรีพื้นบ้าน", "PITCH": "ระดับเสียง", "RHY": "จังหวะ", "NOTE": "การอ่านโน้ต", "INST": "เครื่องดนตรีสากล"};
+const PAL={"far":{"s":"#c8946c","h":"#e8e8e8","sh":"#6c8fd6","p":"#5b3a2a"},"stu": {"s": "#c8946c", "h": "#3a2a1e", "sh": "#fff", "p": "#4b5a78"}, "stuG": {"s": "#f0c09a", "h": "#1b1b1b", "sh": "#fff", "p": "#1d3a7a", "g": 1}, "tch": {"s": "#e8b48e", "h": "#2b2b2b", "sh": "#6c8fd6", "p": "#333", "g": 1}, "vend": {"s": "#c98a62", "h": "#2b2b2b", "sh": "#f08c3a", "p": "#5b3a2a", "g": 1}, "big": {"s": "#b9805a", "h": "#111", "sh": "#fff", "p": "#2c2c2c"}, "kid": {"s": "#f2c29b", "h": "#1b1b1b", "sh": "#fff", "p": "#1d3a7a"}, "cand": {"s": "#e0aa82", "h": "#1b1b1b", "sh": "#fff", "p": "#1d3a7a", "g": 1}};
+const BANK=[{"t": "เช้า", "pl": "โดมอเนกประสงค์", "who": "นักกลองวงโยธวาทิต", "mp": "dome", "n": [8, 6], "np": "stu", "tag": "LIS", "lv": 1, "ty": "listen", "x": "นักกลองบอกว่า \"ฟังเสียงนี้ให้ดี ถ้าทายถูก ฉันจะเข้าวงด้วย\"", "q": "เสียงนี้คือเครื่องดนตรีชนิดใด", "f": "กลองให้เสียงทุ้ม หนัก และเป็นจังหวะ ใช้คุมจังหวะให้ทั้งวง", "a": "drum", "o": ["drum", "flute", "ranad"], "inst": "กลองใหญ่", "id": 0}, {"t": "คาบเรียน", "pl": "ห้องสมุดบ้านพ่อพอเพียง", "who": "นักขลุ่ยชมรมดนตรีไทย", "mp": "lib", "n": [6, 5], "np": "stuG", "tag": "LIS", "lv": 1, "ty": "listen", "x": "เพื่อนชมรมดนตรีไทยแอบเป่าเครื่องดนตรีเบา ๆ ในห้องสมุด \"ทายสิว่าเราเป่าอะไร\"", "q": "เสียงนี้คือเครื่องดนตรีชนิดใด", "f": "ขลุ่ยเป็นเครื่องเป่าทำจากไม้ไผ่ เสียงใส นุ่มนวล ไพเราะ", "a": "flute", "o": ["flute", "saw", "piano"], "inst": "ขลุ่ยเพียงออ", "id": 1}, {"t": "คาบเรียน", "pl": "อาคารดนตรี", "who": "นักระนาดตัวน้อย", "mp": "mus", "n": [6, 5], "np": "kid", "tag": "THAI", "lv": 1, "ty": "listen", "x": "น้องนักระนาดตีเพลงเร็วจี๋ \"พี่รู้ไหมว่าหนูตีอะไรอยู่\"", "q": "เสียงนี้คือเครื่องดนตรีชนิดใด", "f": "ระนาดเอกเป็นเครื่องตี ทำจากไม้ เสียงกังวาน มักเป็นผู้นำวงปี่พาทย์", "a": "ranad", "o": ["ranad", "pluck", "drum"], "inst": "ระนาดเอก", "id": 2}, {"t": "เช้า", "pl": "ลานหน้าเสาธง", "who": "นักฉิ่งประจำวง", "mp": "out", "n": [5, 9], "np": "stuG", "tag": "THAI", "lv": 1, "ty": "listen", "x": "เพื่อนถือเครื่องดนตรีชิ้นเล็กไว้ในมือ \"ชิ้นเล็กแต่สำคัญมากนะ ฟังสิ\"", "q": "เสียงนี้คือเครื่องดนตรีชนิดใด", "f": "ฉิ่งเป็นเครื่องตีขนาดเล็ก ทำจากโลหะ ตีเป็นเสียง \"ฉิ่ง\" และ \"ฉับ\" ใช้คุมจังหวะในวงดนตรีไทย", "a": "ching", "o": ["ching", "drum", "ranad"], "inst": "ฉิ่ง", "id": 3}, {"t": "คาบเรียน", "pl": "ห้องเรียน อาคาร ๑", "who": "นักร้องเสียงสูง", "mp": "c1", "n": [4, 5], "np": "stuG", "tag": "PITCH", "lv": 1, "ty": "pitch", "x": "นักร้องอยากรู้ว่าคุณแยกเสียงสูงเสียงต่ำได้ไหม", "q": "ฟังสองเสียง เสียงไหนสูงกว่า", "f": "เสียงสูงคือเสียงที่แหลมกว่า ความถี่มากกว่า เสียงต่ำคือเสียงทุ้มกว่า", "a": [0, 7], "o": ["เสียงที่ 2 สูงกว่า", "เสียงที่ 1 สูงกว่า", "ระดับเสียงเท่ากัน"], "inst": "นักร้องนำ", "id": 4}, {"t": "พักเที่ยง", "pl": "โรงอาหาร", "who": "แม่ค้าเสียงดี", "mp": "can", "n": [6, 5], "np": "vend", "tag": "PITCH", "lv": 1, "ty": "pitch", "x": "แม่ค้าฮัมเพลงสองเสียง \"สองเสียงนี้เหมือนกันไหมจ๊ะ\"", "q": "สองเสียงนี้ระดับเสียงเป็นอย่างไร", "f": "การฟังว่าเสียงเท่ากันหรือต่างกัน เป็นพื้นฐานของการร้องเพลงให้ตรงคีย์", "a": [4, 4], "o": ["ระดับเสียงเท่ากัน", "เสียงที่ 1 สูงกว่า", "เสียงที่ 2 สูงกว่า"], "inst": "นักร้องประสานเสียง", "id": 5}, {"t": "หลังเลิกเรียน", "pl": "สนามฟุตบอล", "who": "หัวหน้าวงโยธวาทิต", "mp": "out", "n": [20, 15], "np": "big", "tag": "RHY", "lv": 1, "ty": "rhythm", "x": "หัวหน้าวงโยธวาทิตถือกลองสแนร์ \"ตบมือตามจังหวะให้พี่ดูหน่อย 4 จังหวะเท่ากัน\"", "q": "ตบมือตามจังหวะ", "f": "จังหวะสม่ำเสมอ (Beat) คือหัวใจของดนตรีทุกชนิด", "pat": [1, 1, 1, 1], "bpm": 84, "inst": "กลองสแนร์", "id": 6}, {"t": "พักเที่ยง", "pl": "สนามเด็กเล่น", "who": "น้อง ป.2", "mp": "out", "n": [15, 22], "np": "kid", "tag": "RHY", "lv": 1, "ty": "rhythm", "x": "น้อง ๆ ร้องเพลงไปเล่นชิงช้าไป \"พี่ตบมือตามหนูได้ไหม\"", "q": "ตบมือตามจังหวะ", "f": "จังหวะที่มีโน้ตสั้นยาวผสมกัน ทำให้เพลงสนุกและมีชีวิตชีวา", "pat": [1, 1, 0.5, 0.5, 1], "bpm": 80, "inst": "กรับ", "id": 7}, {"t": "คาบเรียน", "pl": "อาคารดนตรี", "who": "นักร้องประสานเสียง", "mp": "mus", "n": [6, 5], "np": "stu", "tag": "LIS", "lv": 1, "ty": "echo", "x": "นักร้องร้องทำนองสั้น ๆ \"ช่วยกดคีย์ตามทำนองนี้ทีนะ\"", "q": "ฟังแล้วกดคีย์ตาม", "f": "การฟังและเลียนแบบทำนองช่วยฝึกหูให้จำระดับเสียงได้", "mel": [0, 2, 4], "inst": "คีย์บอร์ด", "id": 8}, {"t": "เช้า", "pl": "ห้องเรียน อาคาร ๒", "who": "หัวหน้าวงดนตรี", "mp": "c2", "n": [4, 5], "np": "stuG", "tag": "LIS", "lv": 1, "ty": "echo", "x": "หัวหน้าวงทดสอบสมาชิกใหม่ \"ฟังทำนอง 4 ตัวโน้ตแล้วเล่นตาม\"", "q": "ฟังแล้วกดคีย์ตาม", "f": "ทำนองประกอบด้วยเสียงสูงต่ำที่เรียงต่อกัน ฝึกบ่อย ๆ หูจะไวขึ้น", "mel": [4, 2, 0, 2], "inst": "เมโลเดียน", "id": 9}, {"t": "คาบเรียน", "pl": "ห้องเรียน อาคาร ๓", "who": "เพื่อนชมรมดนตรีไทย", "mp": "c3", "n": [8, 5], "np": "stu", "tag": "THAI", "lv": 1, "ty": "quiz", "x": "เพื่อนชมรมดนตรีไทยถามว่า", "q": "ระนาดเป็นเครื่องดนตรีประเภทใด", "f": "เครื่องดนตรีไทยแบ่งตามวิธีบรรเลงเป็น 4 ประเภท คือ ดีด สี ตี เป่า ระนาดใช้ไม้ตี", "o": ["เครื่องตี", "เครื่องเป่า", "เครื่องสี"], "snd": "ranad", "inst": "ระนาดทุ้ม", "id": 10}, {"t": "เช้า", "pl": "ประตูโรงเรียน (ป้อมยาม)", "who": "หมอแคนประจำหมู่บ้าน", "mp": "out", "n": [3, 7], "np": "far", "tag": "THAI", "lv": 1, "ty": "quiz", "x": "ลุงหมอแคนเป่าแคนอยู่หน้าโรงเรียน \"หลานรู้จักแคนไหม\"", "q": "แคนเป็นเครื่องดนตรีพื้นบ้านของภาคใด", "f": "แคนเป็นเครื่องเป่าพื้นบ้านภาคอีสาน ทำจากไม้ซางหรือไม้กู่แคน และได้รับการขึ้นทะเบียนเป็นมรดกทางวัฒนธรรมที่จับต้องไม่ได้ของ UNESCO", "o": ["ภาคอีสาน", "ภาคใต้", "ภาคกลาง"], "snd": "khaen", "inst": "แคน", "id": 11}, {"t": "หลังเลิกเรียน", "pl": "ศาลาแดง", "who": "นักพิณอีสาน", "mp": "out", "n": [20, 10], "np": "stu", "tag": "THAI", "lv": 1, "ty": "quiz", "x": "รุ่นพี่นั่งดีดพิณอยู่หน้าศาลาแดง", "q": "พิณเป็นเครื่องดนตรีประเภทใด", "f": "พิณใช้นิ้วหรือปิ๊กดีดสาย จึงเป็นเครื่องดีด เป็นเครื่องดนตรีพื้นบ้านอีสานที่นิยมมาก", "o": ["เครื่องดีด", "เครื่องตี", "เครื่องเป่า"], "snd": "pluck", "inst": "พิณ", "id": 12}, {"t": "คาบเรียน", "pl": "ห้องเรียน อาคาร ๔", "who": "เพื่อนชมรมดนตรีสากล", "mp": "c4", "n": [4, 5], "np": "stuG", "tag": "NOTE", "lv": 1, "ty": "note", "x": "เพื่อนชูบัตรโน้ตขึ้นมา \"โน้ตตัวนี้ยาวกี่จังหวะ\"", "q": "โน้ตตัวนี้มีค่ากี่จังหวะ (ในจังหวะ 4/4)", "f": "โน้ตตัวกลมมีค่า 4 จังหวะ ตัวขาว 2 จังหวะ ตัวดำ 1 จังหวะ ตัวเขบ็ตชั้นเดียวครึ่งจังหวะ", "kind": "value", "v": "whole", "o": ["4 จังหวะ", "2 จังหวะ", "1 จังหวะ"], "inst": "ฉาบ", "id": 13}, {"t": "คาบเรียน", "pl": "ห้องคอมพิวเตอร์ อาคาร ๕", "who": "นักแต่งเพลงรุ่นพี่", "mp": "com", "n": [6, 4], "np": "big", "tag": "NOTE", "lv": 1, "ty": "note", "x": "รุ่นพี่กำลังเขียนโน้ตในคอมพิวเตอร์ \"โน้ตตัวนี้คือเสียงอะไร\"", "q": "โน้ตบนบรรทัด 5 เส้น (กุญแจซอล) ตัวนี้คือเสียงใด", "f": "บนกุญแจซอล เส้นที่ 1 (ล่างสุด) คือเสียง มี (E)", "kind": "staff", "p": 0, "o": ["มี", "โด", "ซอล"], "inst": "กีตาร์", "id": 14}, {"t": "หลังเลิกเรียน", "pl": "ลานอเนกประสงค์", "who": "วงโปงลางบ้านแบง", "mp": "out", "n": [40, 21], "np": "stuG", "tag": "THAI", "lv": 1, "ty": "quiz", "x": "วงโปงลางกำลังซ้อมอยู่ที่ลานอเนกประสงค์", "q": "โปงลางเป็นเครื่องดนตรีประเภทใด", "f": "โปงลางทำจากท่อนไม้เรียงร้อยกัน ใช้ไม้ตี เป็นเครื่องดนตรีพื้นบ้านอีสาน", "o": ["เครื่องตี", "เครื่องสี", "เครื่องดีด"], "snd": "pong", "inst": "โปงลาง", "id": 15}, {"t": "คาบเรียน", "pl": "ห้องเรียน อาคาร ๑", "who": "นักซอด้วง", "mp": "c1", "n": [8, 5], "np": "stu", "tag": "THAI", "lv": 2, "ty": "listen", "x": "เพื่อนถือเครื่องดนตรีมีคันชักมา \"ฟังเสียงแล้วทายดู\"", "q": "เสียงนี้คือเครื่องดนตรีชนิดใด", "f": "ซอเป็นเครื่องสี ใช้คันชักสีกับสาย เสียงต่อเนื่องและหวานคล้ายเสียงคนร้อง", "a": "saw", "o": ["saw", "flute", "khaen"], "inst": "ซอด้วง", "id": 16}, {"t": "หลังเลิกเรียน", "pl": "สนามวอลเลย์บอล", "who": "กองเชียร์", "mp": "out", "n": [32, 12], "np": "stu", "tag": "RHY", "lv": 2, "ty": "rhythm", "x": "กองเชียร์ซ้อมจังหวะเชียร์ \"ตบตามนี้ อย่าลืมจังหวะพัก\"", "q": "ตบมือตามจังหวะ (มีจังหวะพัก)", "f": "จังหวะพักคือช่วงเงียบที่มีความยาวแน่นอน ต้องนับในใจให้ตรง", "pat": [1, -1, 0.5, 0.5, 1], "bpm": 84, "inst": "กลองยาว", "id": 17}, {"t": "พักเที่ยง", "pl": "ธนาคารความดี", "who": "ครูธนาคารความดี", "mp": "bank", "n": [6, 5], "np": "tch", "tag": "LIS", "lv": 2, "ty": "echo", "x": "ครูธนาคารความดีชอบผิวปาก \"ฟังทำนองครู 5 ตัวโน้ต\"", "q": "ฟังแล้วกดคีย์ตาม", "f": "ทำนองเพลงไทยและเพลงพื้นบ้านมักใช้บันไดเสียง 5 เสียง (เพนทาโทนิก)", "mel": [0, 2, 4, 7, 4], "inst": "ระฆัง", "id": 18}, {"t": "คาบเรียน", "pl": "ห้องเรียน อาคาร ๒", "who": "ครูดนตรีฝึกสอน", "mp": "c2", "n": [8, 5], "np": "tch", "tag": "NOTE", "lv": 2, "ty": "note", "x": "ครูฝึกสอนวาดโน้ตบนกระดาน", "q": "โน้ตบนบรรทัด 5 เส้น (กุญแจซอล) ตัวนี้คือเสียงใด", "f": "บนกุญแจซอล เส้นที่ 2 คือเสียง ซอล (G) ซึ่งเป็นที่มาของชื่อกุญแจซอล", "kind": "staff", "p": 2, "o": ["ซอล", "ลา", "ฟา"], "inst": "ไวโอลิน", "id": 19}, {"t": "พักเที่ยง", "pl": "โรงอาหาร", "who": "ลุงปี่พาทย์", "mp": "can", "n": [9, 5], "np": "far", "tag": "THAI", "lv": 2, "ty": "quiz", "x": "ลุงนักดนตรีไทยมานั่งกินข้าว \"หลานรู้ไหม วงปี่พาทย์ใช้เครื่องดนตรีอะไรเป็นหลัก\"", "q": "วงปี่พาทย์ประกอบด้วยเครื่องดนตรีประเภทใดเป็นหลัก", "f": "วงปี่พาทย์มีเครื่องตี เช่น ระนาด ฆ้องวง และเครื่องเป่า คือ ปี่ เป็นหลัก", "o": ["เครื่องตีและเครื่องเป่า", "เครื่องสีและเครื่องดีด", "เครื่องดีดอย่างเดียว"], "inst": "ฆ้องวง", "id": 20}, {"t": "คาบเรียน", "pl": "ห้องสมุดบ้านพ่อพอเพียง", "who": "นักทฤษฎีดนตรี", "mp": "lib", "n": [6, 5], "np": "stuG", "tag": "NOTE", "lv": 3, "ty": "quiz", "x": "รุ่นพี่กำลังอ่านหนังสือทฤษฎีดนตรี", "q": "เครื่องหมายกำหนดจังหวะ 4/4 หมายถึงข้อใด", "f": "ตัวเลขบน 4 บอกว่าห้องหนึ่งมี 4 จังหวะ ตัวเลขล่าง 4 บอกว่าโน้ตตัวดำมีค่า 1 จังหวะ", "o": ["ห้องละ 4 จังหวะ ตัวดำ 1 จังหวะ", "แบ่งเพลงออกเป็นห้องละ 4 ห้อง", "ต้องเล่นเพลงให้เร็วขึ้น 4 เท่า"], "inst": "แซกโซโฟน", "id": 21}, {"t": "คาบเรียน", "pl": "ห้องเรียน อาคาร ๓", "who": "นักเปียโน", "mp": "c3", "n": [4, 5], "np": "stuG", "tag": "NOTE", "lv": 3, "ty": "note", "x": "นักเปียโนถามคำถามยากขึ้นหน่อย", "q": "โน้ตตัวนี้มีค่ากี่จังหวะ (ในจังหวะ 4/4)", "f": "จุดหลังตัวโน้ตเพิ่มค่าอีกครึ่งหนึ่งของตัวมันเอง ตัวขาวประจุด = 2 + 1 = 3 จังหวะ", "kind": "value", "v": "dhalf", "o": ["3 จังหวะ", "2 จังหวะ", "2 จังหวะครึ่ง"], "inst": "เปียโน", "id": 22}, {"t": "หลังเลิกเรียน", "pl": "สวนป่า", "who": "นักร้องคอรัส", "mp": "out", "n": [22, 21], "np": "stu", "tag": "PITCH", "lv": 3, "ty": "pitch", "x": "นักร้องคอรัสร้องเสียงสองเสียงห่างกัน", "q": "จาก โด ไป ซอล ห่างกันกี่ขั้นเสียง (นับรวมทั้งสองเสียง)", "f": "นับ โด เร มี ฟา ซอล ได้ 5 ขั้น เรียกว่าคู่ 5 (Perfect fifth)", "a": [0, 7], "o": ["5 ขั้น", "3 ขั้น", "8 ขั้น"], "inst": "เบส", "id": 23}, {"t": "พักเที่ยง", "pl": "สนามฟุตบอล (งานกีฬาสี)", "who": "กองเชียร์สีแดง", "mp": "out", "n": [14, 12], "np": "stu", "tag": "RHY", "lv": 1, "ty": "rhythm", "x": "งานกีฬาสี! กองเชียร์ชวน \"ตีกลองยาวเชียร์ทีมเราหน่อย ตบตามจังหวะนี้\"", "q": "ตบมือตามจังหวะเชียร์", "f": "ดนตรีในงานกีฬาช่วยสร้างพลังและความสามัคคี", "pat": [0.5, 0.5, 1, 0.5, 0.5, 1], "bpm": 88, "inst": "กลองยาวกองเชียร์", "ev": "งานกีฬาสี", "id": 24}, {"t": "เช้า", "pl": "โดมอเนกประสงค์ (งานวันเด็ก)", "who": "น้องอนุบาล", "mp": "dome", "n": [8, 6], "np": "kid", "tag": "LIS", "lv": 1, "ty": "echo", "x": "งานวันเด็ก! น้องอนุบาลอยากฟังเพลง \"พี่เล่นทำนองตามหนูหน่อย\"", "q": "ฟังแล้วกดคีย์ตาม", "f": "การเล่นดนตรีให้น้อง ๆ ฟังเป็นการแบ่งปันความสุข", "mel": [0, 0, 4, 4], "inst": "กลองแต๊ก", "ev": "งานวันเด็ก", "id": 25}, {"t": "คาบเรียน", "pl": "อาคารดนตรี", "who": "นักทรัมเป็ตรับเชิญ", "mp": "mus", "n": [6, 5], "np": "big", "tag": "INST", "lv": 1, "ty": "quiz", "x": "วันดนตรีโลก (21 มิถุนายน)! ครูโดฟเดฟเชิญนักทรัมเป็ตมาเล่นให้ฟัง", "q": "เครื่องดนตรีใดเป็นเครื่องดนตรีสากลประเภทเครื่องลมทองเหลือง", "f": "ทรัมเป็ตทำจากทองเหลือง เป่าผ่านปากเป่า เป็นเครื่องลมทองเหลือง", "o": ["ทรัมเป็ต", "ไวโอลิน", "กีตาร์"], "inst": "ทรัมเป็ต", "ev": "วันดนตรีโลก", "id": 26}];
+/* ---------- คลังสถานการณ์ สุ่มโจทย์ ผลที่ตามมา ป้าย ---------- */
+let SC=[];
+const TORD={'เช้า':0,'คาบเรียน':1,'พักเที่ยง':2,'หลังเลิกเรียน':3};
+const LVN=['','ป.1–3','ป.4–6','ม.1 ขึ้นไป / ทั่วไป'];
+const CONSEQ={};
+const BADGES=[['secret','นักล่าความลับ','ค้นพบความลับในโรงเรียน 3 อย่าง',()=>prof.found.length>=3],['style','แฟชั่นนิสตา','ใส่ของแต่งตัวพร้อมกัน 3 ชิ้น',()=>Object.values(prof.wear).filter(Boolean).length>=3],['race','นักเก็บขยะสายฟ้า','แข่งเก็บขยะได้ 8 ชิ้นขึ้นไป',()=>(st.best||0)>=8],['honest','หูทอง','ผ่านภารกิจแบบยอดเยี่ยม 10 ภารกิจ',()=>st.log.filter(l=>l.q===2).length>=10],['band','วงครบ','รวมสมาชิกวงได้ 10 คน',()=>(st.band||[]).length>=10],['beat','มือกลองตัวจริง','ตบจังหวะได้ยอดเยี่ยม 2 ครั้ง',()=>st.log.filter(l=>SC[l.sc]&&SC[l.sc].ty==='rhythm'&&l.q===2).length>=2],
+ ['trash','นักเก็บขยะ','เก็บขยะครบ 10 ชิ้น',()=>st.a.trash>=10],['eco','รักษ์โลก','สะสมแต้มความดีรวม 10 แต้ม',()=>st.ptAll>=10],
+ ['goal','นักเตะบ้านแบง','ยิงเข้าประตู 3 ลูก',()=>st.a.goal>=3],['read','หนอนหนังสือ','อ่านหนังสือ 5 ครั้ง',()=>st.a.read>=5],
+ ['music','นักดนตรีน้อย','เล่นดนตรี 5 ครั้ง',()=>st.a.music>=5],['play','เด็กร่าเริง','เล่นสนามเด็กเล่น 3 ครั้ง',()=>st.a.play>=3],
+ ['explore','นักสำรวจ','เข้าอาคารครบ 8 แห่ง',()=>st.vis.length>=8],['pray','ใจบุญ','ไหว้พระ 3 ครั้ง',()=>st.a.pray>=3],
+ ['save','พอเพียง','จบสัปดาห์โดยมีเงินเหลือ 30 บาทขึ้นไป',()=>mode==='end'&&st.m>=30]];
+function badges(){BADGES.forEach(([k,n,d,f])=>{if(!st.bd.includes(k)&&f()){st.bd.push(k);setTimeout(()=>{toast(`ได้รับป้าย "${n}" · ${d}`);beep([784,988,1175,1568],.09)},300)}})}
+const fxLine=e=>[['การฟัง',e.s],['จังหวะ',e.p],['ความรู้',e.r],['ความสุข',e.h]].filter(x=>x[1]).map(([n,v])=>`<span style="color:${v>0?'var(--green)':'var(--red)'}">${n} ${v>0?'+':''}${v}</span>`).join('');
+function applyFx(k){const e=CONSEQ[k];st.s=cl(st.s+(e.s||0));st.p=cl(st.p+(e.p||0));st.r=cl(st.r+(e.r||0));st.h=cl(st.h+(e.h||0));st.done.push(k)}
+function news(){const ks=st.fxq.splice(0);ks.forEach(applyFx);hud();mode='news';kdir=tdir=-1;
+ panel.innerHTML=`<h3 class="mh">เรื่องที่ตามมาจากการกระทำของคุณ</h3>${ks.map(k=>`<div class="fb ${(CONSEQ[k].h||0)+(CONSEQ[k].s||0)+(CONSEQ[k].p||0)>=0?'good':'bad'}" style="margin-top:10px"><div>${esc(CONSEQ[k].t)}</div><div class="delta">${fxLine(CONSEQ[k])}</div></div>`).join('')}
+ <div class="row" style="justify-content:space-between"><button class="go ghost sm" id="sp">ฟังออกเสียง</button><button class="go" id="ok">รับทราบ</button></div>`;
+ $('sp').onclick=()=>speak(ks.map(k=>CONSEQ[k].t).join(' '));$('ok').onclick=()=>{stopSpeak();mode='walk';controls();hint()};$('ok').focus({preventScroll:true});
+ if(st.auto)speak('เรื่องที่ตามมา '+ks.map(k=>CONSEQ[k].t).join(' '))}
+
+/* ---------- อ่านออกเสียง ---------- */
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak){toast('อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';u.rate=.92;
+ const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function stopSpeak(){try{canSpeak&&speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- รหัสผล ---------- */
+const enc=o=>'KM1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=c=>{try{let b=c.slice(4).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}};
+const rankOf=sc=>sc>=85?'ศิลปินบ้านแบง':sc>=65?'นักดนตรีมือโปร':sc>=45?'นักดนตรีฝึกหัด':'ต้องฝึกอีกนิด';
+
+/* ---------- หน้าสำหรับครู ---------- */
+function teacher(){mode='teacher';stopSpeak();document.querySelector('.box').classList.add('tv');let saved='';try{saved=localStorage.getItem('kd-mu-t')||''}catch(e){}
+ if(location.hash!=='#teacher')try{history.replaceState(null,'','#teacher')}catch(e){}
+ panel.innerHTML=`<h2 class="mh" style="font-size:26px">สรุปผลทั้งห้อง สำหรับครู</h2>
+ <p class="tag">ให้นักเรียนกด "คัดลอกผลส่งครู" ตอนจบเกม แล้วส่งในไลน์ ครูคัดลอกข้อความทั้งหมดมาวางในช่องนี้ได้เลย ระบบจะดึงเฉพาะรหัสที่ขึ้นต้นด้วย KM1- ให้เอง</p>
+ <textarea id="ta" rows="6" placeholder="วางข้อความหรือรหัสผลของนักเรียนที่นี่">${esc(saved)}</textarea>
+ <div class="row" style="justify-content:flex-start"><button class="go" id="run">ประมวลผล</button><button class="go ghost sm" id="clr">ล้างข้อมูล</button><button class="go ghost sm" id="back">กลับไปหน้าเกม</button></div>
+ <div id="out"></div>`;
+ $('run').onclick=()=>{try{localStorage.setItem('kd-mu-t',$('ta').value)}catch(e){}tReport($('ta').value)};
+ $('clr').onclick=()=>{$('ta').value='';$('out').innerHTML='';try{localStorage.removeItem('kd-mu-t')}catch(e){}};
+ $('back').onclick=()=>{document.querySelector('.box').classList.remove('tv');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}title()};
+ if(saved)tReport(saved)}
+function tReport(txt){const codes=[...new Set(txt.match(/KM1-[A-Za-z0-9_-]+/g)||[])],rows=codes.map(dec).filter(r=>r&&r.n!=null);
+ if(!rows.length){$('out').innerHTML='<p class="note">ยังไม่พบรหัสผล ลองวางข้อความที่นักเรียนส่งมาอีกครั้ง</p>';return}
+ rows.sort((a,b)=>b.sc-a.sc);const avg=Math.round(rows.reduce((a,r)=>a+r.sc,0)/rows.length);
+ const qq=rows.filter(r=>r.q&&r.q[0]!=null&&r.q[1]!=null),qa0=qq.length?(qq.reduce((a,r)=>a+r.q[0],0)/qq.length).toFixed(1):'-',qa1=qq.length?(qq.reduce((a,r)=>a+r.q[1],0)/qq.length).toFixed(1):'-';const cnt={};rows.forEach(r=>{const k=rankOf(r.sc);cnt[k]=(cnt[k]||0)+1});
+ const qs={};rows.forEach(r=>(r.ch||[]).forEach(([id,q,k])=>{const o=qs[id]=qs[id]||{n:0,g:0,ch:[0,0,0]};o.n++;if(q===2)o.g++;o.ch[k]++}));
+ const qa=Object.entries(qs).map(([id,o])=>({id:+id,...o,pc:Math.round(o.g/o.n*100)})).sort((a,b)=>a.pc-b.pc);
+ const bn=k=>(BADGES.find(b=>b[0]===k)||[,'?'])[1];
+ $('out').innerHTML=`<div class="sum"><div><b>${rows.length}</b>ผู้เล่น</div><div><b>${avg}</b>คะแนนเฉลี่ย</div>${['ศิลปินบ้านแบง','นักดนตรีมือโปร','นักดนตรีฝึกหัด','ต้องฝึกอีกนิด'].map(k=>`<div><b>${cnt[k]||0}</b>${k}</div>`).join('')}</div>
+ <h3 class="mh" style="margin-top:16px">บอร์ดศิลปินบ้านแบงประจำสัปดาห์</h3><p class="tag">แคปหน้าจอไปติดบอร์ดหน้าห้อง หรือฉายขึ้นจอได้เลย</p>
+ <ol class="board">${rows.slice(0,10).map((r,i)=>`<li class="${i<3?'top':''}"><span class="no">${i+1}</span><span class="nm">${esc(r.n)}<small>${esc(r.c)}${r.rk?' · '+esc(r.rk):''}</small></span><span class="pt">${+r.sc}<small>${(r.b||[]).length} ป้าย</small></span></li>`).join('')}</ol>
+ ${(()=>{const gp={};rows.forEach(r=>{const k=(r.rc?r.rc+' · ':'')+(r.c||'-');const o=gp[k]=gp[k]||{n:0,t:0,b:0};o.n++;o.t+=r.sc;o.b+=(r.b||[]).length});const gs=Object.entries(gp).map(([k,o])=>({k,n:o.n,a:Math.round(o.t/o.n),b:(o.b/o.n).toFixed(1)})).sort((a,b)=>b.a-a.a);
+  return gs.length>1?`<h3 class="mh" style="margin-top:16px">เปรียบเทียบแต่ละห้อง</h3>${gs.map((g,i)=>`<div class="grow"><span>${i+1}. ${esc(g.k)} <small>(${g.n} คน · ป้ายเฉลี่ย ${g.b})</small></span><div class="bar"><i style="width:${g.a}%;background:${i===0?'#ffc531':'#7fb0ff'}"></i></div><b>${g.a}</b></div>`).join('')}`:''})()}
+ <details class="tips"><summary>ไอเดียใช้เกมในห้องเรียนให้นักเรียนอยากเล่น</summary><ul>
+  <li>ติดบอร์ดอันดับ "ศิลปินบ้านแบงประจำสัปดาห์" หน้าห้อง</li>
+  <li>ให้ทุกห้องใช้รหัสห้องเดียวกัน แล้วแข่งคะแนนเฉลี่ยระหว่างห้อง</li>
+  <li>ให้รางวัลจริงคู่กับป้ายในเกม เช่น ได้ป้าย "นักเก็บขยะ" แล้วช่วยเก็บขยะจริง รับสติกเกอร์จากครู</li>
+  <li>บอกแค่ว่า "ในโรงเรียนมีความลับซ่อนอยู่ 6 อย่าง" ไม่ต้องบอกว่าอยู่ที่ไหน ให้นักเรียนสำรวจเอง</li>
+  <li>เปิด "ข้อที่ควรนำมาอภิปราย" ด้านล่างขึ้นจอ แล้วถามว่าทำไมหลายคนเลือกแบบนั้น</li></ul></details>
+ <h3 class="mh" style="margin-top:16px">คะแนนรายคน</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>ชื่อ</th><th>ชั้น/กลุ่ม</th><th>รหัสห้อง</th><th>ระดับโจทย์</th><th>ตำแหน่ง</th><th class="n">คะแนน</th><th>ผล</th><th class="n">การฟัง</th><th class="n">จังหวะ</th><th class="n">ความรู้</th><th>ป้าย</th></tr></thead><tbody>
+ ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td>${esc(r.c)}</td><td>${esc(r.rc||'-')}</td><td>${esc(LVN[r.l]||'-')}</td><td>${esc(r.rk||'-')}</td><td class="n"><b>${+r.sc}</b></td><td>${rankOf(r.sc)}</td><td class="n">${+r.s}</td><td class="n">${+r.p}</td><td class="n">${+r.r}</td><td>${(r.b||[]).map(bn).map(esc).join(', ')||'-'}</td></tr>`).join('')}</tbody></table></div>
+ <h3 class="mh" style="margin-top:16px">ข้อที่ควรนำมาอภิปรายในห้อง</h3><p class="tag">เรียงจากข้อที่นักเรียนเลือกทางที่ดีที่สุดได้น้อยที่สุด</p>
+ ${qa.slice(0,10).map(o=>{const sc=BANK[o.id];if(!sc)return'';const wi=[0,1,2].filter(i=>sc.c[i].q<2).sort((a,b)=>o.ch[b]-o.ch[a])[0];
+  return `<div class="qa"><div class="qh"><b>${o.pc}%</b> เลือกถูก · ตอบ ${o.n} คน · ${esc(sc.pl)}</div><div>${esc(sc.x)}</div>${o.ch[wi]?`<div class="tag">ตัวเลือกที่ผิดที่ถูกเลือกมากที่สุด: <b>${esc(sc.c[wi].x)}</b> (${o.ch[wi]} คน)</div>`:''}</div>`}).join('')}
+ <div class="row" style="justify-content:flex-start"><button class="go" id="tsv">คัดลอกเป็นตาราง</button></div><p class="note" id="tmsg">วางใน Excel หรือ Google Sheets ได้ทันที</p>`;
+ $('tsv').onclick=async()=>{const t=['ลำดับ\tชื่อ\tชั้น/กลุ่ม\tรหัสห้อง\tระดับโจทย์\tตำแหน่ง\tคะแนน\tผล\tการฟัง\tจังหวะ\tความรู้\tความสุข\tแต้มความดี\tป้าย',...rows.map((r,i)=>[i+1,r.n,r.c,r.rc||'',LVN[r.l]||'',r.rk||'',r.sc,rankOf(r.sc),r.s,r.p,r.r,r.h,r.pt,(r.b||[]).map(bn).join(', ')].join('\t'))].join('\n');
+  try{await navigator.clipboard.writeText(t);$('tmsg').textContent='คัดลอกแล้ว วางในตารางได้เลย'}catch(e){$('tmsg').textContent='คัดลอกไม่ได้ในอุปกรณ์นี้ ลองใช้คอมพิวเตอร์'}}}
+/* ---------- รหัสห้อง: สุ่มแบบกำหนดได้ ---------- */
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function buildRun(lv,code){const rnd=code?mulberry(hashStr(code.trim().toLowerCase()+'|'+lv)):Math.random;
+ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const pool=sh(BANK.filter(s=>!s.ev&&s.lv<=lv)).slice(0,15),ev=sh(BANK.filter(s=>s.ev))[0],evd=1+Math.floor(rnd()*4),run=[];
+ for(let d=0;d<5;d++){const day=pool.slice(d*3,d*3+3);if(d===evd)day.push(ev);day.sort((a,b)=>TORD[a.t]-TORD[b.t]).forEach(s=>run.push(Object.assign({},s,{d})))}return run}
+const evToday=()=>{const sc=SC[st.i];return sc?(SC.find(s=>s.ev&&s.d===sc.d)||{}).ev:null};
+
+
+/* ---------- แบบทดสอบ ---------- */
+const QUIZ=[
+ ['เครื่องดนตรีไทยแบ่งตามวิธีบรรเลงได้กี่ประเภท',['4 ประเภท คือ ดีด สี ตี เป่า','2 ประเภท','6 ประเภท','8 ประเภท']],
+ ['ซอด้วงเป็นเครื่องดนตรีประเภทใด',['เครื่องสี','เครื่องดีด','เครื่องตี','เครื่องเป่า']],
+ ['จะเข้เป็นเครื่องดนตรีประเภทใด',['เครื่องดีด','เครื่องสี','เครื่องตี','เครื่องเป่า']],
+ ['แคน พิณ โปงลาง เป็นเครื่องดนตรีพื้นบ้านของภาคใด',['ภาคอีสาน','ภาคเหนือ','ภาคใต้','ภาคกลาง']],
+ ['โน้ตตัวดำมีค่ากี่จังหวะ (ในจังหวะ 4/4)',['1 จังหวะ','2 จังหวะ','4 จังหวะ','ครึ่งจังหวะ']],
+ ['บรรทัด 5 เส้นมีกี่ช่อง',['4 ช่อง','5 ช่อง','3 ช่อง','6 ช่อง']],
+ ['โน้ต 7 เสียงเรียงจากต่ำไปสูง ข้อใดถูกต้อง',['โด เร มี ฟา ซอล ลา ที','โด มี เร ฟา ซอล ลา ที','เร โด มี ซอล ฟา ลา ที','โด เร ฟา มี ซอล ที ลา']],
+ ['เครื่องดนตรีใดเป็นเครื่องดนตรีสากลประเภทเครื่องสาย',['ไวโอลิน','ทรัมเป็ต','กลองชุด','ฟลูต']],
+ ['ฉิ่งมีหน้าที่สำคัญอะไรในวงดนตรีไทย',['คุมจังหวะ','ร้องนำ','เล่นทำนองหลัก','ไม่มีหน้าที่']],
+ ['การดูแลรักษาเครื่องดนตรีที่ถูกต้อง คือข้อใด',['เช็ดทำความสะอาดและเก็บเข้าที่หลังใช้','วางไว้กลางแดด','ให้เพื่อนยืมไปโดยไม่บอกครู','ตีแรง ๆ ให้ดังที่สุด']]];
+function quiz(qs,title,intro,done){mode='quiz';kdir=tdir=-1;let i=0,ok=0;const res=[];
+ const show=()=>{const[q,opts]=qs[i],ord=[0,1,2,3].sort(()=>Math.random()-.5);
+  panel.innerHTML=`<div class="who">${esc(title)} · ข้อ ${i+1}/${qs.length}<button class="spk" id="sp">ฟังโจทย์</button></div>${i===0&&intro?`<p class="tag">${intro}</p>`:''}<p class="txt">${esc(q)}</p>
+  <div id="qo">${ord.map((k,n)=>`<button class="btn" data-k="${k}">${'กขคง'[n]}. ${esc(opts[k])}</button>`).join('')}</div><div id="qf" class="note"></div>`;
+  const rd=()=>speak(q+' '+ord.map((k,n)=>'กขคง'[n]+' '+opts[k]).join(' '));$('sp').onclick=rd;if(st.auto)rd();
+  panel.querySelectorAll('#qo .btn').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;stopSpeak();panel.querySelectorAll('#qo .btn').forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.style.borderColor='var(--green)'});
+   if(k===0){ok++;b.style.background='light-dark(#e3f6ec,#123526)';beep([784,1047])}else{b.style.borderColor='var(--red)';beep([330,262],.1)}res.push(k===0?1:0);
+   $('qf').innerHTML=k===0?'ถูกต้อง':'คำตอบที่ถูกคือ '+esc(opts[0]);setTimeout(()=>{i++;i<qs.length?show():fin()},k===0?700:1500)})};
+ const fin=()=>{panel.innerHTML=`<div class="ttl"><h3 class="mh">${esc(title)}</h3><div class="big">${ok}<span style="font-size:22px">/${qs.length}</span></div><p class="sub">ตอบถูก ${ok} ข้อ</p>
+  <button class="go" id="qd">ไปต่อ →</button></div>`;$('qd').onclick=()=>done(ok,res);$('qd').focus({preventScroll:true})};show()}
+
+/* ---------- บันทึกเกม ---------- */
+const SAVE='kd-mu-save';
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({st,SC,v:2}))}catch(e){}}
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE)||'null');return s&&s.v===2&&s.SC&&s.st&&s.st.i<s.SC.length?s:null}catch(e){return null}}
+function clearSave(){try{localStorage.removeItem(SAVE)}catch(e){}}
+function resume(){const s=loadSave();if(!s)return;Object.assign(st,s.st);SC=s.SC;loadProf(st.name);if(!st.fr)st.fr=[];mode='walk';startDay(true);pend='เล่นต่อจากที่ค้างไว้ · '+DAYS[SC[st.i].d];controls();hud();hint();window.scrollTo({top:0})}
+
+/* ---------- เพลงประกอบ 8 บิต ---------- */
+const TRK={เช้า:{sp:.17,l:[12,-1,14,16,19,-1,16,14,12,-1,9,-1,7,9,12,-1,14,-1,16,19,21,-1,19,16,14,-1,12,-1,14,-1,-1,-1],b:[0,0,5,7,0,0,7,7]},
+ คาบเรียน:{sp:.16,l:[7,9,12,9,14,12,9,7,4,7,9,-1,7,4,2,-1,4,7,9,12,14,-1,12,9,7,-1,9,7,4,-1,-1,-1],b:[0,9,5,7,0,9,7,7]},
+ พักเที่ยง:{sp:.14,l:[12,16,19,16,21,19,16,12,14,16,14,12,9,-1,12,-1,16,19,21,24,21,19,16,-1,14,12,9,12,14,-1,-1,-1],b:[0,0,5,5,7,7,0,0]},
+ หลังเลิกเรียน:{sp:.22,l:[16,-1,-1,14,12,-1,9,-1,7,-1,-1,9,7,-1,4,-1,7,-1,9,-1,12,-1,9,7,4,-1,2,-1,0,-1,-1,-1],b:[0,9,5,7,0,5,7,0]},
+ ใน:{sp:.18,l:[12,-1,16,-1,19,-1,16,-1,14,-1,17,-1,21,-1,17,-1,12,-1,16,-1,19,-1,24,-1,19,-1,16,-1,12,-1,-1,-1],b:[0,0,5,5,2,2,7,7]}};
+let bT=0,bI=0,bK='';
+function bgm(){if(!st.mus||!['walk','menu','play','news','mini'].includes(mode)||!AC||AC.state!=='running')return;
+ const sc=SC[st.i],k=M!==OUT?'ใน':sc?sc.t:'เช้า',tr=TRK[k];if(k!==bK){bK=k;bI=0}
+ if(bT<AC.currentTime)bT=AC.currentTime+.05;
+ while(bT<AC.currentTime+.25){const n=tr.l[bI%tr.l.length],v=mode==='talk'?.008:.016;if(n>=0)tone(NT_(n),bT-AC.currentTime,tr.sp*.85,'square',v);
+  if(bI%4===0)tone(NT_(tr.b[(bI>>2)%tr.b.length]-12),bT-AC.currentTime,tr.sp*3.6,'triangle',v*1.8);bT+=tr.sp;bI++}}
+setInterval(()=>{try{bgm()}catch(e){}},60);
+
+/* ---------- มินิเกม ---------- */
+function mini(k){
+ if(k==='pk'){mode='mini';kdir=tdir=-1;let n=0,g=0;const draw=(msg,kp,bl)=>{panel.innerHTML=`<h3 class="mh">ยิงจุดโทษกับครูโจ้</h3><p class="tag">ยิง 5 ลูก เลือกมุมที่จะยิง ถ้าผู้รักษาประตูพุ่งไปผิดทาง ได้ประตู!</p>
+   <div class="goal">${[0,1,2].map(i=>`<div>${kp===i?'<span class="kp">ผู้รักษาประตู</span>':''}${bl===i?'<span class="bl"></span>':''}</div>`).join('')}</div>
+   <p class="txt" style="text-align:center">${msg} · ลูกที่ ${Math.min(n+1,5)}/5 · ได้ ${g} ประตู</p>
+   ${n<5?`<div class="seg">${['ซ้าย','กลาง','ขวา'].map((t,i)=>`<button type="button" data-i="${i}">ยิง${t}</button>`).join('')}</div>`:`<div style="text-align:right"><button class="go" id="mx">เสร็จแล้ว</button></div>`}`;
+   panel.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,kp=Math.floor(Math.random()*3);n++;noise(0,.06,.2);
+    if(kp!==i){g++;[0,4,7].forEach((x,j)=>tone(NT_(x+12),j*.08,.12))}else tone(220,0,.2);draw(kp!==i?'ประตู!':'ผู้รักษาประตูเซฟได้',kp,i)});
+   const mx=$('mx');if(mx)mx.onclick=()=>{st.a.goal+=g;addH(g*2);toast(`ยิงจุดโทษได้ ${g} ประตู · ความสุข +${g*2}`);closeMenu()}};draw('พร้อมแล้ว',1,-1)}
+ if(k==='race'){if(st.race){toast('กำลังแข่งอยู่ รีบเก็บขยะเลย!');return}
+  st.race={t:45000,n:0};let c=0,tries=0;while(c<12&&tries<800){tries++;const x=22+Math.floor(Math.random()*23),y=8+Math.floor(Math.random()*17),t=g(OUT,x,y);
+   if(![G,FL,P,PZ,FD,CT].includes(t)||occ(OUT,x,y,null)||litter.some(l=>l.x===x&&l.y===y))continue;litter.push({x,y,k:c%2,race:1});c++}
+  toast('เริ่ม! เก็บขยะให้ได้มากที่สุดใน 45 วินาที');beep([523,523,784],.15)}
+ if(k==='quiz'){const day=SC[st.i]?SC[st.i].d:0;if(st.qd===day){toast('ครูโอม: วันนี้ตอบไปแล้ว พรุ่งนี้มาใหม่นะ');return}
+  st.qd=day;const qs=QUIZ.slice().sort(()=>Math.random()-.5).slice(0,3);
+  quiz(qs,'ตอบคำถามที่ห้องสมุด','ตอบถูกข้อละ 1 แต้มความดี',ok=>{prof.pt+=ok;st.ptAll+=ok;st.a.read++;toast(`ได้ ${ok} แต้มความดีจากการตอบคำถาม`);mode='walk';closeMenu();hud()})}}
+function raceTick(dt){if(!st.race||mode!=='walk')return;st.race.t-=dt;
+ $('hint').textContent=`เก็บขยะแข่งเวลา: เหลือ ${Math.max(0,Math.ceil(st.race.t/1000))} วินาที · เก็บได้ ${st.race.n} ชิ้น`;
+ if(st.race.t<=0){const n=st.race.n;st.race=null;litter=litter.filter(l=>!l.race);st.best=Math.max(st.best||0,n);addH(Math.min(10,n));
+  toast(`หมดเวลา! เก็บได้ ${n} ชิ้น (สถิติสูงสุด ${st.best}) · ความสุข +${Math.min(10,n)}`);beep([784,659,784,1047]);hint()}}
+
+/* ---------- เกียรติบัตร ---------- */
+function cert(rank,score){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+ return `<div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+ <p class="cn">${esc(st.name)}</p><p>${esc(st.cls)}</p><p>ผ่านการเรียนรู้วิชาดนตรีด้วยเกม "วงดนตรีบ้านแบง" ได้คะแนน ${score} คะแนน<br>ระดับ <b>${esc(rank)}</b> · ป้ายความดี ${st.bd.length} ป้าย</p>
+ <p class="cs">ขอให้มีความสุขกับเสียงดนตรีตลอดไป · ให้ไว้ ณ วันที่ ${d}</p>
+ <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div>`}
+/* ---------- ไทล์และแผนที่ ---------- */
+const T=16,S=3,VW=15,VH=11;
+const [G,P,TR,FN,RF,WL,WN,DR,FD,FL,PZ,BN,FP,TK,HG,CT,NT,PG,SW,SL,GF,CR,WD,TF,IW,IF,EX,DSK,BRD,PC,SH,TB,STL,COP,BNK,PIA,DRM,RN,STG,TDK,LF,PLT]=[...Array(42).keys()];
+const SOLID=new Set([TR,FN,RF,WL,WN,DR,BN,FP,TK,HG,NT,SW,SL,CR,IW,IF,DSK,BRD,PC,SH,TB,STL,COP,BNK,PIA,DRM,RN,TDK,LF,PLT]);
+const hs=(x,y)=>(((x*73856093)^(y*19349663))>>>0);
+const mk=(id,name,w,h)=>({id,name,w,h,t:new Uint8Array(w*h),rc:[],bid:[],labels:[],npcs:[]});
+const g=(M,x,y)=>(x<0||y<0||x>=M.w||y>=M.h)?(M.id==='out'?FN:IW):M.t[y*M.w+x];
+const s=(M,x,y,t)=>{if(x>=0&&y>=0&&x<M.w&&y<M.h)M.t[y*M.w+x]=t};
+const rr=(M,x,y,w,h,t)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)s(M,i,j,t)};
+const ROOMS={},DOORS={},RDOOR={};
+
+const OUT=mk('out','โรงเรียนบ้านแบง',48,30);
+{const M=OUT,set=(x,y,t)=>s(M,x,y,t),rect=(x,y,w,h,t)=>rr(M,x,y,w,h,t),get=(x,y)=>g(M,x,y),W=M.w,H=M.h;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(hs(x,y)%13===0)set(x,y,FL);
+ rect(0,0,W,1,FN);rect(0,H-1,W,1,FN);rect(0,0,1,H,FN);rect(W-1,0,1,H,FN);
+ rect(0,6,43,2,P);rect(7,6,2,19,P);rect(34,6,2,19,P);rect(0,23,36,2,P);
+ rect(10,10,21,11,FD);rect(31,10,3,4,CT);rect(31,14,3,1,NT);rect(31,15,3,4,CT);rect(32,19,2,4,PZ);
+ rect(12,21,7,2,PG);set(13,21,SW);set(14,21,SW);set(16,21,SL);
+ rect(3,8,4,2,PZ);set(4,8,FP);rect(37,19,8,5,PZ);
+ const bld=(x,y,w,h,r,col,doors,key)=>{rect(x,y,w,r,RF);rect(x,y+r,w,h-r,WL);
+  for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){M.rc[j*W+i]=col;M.bid[j*W+i]=key}
+  if(h-r>=2)for(let i=x;i<x+w;i++)if((i-x)%3===1)set(i,y+r,WN);
+  (doors||[]).forEach(([d,id])=>{set(d,y+h-1,DR);DOORS[d+','+(y+h-1)]=id;RDOOR[id]=[d,y+h-1]})};
+ const GRN='#6f9e5c',PUR='#8460a8';
+ bld(4,2,6,4,2,GRN,[[6,'c2']]);bld(11,2,6,4,2,GRN,[[13,'c1']]);bld(18,2,6,4,2,'#4f8f9a',[[20,'bank']]);
+ bld(25,2,2,2,2,'#7d8a96',[],'car');rect(25,4,2,2,CR);for(let j=4;j<6;j++)for(let i=25;i<27;i++)M.bid[j*W+i]='car';
+ bld(28,2,6,4,2,GRN,[[30,'com']]);bld(35,2,8,4,2,GRN,[[38,'c4']]);bld(1,4,2,2,1,'#a84a3a',[[1,'guard']]);bld(32,1,2,1,0,'#4f8f9a',[],'wc');
+ bld(1,8,2,2,1,'#e0b04a',[],'shrine');bld(10,8,2,2,1,'#8fb77a',[],'sala');bld(18,8,4,2,1,'#c8402c',[],'sala');bld(25,8,4,2,1,'#b9935a',[[26,'lib']]);
+ bld(2,10,5,5,3,'#e0b04a',[[4,'dome']]);bld(2,16,5,5,3,'#a86a4c',[[4,'can']]);
+ bld(37,8,3,2,1,'#5aa0d8',[],'water');bld(37,11,3,7,4,GRN,[[38,'c3']]);bld(41,10,4,4,2,'#d9822b',[[42,'mus']]);
+ bld(1,25,5,4,2,PUR,[],'pipe');bld(7,25,3,3,2,PUR,[],'house');bld(11,25,14,3,2,GRN,[],'kinder');bld(26,25,3,3,2,PUR,[],'house');bld(30,25,3,3,2,PUR,[],'house');bld(34,25,3,3,2,PUR,[],'house');bld(38,25,8,4,2,GRN,[],'sport');
+ [[8,1],[9,1],[10,1],[24,1],[25,1],[26,1],[40,17],[41,17]].forEach(([x,y])=>set(x,y,TK));
+ [[15,1],[16,1],[18,1],[19,1],[21,1],[22,1],[46,9],[46,10],[46,12],[46,13]].forEach(([x,y])=>set(x,y,HG));
+ [[13,8],[14,8],[16,8],[30,8],[31,8],[32,8],[33,8],[31,9],[32,9],[20,21],[21,22],[23,21],[29,21],[30,22],[24,22],[28,22],[1,20],[1,12],[46,6],[46,16],[46,22],[44,1],[2,1],[12,28],[22,28],[33,28],[37,28],[46,28]]
+  .forEach(([x,y])=>{const t=get(x,y);if(t===G||t===FL)set(x,y,TR)});
+ M.labels=[[7,2.9,'อาคาร ๒'],[14,2.9,'อาคาร ๑'],[21,2.9,'ธนาคารความดี'],[26,1.4,'โรงรถ'],[31,2.9,'อาคาร ๕'],[39,2.9,'อาคาร ๔'],[1.5,3.6,'ป้อม'],[33,0.6,'ห้องน้ำ'],
+  [2,8.4,'หอพระ'],[11,8.4,'ศาลา'],[20,8.4,'ศาลาแดง'],[27,8.4,'ห้องสมุดบ้านพ่อพอเพียง'],[4.5,11.2,'โดมอเนกประสงค์'],[4.5,17.2,'โรงอาหาร · สหกรณ์'],[20.5,12,'สนามฟุตบอล'],[32.5,10.6,'วอลเลย์บอล'],
+  [15.5,22.6,'สนามเด็กเล่น'],[26,21.3,'สวนป่า'],[38.5,8.4,'แท่นน้ำ'],[38.5,12.4,'อาคาร ๓'],[43,10.6,'อาคารดนตรี'],[41,20,'ลานอเนกประสงค์'],[3,25.8,'ประปา'],[8.5,25.8,'บ้านพักครู'],[18,25.8,'อาคารอนุบาล'],[27.5,25.8,'บ้านพักครู'],[31.5,25.8,'บ้านพักครู'],[35.5,25.8,'บ้านพักครู'],[42,25.8,'ศูนย์กีฬา']];
+}
+
+/* ---------- ห้องภายในอาคาร ---------- */
+const L={tch:['ดนตรีช่วยให้ใจเบิกบานนะนักเรียน','ฝึกฟังบ่อย ๆ หูจะไวขึ้น','อย่าลืมไปหาเพื่อน ๆ มาเข้าวงให้ครบนะ'],
+ stu:['เราอยากเล่นกลองในวงจัง','เมื่อวานซ้อมระนาดมา มือเมื่อยเลย','ได้ยินว่าจะมีคอนเสิร์ตที่โดมใช่ไหม'],
+ lib:['ห้องสมุดมีหนังสือดนตรีไทยด้วยนะ','ตอบคำถามดนตรีกับครูได้ วันละ 3 ข้อ','อ่านโน้ตเป็น ก็เล่นดนตรีได้ทุกชนิด'],
+ bank:['เอาขวดพลาสติกมาแลกแต้มความดีได้นะ','ขวด 1 ใบ ได้ 1 แต้ม สะสมแต้มแลกของรางวัลได้','ขยะบางอย่างมีค่า ถ้าเราแยกให้ถูก'],
+ vend:['ป้าชอบฟังหมอลำตอนทำกับข้าว','วงโปงลางเล่นเพราะมากเลย','วันนี้มีข้าวมันไก่ อร่อยนะ'],
+ coop:['สหกรณ์มีขายขลุ่ยรีคอร์เดอร์ด้วยนะ','เก็บใบเสร็จไว้ทุกครั้ง','สายกีตาร์ก็มีขายนะ'],
+ guard:['ลุงชอบเป่าแคนตอนว่าง ๆ','เสียงดนตรีจากอาคารดนตรีเพราะทุกวันเลย','ช่วยกันดูแลความปลอดภัยของโรงเรียน'],
+ mus:['ลองเล่นเครื่องดนตรีดูสิ กดปุ่ม A','ดูแลเครื่องดนตรีให้ดี ใช้แล้วเก็บเข้าที่','ซ้อมทุกวัน เก่งขึ้นทุกวัน']};
+function room(id,name,w,h,floor,wall){const M=mk(id,name,w,h);rr(M,0,0,w,h,IW);rr(M,1,1,w-2,1,IF);rr(M,1,2,w-2,h-3,floor);
+ M.floor=floor;M.wall=wall;M.exit=[w>>1,h-1];s(M,w>>1,h-1,EX);M.labels=[[w/2,.5,name]];ROOMS[id]=M;return M}
+const npc=(x,y,p,nm,l,dir=0)=>({x,y,p,nm,l,dir});
+function cls(id,name){const M=room(id,name,12,9,WD,'#f1e3c2');rr(M,4,1,4,1,BRD);s(M,2,3,TDK);[3,5,7,9].forEach(x=>[4,6].forEach(y=>s(M,x,y,DSK)));
+ M.npcs=[npc(3,2,'tch','คุณครู',L.tch),npc(10,3,'stuG','เพื่อน',L.stu),npc(2,6,'stu','เพื่อน',L.stu,2)]}
+cls('c1','ห้องเรียน อาคาร ๑');cls('c2','ห้องเรียน อาคาร ๒');cls('c3','ห้องเรียน อาคาร ๓');cls('c4','ห้องเรียน อาคาร ๔');
+{const M=room('com','ห้องคอมพิวเตอร์ อาคาร ๕',12,9,TF,'#dfe8f2');rr(M,4,1,4,1,BRD);[3,5].forEach(y=>[2,3,4,8,9,10].forEach(x=>s(M,x,y,PC)));
+ M.npcs=[npc(3,4,'stu','เพื่อน',['ใช้คอมของโรงเรียนทำงานเท่านั้นนะ','อย่าลืมปิดเครื่องหลังใช้']),npc(10,2,'tch','ครูคอมพิวเตอร์',L.tch)]}
+{const M=room('lib','ห้องสมุดบ้านพ่อพอเพียง',12,9,WD,'#e9dcc0');rr(M,1,2,4,1,SH);rr(M,7,2,4,1,SH);[[3,5],[4,5],[8,5],[9,5]].forEach(([x,y])=>s(M,x,y,TB));s(M,1,6,PLT);
+ M.npcs=[npc(5,3,'tch','ครูโอม (ครูภาษาไทย)',L.lib),npc(10,6,'stuG','เพื่อน',['หนังสือเล่มนี้สนุกมาก','อ่านเงียบ ๆ นะ'],1)]}
+{const M=room('bank','ธนาคารความดี',10,8,TF,'#d8eef0');rr(M,2,3,6,1,BNK);s(M,1,6,PLT);s(M,8,6,PLT);
+ M.npcs=[npc(4,2,'tch','ครูธนาคารความดี',L.bank)]}
+{const M=room('can','โรงอาหาร · สหกรณ์',16,10,TF,'#f6e2c8');rr(M,2,3,7,1,STL);rr(M,11,3,4,1,COP);[2,3,4,11,12,13].forEach(x=>s(M,x,6,TB));
+ M.npcs=[npc(4,2,'vend','แม่ค้า',L.vend),npc(12,2,'tch','ครูสหกรณ์',L.coop),npc(3,7,'stu','เพื่อน',['ข้าวมันไก่ร้านนี้อร่อย','กินเสร็จแล้วไปเตะบอลกัน'],3)]}
+{const M=room('dome','โดมอเนกประสงค์',16,10,WD,'#f3e3b0');rr(M,4,2,8,2,STG);s(M,1,2,PLT);s(M,14,2,PLT);
+ M.npcs=[npc(2,5,'stuG','เพื่อน',['ขึ้นเวทีแล้วกด A ร้องเพลงได้นะ','วันศุกร์มีซ้อมการแสดง']),npc(13,6,'stu','เพื่อน',['โดมนี้ใช้จัดกิจกรรมของโรงเรียน'],1)]}
+{const M=room('mus','อาคารดนตรี',10,8,WD,'#f5d9b8');s(M,2,3,PIA);s(M,3,3,PIA);s(M,6,3,DRM);s(M,2,5,RN);s(M,3,5,RN);
+ M.npcs=[npc(8,3,'tch','ครูโดฟเดฟ',L.mus,1)]}
+{const M=room('guard','ป้อมยาม',8,7,TF,'#e6e0d4');s(M,2,3,TDK);s(M,5,2,LF);M.npcs=[npc(2,2,'big','ลุงยาม',L.guard)]}
+
+OUT.npcs=[Object.assign(npc(9,15,'tch','ครูโจ้',[]),{g:'pk',dir:2}),Object.assign(npc(36,21,'stuG','พี่สภานักเรียน',[]),{g:'race',dir:2})];
+ROOMS.lib.npcs[0].g='quiz';
+OUT.labels.push([9.5,14.3,'ยิงจุดโทษ'],[36.5,20.3,'แข่งเก็บขยะ']);
+/* ---------- วาดไทล์ ---------- */
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*a)));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+const isB=t=>t===RF||t===WL||t===WN||t===DR;
+const BOOKC=['#d9412b','#1d3a7a','#1f9d61','#e0b04a','#8460a8','#4f8f9a'];
+function drawTile(M,o,x,y){const t=g(M,x,y),X=x*T,Y=y*T,h=hs(x,y),c=M.rc[y*M.w+x]||'#c8402c';
+ const R=(col,a,b,w,hh)=>{o.fillStyle=col;o.fillRect(X+a,Y+b,w,hh)};
+ const grass=()=>{R('#6cc04a',0,0,16,16);for(let k=0;k<4;k++){const v=(h>>(k*5))&255;R('#58a83c',v%15,(v>>4)%15,1,2)}};
+ const floor=()=>{if(M.floor===WD){R('#c99a63',0,0,16,16);for(let k=0;k<4;k++)R('#b5874f',0,k*4+3,16,1);R('#b5874f',(x+y)%2?5:11,0,1,16)}else{R('#ece8df',0,0,16,16);R('#d6d0c4',0,0,16,1);R('#d6d0c4',0,0,1,16)}};
+ if([G,TR,FN,FL,TK,HG].includes(t))grass();
+ if(t===P){R('#c9cbc4',0,0,16,16);for(let k=0;k<3;k++){const v=(h>>(k*6))&255;R('#b6b8b0',v%14,(v>>3)%14,2,1)}}
+ if(t===PZ||t===FP||t===BN){R('#e6dcc4',0,0,16,16);R('#d3c7aa',0,0,16,1);R('#d3c7aa',0,0,1,16)}
+ if(t===FD)R(x%2?'#86c264':'#79b658',0,0,16,16);
+ if(t===CT||t===NT)R('#e4d6b0',0,0,16,16);
+ if(t===NT){R('#3a3a3a',0,6,16,3);R('#ddd',0,7,16,1)}
+ if(t===PG||t===SW||t===SL){R('#ecd9a4',0,0,16,16);R('#dcc68c',h%12,(h>>4)%12,2,2)}
+ if(t===SW){R('#d9412b',1,1,2,14);R('#d9412b',13,1,2,14);R('#d9412b',1,1,14,2);R('#555',5,3,1,8);R('#555',10,3,1,8);R('#1d3a7a',4,10,8,2);R('rgba(0,0,0,.15)',4,13,8,2)}
+ if(t===SL){R('#888',2,2,2,13);R('#888',5,2,1,13);for(let k=0;k<4;k++)R('#aaa',2,4+k*3,4,1);R('#d9412b',2,1,10,3);R('#ffc531',7,3,5,12);R('#f0a800',8,3,1,12)}
+ if(t===CR){R('#b8b8b0',0,0,16,16);R('#a3a39b',0,7,16,1);if(y===4)R('#8d8d86',0,0,16,3)}
+ if(t===FL){R('#ff6b8b',4,5,2,2);R('#ffe066',10,9,2,2);R('#fff',7,12,2,2)}
+ if(t===TR){R('#2d6b34',2,12,12,3);R('#7a4b2a',6,9,4,6);R('#2f8a3a',1,1,14,10);R('#2f8a3a',3,-2,10,3);R('#49b04a',3,1,6,4);R('#236b2c',1,9,14,2)}
+ if(t===TK){R('rgba(0,0,0,.2)',2,13,13,2);R('#b9733f',2,2,12,12);R('#d6965f',1,4,14,8);R('#e8b07c',3,3,4,3);R('#9a5c30',1,8,14,1)}
+ if(t===HG){R('#3e6b3a',0,2,16,13);R('#4f8248',1,3,14,4);R('#2f5530',0,13,16,2)}
+ if(t===FN){R('#9aa3b2',0,5,16,2);R('#9aa3b2',0,10,16,2);R('#6f7889',2,3,3,11);R('#6f7889',10,3,3,11)}
+ if(t===BN){R('#8a5a3b',1,6,14,3);R('#5d3a24',2,12,2,3)}
+ if(t===RF){R(c,0,0,16,16);R(shade(c,.82),0,4,16,1);R(shade(c,.82),0,10,16,1);if(!isB(g(M,x,y-1)))R(shade(c,1.2),0,0,16,2);if(g(M,x,y+1)!==RF)R(shade(c,.6),0,14,16,2);if(!isB(g(M,x-1,y)))R(shade(c,.7),0,0,1,16);if(!isB(g(M,x+1,y)))R(shade(c,.7),15,0,1,16)}
+ if(t===WL||t===WN||t===DR){R('#f6ecd6',0,0,16,16);R(shade(c,1.1),0,0,16,1);if(!isB(g(M,x,y+1)))R('#c9b58c',0,13,16,3);if(!isB(g(M,x-1,y)))R('#d8c8a6',0,0,1,16);if(!isB(g(M,x+1,y)))R('#d8c8a6',15,0,1,16)}
+ if(t===WN){R('#5c6f8f',2,2,12,10);R('#9fd3f5',3,3,10,8);R('#e3f4ff',4,4,3,3);R('#5c6f8f',7,3,1,8)}
+ if(t===DR){R('#5d3a24',2,0,12,16);R('#8a5a3b',3,1,10,15);R('#ffd34d',10,8,2,2)}
+ if(t===FP)R('#9aa3b2',5,11,6,4);
+ // ภายใน
+ if(t===IW)R('#2e2a40',0,0,16,16);
+ if(t===IF||t===BRD){R(M.wall,0,0,16,16);R(shade(M.wall,.8),0,13,16,3);if(t===IF&&x%4===2){R('#8a7a60',3,2,10,8);R('#9fd3f5',4,3,8,6);R('#e3f4ff',5,4,2,2)}}
+ if(t===BRD){R('#5d3a24',0,1,16,11);R('#2f6b4a',0,2,16,9);R('#e8f5ee',2+(x%3),4,6,1);R('#e8f5ee',3,7,8,1);if(x%2)R('#ffd34d',10,9,3,1)}
+ if([WD,TF,EX,DSK,PC,SH,TB,STL,COP,BNK,PIA,DRM,RN,TDK,LF,PLT].includes(t))floor();
+ if(t===EX){R('#8a3b2a',2,3,12,12);R('#b5533a',3,6,10,1);R('#b5533a',3,10,10,1)}
+ if(t===DSK){R('#4a6fa5',5,11,6,5);R('#b07a45',1,2,14,7);R('#8a5a3b',1,8,14,2);R('#6b4228',2,10,2,3);R('#6b4228',12,10,2,3);R('#fff',4,3,5,3)}
+ if(t===TDK){R('#8a5a3b',0,3,16,9);R('#6b4228',0,11,16,2);R('#d9412b',3,5,4,3);R('#fff',9,5,4,3)}
+ if(t===PC){R('#b07a45',1,6,14,6);R('#8a5a3b',1,11,14,2);R('#333',4,0,8,7);R('#5cc2ff',5,1,6,4);R('#ddd',4,8,8,2)}
+ if(t===SH){R('#6b4228',0,0,16,16);R('#4a2d1a',1,7,14,1);R('#4a2d1a',1,14,14,1);for(let k=0;k<7;k++){R(BOOKC[(h>>k)%6],1+k*2,1+(k%2),2,6-(k%2));R(BOOKC[(h>>(k+3))%6],1+k*2,9,2,5)}}
+ if(t===TB){R('#d9a066',1,3,14,9);R('#b5874f',1,11,14,2);R('#fff',4,5,4,3);R('#fff',9,6,3,3)}
+ if(t===STL){R('#e07b39',0,5,16,11);R('#c4652a',0,5,16,2);R('#f3efe6',0,2,16,4);R('#888',3,0,5,4);R('#ffd34d',10,1,4,3)}
+ if(t===COP){R('#4f7fc4',0,5,16,11);R('#3c64a3',0,5,16,2);R('#f3efe6',0,2,16,4);R('#d9412b',2,0,2,4);R('#1f9d61',5,0,2,4);R('#ffc531',8,0,3,4);R('#fff',12,1,3,3)}
+ if(t===BNK){R('#4f8f9a',0,6,16,10);R('#3c6f78',0,6,16,2);R('rgba(170,225,250,.8)',1,0,14,6);if(x===4){R('#1f9d61',4,9,8,4);R('#fff',5,10,6,1)}}
+ if(t===PIA){R('#222',1,4,14,8);R('#fff',2,7,12,4);for(let k=0;k<4;k++)R('#222',3+k*3,7,1,2)}
+ if(t===DRM){R('#d9412b',3,4,10,9);R('#f4f4f4',4,3,8,3);R('#e0b04a',11,1,5,2)}
+ if(t===RN){R('#8a5a3b',1,6,14,6);for(let k=0;k<7;k++)R(k%2?'#e0b04a':'#c9952e',2+k*2,4,1,8)}
+ if(t===STG){R('#9b3b3b',0,0,16,16);R('#b54a4a',0,0,16,2);R('#86302f',0,8,16,1)}
+ if(t===LF){R('#b9935a',2,4,12,10);R('#8a6a3a',2,4,12,2);R('#fff',5,7,6,4)}
+ if(t===PLT){R('#a0522d',5,10,6,5);R('#2f8a3a',3,2,10,8);R('#49b04a',5,3,4,3)}}
+function bake(M){const c=document.createElement('canvas');c.width=M.w*T;c.height=M.h*T;const o=c.getContext('2d');
+ for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)drawTile(M,o,x,y);
+ if(M===OUT){o.strokeStyle='#f4f4f4';o.lineWidth=1;const sr=(x,y,w,h)=>o.strokeRect(x+.5,y+.5,w-1,h-1);
+  sr(10*T+3,10*T+3,21*T-6,11*T-6);o.fillStyle='#f4f4f4';o.fillRect(20.5*T,10*T+3,1,11*T-6);
+  sr(10*T+3,12.5*T,2.5*T,6*T);sr(28.5*T-3,12.5*T,2.5*T,6*T);o.beginPath();o.arc(20.5*T+.5,15.5*T,1.6*T,0,7);o.stroke();
+  sr(31*T+2,10*T+2,3*T-4,4*T-2);sr(31*T+2,15*T,3*T-4,4*T-2);o.strokeStyle='#4f7f3d';o.lineWidth=2;o.strokeRect(10*T+1,10*T+1,21*T-2,11*T-2)}
+ M.off=c}
+[OUT,...Object.values(ROOMS)].forEach(bake);
+
+/* ---------- ตัวละคร ---------- */
+function ch(c,x,y,dir,fr,p,w){const F=(col,a,b,w,h)=>{c.fillStyle=col;c.fillRect(x+a,y+b,w,h)};
+ const b=fr?-1:0;F('rgba(0,0,0,.22)',3,14,10,2);
+ F('#222',4,13+(fr?0:1),3,2);F('#222',9,13+(fr?1:0),3,2);F(p.s,5,11,2,2+(fr?0:1));F(p.s,9,11,2,2+(fr?1:0));
+ if(p.g)F(p.p,3,9+b,10,4);else F(p.p,4,9+b,8,3);
+ F(p.sh,4,5+b,8,5);F('#cfd7e6',4,9+b,8,1);if(dir!==3)F(p.g?'#1d3a7a':'#cfd7e6',7,5+b,2,2);
+ F(p.s,3,6+b,1,3);F(p.s,12,6+b,1,3);F(p.s,4,0+b,8,6);F(p.h,4,-1+b,8,2);
+ if(dir===3)F(p.h,4,0+b,8,5);
+ else if(dir===0){F(p.h,4,1+b,1,2);F(p.h,11,1+b,1,2);F('#222',6,3+b,1,2);F('#222',9,3+b,1,2);F('#f49a8a',5,5+b,1,1);F('#f49a8a',10,5+b,1,1)}
+ else if(dir===1){F(p.h,9,1+b,3,3);F('#222',5,3+b,1,2)}else{F(p.h,4,1+b,3,3);F('#222',10,3+b,1,2)}
+ if(p.g){F(p.h,3,0+b,1,7);F(p.h,12,0+b,1,7);F('#d9412b',11,-1+b,2,2)}
+ if(w)wearDraw(F,dir,b,w)}
+function car(c,x,y,col){const F=(cc,a,b,w,h)=>{c.fillStyle=cc;c.fillRect(x+a,y+b,w,h)};
+ F('rgba(0,0,0,.25)',2,4,13,28);F(col,2,2,12,28);F(shade(col,.8),3,12,10,9);F('#9fd3f5',3,7,10,5);F('#9fd3f5',3,22,10,3);
+ F('#ffe066',3,2,2,1);F('#ffe066',11,2,2,1);F('#d9412b',3,29,2,1);F('#d9412b',11,29,2,1);F('#222',1,5,1,5);F('#222',14,5,1,5);F('#222',1,21,1,5);F('#222',14,21,1,5)}
+
+/* ---------- สถานะเกม ---------- */
+const st={band:[],fr:[],sec:0,catp:null,name:'',cls:'',ch:'boy',lv:3,auto:false,rc:'',quiz:false,mus:true,pre:null,post:null,qd:-1,race:null,best:0,bd:[],vis:[],fxq:[],done:[],ptAll:0,i:0,s:50,p:50,r:50,h:60,m:20,bot:0,pt:0,inv:{},a:{goal:0,play:0,trash:0,read:0,music:0,food:0,pray:0},tday:0,log:[],pts:0};
+const ME={boy:{s:'#f2c29b',h:'#1b1b1b',sh:'#fff',p:'#1d3a7a'},girl:{s:'#f2c29b',h:'#1b1b1b',sh:'#fff',p:'#1d3a7a',g:1}};
+let mode='title',dayT=0,kdir=-1,tdir=-1,M=OUT,pend='';
+const DX=[0,-1,1,0],DY=[1,0,0,-1],MS=150;
+const pl={x:1,y:7,fx:1,fy:7,dir:2,mv:false,t:0,fr:0,play:null};
+const wan=[[8,12,'stu'],[20,7,'stuG'],[15,17,'kid'],[35,15,'stu'],[42,22,'stuG'],[25,24,'tch'],[24,13,'kid'],[11,7,'stu']].map(([x,y,k])=>({x,y,fx:x,fy:y,dir:0,mv:false,t:0,fr:0,p:PAL[k],tm:Math.random()*1500}));
+const ball={x:20.5*T,y:15.5*T,vx:0,vy:0};
+let litter=[];
+const cur=()=>['walk','talk','menu','play','news'].includes(mode)?SC[st.i]:null;
+const here=sc=>sc&&(sc.mp||'out')===M.id;
+function occ(Mp,x,y,self){if(SOLID.has(g(Mp,x,y)))return true;const sc=cur();
+ if(sc&&(sc.mp||'out')===Mp.id){if(sc.n[0]===x&&sc.n[1]===y)return true;if(sc.ex&&sc.ex.some(e=>e[0]===x&&e[1]===y))return true}
+ if(Mp.npcs.some(n=>n.x===x&&n.y===y))return true;
+ if(Mp===OUT){if(self!==pl&&M===OUT&&pl.x===x&&pl.y===y)return true;if(wan.some(e=>e!==self&&e.x===x&&e.y===y))return true}
+ return false}
+function step(e,d,Mp){e.dir=d;const nx=e.x+DX[d],ny=e.y+DY[d];
+ if(e===pl){const sc=cur();if(mode==='walk'&&here(sc)&&sc.n[0]===nx&&sc.n[1]===ny){talk();return}
+  if(M===OUT&&DOORS[nx+','+ny]){enter(DOORS[nx+','+ny]);return}}
+ if(occ(Mp,nx,ny,e))return;e.fx=e.x;e.fy=e.y;e.x=nx;e.y=ny;e.mv=true;e.t=0}
+function adv(e,dt,ms){if(!e.mv)return;e.t+=dt;if(e.t>=ms){e.mv=false;e.fx=e.x;e.fy=e.y;e.fr^=1}}
+const pos=(e,ms)=>{const f=e.mv?Math.min(1,e.t/ms):1;return[(e.fx+(e.x-e.fx)*f)*T,(e.fy+(e.y-e.fy)*f)*T]};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const cl=v=>Math.max(0,Math.min(100,v));
+const addH=v=>{st.h=cl(st.h+v);hud()};
+
+function enter(id){const R=ROOMS[id];M=R;if(!st.vis.includes(id))st.vis.push(id);Object.assign(pl,{x:R.exit[0],y:R.exit[1]-1,fx:R.exit[0],fy:R.exit[1]-1,dir:3,mv:false});kdir=-1;hint();toast('เข้ามาใน'+R.name)}
+function leave(){const[dx,dy]=RDOOR[M.id];M=OUT;wan.forEach(e=>{if(e.x===dx&&e.y===dy+1){e.x=e.fx=dx+1;e.mv=false}});
+ Object.assign(pl,{x:dx,y:dy+1,fx:dx,fy:dy+1,dir:0,mv:false});kdir=-1;hint()}
+function arrive(){if(g(M,pl.x,pl.y)===EX){leave();return}{const sx=secretAt(M.id,pl.x,pl.y);if(sx)findSecret(sx)}
+ if(M===OUT){const k=litter.findIndex(l=>l.x===pl.x&&l.y===pl.y);if(k>=0){const l=litter.splice(k,1)[0];st.a.trash++;if(l.race&&st.race)st.race.n++;
+  let msg=l.k?'เก็บขวดพลาสติกได้ 1 ใบ เอาไปแลกแต้มที่ธนาคารความดีได้':'เก็บเศษกระดาษทิ้งถังขยะแล้ว';if(l.k)st.bot++;
+  if(st.tday<5){st.tday++;addH(1);msg+=' · ความสุข +1'}toast(msg);hud();beep([880,1175],.06)}}}
+function spawnLitter(){litter=[];let n=0,tries=0;while(n<7&&tries<500){tries++;const x=1+Math.floor(Math.random()*46),y=1+Math.floor(Math.random()*28),t=g(OUT,x,y);
+ if(![G,FL,P,PZ,FD,CT].includes(t)||occ(OUT,x,y,null)||litter.some(l=>l.x===x&&l.y===y)||(x<3&&y<9))continue;litter.push({x,y,k:n%3!==2?1:0});n++}}
+function clearSpot(t){if(t&&(t.mp||'out')==='out')wan.forEach(e=>{if((e.x===t.n[0]&&e.y===t.n[1])||(t.ex||[]).some(q=>q[0]===e.x&&q[1]===e.y)){e.x=e.fx=8;e.y=e.fy=15;e.mv=false}})}
+function startDay(first){M=OUT;st.race=null;clearSpot(SC[st.i]);st.catp=CATS[Math.floor(Math.random()*CATS.length)];friendsUpdate();Object.assign(pl,{x:1,y:7,fx:1,fy:7,dir:2,mv:false,play:null});dayT=2400;st.tday=0;spawnLitter();Object.assign(ball,{x:20.5*T,y:15.5*T,vx:0,vy:0});
+ if(!first){st.m+=20;pend='ได้ค่าขนมวันนี้จากผู้ปกครอง 20 บาท'}else pend='เดินด้วยปุ่มลูกศร กด A เพื่อคุยหรือทำกิจกรรม'}
+
+/* ---------- เสียง 8 บิต ---------- */
+let AC=null;
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function tone(f,t0,d,type='square',v=.06){const a=ac();if(!a)return;const o=a.createOscillator(),gn=a.createGain(),n=a.currentTime+t0;o.type=type;o.frequency.value=f;
+ gn.gain.setValueAtTime(v,n);gn.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(gn).connect(a.destination);o.start(n);o.stop(n+d+.03)}
+function noise(t0,d,v=.15){const a=ac();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),q=b.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*(1-i/q.length);
+ const src=a.createBufferSource(),gn=a.createGain();gn.gain.value=v;src.buffer=b;src.connect(gn).connect(a.destination);src.start(a.currentTime+t0)}
+const NT_=n=>261.63*Math.pow(2,n/12);
+const beep=(fs,d=.08)=>fs.forEach((f,i)=>tone(f,i*d,d*1.2));
+const PENTA=[0,2,4,7,9,12,14,16];
+
+/* ---------- วาด ---------- */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');cv.width=VW*T*S;cv.height=VH*T*S;
+function draw(now){
+ const[ppx,ppy]=pos(pl,MS),mw=M.w*T,mh=M.h*T,vw=VW*T,vh=VH*T;
+ let cx=mw<=vw?-(vw-mw)/2:Math.max(0,Math.min(mw-vw,ppx+8-vw/2)),cy=mh<=vh?-(vh-mh)/2:Math.max(0,Math.min(mh-vh,ppy+8-vh/2));cx=Math.round(cx);cy=Math.round(cy);
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#1b1830';ctx.fillRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(S,0,0,S,-cx*S,-cy*S);ctx.drawImage(M.off,0,0);
+ const sc=cur(),list=[];
+ if(M===OUT){
+  const fx=4*T,fy=8*T;ctx.fillStyle='#d7dbe3';ctx.fillRect(fx+7,fy-34,2,46);ctx.fillStyle='#ffd34d';ctx.fillRect(fx+6,fy-36,4,2);
+  const wv=Math.round(Math.sin(now/300));[['#d9412b',2],['#fff',2],['#1d3a7a',4],['#fff',2],['#d9412b',2]].reduce((yy,[c,h])=>{for(let k=0;k<14;k++){ctx.fillStyle=c;ctx.fillRect(fx+9+k,fy-34+yy+(k>6?wv:0),1,h)}return yy+h},0);
+  // ประตูฟุตบอล
+  [[10*T-3,1],[31*T-3,-1]].forEach(([gx])=>{ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(gx,14*T,6,3*T);ctx.fillStyle='#fff';ctx.fillRect(gx,14*T-1,6,2);ctx.fillRect(gx,17*T-1,6,2);for(let k=0;k<3*T;k+=4)ctx.fillRect(gx+2,14*T+k,2,1)});
+  litter.forEach(l=>{const X=l.x*T,Y=l.y*T;if(l.k){ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(X+4,Y+12,9,2);ctx.fillStyle='#bfe6ff';ctx.fillRect(X+4,Y+8,8,4);ctx.fillStyle='#5cc2ff';ctx.fillRect(X+12,Y+9,2,2);ctx.fillStyle='#fff';ctx.fillRect(X+5,Y+9,3,1)}
+   else{ctx.fillStyle='#f4f4f4';ctx.fillRect(X+5,Y+9,6,4);ctx.fillStyle='#cfcfcf';ctx.fillRect(X+6,Y+10,2,2);ctx.fillRect(X+9,Y+9,1,2)}});
+  const ev=evToday();if(ev){const cols=ev==='งานกีฬาสี'?['#d9412b','#ffc531','#1d3a7a','#1f9d61']:ev==='งานวันเด็ก'?['#ff8fb1','#7fd1ff','#ffe066','#b38cff']:['#ffffff','#1d3a7a','#d9412b','#ffc531'];
+   [[10*T,10*T-1,21*T],[0,6*T-1,43*T]].forEach(([x0,y0,w])=>{ctx.fillStyle='#555';ctx.fillRect(x0,y0,w,1);for(let k=0;k*8<w;k++){ctx.fillStyle=cols[k%4];for(let j=0;j<5;j++)ctx.fillRect(x0+k*8+j,y0+1,6-2*j>0?6-2*j:1,1),ctx.fillRect(x0+k*8+1+j/2|0,y0+1+j,Math.max(1,5-j),1)}})}
+  list.push([4*T,()=>{car(ctx,25*T,4*T-2,'#4f7fc4');car(ctx,26*T,4*T-2,'#e8e8e8')}]);
+  list.push([ball.y-8,()=>{const X=Math.round(ball.x),Y=Math.round(ball.y);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(X-3,Y+2,7,2);ctx.fillStyle='#fff';ctx.fillRect(X-3,Y-4,6,6);ctx.fillRect(X-2,Y-5,4,8);ctx.fillStyle='#222';ctx.fillRect(X-1,Y-2,2,2);ctx.fillRect(X-3,Y-4,1,1);ctx.fillRect(X+2,Y,1,1)}]);
+  wan.forEach(e=>{const[a,b]=pos(e,260);list.push([b,()=>ch(ctx,Math.round(a),Math.round(b),e.dir,e.mv?e.fr:0,e.p)])});
+ }
+ M.npcs.forEach(n=>list.push([n.y*T,()=>ch(ctx,n.x*T,n.y*T,n.dir,0,PAL[n.p])]));
+ if(mode!=='title'){
+  if(pl.play){const p=pl.play,k=p.t/1000;let X=p.x*T,Y=p.y*T;
+   if(p.k==='swing'){Y+=Math.round(Math.sin(k*5)*5)-2;list.push([Y+20,()=>ch(ctx,X,Y,0,0,ME[st.ch],prof.wear)])}
+   else{const f=(k*1.3)%1;Y+=Math.round(-8+f*20);X+=4;list.push([Y+20,()=>ch(ctx,X,Y,0,0,ME[st.ch],prof.wear)])}}
+  else list.push([ppy,()=>ch(ctx,Math.round(ppx),Math.round(ppy),pl.dir,pl.mv?pl.fr:0,ME[st.ch],prof.wear)]);}
+ if(here(sc)){const[nx,ny]=sc.n;
+  if(sc.item){list.push([ny*T,()=>{const X=nx*T,Y=ny*T;if(sc.item==='wallet'){ctx.fillStyle='#5d3a24';ctx.fillRect(X+4,Y+8,9,6);ctx.fillStyle='#8a5a3b';ctx.fillRect(X+4,Y+8,9,3);ctx.fillStyle='#9be07a';ctx.fillRect(X+6,Y+6,5,2)}
+   else{ctx.fillStyle='#9aa3b2';ctx.fillRect(X+3,Y+4,10,3);ctx.fillRect(X+10,Y+7,3,2);ctx.fillStyle='#5cc2ff';const d=Math.floor(now/120)%4;ctx.fillRect(X+11,Y+9+d,1,2);ctx.fillRect(X+11,Y+13,3,1);ctx.fillStyle='#6f7889';ctx.fillRect(X+5,Y+11,8,4)}}])}
+  else list.push([ny*T,()=>ch(ctx,nx*T,ny*T,ny>pl.y?3:ny<pl.y?0:nx>pl.x?1:2,0,PAL[sc.np])]);
+  (sc.ex||[]).forEach(([a,b,k])=>list.push([b*T,()=>ch(ctx,a*T,b*T,1,0,PAL[k])]))}
+ drawSecrets(now);list.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());drawHearts(now);
+ // เป้าหมาย
+ let tg=null;if(sc&&mode==='walk'){const mp=sc.mp||'out';tg=M.id===mp?sc.n:M===OUT?RDOOR[mp]:M.exit}
+ if(tg){const bx=tg[0]*T+4,by=tg[1]*T-14+Math.round(Math.sin(now/180)*2);ctx.fillStyle='#14213d';ctx.fillRect(bx-1,by-1,10,12);ctx.fillStyle='#ffc531';ctx.fillRect(bx,by,8,10);ctx.fillStyle='#14213d';
+  if(here(sc)){ctx.fillRect(bx+3,by+2,2,4);ctx.fillRect(bx+3,by+7,2,2)}else{ctx.fillRect(bx+2,by+3,4,2);ctx.fillRect(bx+3,by+5,2,2)}}
+ // ป้าย
+ ctx.setTransform(1,0,0,1,0,0);ctx.font=`500 ${8*S}px Mitr, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+ M.labels.forEach(([lx,ly,t])=>{const X=(lx*T-cx)*S,Y=(ly*T-cy)*S;if(X<-200||X>cv.width+200||Y<-30||Y>cv.height+30)return;
+  const w=ctx.measureText(t).width+16;ctx.fillStyle='rgba(14,32,80,.85)';ctx.fillRect(X-w/2,Y-17,w,34);ctx.fillStyle='#fff';ctx.fillText(t,X,Y+1)});
+ if(sc&&M===OUT){ctx.fillStyle=TINT[sc.t];ctx.fillRect(0,0,cv.width,cv.height)}
+ if(tg){const tx=(tg[0]*T+8-cx)*S,ty=(tg[1]*T+8-cy)*S;
+  if(tx<0||ty<0||tx>cv.width||ty>cv.height){const ax=Math.max(30,Math.min(cv.width-30,tx)),ay=Math.max(30,Math.min(cv.height-30,ty)),an=Math.atan2(ty-cv.height/2,tx-cv.width/2);
+   ctx.save();ctx.translate(ax,ay);ctx.rotate(an);ctx.fillStyle='#14213d';ctx.beginPath();ctx.moveTo(22,0);ctx.lineTo(-12,-16);ctx.lineTo(-12,16);ctx.fill();ctx.fillStyle='#ffc531';ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-8,-11);ctx.lineTo(-8,11);ctx.fill();ctx.restore()}}
+ if(dayT>0&&SC[st.i]){const a=Math.min(1,dayT/400);ctx.fillStyle=`rgba(14,32,80,${.92*a})`;ctx.fillRect(0,0,cv.width,cv.height);ctx.globalAlpha=a;ctx.fillStyle='#ffc531';ctx.font=`600 ${16*S}px Mitr, sans-serif`;ctx.fillText(DAYS[SC[st.i].d],cv.width/2,cv.height/2-30);
+  ctx.fillStyle='#fff';ctx.font=`400 ${7*S}px Mitr, sans-serif`;ctx.fillText(`วันที่ ${SC[st.i].d+1} จาก 5 · ภารกิจดนตรี ${SC.filter(s=>s.d===SC[st.i].d).length} อย่าง`,cv.width/2,cv.height/2+40);const ev=evToday();if(ev){ctx.fillStyle='#ffc531';ctx.fillText('วันพิเศษ: '+ev,cv.width/2,cv.height/2+90)}ctx.globalAlpha=1}
+}
+
+/* ---------- ลูกฟุตบอล ---------- */
+function kick(sp){ball.vx=DX[pl.dir]*sp+(Math.random()-.5)*.04;ball.vy=DY[pl.dir]*sp+(Math.random()-.5)*.04;noise(0,.06,.2)}
+function ballUpd(dt){
+ if(mode==='walk'){const[px,py]=pos(pl,MS),dx=ball.x-(px+8),dy=ball.y-(py+12);if(pl.mv&&dx*dx+dy*dy<110&&Math.hypot(ball.vx,ball.vy)<.12)kick(.24)}
+ ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;const f=Math.pow(.94,dt/16);ball.vx*=f;ball.vy*=f;
+ const L1=10*T+4,R1=31*T-4,T1=10*T+5,B1=21*T-5,inG=ball.y>14*T&&ball.y<17*T;
+ if(ball.x<L1){if(inG&&ball.x<10*T)return goal();if(!inG){ball.x=L1;ball.vx=-ball.vx*.6}}
+ if(ball.x>R1){if(inG&&ball.x>31*T)return goal();if(!inG){ball.x=R1;ball.vx=-ball.vx*.6}}
+ if(ball.y<T1){ball.y=T1;ball.vy=-ball.vy*.6}if(ball.y>B1){ball.y=B1;ball.vy=-ball.vy*.6}}
+function goal(){st.a.goal++;addH(5);toast(`ประตู! ยิงเข้าไปแล้ว (รวม ${st.a.goal} ประตู) · ความสุข +5`);[0,4,7,12].forEach((n,i)=>tone(NT_(n+12),i*.1,.15));Object.assign(ball,{x:20.5*T,y:15.5*T,vx:0,vy:0})}
+
+/* ---------- กิจกรรม ---------- */
+const BOARD=['วันนี้เรียนเรื่อง: เครื่องดนตรีไทย 4 ประเภท ดีด สี ตี เป่า','กระดานเขียนว่า: โด เร มี ฟา ซอล ลา ที','การบ้าน: ฟังเพลงพื้นบ้านอีสาน 1 เพลง แล้วบอกว่ามีเครื่องดนตรีอะไรบ้าง','คำขวัญ: ดนตรีสร้างสุข สร้างสามัคคี'];
+const FACTS=['โน้ตตัวกลมมีค่า 4 จังหวะ ตัวขาว 2 จังหวะ ตัวดำ 1 จังหวะ','แคนได้รับการขึ้นทะเบียนเป็นมรดกทางวัฒนธรรมที่จับต้องไม่ได้ของ UNESCO','วงปี่พาทย์มีระนาดเอกเป็นผู้นำวง','เสียงดนตรีเกิดจากการสั่นสะเทือน','บันไดเสียง 5 เสียง โด เร มี ซอล ลา พบมากในเพลงพื้นบ้าน'];
+const BOOKS=['หนังสือ เครื่องดนตรีไทยน่ารู้','การ์ตูน โน้ตน้อยผจญภัย','หนังสือ ดนตรีพื้นบ้านอีสาน','คู่มือ อ่านโน้ตสากลเบื้องต้น','หนังสือ ประวัติวงโปงลาง'];
+const CHAT=['สวัสดีจ้า นักดนตรี','วงเราได้สมาชิกกี่คนแล้ว','ได้ยินเสียงระนาดจากอาคารดนตรีไหม','พักเที่ยงไปเตะบอลกันนะ','คอนเสิร์ตใกล้แล้ว ตื่นเต้นจัง'];
+const FOOD=[['ข้าวมันไก่',20,6],['ก๋วยเตี๋ยว',20,6],['นมเย็น',10,3],['น้ำดื่มขวด',5,1,1],['ขนมไทย',5,2]];
+const COOPI=[['ดินสอ',5],['ยางลบ',3],['สมุด',15],['ปากกา',8],['ไม้บรรทัด',6]];
+const PRIZE=[['ยางลบลายการ์ตูน',3],['ดินสอสี 1 แท่ง',5],['สมุดปกสวย',10],['เกียรติบัตรคนดี',20]];
+function play(k,x,y){mode='play';pl.play={k,x,y,t:0};kdir=tdir=-1;toast(k==='swing'?'แกว่งชิงช้า วี้~':'ลื่นสไลเดอร์ ฟิ้ว~');beep(k==='swing'?[523,659,784]:[784,659,523,392],.12)}
+function endPlay(){pl.play=null;mode='walk';st.a.play++;addH(4);toast('สนุกจัง! ความสุข +4')}
+function music(k){st.a.music++;if(st.a.music%3===1)addH(2);
+ if(k==='piano'){for(let i=0;i<6;i++)tone(NT_(pick(PENTA)),i*.18,.22,'square');toast('เล่นคีย์บอร์ด โด เร มี ซอล ลา')}
+ if(k==='drum'){[0,.2,.3,.5,.6,.8].forEach((t,i)=>i%3===0?tone(90,t,.15,'sine',.25):noise(t,.08));toast('ตีกลอง ตูม แทก ตูม ตูม แทก')}
+ if(k==='ranad'){for(let i=0;i<10;i++)tone(NT_(PENTA[(i*3)%8]+12),i*.1,.12,'triangle',.08);toast('ตีระนาด ป๊ง ป๊ง ป๊ง')}
+ if(k==='sing'){[0,4,7,9,7,4,2,0].forEach((n,i)=>tone(NT_(n+12),i*.22,.25,'square',.05));toast('ร้องเพลงบนเวที ทุกคนปรบมือให้! ความสุข +2')}}
+const ACT={
+ [SW]:(x,y)=>play('swing',x,y),[SL]:(x,y)=>play('slide',x,y),
+ [BRD]:()=>toast(pick(BOARD)),[PC]:()=>{toast('ค้นข้อมูล: '+pick(FACTS))},[SH]:()=>{st.a.read++;toast('อ่าน '+pick(BOOKS)+' ได้ความรู้เพิ่ม')},
+ [STL]:()=>shop('food'),[COP]:()=>shop('coop'),[BNK]:()=>bank(),
+ [PIA]:()=>music('piano'),[DRM]:()=>music('drum'),[RN]:()=>music('ranad'),
+ [TDK]:()=>toast('โต๊ะครู ไม่หยิบของบนโต๊ะครูโดยไม่ขออนุญาตนะ'),[LF]:()=>toast('กล่องรับของหาย ถ้าเก็บของได้ให้นำมาส่งที่นี่'),
+ [DSK]:()=>toast('นั่งทบทวนบทเรียน ฝึกอ่านโน้ตทุกวัน เก่งขึ้นทุกวัน'),[TB]:()=>toast('โต๊ะกินข้าว กินแล้วเก็บจานให้เรียบร้อยนะ'),
+ [TK]:()=>toast('ถังเก็บน้ำของโรงเรียน ช่วยกันใช้น้ำอย่างประหยัด'),[FP]:()=>toast('เสาธงชาติ ทุกเช้าเราเคารพธงชาติร่วมกัน'),
+ [BN]:()=>{addH(1);toast('นั่งพักบนม้านั่ง สบายจัง')},[CR]:()=>toast('รถของคุณครูจอดอยู่ ไม่วิ่งเล่นใกล้รถนะ'),
+ [HG]:()=>toast('พุ่มไม้ของโรงเรียน ช่วยกันดูแล ไม่เด็ดเล่น'),[TR]:()=>toast('ต้นไม้ร่มรื่น ช่วยกันรดน้ำต้นไม้นะ'),[NT]:()=>toast('ตาข่ายสนามวอลเลย์บอล'),[PLT]:()=>toast('กระถางต้นไม้ เขียวสดชื่น')};
+const BACT={water:()=>{addH(1);toast('ดื่มน้ำสะอาดจากแท่นน้ำ สดชื่น!');tone(880,0,.1,'sine')},
+ shrine:()=>{st.a.pray++;addH(1);toast('ไหว้พระ ขอให้คอนเสิร์ตราบรื่น')},sala:()=>{addH(1);toast('นั่งพักผ่อนที่ศาลา ลมเย็นสบาย')},
+ wc:()=>toast('ห้องน้ำ ใช้แล้วกดชักโครกและปิดก๊อกน้ำทุกครั้ง'),house:()=>toast('บ้านพักครู ไม่ส่งเสียงดังรบกวนนะ'),kinder:()=>toast('อาคารอนุบาล น้อง ๆ กำลังเรียนอยู่'),
+ pipe:()=>toast('ระบบประปาของโรงเรียน'),sport:()=>toast('ศูนย์กีฬา ไว้ออกกำลังกายหลังเลิกเรียน'),car:()=>toast('โรงรถ รถของคุณครูจอดอยู่')};
+function act(){if(mode!=='walk'||dayT>0)return;const sc=cur(),fx=pl.x+DX[pl.dir],fy=pl.y+DY[pl.dir];
+ if(here(sc)){if(sc.n[0]===fx&&sc.n[1]===fy)return talk();
+  if(Math.abs(sc.n[0]-pl.x)+Math.abs(sc.n[1]-pl.y)===1){pl.dir=sc.n[0]>pl.x?2:sc.n[0]<pl.x?1:sc.n[1]>pl.y?0:3;return talk()}}
+ {const sx=secretAt(M.id,fx,fy);if(sx)return findSecret(sx)}
+ const n=M.npcs.find(n=>n.x===fx&&n.y===fy);if(n&&n.g){mini(n.g);return}if(n){toast(n.nm+': '+pick(n.l));tone(660,0,.06);return}
+ if(M===OUT){const w=wan.find(e=>e.x===fx&&e.y===fy);if(w){toast('เพื่อน: '+pick(CHAT));return}
+  const bx=fx*T+8,by=fy*T+8;if(Math.hypot(ball.x-bx,ball.y-by)<14||Math.hypot(ball.x-pl.x*T-8,ball.y-pl.y*T-8)<12){kick(.36);return}
+  if(DOORS[fx+','+fy])return enter(DOORS[fx+','+fy])}
+ if(g(M,pl.x,pl.y)===STG||g(M,fx,fy)===STG){music('sing');addH(2);return}
+ const t=g(M,fx,fy),b=M.bid[fy*M.w+fx];
+ if(ACT[t])ACT[t](fx,fy);else if(b&&BACT[b])BACT[b]();else toast('ตรงนี้ไม่มีอะไร ลองเดินสำรวจที่อื่นดูนะ')}
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id),panel=$('panel');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mem={};try{mem=JSON.parse(localStorage.getItem('kd-mu')||'{}')}catch(e){}
+let tT=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2800)}
+function hud(){const b=(n,v,c)=>`<div class="st">${n}<b>${v}</b><div class="bar"><i style="width:${v}%;background:${c}"></i></div></div>`;
+ $('hud').innerHTML=b('การฟัง',st.s,'#7fb0ff')+b('จังหวะ',st.p,'#4fd18b')+b('ความรู้',st.r,'#ffc531')+b('ความสุข',st.h,'#ff8fb1');
+ $('cmon').textContent=`฿${st.m} · ขวด ${st.bot} · ${prof.pt} แต้ม`;if(mode!=='title'&&mode!=='teacher')badges();const sc=SC[st.i];if(mode!=='title'&&mode!=='end'&&sc)$('cday').textContent=`${DAYS[sc.d]} · ${sc.t}`}
+function hint(){if(mode==='title'||mode==='end')return;const sc=SC[st.i],mp=sc.mp||'out',n=`ภารกิจ ${st.i+1}/${SC.length}: `;
+ $('hint').textContent=M.id===mp?n+`ไปหาเครื่องหมาย ! ที่${sc.pl}`:M===OUT?n+`ไปที่${ROOMS[mp].name} ตามลูกศรสีเหลือง`:n+`ออกจาก${M.name}ทางพรมสีแดง แล้วไปที่${sc.pl}`}
+function controls(){
+ panel.innerHTML=`<div class="ctrl"><div class="dpad">
+  <span></span><button data-d="3" aria-label="ขึ้น">▲</button><span></span>
+  <button data-d="1" aria-label="ซ้าย">◀</button><span></span><button data-d="2" aria-label="ขวา">▶</button>
+  <span></span><button data-d="0" aria-label="ลง">▼</button><span></span></div>
+  <div class="mid"><div class="keys">คีย์บอร์ด: ลูกศร / W A S D<br>Space = A</div><div class="row" style="margin:0;gap:6px"><button class="go ghost sm" id="bag">กระเป๋า</button><button class="go ghost sm" id="mu">เพลง ${st.mus?'เปิด':'ปิด'}</button></div></div>
+  <button class="abtn" id="ab">A<br><small>คุย/ทำ</small></button></div>
+  <p class="tip">เดินชนประตูเพื่อเข้าอาคาร · เดินชนลูกบอลเพื่อเตะ · กด A ใส่สิ่งของเพื่อทำกิจกรรม</p>`;
+ panel.querySelectorAll('.dpad button').forEach(b=>{const d=+b.dataset.d;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();tdir=d;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{if(tdir===d)tdir=-1;b.classList.remove('on')}))});
+ $('ab').addEventListener('pointerdown',e=>{e.preventDefault();ac();act()});$('bag').onclick=bag;$('mu').onclick=()=>{st.mus=!st.mus;ac();$('mu').textContent='เพลง '+(st.mus?'เปิด':'ปิด');try{mem.mus=st.mus;localStorage.setItem('kd-mu',JSON.stringify(mem))}catch(e){}}}
+function menu(title,desc,btns){mode='menu';kdir=tdir=-1;
+ panel.innerHTML=`<h3 class="mh">${esc(title)}</h3><p class="txt" style="margin:4px 0 6px">${desc}</p><div class="mgrid">${btns.map((b,i)=>`<button class="btn" data-i="${i}" ${b.dis?'disabled':''}>${esc(b.t)}</button>`).join('')}</div>
+ <div style="text-align:right;margin-top:12px"><button class="go" id="mx">ปิด</button></div>`;
+ panel.querySelectorAll('.mgrid .btn').forEach(el=>el.onclick=()=>{btns[+el.dataset.i].f()});$('mx').onclick=closeMenu;$('mx').focus({preventScroll:true})}
+function closeMenu(){mode='walk';controls();hint()}
+function shop(k){const food=k==='food',items=food?FOOD:COOPI;
+ menu(food?'ร้านอาหารในโรงอาหาร':'สหกรณ์โรงเรียน',`เงินในกระเป๋า <b>฿${st.m}</b> · ซื้อแต่พอดีตามหลักความพอเพียง`,
+  items.map(it=>({t:`${it[0]} · ${it[1]} บาท`,dis:st.m<it[1],f:()=>{st.m-=it[1];st.inv[it[0]]=(st.inv[it[0]]||0)+1;if(food){st.a.food++;addH(it[2])}if(it[3])st.bot++;
+   tone(988,0,.07);tone(1319,.08,.1);hud();shop(k);toast(`ซื้อ${it[0]}แล้ว เหลือเงิน ${st.m} บาท`+(it[3]?' · ดื่มแล้วได้ขวดเปล่า 1 ใบ':''))}})))}
+function bank(){menu('ธนาคารความดี',`นำขวดพลาสติกมาแลกแต้มความดี ขวด 1 ใบ = 1 แต้ม<br>มีขวด <b>${st.bot} ใบ</b> · แต้มสะสม <b>${prof.pt} แต้ม</b>`,
+ [{t:`แลกขวดทั้งหมด (${st.bot} ใบ)`,dis:!st.bot,f:()=>{prof.pt+=st.bot;st.ptAll+=st.bot;toast(`แลกขวด ${st.bot} ใบ ได้ ${st.bot} แต้ม`);st.bot=0;beep([660,880,1100]);hud();bank()}},
+  {t:'ร้านแต่งตัว (ใช้แต้มความดี)',f:cosShop},...PRIZE.map(p=>({t:`แลก${p[0]} · ${p[1]} แต้ม`,dis:prof.pt<p[1],f:()=>{prof.pt-=p[1];st.inv[p[0]]=(st.inv[p[0]]||0)+1;addH(3);toast(`ได้รับ${p[0]}แล้ว`);beep([784,988,1319]);hud();bank()}}))])}
+function bag(){if(mode!=='walk')return;const inv=Object.entries(st.inv);
+ menu('กระเป๋าของฉัน',`${rankBar()}เงิน <b>฿${st.m}</b> · ขวดพลาสติก <b>${st.bot} ใบ</b> · แต้มความดี <b>${prof.pt}</b><br>ของในกระเป๋า: ${inv.length?inv.map(([k,v])=>esc(k)+' ×'+v).join(', '):'ยังไม่มี'}<br>
+ กิจกรรม: เตะเข้าประตู ${st.a.goal} · เล่นสนามเด็กเล่น ${st.a.play} · เก็บขยะ ${st.a.trash} · อ่านหนังสือ ${st.a.read} · เล่นดนตรี ${st.a.music}<br>ป้ายความดี: ${st.bd.length?st.bd.map(k=>BADGES.find(b=>b[0]===k)[1]).join(', '):'ยังไม่มี'} (${st.bd.length}/${BADGES.length})<br>สมาชิกวง ${st.band.length} คน: ${st.band.map(b=>esc(b.i)).join(', ')||'ยังไม่มี'}<br>ความลับที่ค้นพบ: ${prof.found.length}/${SECRETS.length} ${prof.found.length<SECRETS.length?'· ลองเดินสำรวจทุกมุมของโรงเรียนดูสิ':''}`,[{t:'เปิดตู้เสื้อผ้า',f:wardrobe}])}
+/* ---------- เสียงเครื่องดนตรี ---------- */
+function inst(name,f,t=0,d=.4){const a=ac();if(!a)return;const n=a.currentTime+t;
+ const G=(v)=>{const g=a.createGain();g.gain.value=v;g.connect(a.destination);return g};
+ if(name==='drum'){const o=a.createOscillator(),g=G(0);o.type='sine';o.frequency.setValueAtTime(150,n);o.frequency.exponentialRampToValueAtTime(48,n+.3);g.gain.setValueAtTime(.7,n);g.gain.exponentialRampToValueAtTime(.001,n+.45);o.connect(g);o.start(n);o.stop(n+.5);noise(t,.04,.12);return}
+ if(name==='ching'){[2650,3720,5200].forEach((fr,i)=>{const o=a.createOscillator(),g=G(0);o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(.09/(i+1),n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);o.start(n);o.stop(n+d+.05)});return}
+ if(name==='ranad'||name==='pong'){const o=a.createOscillator(),o2=a.createOscillator(),g=G(0);o.type=name==='ranad'?'triangle':'sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*(name==='ranad'?3.9:2.8);
+  const g2=a.createGain();g2.gain.value=.25;o2.connect(g2).connect(g);g.gain.setValueAtTime(.32,n);g.gain.exponentialRampToValueAtTime(.001,n+(name==='ranad'?.28:.4));o.connect(g);o.start(n);o2.start(n);o.stop(n+.5);o2.stop(n+.5);return}
+ if(name==='flute'||name==='saw'||name==='khaen'||name==='trumpet'){const o=a.createOscillator(),g=G(0),lf=a.createOscillator(),lg=a.createGain(),fl=a.createBiquadFilter();
+  o.type=name==='flute'?'sine':name==='khaen'?'square':'sawtooth';o.frequency.value=f;lf.frequency.value=name==='khaen'?.01:name==='trumpet'?5:5.5;lg.gain.value=name==='flute'?5:name==='saw'?7:2;lf.connect(lg).connect(o.frequency);
+  fl.type='lowpass';fl.frequency.value=name==='flute'?2500:name==='saw'?2000:name==='trumpet'?2600:1100;const v=name==='khaen'?.05:name==='flute'?.22:.11;
+  g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+(name==='saw'?.1:.05));g.gain.setValueAtTime(v,n+d-.06);g.gain.linearRampToValueAtTime(0,n+d);
+  o.connect(fl).connect(g);o.start(n);lf.start(n);o.stop(n+d+.03);lf.stop(n+d+.03);
+  if(name==='khaen'){[f*1.5,f*2].forEach(ff=>{const o3=a.createOscillator(),g3=G(0);o3.type='square';o3.frequency.value=ff;const f3=a.createBiquadFilter();f3.type='lowpass';f3.frequency.value=1100;g3.gain.setValueAtTime(0,n);g3.gain.linearRampToValueAtTime(.025,n+.05);g3.gain.setValueAtTime(.025,n+d-.06);g3.gain.linearRampToValueAtTime(0,n+d);o3.connect(f3).connect(g3);o3.start(n);o3.stop(n+d+.03)})}
+  if(name==='flute')noise(t,.05,.03);return}
+ if(name==='pluck'){const sr=a.sampleRate,len=Math.max(2,Math.round(sr/f)),buf=a.createBuffer(1,Math.round(sr*1.3),sr),dd=buf.getChannelData(0);
+  for(let i=0;i<len;i++)dd[i]=Math.random()*2-1;for(let i=len;i<dd.length;i++)dd[i]=(dd[i-len]+dd[i-len+1])*.497;const s=a.createBufferSource();s.buffer=buf;s.connect(G(.45));s.start(n);return}
+ if(name==='piano'){tone(f,t,.9,'triangle',.16);tone(f*2,t,.35,'sine',.04);return}
+ if(name==='clap'){noise(t,.07,.4);return}
+ if(name==='click'){tone(f||1400,t,.05,'square',.07);return}}
+const SND={drum:{n:'กลอง',p:()=>[0,.45,.9,1.15,1.35].forEach(t=>inst('drum',0,t))},
+ flute:{n:'ขลุ่ย',p:()=>[0,2,4,7,9,7,4].forEach((s,i)=>inst('flute',NT_(s+12),i*.33,.31))},
+ ranad:{n:'ระนาด',p:()=>[12,14,16,19,21,19,16,14,12,14,16,19].forEach((s,i)=>inst('ranad',NT_(s+12),i*.12))},
+ ching:{n:'ฉิ่ง',p:()=>{inst('ching',0,0,1.1);inst('ching',0,.6,.18);inst('ching',0,1.2,1.1);inst('ching',0,1.8,.18)}},
+ saw:{n:'ซอ',p:()=>[7,9,12,9,7,4].forEach((s,i)=>inst('saw',NT_(s),i*.42,.4))},
+ pluck:{n:'พิณ',p:()=>[0,4,7,12,7,4,0].forEach((s,i)=>inst('pluck',NT_(s+12),i*.2))},
+ khaen:{n:'แคน',p:()=>[0,2,4,2,0].forEach((s,i)=>inst('khaen',NT_(s),i*.45,.44))},
+ pong:{n:'โปงลาง',p:()=>[0,2,4,7,9,12,9,7].forEach((s,i)=>inst('pong',NT_(s+12),i*.16))},
+ piano:{n:'เปียโน',p:()=>[0,4,7,12,7,4,0].forEach((s,i)=>inst('piano',NT_(s),i*.25))},
+ trumpet:{n:'ทรัมเป็ต',p:()=>[7,7,12,12,16].forEach((s,i)=>inst('trumpet',NT_(s),i*.3,.28))}};
+const NN=['โด','','เร','','มี','ฟา','','ซอล','','ลา','','ที','โด สูง'],KC={0:'#ff6b6b',2:'#ffa94d',4:'#ffd43b',5:'#69db7c',7:'#4dabf7',9:'#9775fa',11:'#f783ac',12:'#ff6b6b'};
+
+/* ---------- ภาพโน้ต ---------- */
+function staffSVG(p){const y=94-p*8,led=p<=-2?`<line x1="150" x2="190" y1="${94+16}" y2="${94+16}" stroke="currentColor" stroke-width="2"/>`:'';
+ return `<svg viewBox="0 0 300 140" role="img" aria-label="บรรทัด 5 เส้นและโน้ต">${[0,1,2,3,4].map(i=>`<line x1="10" x2="290" y1="${30+i*16}" y2="${30+i*16}" stroke="currentColor" stroke-width="2"/>`).join('')}
+ <text x="18" y="86" font-size="62" font-family="serif" fill="currentColor">𝄞</text><text x="16" y="132" font-size="13" fill="currentColor" font-family="Sarabun">กุญแจซอล</text>${led}
+ <ellipse cx="170" cy="${y}" rx="11" ry="8" transform="rotate(-20 170 ${y})" fill="currentColor"/><line x1="180" x2="180" y1="${y-2}" y2="${y-46}" stroke="currentColor" stroke-width="2.5"/></svg>`}
+function valueSVG(v){const hollow=v==='whole'||v==='half'||v==='dhalf',stem=v!=='whole';
+ return `<svg viewBox="0 0 300 140" role="img" aria-label="ตัวโน้ต"><ellipse cx="140" cy="96" rx="16" ry="11" transform="rotate(-20 140 96)" fill="${hollow?'none':'currentColor'}" stroke="currentColor" stroke-width="4"/>
+ ${stem?'<line x1="154" x2="154" y1="92" y2="26" stroke="currentColor" stroke-width="3.5"/>':''}${v==='eighth'?'<path d="M154 26 q30 18 22 48" fill="none" stroke="currentColor" stroke-width="4"/>':''}${v==='dhalf'?'<circle cx="178" cy="96" r="5" fill="currentColor"/>':''}</svg>`}
+
+/* ---------- ระบบภารกิจดนตรี ---------- */
+const STATK={listen:'s',pitch:'s',echo:'s',rhythm:'p',quiz:'r',note:'r'};
+function talk(){mode='talk';kdir=tdir=-1;const sc=SC[st.i];ac();tone(660,0,.06);tone(880,.07,.08);
+ panel.innerHTML=`<div class="who">ภารกิจที่ ${st.i+1} · ${esc(sc.pl)} · ${esc(sc.who)}<button class="spk" id="sp" aria-label="ฟังโจทย์">ฟังโจทย์</button></div><p class="txt">${esc(sc.x)}</p><div id="cz"></div><div id="chs"></div><div id="fb"></div>`;
+ const rd=()=>speak(sc.x+' '+sc.q+(sc.o&&sc.ty!=='listen'?' '+sc.o.join(' หรือ '):''));$('sp').onclick=rd;if(st.auto)rd();$('hint').textContent='ทำภารกิจดนตรีให้สำเร็จ';
+ CH[sc.ty](sc,$('cz'),q=>finish(sc,q))}
+function finish(sc,q){stopSpeak();const d=[-2,3,8][q];sc.c=[{x:['ยังไม่ผ่าน แต่ได้ฝึกฝนแล้ว','ผ่านภารกิจ','ผ่านภารกิจอย่างยอดเยี่ยม'][q],q,f:sc.f,[STATK[sc.ty]]:d}];
+ if(q>0&&sc.inst&&!st.band.some(b=>b.i===sc.inst)){st.band.push({n:sc.who,i:sc.inst});setTimeout(()=>toast(`${sc.who} เข้าร่วมวงแล้ว! ได้${sc.inst}มาเพิ่ม (สมาชิก ${st.band.length} คน)`),400)}
+ choose(0);if(q===0&&sc.inst)$('fb').insertAdjacentHTML('afterbegin',`<p class="tag">${esc(sc.who)} ยังไม่เข้าวง ลองเล่นรอบหน้าดูนะ</p>`)}
+const pickOpts=(o)=>o.map((t,i)=>i).sort(()=>Math.random()-.5);
+function mcq(el,q,o,onAns){const ord=pickOpts(o);el.insertAdjacentHTML('beforeend',`<p class="txt">${esc(q)}</p><div class="mgrid" id="mo">${ord.map((i,n)=>`<button class="btn" data-i="${i}">${'กขคง'[n]}. ${esc(o[i])}</button>`).join('')}</div>`);
+ el.querySelectorAll('#mo .btn').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;el.querySelectorAll('#mo .btn').forEach(x=>{x.disabled=true;if(+x.dataset.i===0)x.style.borderColor='var(--green)'});if(i!==0)b.style.borderColor='var(--red)';
+  i===0?beep([784,1047]):beep([330,262],.1);onAns(i)})}
+const CH={
+ listen(sc,el,done){el.innerHTML=`<div class="mus"><button class="go" id="pl">ฟังเสียง</button><span class="tag">กดฟังได้หลายครั้ง</span></div>`;$('pl').onclick=()=>SND[sc.a].p();if(!st.auto)setTimeout(()=>SND[sc.a].p(),300);
+  const o=sc.o.map(k=>SND[k].n),ai=sc.o.indexOf(sc.a);const oo=[o[ai],...o.filter((x,i)=>i!==ai)],keys=[sc.a,...sc.o.filter(k=>k!==sc.a)];
+  mcq(el,sc.q,oo,i=>{el.insertAdjacentHTML('beforeend',`<p class="tag">ลองฟังเปรียบเทียบ: ${keys.map(k=>`<button class="go ghost sm" data-s="${k}">${SND[k].n}</button>`).join(' ')}</p>`);
+   el.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>SND[x.dataset.s].p());done(i===0?2:0)})},
+ pitch(sc,el,done){const pl=(i,t)=>inst('piano',NT_(sc.a[i]),t);
+  el.innerHTML=`<div class="mus"><button class="go" id="pb">ฟังทั้งสองเสียง</button><button class="go ghost sm" id="p1">เสียงที่ 1</button><button class="go ghost sm" id="p2">เสียงที่ 2</button></div>`;
+  $('pb').onclick=()=>{pl(0,0);pl(1,.9)};$('p1').onclick=()=>pl(0,0);$('p2').onclick=()=>pl(1,0);if(!st.auto)setTimeout(()=>{pl(0,0);pl(1,.9)},300);mcq(el,sc.q,sc.o,i=>done(i===0?2:0))},
+ quiz(sc,el,done){el.innerHTML=sc.snd?`<div class="mus"><button class="go ghost sm" id="pl">ฟังเสียง${SND[sc.snd].n}</button></div>`:'';if(sc.snd)$('pl').onclick=()=>SND[sc.snd].p();mcq(el,sc.q,sc.o,i=>done(i===0?2:0))},
+ note(sc,el,done){el.innerHTML=`<div class="staff">${sc.kind==='staff'?staffSVG(sc.p):valueSVG(sc.v)}</div>${sc.kind==='staff'?'<div class="mus"><button class="go ghost sm" id="pl">ฟังเสียงโน้ตตัวนี้</button></div>':''}`;
+  if(sc.kind==='staff')$('pl').onclick=()=>inst('piano',NT_([4,5,7,9,11,12,14,16,17][sc.p]||4),0);mcq(el,sc.q,sc.o,i=>done(i===0?2:0))},
+ echo(sc,el,done){const use=[0,2,4,5,7,9,11,12];let inp=[],tries=0,busy=false;
+  el.innerHTML=`<p class="tag">ฟังทำนอง ${sc.mel.length} ตัวโน้ต แล้วกดคีย์ตามให้ถูกลำดับ (มีโอกาส 2 ครั้ง)</p><div class="mus"><button class="go" id="pl">ฟังทำนอง</button></div>
+  <div class="keys8">${use.map(s=>`<button class="ky" data-s="${s}" style="--c:${KC[s]}">${NN[s]}</button>`).join('')}</div><p class="note" id="em">ฟังทำนองก่อน แล้วกดคีย์ตาม</p>`;
+  const flash=s=>{const k=el.querySelector(`.ky[data-s="${s}"]`);if(k){k.classList.add('on');setTimeout(()=>k.classList.remove('on'),300)}};
+  const play=()=>{busy=true;sc.mel.forEach((s,i)=>{inst('piano',NT_(s),i*.55);setTimeout(()=>flash(s),i*550)});setTimeout(()=>busy=false,sc.mel.length*550)};
+  $('pl').onclick=play;if(!st.auto)setTimeout(play,300);
+  el.querySelectorAll('.ky').forEach(k=>k.onpointerdown=e=>{e.preventDefault();if(busy||!el.isConnected||k.disabled)return;const s=+k.dataset.s;inst('piano',NT_(s),0);flash(s);inp.push(s);const i=inp.length-1;
+   if(s!==sc.mel[i]){tries++;inp=[];if(tries>=2){el.querySelectorAll('.ky').forEach(x=>x.disabled=true);$('em').textContent='ยังไม่ถูก ทำนองที่ถูกคือ '+sc.mel.map(x=>NN[x]).join(' ');done(0)}else $('em').textContent=`ตัวที่ ${i+1} ยังไม่ถูก กดฟังทำนองแล้วลองใหม่อีกครั้ง`;return}
+   $('em').textContent=`ถูก ${inp.length}/${sc.mel.length}`;
+   if(inp.length===sc.mel.length){el.querySelectorAll('.ky').forEach(x=>x.disabled=true);$('em').textContent='เล่นตามได้ถูกต้อง! '+sc.mel.map(x=>NN[x]).join(' ');done(tries===0?2:1)}})},
+ rhythm(sc,el,done){const bt=60/(sc.bpm||84),on=[];let t=0;sc.pat.forEach(d=>{if(d>0)on.push(t);t+=Math.abs(d)});const total=t;let tries=0,best=0;
+  el.innerHTML=`<div class="rbar">${sc.pat.map(d=>`<span class="rc ${d<0?'rest':''}" style="flex:${Math.abs(d)}">${d<0?'พัก':d<1?'ตบ':'ตบ'}</span>`).join('')}</div>
+  <p class="tag">ช่องยาว = 1 จังหวะ ช่องสั้น = ครึ่งจังหวะ · กด "ฟังตัวอย่าง" ก่อน แล้วกด "เริ่ม" จะมีเสียงนับ 4 ครั้ง จากนั้นแตะปุ่มใหญ่ตามจังหวะ (มีโอกาส 2 ครั้ง)</p>
+  <div class="mus"><button class="go ghost sm" id="ex">ฟังตัวอย่าง</button><button class="go" id="go">เริ่ม</button></div><button class="tap" id="tap" disabled>แตะ!</button><p class="note" id="rm"></p>`;
+  const sched=(t0,demo)=>{for(let i=0;i<4;i++)inst('click',i?1100:1500,t0+i*bt);for(let i=0;i<Math.ceil(total);i++)inst('click',800,t0+(4+i)*bt);if(demo)on.forEach(o=>inst('clap',0,t0+(4+o)*bt))};
+  $('ex').onclick=()=>sched(.1,true);
+  $('go').onclick=()=>{const A=ac();if(!A)return;const start=A.currentTime+.15+4*bt;sched(.15,false);const taps=[],tap=$('tap');
+   $('go').disabled=$('ex').disabled=true;tap.disabled=false;$('rm').textContent='ฟังเสียงนับ 1 2 3 4 แล้วเริ่มแตะ';
+   const hit=()=>{taps.push(A.currentTime-start);inst('clap',0,0);tap.classList.add('on');setTimeout(()=>tap.classList.remove('on'),90)};
+   tap.onpointerdown=e=>{e.preventDefault();hit()};tap.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hit()}};tap.focus({preventScroll:true});
+   setTimeout(()=>{tap.disabled=true;tap.onpointerdown=tap.onkeydown=null;const tol=.2,used=new Set();let h=0;
+    on.forEach(o=>{const ot=o*bt;let bi=-1,bd=9;taps.forEach((x,i)=>{const d=Math.abs(x-ot);if(!used.has(i)&&d<bd){bd=d;bi=i}});if(bi>=0&&bd<=tol){h++;used.add(bi)}});
+    const extra=taps.filter(x=>x>-.25).length-used.size,ratio=Math.max(0,(h-Math.max(0,extra)*.5)/on.length),q=ratio>=.85?2:ratio>=.5?1:0;tries++;best=Math.max(best,q);
+    $('rm').textContent=`ตบตรงจังหวะ ${h}/${on.length} ครั้ง${extra>0?` · แตะเกิน ${extra} ครั้ง`:''}`;
+    if(best===2||tries>=2)done(best);else{$('go').disabled=$('ex').disabled=false;$('go').textContent='ลองอีกครั้ง'}},(.15+(4+total)*bt+.4)*1000)}}};
+
+/* ---------- คอนเสิร์ต ---------- */
+const BANDV=[['กลอง','drum'],['ฉิ่ง','ching'],['ระนาด','ranad'],['โปงลาง','pong'],['ขลุ่ย','flute'],['แคน','khaen'],['พิณ','pluck'],['ซอ','saw'],['ทรัมเป็ต','trumpet'],['เปียโน','piano'],['คีย์บอร์ด','piano'],['กีตาร์','pluck'],['ฆ้อง','pong'],['กรับ','clap'],['ระฆัง','ching'],['ไวโอลิน','saw'],['เบส','piano'],['แซกโซโฟน','trumpet'],['ฉาบ','ching'],['เมโลเดียน','khaen']];
+function concert(){const A=ac();if(!A)return;const has=k=>st.band.some(b=>b.i.includes(k));const v=[...new Set(BANDV.filter(([k])=>has(k)).map(x=>x[1]))];
+ const mel=[0,2,4,7,9,7,4,2,0,2,4,4,2,2,0,-1],bt=.3;const lead=v.find(x=>['flute','khaen','saw','trumpet','ranad','pong','pluck','piano'].includes(x))||'piano';
+ mel.forEach((s,i)=>{if(s>=0)inst(lead,NT_(s+12),i*bt,bt*.95)});
+ if(v.includes('drum'))for(let i=0;i<16;i+=2)inst('drum',0,i*bt);if(v.includes('ching'))for(let i=0;i<16;i+=4)inst('ching',0,i*bt,i%8?.18:.8);
+ if(v.includes('clap'))for(let i=1;i<16;i+=2)inst('clap',0,i*bt);
+ const second=v.find(x=>x!==lead&&['ranad','pong','pluck','piano'].includes(x));if(second)[0,4,7,4,5,9,7,4].forEach((s,i)=>inst(second,NT_(s),i*bt*2,.4));
+ if(v.includes('khaen')&&lead!=='khaen')inst('khaen',NT_(0),0,16*bt)}
+
+function choose(k){const sc=SC[st.i],c=sc.c[k],ds=c.s||0,dp=c.p||0,dr=c.r||0;
+ st.s=cl(st.s+ds);st.p=cl(st.p+dp);st.r=cl(st.r+dr);st.m=Math.max(0,st.m+(c.m||0));st.pts+=c.q;st.log.push({sc:st.i,id:sc.id,k,q:c.q});if(c.fx)st.fxq.push(c.fx);stopSpeak();if(c.q===2){prof.pt+=2;st.ptAll+=2;saveProf();if(FRIENDS[sc.id]&&!st.fr.includes(sc.id))st.fr.push(sc.id)}
+ const cls=['bad','mid','good'][c.q],head=['ยังไม่ผ่าน ลองฝึกอีกนะ','ผ่านแล้ว! ฝึกอีกนิดจะยอดเยี่ยม','ยอดเยี่ยม! นักดนตรีตัวจริง'][c.q];
+ c.q===2?beep([523,659,784,1047]):c.q===1?beep([523,659]):beep([392,330,262],.12);
+ const chip=(n,v)=>v?`<span style="color:${v>0?'var(--green)':'var(--red)'}">${n} ${v>0?'+':''}${v}</span>`:'';const nxt=SC[st.i+1];
+ $('chs').innerHTML=`<p class="tag">ผลภารกิจ: <b>${esc(c.x)}</b></p>`;
+ $('fb').innerHTML=`<div class="fb ${cls}" role="status"><h3>${head}</h3>
+  <div class="delta">${chip('การฟัง',ds)}${chip('จังหวะ',dp)}${chip('ความรู้',dr)}${c.m?`<span>เงิน ${c.m>0?'+':''}${c.m} บาท</span>`:''}${c.q===2?'<span style="color:#b07d1e">แต้มความดี +2</span>':''}</div>
+  ${c.q===2&&FRIENDS[sc.id]?`<p class="tag">${esc(FRIENDS[sc.id].nm)} จะมาซ้อมรอบโรงเรียน ลองไปหาพรุ่งนี้นะ</p>`:''}<div>${esc(c.f)}</div><p class="tag">ทักษะดนตรี: <b>${STRONG[sc.tag]}</b></p></div>
+  <div class="row" style="justify-content:space-between"><button class="go ghost sm" id="sp2">ฟังข้อคิด</button><button class="go" id="nx">${nxt?(nxt.d!==sc.d?'ไป'+DAYS[nxt.d]+' →':'ไปต่อ →'):'ดูผลสรุป →'}</button></div>`;
+ hud();const nx=$('nx');nx.focus({preventScroll:true});const rf=()=>speak(head+' '+c.f);$('sp2').onclick=rf;if(st.auto)rf();
+ nx.onclick=()=>{stopSpeak();st.i++;if(st.i>=SC.length){if(st.quiz)quiz(QUIZ,'แบบทดสอบหลังเล่น','ตอบคำถามชุดเดิมอีกครั้ง ดูว่าเข้าใจเพิ่มขึ้นแค่ไหน',ok=>{st.post=ok;end()});else end();return}const t=SC[st.i],nd=t.d!==sc.d;
+  if(nd)startDay(false);
+  if((t.mp||'out')==='out')wan.forEach(e=>{if((e.x===t.n[0]&&e.y===t.n[1])||(t.ex||[]).some(q=>q[0]===e.x&&q[1]===e.y)){e.x=e.fx=8;e.y=e.fy=15;e.mv=false}});
+  if(here(t)&&pl.x===t.n[0]&&pl.y===t.n[1]){pl.y+=1;pl.fy=pl.y}
+  mode='walk';hud();hint();save();if(nd&&st.fxq.length)news();else controls()}}
+function title(){mode='title';M=OUT;const sv=loadSave();st.quiz=false;if(mem.mus!=null)st.mus=mem.mus;stopSpeak();document.querySelector('.box').classList.remove('tv');if(mem.lv)st.lv=mem.lv;if(mem.auto!=null)st.auto=mem.auto;hud();$('cday').textContent='โรงเรียนบ้านแบง';$('hint').textContent='เกมรวมวงดนตรี · สื่อการเรียนรู้วิชาดนตรี';
+ panel.innerHTML=`<div class="ttl"><h1>วงดนตรีบ้านแบง</h1>
+ <p class="sub">เดินทั่วโรงเรียน ตามหาสมาชิกวงดนตรี ฟังเสียงทายเครื่องดนตรี ตบจังหวะ เล่นทำนองตาม อ่านโน้ต และเรียนรู้ดนตรีไทย ดนตรีพื้นบ้านอีสาน และดนตรีสากล แล้วฟังคอนเสิร์ตของวงตอนจบ<br>เล่นได้ทุกวัย · ควรเปิดเสียงหรือใส่หูฟัง</p></div>
+ ${sv?`<div class="resume"><p class="tag" style="margin:0 0 8px">มีเกมที่เล่นค้างไว้: <b>${esc(sv.st.name)}</b> · ${DAYS[sv.SC[sv.st.i].d]} ภารกิจ ${sv.st.i+1}/${sv.SC.length}</p><button class="go" id="rs" type="button">เล่นต่อจากที่ค้างไว้ ▶</button></div>`:''}
+ <form class="form" id="f">
+  <label>ชื่อผู้เล่น<input id="nm" maxlength="40" required value="${esc(mem.name||'')}" placeholder="ชื่อหรือชื่อเล่นก็ได้"></label>
+  <label>ชั้นเรียน / กลุ่ม <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="cl" maxlength="30" list="cls" value="${esc(mem.cls||'')}" placeholder="เช่น ป.4, ม.2/1, ครู, ผู้ปกครอง"></label>
+  <datalist id="cls">${['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6','ครู','ผู้ปกครอง','บุคคลทั่วไป'].map(c=>`<option value="${c}">`).join('')}</datalist>
+  <div><label>ระดับโจทย์</label><div class="seg" role="radiogroup">${[1,2,3].map(l=>`<button type="button" role="radio" data-l="${l}" aria-checked="${st.lv===l}">${LVN[l]}</button>`).join('')}</div>
+   <p class="tag" style="margin-top:4px">สุ่ม 15 ภารกิจจากคลัง ${BANK.length} ภารกิจ เล่นใหม่ได้ภารกิจไม่ซ้ำเดิม</p></div>
+  <label>รหัสห้องเรียน <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="rc" maxlength="30" value="${esc(mem.rc||'')}" placeholder="ครูกำหนด เช่น ป5-ดนตรี"></label>
+  <p class="tag" style="margin-top:-6px">ใส่รหัสเดียวกันทั้งห้อง จะได้โจทย์ชุดเดียวกัน</p>
+  <label class="chk"><input type="checkbox" id="au" ${st.auto?'checked':''}> อ่านโจทย์ออกเสียงอัตโนมัติ (เสียงดนตรีต้องกดฟังเอง)</label>
+  <div><label>เลือกตัวละคร</label><div class="pick">
+   <button type="button" data-c="boy" aria-pressed="${st.ch==='boy'}"><canvas width="16" height="18"></canvas><br>นักเรียนชาย</button>
+   <button type="button" data-c="girl" aria-pressed="${st.ch==='girl'}"><canvas width="16" height="18"></canvas><br>นักเรียนหญิง</button></div></div>
+  <div style="text-align:center;margin-top:4px"><button class="go" type="submit">เริ่มเกม ▶</button></div>
+ </form><p class="credit"><button class="lnk" id="tlink">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ panel.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.lv=+b.dataset.l;if(st.lv===1)$('au').checked=true;panel.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b))});
+ $('tlink').onclick=teacher;if(sv)$('rs').onclick=()=>{ac();resume()};
+ panel.querySelectorAll('.pick button').forEach(b=>{ch(b.querySelector('canvas').getContext('2d'),0,1,0,0,ME[b.dataset.c]);
+  b.onclick=()=>{st.ch=b.dataset.c;panel.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+ $('f').onsubmit=e=>{e.preventDefault();ac();st.name=$('nm').value.trim()||'นักเรียน';st.cls=$('cl').value.trim()||'บุคคลทั่วไป';st.auto=$('au').checked;st.quiz=false;st.rc=$('rc').value.trim();
+  try{localStorage.setItem('kd-mu',JSON.stringify(Object.assign(mem,{name:st.name,cls:st.cls,lv:st.lv,auto:st.auto,rc:st.rc,quiz:st.quiz,mus:st.mus})))}catch(_){}
+  Object.assign(st,{i:0,s:50,p:50,r:50,h:60,m:20,bot:0,pt:0,ptAll:0,bd:[],vis:[],fxq:[],done:[],inv:{},a:{goal:0,play:0,trash:0,read:0,music:0,food:0,pray:0},log:[],pts:0,pre:null,post:null,qd:-1,race:null,best:0,fr:[],sec:0,band:[]});loadProf(st.name);SC=buildRun(st.lv,st.rc);clearSave();
+  const go=()=>{mode='walk';startDay(true);controls();hud();hint();save();window.scrollTo({top:0})};
+  window.scrollTo({top:0});if(st.quiz)quiz(QUIZ,'แบบทดสอบก่อนเล่น','ลองตอบดูก่อนว่ารู้เรื่องดนตรีแค่ไหน ไม่มีผลต่อคะแนนในเกม',ok=>{st.pre=ok;go()});else go()}}
+function end(){mode='end';dayT=0;st.race=null;clearSave();M=OUT;pl.play=null;stopSpeak();const late=st.fxq.splice(0);late.forEach(applyFx);badges();const score=Math.round(st.pts/(SC.length*2)*100);const r0=rankFor(prof.xp),gain=score+st.bd.length*5+(st.sec||0)*10;prof.xp+=gain;prof.runs++;saveProf();const r1=rankFor(prof.xp);
+ const code=enc({bn:(st.band||[]).length,rk:RANKS[r1][1],xp:prof.xp,n:st.name,c:st.cls,l:st.lv,rc:st.rc,sc:score,s:st.s,p:st.p,r:st.r,h:st.h,pt:st.ptAll,b:st.bd,ch:st.log.map(l=>[l.id,l.q,l.k])});
+ const Rk=score>=85?['ศิลปินบ้านแบง','#ffc531','หูดี จังหวะแม่น ความรู้แน่น พร้อมขึ้นเวทีคอนเสิร์ตแล้ว!']:
+  score>=65?['นักดนตรีมือโปร','#cfd8e6','เก่งมาก ฝึกภารกิจที่พลาดอีกนิด แล้วจะเป็นศิลปินบ้านแบงได้แน่นอน']:
+  score>=45?['นักดนตรีฝึกหัด','#e7a06a','เริ่มต้นได้ดี ฝึกฟังและฝึกจังหวะบ่อย ๆ แล้วเล่นใหม่อีกครั้งนะ']:
+  ['ต้องฝึกอีกนิด','#b9c3d4','ดนตรีฝึกได้ทุกวัน ลองฟังตัวอย่างหลาย ๆ ครั้งแล้วเล่นใหม่นะ'];
+ const good=st.log.filter(l=>l.q===2).length,inv=Object.entries(st.inv);
+ $('cday').textContent='จบสัปดาห์แล้ว';$('hint').textContent='สรุปผลความดีตลอดสัปดาห์';hud();
+ panel.innerHTML=`<div class="ttl"><div class="who">${esc(st.name)} · ${esc(st.cls)}</div>
+  <div style="width:72px;height:72px;margin:8px auto;background:${Rk[1]};border:4px solid #14213d;box-shadow:4px 4px 0 #14213d;font:600 40px/64px Mitr;color:#14213d">★</div>
+  <h1 style="font-size:clamp(28px,7vw,38px)">${Rk[0]}</h1><div class="big">${score}<span style="font-size:22px">/100</span></div>
+  <p class="sub" style="margin:4px 0 0">เลือกทางดีที่สุด ${good} จาก ${SC.length} ภารกิจ · ความสุข ${st.h}</p><p>${Rk[2]}</p></div>
+  <p class="tag">เงินคงเหลือ <b>฿${st.m}</b> · แต้มความดี <b>${prof.pt}</b> · ขวดที่ยังไม่แลก <b>${st.bot}</b><br>
+  ของที่ได้: <b>${inv.length?inv.map(([k,v])=>esc(k)+' ×'+v).join(', '):'-'}</b><br>
+  กิจกรรม: เตะเข้าประตู ${st.a.goal} · เล่นสนามเด็กเล่น ${st.a.play} · เก็บขยะ ${st.a.trash} · อ่านหนังสือ ${st.a.read} · เล่นดนตรี ${st.a.music}</p>
+  ${st.pre!=null&&st.post!=null?`<div class="sum"><div><b>${st.pre}/10</b>ก่อนเล่น</div><div><b>${st.post}/10</b>หลังเล่น</div><div><b>${st.post-st.pre>=0?'+':''}${st.post-st.pre}</b>พัฒนาการ</div></div>`:''}
+  <div class="xp"><p class="tag" style="margin:0 0 6px">ได้รับ <b>+${gain} XP</b> (คะแนน ${score} + ป้าย ${st.bd.length}×5 + ความลับ ${st.sec||0}×10)</p>${r1>r0?`<p class="up">เลื่อนตำแหน่งเป็น ${RANKS[r1][1]}!</p>`:''}${rankBar()}</div>
+  <div class="bandbox"><h3>วงดนตรีบ้านแบงของคุณ · ${st.band.length} คน</h3><div class="bl">${st.band.map(b=>`<span><b>${esc(b.i)}</b>${esc(b.n)}</span>`).join('')||'<p>ยังไม่มีสมาชิก ลองเล่นใหม่อีกครั้งนะ</p>'}</div>${st.band.length?'<button class="go" id="cc">ฟังคอนเสิร์ตของวง ▶</button>':''}</div>
+  <h3 style="font-size:19px;margin-top:12px">ป้ายความดี ${st.bd.length}/${BADGES.length}</h3><div class="bdg">${BADGES.map(([k,n,d])=>`<div class="${st.bd.includes(k)?'on':''}"><b>${n}</b><span>${d}</span></div>`).join('')}</div>
+  ${late.length?`<h3 style="font-size:19px;margin-top:12px">เรื่องที่ตามมา</h3>${late.map(k=>`<p class="tag">${esc(CONSEQ[k].t)}</p>`).join('')}`:''}
+  <h3 style="font-size:19px;margin-top:12px">บันทึกการเลือกตลอดสัปดาห์</h3><ul class="log">${st.log.map(l=>{const sc=SC[l.sc];return `<li><span class="dot" style="background:${['var(--red)','#e0a100','var(--green)'][l.q]}">${['✕','~','✓'][l.q]}</span><span><b>${DAYS[sc.d]} ${sc.t}</b> · ${esc(sc.c[l.k].x)}</span></li>`}).join('')}</ul>
+  <h3 style="font-size:19px;margin-top:16px">เกียรติบัตร</h3>${cert(Rk[0],score)}<p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>
+  <div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
+  <p class="note" id="msg">กดคัดลอกผล แล้ววางส่งครูในไลน์ได้เลย ข้อความมีรหัสผลให้ครูรวมคะแนนทั้งห้อง</p><p class="tag" style="text-align:center">รหัสผล: <code class="code">${code}</code></p>`;
+ $('again').onclick=title;if($('cc'))$('cc').onclick=concert;
+ $('cp').onclick=async()=>{const t=`เกมวงดนตรีบ้านแบง\nชื่อ: ${st.name} ชั้น/กลุ่ม: ${st.cls}\nตำแหน่ง: ${RANKS[r1][1]} (${prof.xp} XP)\nคะแนน: ${score}/100 (${Rk[0]})\nเลือกดีที่สุด ${good}/${SC.length}\nการฟัง ${st.s} | จังหวะ ${st.p} | ความรู้ ${st.r} | สมาชิกวง ${st.band.length} คน | ความสุข ${st.h}\nแต้มความดี ${st.ptAll} | ป้าย ${st.bd.length} ป้าย${st.pre!=null?`\nแบบทดสอบ ก่อน ${st.pre}/10 หลัง ${st.post}/10`:''}${st.rc?`\nรหัสห้อง: ${st.rc}`:''}\nรหัสผล: ${code}`;
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='คัดลอกแล้ว นำไปวางส่งครูในไลน์ได้เลย'}catch(e){$('msg').textContent=t}};
+ window.scrollTo({top:0})}
+
+/* ---------- โปรไฟล์ถาวร: แต้ม ตำแหน่ง ตู้เสื้อผ้า ความลับ ---------- */
+const PDEF=()=>({pt:0,xp:0,own:[],wear:{},found:[],runs:0});
+let prof=PDEF();const PKEY='kd-mu-prof';
+function loadProf(n){try{const all=JSON.parse(localStorage.getItem(PKEY)||'{}');prof=Object.assign(PDEF(),all[(n||'').trim()]||{})}catch(e){prof=PDEF()}}
+function saveProf(){try{const all=JSON.parse(localStorage.getItem(PKEY)||'{}');all[st.name.trim()]=prof;localStorage.setItem(PKEY,JSON.stringify(all))}catch(e){}}
+const RANKS=[[0,'นักดนตรีฝึกหัด'],[80,'สมาชิกวง'],[200,'นักดนตรีประจำวง'],[400,'หัวหน้าวง'],[700,'วาทยกรน้อย'],[1100,'ศิลปินบ้านแบง'],[1800,'ตำนานดนตรีบ้านแบง']];
+const rankFor=xp=>{let r=0;RANKS.forEach((x,i)=>{if(xp>=x[0])r=i});return r};
+function rankBar(){const i=rankFor(prof.xp),c=RANKS[i],nx=RANKS[i+1],pc=nx?Math.round((prof.xp-c[0])/(nx[0]-c[0])*100):100;
+ return `<div class="rk"><div><b>${c[1]}</b> · ${prof.xp} XP</div><div class="bar"><i style="width:${pc}%;background:#ffc531"></i></div><span>${nx?`อีก ${nx[0]-prof.xp} XP จะได้เป็น${nx[1]}`:'ได้ตำแหน่งสูงสุดแล้ว'}</span></div>`}
+const COS=[['cap','หมวกแก๊ปสีแดง','hat',4],['bow','โบว์สีชมพู','hat',4],['straw','หมวกสานกันแดด','hat',6],['crown','มงกุฎคนดี','hat',30],
+ ['glass','แว่นตาเท่','face',5],['scarf','ผ้าพันคอลูกเสือ','neck',6],['shoe','รองเท้าสีแดง','feet',3],['bag','กระเป๋าเป้สีเขียว','back',8],['cape','ผ้าคลุมฮีโร่','back',15]];
+function cosShop(){menu('ร้านแต่งตัว',`ใช้แต้มความดีแลกของแต่งตัว ของที่แลกแล้วเก็บไว้ใช้ได้ทุกรอบ<br>มีแต้ม <b>${prof.pt}</b>`,
+ COS.map(([k,n,sl,c])=>prof.own.includes(k)?{t:`${n} · มีแล้ว`,dis:true,f:()=>{}}:{t:`${n} · ${c} แต้ม`,dis:prof.pt<c,f:()=>{prof.pt-=c;prof.own.push(k);prof.wear[sl]=k;saveProf();hud();beep([784,988,1319]);toast(`ได้${n}แล้ว ใส่ให้เลย!`);cosShop()}}).concat([{t:'เปิดตู้เสื้อผ้า',f:wardrobe}]))}
+function wardrobe(){const own=COS.filter(c=>prof.own.includes(c[0]));
+ menu('ตู้เสื้อผ้า',own.length?'กดเพื่อใส่หรือถอด ใส่ได้ช่องละ 1 ชิ้น':'ยังไม่มีของแต่งตัว ไปแลกได้ที่ธนาคารความดี',
+  own.map(([k,n,sl])=>({t:`${prof.wear[sl]===k?'ถอด':'ใส่'}${n}`,f:()=>{prof.wear[sl]=prof.wear[sl]===k?null:k;saveProf();badges();wardrobe()}})))}
+function wearDraw(F,dir,b,w){const v=Object.values(w||{});if(!v.length)return;
+ if(v.includes('shoe')){F('#d9412b',4,13,3,2);F('#d9412b',9,13,3,2)}
+ if(v.includes('cape')){if(dir===3)F('#d9412b',3,5+b,10,8);else F('#d9412b',3,5+b,10,1)}
+ if(v.includes('bag')){if(dir===3){F('#1f9d61',4,5+b,8,5);F('#14763f',5,7+b,6,1)}else{F('#1f9d61',4,5+b,1,4);F('#1f9d61',11,5+b,1,4)}}
+ if(v.includes('scarf')&&dir!==3){F('#ffc531',4,5+b,8,1);F('#1f9d61',7,6+b,2,3)}
+ if(v.includes('glass')){if(dir===0){F('#222',5,3+b,3,2);F('#222',8,3+b,3,2);F('#9fd3f5',6,3+b,1,1);F('#9fd3f5',9,3+b,1,1)}else if(dir===1)F('#222',4,3+b,3,1);else if(dir===2)F('#222',9,3+b,3,1)}
+ if(v.includes('cap')){F('#d9412b',4,-2+b,8,3);if(dir===0)F('#a83020',4,1+b,8,1);if(dir===1)F('#a83020',2,0+b,3,1);if(dir===2)F('#a83020',11,0+b,3,1)}
+ if(v.includes('bow')){F('#ff8fb1',9,-2+b,5,3);F('#e05a85',11,-1+b,1,1)}
+ if(v.includes('straw')){F('#e8c46a',2,-1+b,12,2);F('#e8c46a',4,-3+b,8,2);F('#c9952e',4,-1+b,8,1)}
+ if(v.includes('crown')){F('#ffc531',4,-3+b,8,3);F('#ffc531',4,-5+b,2,2);F('#ffc531',7,-5+b,2,2);F('#ffc531',10,-5+b,2,2);F('#d9412b',7,-2+b,2,1)}}
+
+/* ---------- ความลับในโรงเรียน ---------- */
+const SECRETS=[{k:'chest',m:'out',x:22,y:9,n:'หีบสมบัติหลังศาลาแดง'},{k:'cat',m:'out',n:'แมวสามสีประจำโรงเรียน'},{k:'egg',m:'out',x:25,y:22,n:'ไข่ทองคำในสวนป่า'},
+ {k:'letter',m:'lib',x:1,y:3,n:'จดหมายลับในห้องสมุด'},{k:'flute',m:'mus',x:8,y:6,n:'ขลุ่ยวิเศษในอาคารดนตรี'},{k:'star',m:'dome',x:11,y:2,n:'ดาวนำโชคบนเวทีโดม'}];
+const CATS=[[9,21],[44,18],[2,22],[27,24],[36,9]];
+const sxy=s=>s.k==='cat'?(st.catp||CATS[0]):[s.x,s.y];
+const secretAt=(mid,x,y)=>SECRETS.find(s=>s.m===mid&&!prof.found.includes(s.k)&&sxy(s)[0]===x&&sxy(s)[1]===y);
+function findSecret(s){prof.found.push(s.k);st.sec=(st.sec||0)+1;prof.pt+=3;saveProf();hud();badges();
+ toast(`ค้นพบความลับ: ${s.n}! (${prof.found.length}/${SECRETS.length}) · แต้มความดี +3`);beep([523,659,784,1047,1319],.08)}
+function drawSecrets(now){SECRETS.forEach(s=>{if(s.m!==M.id||prof.found.includes(s.k))return;const[x,y]=sxy(s),X=x*T,Y=y*T,F=(c,a,b,w,h)=>{ctx.fillStyle=c;ctx.fillRect(X+a,Y+b,w,h)};
+ if(s.k==='chest'){F('rgba(0,0,0,.2)',3,13,11,2);F('#8a5a3b',3,7,10,7);F('#6b4228',3,7,10,2);F('#ffc531',7,9,2,3);F('#ffc531',3,10,10,1)}
+ else if(s.k==='cat'){const t=Math.floor(now/300)%2;F('rgba(0,0,0,.2)',4,13,9,2);F('#fff',4,9,8,4);F('#e07b39',5,9,3,2);F('#222',9,10,2,2);F('#fff',3,6,5,4);F('#e07b39',3,5,2,2);F('#222',6,5,2,2);F('#222',4,7,1,1);F('#222',6,7,1,1);F('#e07b39',12,8-t,1,4)}
+ else if(Math.floor(now/350)%6===0){F('#fff',7,3,2,8);F('#fff',4,6,8,2);F('#ffe066',7,6,2,2)}})}
+
+/* ---------- เพื่อนที่จำเราได้ ---------- */
+const FRIENDS={};BANK.forEach(s=>{if(s.inst)FRIENDS[s.id]={nm:s.who+' · '+s.inst,p:PAL[s.np]?s.np:'stu',l:['ซ้อมกับวงทุกวันเลย ขอบใจที่ชวนมานะ','คอนเสิร์ตใกล้แล้ว ตื่นเต้นจัง','ฝึก'+s.inst+'อยู่ เดี๋ยวจะเล่นให้ฟัง']}});
+const FSP=[[12,7],[16,7],[23,7],[9,19],[33,17],[36,14],[27,7],[9,12]];
+function friendsUpdate(){const base=OUT.npcs.filter(n=>!n.fr),sc=SC[st.i];let k=0;
+ (st.fr||[]).forEach(id=>{const f=FRIENDS[id];if(!f)return;let p=null;while(k<FSP.length){const q=FSP[k++];if(!(sc&&(sc.mp||'out')==='out'&&sc.n[0]===q[0]&&sc.n[1]===q[1])){p=q;break}}
+  if(p){wan.forEach(e=>{if(e.x===p[0]&&e.y===p[1]){e.x=e.fx=8;e.y=e.fy=15;e.mv=false}});base.push(Object.assign(npc(p[0],p[1],f.p,f.nm,f.l),{fr:1}))}});OUT.npcs=base}
+function drawHearts(now){M.npcs.forEach(n=>{if(!n.fr)return;const X=n.x*T+5,Y=n.y*T-9+Math.round(Math.sin(now/250)*1.5);ctx.fillStyle='#ff5c8a';ctx.fillRect(X,Y,2,2);ctx.fillRect(X+4,Y,2,2);ctx.fillRect(X-1,Y+1,8,2);ctx.fillRect(X,Y+3,6,1);ctx.fillRect(X+1,Y+4,4,1);ctx.fillRect(X+2,Y+5,2,1)})}
+
+/* ---------- วนลูปและปุ่ม ---------- */
+let last=0;
+function loop(now){try{step2(now)}catch(e){console.error(e)}requestAnimationFrame(loop)}
+function step2(now){const dt=Math.min(50,now-last||16);last=now;
+ if(dayT>0){dayT-=dt;if(dayT<=0&&pend){toast(pend);pend=''}}
+ wan.forEach(e=>{adv(e,dt,260);if(!e.mv&&mode!=='talk'&&mode!=='menu'){e.tm-=dt;if(e.tm<=0){e.tm=700+Math.random()*1800;step(e,Math.floor(Math.random()*4),OUT)}}});
+ const was=pl.mv;adv(pl,dt,MS);if(was&&!pl.mv&&mode==='walk')arrive();
+ if(mode==='walk'&&dayT<=0&&!pl.mv){const d=kdir>=0?kdir:tdir;if(d>=0)step(pl,d,M)}
+ if(mode==='play'&&pl.play){pl.play.t+=dt;if(pl.play.t>2400)endPlay()}
+ ballUpd(dt);
+ if(mode==='title'){pl.x=pl.fx=20;pl.y=pl.fy=13}
+ raceTick(dt);draw(now)}
+const KM={ArrowDown:0,s:0,S:0,ArrowLeft:1,a:1,A:1,ArrowRight:2,d:2,D:2,ArrowUp:3,w:3,W:3};
+addEventListener('keydown',e=>{if(mode!=='walk'||/INPUT|SELECT/.test(e.target.tagName))return;
+ if(e.key in KM){kdir=KM[e.key];e.preventDefault()}else if(e.key===' '||e.key==='Enter'){if(e.target.tagName!=='BUTTON'||e.target.id==='ab'){ac();act();e.preventDefault()}}});
+addEventListener('keyup',e=>{if(KM[e.key]===kdir)kdir=-1});
+cv.addEventListener('pointerdown',()=>{if(dayT>400)dayT=400});
+window.__kd={get prof(){return prof},cosShop,wardrobe,secretAt,findSecret,bank:BANK,mini,resume,loadSave,get SCr(){return SC},teacher,dec,st,enter,leave,act,get M(){return M},pl,ball,SC,ROOMS,occ,g,SOLID,OUT,talk};
+if(location.hash==='#teacher')teacher();else title();addEventListener('hashchange',()=>{if(location.hash==='#teacher'&&mode!=='teacher')teacher()});requestAnimationFrame(loop);
+
+}
+</script>
+
+<!-- FULLSCREEN_TOGGLE -->
+<style>
+#kd-fs-btn{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:9999;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(15,23,42,.84);color:#fff;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.28);touch-action:manipulation}
+#kd-fs-btn:hover{background:rgba(15,23,42,.98)}
+body.kd-fs-on .wrap,body.kd-fs-on .shell,body.kd-fs-on main,:fullscreen .wrap,:fullscreen .shell,:fullscreen main{max-width:100%!important;width:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important}
+body.kd-fs-on .box,body.kd-fs-on .frame,:fullscreen .box,:fullscreen .frame{border-radius:0!important;min-height:100dvh!important;padding:8px 10px 14px!important;box-shadow:none!important}
+body.kd-fs-on .hud,:fullscreen .hud{padding-right:108px}
+@media(max-width:520px){#kd-fs-btn{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));min-height:32px;padding:0 10px;font-size:12px}body.kd-fs-on .hud,:fullscreen .hud{padding-right:96px}}
+</style>
+<button type="button" id="kd-fs-btn" aria-label="สลับโหมดเต็มจอ">⛶ เต็มจอ</button>
+<script>
+(()=>{
+ const b=document.getElementById('kd-fs-btn');if(!b)return;
+ const doc=document,el=doc.documentElement;
+ const nativeFs=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement||doc.msFullscreenElement);
+ const isFs=()=>nativeFs()||doc.body.classList.contains('kd-fs-on');
+ const sync=()=>{const on=isFs();b.textContent=on?'✕ ออกเต็มจอ':'⛶ เต็มจอ';b.setAttribute('aria-pressed',on)};
+ b.addEventListener('click',async()=>{
+  if(!isFs()){
+   doc.body.classList.add('kd-fs-on');sync();
+   try{
+    if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen());
+    else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    else if(el.msRequestFullscreen)el.msRequestFullscreen();
+   }catch(_){}
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(_){}
+   window.scrollTo(0,1);
+  }else{
+   doc.body.classList.remove('kd-fs-on');sync();
+   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_){}
+   try{
+    if(doc.fullscreenElement&&doc.exitFullscreen)await doc.exitFullscreen();
+    else if(doc.webkitFullscreenElement&&doc.webkitExitFullscreen)doc.webkitExitFullscreen();
+    else if(doc.msFullscreenElement&&doc.msExitFullscreen)doc.msExitFullscreen();
+   }catch(_){}
+  }
+  sync();
+ });
+ const onChg=()=>{if(!nativeFs())doc.body.classList.remove('kd-fs-on');sync()};
+ doc.addEventListener('fullscreenchange',onChg);
+ doc.addEventListener('webkitfullscreenchange',onChg);
+ doc.addEventListener('msfullscreenchange',onChg);
+ sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>นักตรวจเงินบ้านแบง | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมต้านทุจริตศึกษา ตรวจเอกสารความโปร่งใสตามหลัก STRONG — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://krudovedave.netlify.app/games/audit-banbaeng/">
+<meta property="og:title" content="นักตรวจเงินบ้านแบง | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมต้านทุจริตศึกษา ตรวจเอกสารความโปร่งใสตามหลัก STRONG — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://krudovedave.netlify.app/img/games/audit-banbaeng.jpg">
+<meta property="og:url" content="https://krudovedave.netlify.app/games/audit-banbaeng/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* นักตรวจเงินบ้านแบง — ชุดเกมการเรียนรู้โรงเรียนบ้านแบง โดยครูวุฒิศาสตร์ เทพอินแดง */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1424);--card:light-dark(#fff,#161f36);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--line:light-dark(#d3dbe9,#2a3658);--acc:#1e5c4a;--sun:#ffc531;--red:#d9412b;--green:#1f9d61}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:12px 10px 40px}
+.box{background:var(--acc);border-radius:26px;padding:12px;box-shadow:0 12px 30px rgba(20,33,61,.3)}
+.panel{background:var(--card);border-radius:16px;padding:16px;border:3px solid rgba(0,0,0,.25)}
+h1,h2,h3{font-family:Mitr,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+.go{display:inline-block;min-height:48px;font:600 17px Mitr,sans-serif;color:#14213d;background:var(--sun);border:3px solid #14213d;border-radius:8px;padding:8px 20px;cursor:pointer;box-shadow:4px 4px 0 #14213d}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #14213d}.go:disabled{opacity:.5;cursor:not-allowed}
+.go.ghost{background:var(--card);color:var(--ink)}.go.sm{min-height:44px;font-size:15px;padding:6px 14px}
+.btn{display:block;width:100%;min-height:48px;text-align:left;font:600 16px/1.45 Sarabun,sans-serif;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:hover{border-color:var(--acc)}.btn:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ttl{text-align:center}.ttl h1{font-size:clamp(30px,8vw,44px);color:var(--acc);text-shadow:3px 3px 0 var(--sun)}
+:root[data-theme=dark] .ttl h1{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ttl h1{color:#fff}}
+.sub{color:var(--mut);margin:8px 0 14px}.tag{font-size:14px;color:var(--mut);margin:6px 0 0}.tag b{color:var(--ink)}.note{font-size:14px;color:var(--mut);text-align:center;margin:10px 0 0}
+.txt{font-size:17px;margin:6px 0 10px}.who{font:500 14px Mitr,sans-serif;color:var(--red)}
+.form{display:grid;gap:12px;text-align:left;max-width:420px;margin:0 auto}
+label{font-weight:600;font-size:15px}
+input,textarea{width:100%;font:16px Sarabun,sans-serif;padding:10px 12px;border-radius:6px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.seg button{min-height:44px;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:500 14px/1.2 Mitr,sans-serif;cursor:pointer;padding:4px}
+.seg button[aria-checked=true]{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:22px;height:22px;margin:0;flex:none}
+.lnk{background:none;border:0;color:var(--acc);text-decoration:underline;font:500 15px Mitr,sans-serif;cursor:pointer;min-height:40px}
+:root[data-theme=dark] .lnk{color:#7ee0be}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lnk{color:#7ee0be}}
+.credit{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.fb{border-radius:8px;padding:12px;border:3px solid transparent;margin-top:10px}.fb h3{font-size:19px;margin-bottom:4px}
+.fb.good{background:light-dark(#e3f6ec,#123526);border-color:var(--green)}.fb.mid{background:light-dark(#fff4d6,#3a3014);border-color:#e0a100}.fb.bad{background:light-dark(#fde6e2,#3d1a16);border-color:var(--red)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);max-width:min(560px,92vw);background:rgba(14,32,80,.95);color:#fff;border:2px solid #fff;padding:8px 14px;font:500 15px/1.4 Mitr,sans-serif;opacity:0;transition:.2s;pointer-events:none;z-index:50;border-radius:8px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.big{font:600 50px/1 Mitr,sans-serif;margin:6px 0 2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:14px}.sum div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--mut);text-align:center}.sum b{display:block;font:600 24px Mitr,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{font:500 13px Mitr,sans-serif;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}
+.qa{border:2px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}.qh{font:500 14px Mitr,sans-serif;color:var(--red);margin-bottom:4px}
+.board{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.board li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.board li.top{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}.board .no{font:600 22px Mitr,sans-serif;text-align:center}.board .nm{font:500 17px Mitr,sans-serif}.board small{display:block;font:400 12px Sarabun,sans-serif;color:var(--mut)}.board .pt{font:600 24px Mitr,sans-serif;text-align:right}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 10px;margin-top:8px;font-size:14px}.grow .bar{grid-column:1;height:8px;background:var(--line)}.grow .bar i{display:block;height:100%}.grow b{grid-row:1/3;grid-column:2;align-self:center;font:600 18px Mitr,sans-serif;text-align:right}.grow small{color:var(--mut)}
+.cert{border:6px double #c9952e;background:light-dark(#fffaf0,#2a2416);padding:8px;margin-top:8px;text-align:center}.ci{border:2px solid #c9952e;padding:18px 12px}.ci h2{font-size:34px;color:#b07d1e;margin:4px 0 8px}.ci p{margin:6px 0}
+.cn{font:600 clamp(24px,7vw,32px)/1.2 Mitr,sans-serif;color:var(--acc)}:root[data-theme=dark] .cn{color:#ffd45e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cn{color:#ffd45e}}
+.cs{font-size:13px;color:var(--mut)}.sig{margin:18px auto 0;width:min(240px,90%);font-size:14px}.sig span{display:block;border-bottom:1px dotted var(--mut);height:28px;margin-bottom:4px}
+.code{font-size:12px;overflow-wrap:anywhere;background:var(--bg);padding:2px 6px;border-radius:4px;display:inline-block;max-width:100%}
+.spk{float:right;font:500 13px Mitr,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:2px 10px;min-height:32px;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.hint{color:#fff;font:500 14px/1.4 Mitr,sans-serif;padding:8px 4px 6px;min-height:30px}
+body.tv .game{display:none}
+.desk{border:4px solid #102a22;border-radius:12px;overflow:hidden;background:#173d32}
+.desk svg{display:block;width:100%;height:auto}
+.rules-box{background:light-dark(#f2f7f5,#1b2c27);border:2px solid var(--acc);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:14px}
+.rules-box summary{font:600 15px Mitr,sans-serif;color:var(--acc);cursor:pointer;list-style:none}
+:root[data-theme=dark] .rules-box summary{color:#7ee0be}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rules-box summary{color:#7ee0be}}
+.rules-box ul{margin:6px 0 2px;padding-left:18px;display:grid;gap:3px}
+.paper{position:relative;background:light-dark(#fffdf6,#1e2538);border:3px solid light-dark(#c7b892,#3a486b);border-radius:10px;padding:14px 12px;box-shadow:0 4px 0 light-dark(#dfd4b8,#0b101d)}
+.paper-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px dashed light-dark(#c7b892,#3a486b);padding-bottom:8px;margin-bottom:10px}
+.paper-hd h3{font-size:19px}.paper-no{font:500 13px monospace;color:var(--mut)}
+.paper-meta{font-size:14px;color:var(--mut);margin-bottom:8px}
+.lines{display:grid;gap:6px}
+.ln-btn{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%;min-height:44px;text-align:left;padding:8px 10px;border-radius:8px;border:2px solid light-dark(#e3dac2,#303d5e);background:light-dark(#fff,#141b2d);color:var(--ink);font:500 15px/1.45 Sarabun,sans-serif;cursor:pointer;transition:.12s}
+.ln-btn:hover{border-color:var(--sun)}
+.ln-btn.mk{border-color:var(--red);background:light-dark(#fff0ec,#3a1c19);box-shadow:inset 4px 0 0 var(--red)}
+.ln-btn.mk .flg{background:var(--red);color:#fff}
+.ln-btn.ok-hit{border-color:var(--green);background:light-dark(#e3f6ec,#123526)}
+.ln-btn.miss-hit{border-color:#e0a100;background:light-dark(#fff4d6,#3a3014)}
+.ln-btn:disabled{cursor:default}
+.flg{flex:none;font:500 12px Mitr,sans-serif;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.st-ok{background:#1f9d61;color:#fff;border-color:#0f4f31;box-shadow:4px 4px 0 #0f4f31}
+.st-no{background:#d9412b;color:#fff;border-color:#6b1d12;box-shadow:4px 4px 0 #6b1d12}
+.stamp-mark{position:absolute;top:14px;right:14px;font:600 22px Mitr,sans-serif;padding:4px 14px;border:4px solid;border-radius:8px;transform:rotate(-10deg);pointer-events:none;animation:pop .2s ease-out}
+.stamp-mark.ok{color:#1f9d61;border-color:#1f9d61;background:rgba(31,157,97,.12)}
+.stamp-mark.no{color:#d9412b;border-color:#d9412b;background:rgba(217,65,43,.12)}
+@keyframes pop{from{transform:scale(1.8) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(-10deg);opacity:1}}
+.lg{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.lg li{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font:600 14px Mitr,sans-serif;display:grid;place-items:center}
+@media(max-width:420px){.stamps{grid-template-columns:1fr}.paper-hd{flex-direction:column;gap:2px}}
+</style>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap"><div class="box">
+  <div class="game"><div class="desk" id="desk"></div><div class="hint" id="hint"></div></div>
+  <div class="panel" id="panel"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* ---------- ส่วนกลาง ---------- */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tT=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2600)}
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function tone(f,t0,d,type='square',v=.06){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.03)}
+function noiseAt(n,d,v=.15,hp=0){const a=ac();if(!a)return;const b=a.createBuffer(1,Math.max(1,a.sampleRate*d|0),a.sampleRate),q=b.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*(1-i/q.length);const s=a.createBufferSource(),g=a.createGain();g.gain.value=v;s.buffer=b;if(hp){const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;s.connect(f).connect(g)}else s.connect(g);g.connect(a.destination);s.start(n)}
+const noise=(t0,d,v)=>{const a=ac();if(a)noiseAt(a.currentTime+t0,d,v)};
+const beep=(fs,d=.08)=>fs.forEach((f,i)=>tone(f,i*d,d*1.2));
+const good=()=>beep([523,659,784,1047]),bad=()=>beep([392,330,262],.12);
+const stampSfx=ok=>{noise(0,.08,.22);tone(ok?180:120,0,.11,'triangle',.16)};
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak){toast('อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function stopSpeak(){try{canSpeak&&speechSynthesis.cancel()}catch(e){}}
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LVN=['','ป.1–3','ป.4–6','ม.1 ขึ้นไป / ทั่วไป'];
+function mkCodec(P){return{enc:o=>P+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+ dec:c=>{try{let b=c.slice(P.length).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}},
+ re:new RegExp(P.replace('-','\\-')+'[A-Za-z0-9_-]+','g')}}
+const memGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+const memSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const panel=()=>$('panel');
+function formFields(mem,extra=''){return `
+  <label>ชื่อผู้เล่น<input id="nm" maxlength="40" required value="${esc(mem.name||'')}" placeholder="ชื่อหรือชื่อเล่นก็ได้"></label>
+  <label>ชั้นเรียน / กลุ่ม <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="cl" maxlength="30" list="cls" value="${esc(mem.cls||'')}" placeholder="เช่น ป.4, ม.2/1, ครู, ผู้ปกครอง"></label>
+  <datalist id="cls">${['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6','ครู','ผู้ปกครอง','บุคคลทั่วไป'].map(c=>`<option value="${c}">`).join('')}</datalist>
+  <div><label>ระดับ</label><div class="seg" role="radiogroup">${[1,2,3].map(l=>`<button type="button" role="radio" data-l="${l}" aria-checked="${(mem.lv||3)===l}">${LVN[l]}</button>`).join('')}</div></div>
+  <label>รหัสห้องเรียน <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="rc" maxlength="30" value="${esc(mem.rc||'')}" placeholder="ครูกำหนด ใส่เหมือนกันทั้งห้องจะได้โจทย์ชุดเดียวกัน"></label>${extra}`}
+function bindSeg(root,cb){root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{root.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));cb&&cb(+b.dataset.l)})}
+const segVal=root=>+(root.querySelector('.seg button[aria-checked=true]')||{dataset:{l:3}}).dataset.l;
+function certHTML(game,subj,name,cls,line){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+ return `<div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+ <p class="cn">${esc(name)}</p><p>${esc(cls)}</p><p>ผ่านการเรียนรู้วิชา${subj}ด้วยเกม "${game}"<br>${line}</p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
+ <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div><p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>`}
+function copyBlock(text,code){return `<div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
+ <p class="note" id="msg">กดคัดลอกผล แล้ววางส่งครูในไลน์ได้เลย</p><p class="tag" style="text-align:center">รหัสผล: <code class="code">${code}</code></p>`}
+function bindCopy(text,again){$('again').onclick=again;$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('msg').textContent='คัดลอกแล้ว นำไปวางส่งครูในไลน์ได้เลย'}catch(e){$('msg').textContent=text}}}
+function teacherView(cfg){stopSpeak();document.body.classList.add('tv');let saved='';try{saved=localStorage.getItem(cfg.store)||''}catch(e){}
+ if(location.hash!=='#teacher')try{history.replaceState(null,'','#teacher')}catch(e){}
+ panel().innerHTML=`<h2 style="font-size:26px">${esc(cfg.title)} · สรุปผลทั้งห้อง</h2>
+ <p class="tag">ให้นักเรียนกด "คัดลอกผลส่งครู" ตอนจบเกม แล้วส่งในไลน์ ครูคัดลอกข้อความทั้งหมดมาวางในช่องนี้ ระบบจะดึงเฉพาะรหัสผลของเกมนี้ให้เอง</p>
+ <textarea id="ta" rows="6" placeholder="วางข้อความหรือรหัสผลของนักเรียนที่นี่">${esc(saved)}</textarea>
+ <div class="row" style="justify-content:flex-start"><button class="go" id="run">ประมวลผล</button><button class="go ghost sm" id="clr">ล้างข้อมูล</button><button class="go ghost sm" id="back">กลับไปหน้าเกม</button></div><div id="out"></div>`;
+ const run=txt=>{const rows=[...new Set(txt.match(cfg.codec.re)||[])].map(cfg.codec.dec).filter(r=>r&&r.n!=null);
+  if(!rows.length){$('out').innerHTML='<p class="note">ยังไม่พบรหัสผล ลองวางข้อความที่นักเรียนส่งมาอีกครั้ง</p>';return}
+  rows.sort((a,b)=>b.sc-a.sc);const avg=Math.round(rows.reduce((a,r)=>a+r.sc,0)/rows.length);
+  const gp={};rows.forEach(r=>{const k=(r.rc?r.rc+' · ':'')+(r.c||'-');const o=gp[k]=gp[k]||{n:0,t:0};o.n++;o.t+=r.sc});const gs=Object.entries(gp).map(([k,o])=>({k,n:o.n,a:Math.round(o.t/o.n)})).sort((a,b)=>b.a-a.a);
+  const qs={};rows.forEach(r=>(r.ch||[]).forEach(([id,q,k])=>{const o=qs[id]=qs[id]||{n:0,g:0,ch:{}};o.n++;if(q===2)o.g++;if(k!=null)o.ch[k]=(o.ch[k]||0)+1}));
+  const qa=Object.entries(qs).map(([id,o])=>({id,...o,pc:Math.round(o.g/o.n*100)})).sort((a,b)=>a.pc-b.pc);
+  const cnt={};rows.forEach(r=>{const k=cfg.rank(r.sc);cnt[k]=(cnt[k]||0)+1});
+  $('out').innerHTML=`<div class="sum"><div><b>${rows.length}</b>ผู้เล่น</div><div><b>${avg}</b>คะแนนเฉลี่ย</div>${Object.entries(cnt).map(([k,v])=>`<div><b>${v}</b>${esc(k)}</div>`).join('')}</div>
+  <h3 style="margin-top:16px">บอร์ดอันดับประจำสัปดาห์</h3><ol class="board">${rows.slice(0,10).map((r,i)=>`<li class="${i<3?'top':''}"><span class="no">${i+1}</span><span class="nm">${esc(r.n)}<small>${esc(r.c||'')}</small></span><span class="pt">${+r.sc}</span></li>`).join('')}</ol>
+  ${gs.length>1?`<h3 style="margin-top:16px">เปรียบเทียบแต่ละห้อง</h3>${gs.map((g,i)=>`<div class="grow"><span>${i+1}. ${esc(g.k)} <small>(${g.n} คน)</small></span><div class="bar"><i style="width:${g.a}%;background:${i===0?'#ffc531':'#7fb0ff'}"></i></div><b>${g.a}</b></div>`).join('')}`:''}
+  <h3 style="margin-top:16px">คะแนนรายคน</h3><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>ชื่อ</th><th>ชั้น/กลุ่ม</th><th>รหัสห้อง</th><th>ระดับ</th><th class="n">คะแนน</th>${cfg.cols.map(c=>`<th${c[2]?' class="n"':''}>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td>${esc(r.c||'')}</td><td>${esc(r.rc||'-')}</td><td>${esc(LVN[r.l]||'-')}</td><td class="n"><b>${+r.sc}</b></td>${cfg.cols.map(c=>`<td${c[2]?' class="n"':''}>${esc(c[1](r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${qa.length?`<h3 style="margin-top:16px">เอกสารที่ควรนำมาอภิปรายในห้อง</h3><p class="tag">เรียงจากเอกสารที่ตรวจถูกต้องน้อยที่สุด</p>${qa.slice(0,10).map(o=>{const q=cfg.qtext(o.id);if(!q)return'';return `<div class="qa"><div class="qh"><b>${o.pc}%</b> ตรวจแม่นยำ · ${o.n} ครั้ง${q[2]?' · '+esc(q[2]):''}</div><div>${esc(q[0])}</div></div>`}).join('')}`:''}
+  <div class="row" style="justify-content:flex-start"><button class="go" id="tsv">คัดลอกเป็นตาราง</button></div><p class="note" id="tmsg">วางใน Excel หรือ Google Sheets ได้ทันที</p>`;
+  $('tsv').onclick=async()=>{const t=[['ลำดับ','ชื่อ','ชั้น/กลุ่ม','รหัสห้อง','ระดับ','คะแนน',...cfg.cols.map(c=>c[0])].join('\t'),...rows.map((r,i)=>[i+1,r.n,r.c||'',r.rc||'',LVN[r.l]||'',r.sc,...cfg.cols.map(c=>c[1](r))].join('\t'))].join('\n');
+   try{await navigator.clipboard.writeText(t);$('tmsg').textContent='คัดลอกแล้ว วางในตารางได้เลย'}catch(e){$('tmsg').textContent='คัดลอกไม่ได้ในอุปกรณ์นี้ ลองใช้คอมพิวเตอร์'}}};
+ $('run').onclick=()=>{try{localStorage.setItem(cfg.store,$('ta').value)}catch(e){}run($('ta').value)};
+ $('clr').onclick=()=>{$('ta').value='';$('out').innerHTML='';try{localStorage.removeItem(cfg.store)}catch(e){}};
+ $('back').onclick=()=>{document.body.classList.remove('tv');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}cfg.back()};if(saved)run(saved)}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+
+/* ---------- นักตรวจเงินบ้านแบง ---------- */
+const CODEC=mkCodec('KT1-'),MK='kd-au';let mem=memGet(MK);
+const STRONG={S:'S พอเพียง',T:'T โปร่งใส',R:'R ตื่นรู้',O:'O มุ่งไปข้างหน้า',N:'N ความรู้',G:'G เอื้ออาทร'};
+const RULES=[
+ 'จำนวนเงินและผลรวมในใบเสร็จต้องคำนวณถูกต้อง',
+ 'เงินส่วนรวมของห้อง/โรงเรียน ห้ามใช้ซื้อของส่วนตัว',
+ 'รายการเบิกเงินต้องมีใบเสร็จจริงและผู้รับรอง/พยาน',
+ 'การจัดสรรสิทธิ์และทุนต้องยุติธรรม ไม่แซงคิวหรือเอื้อพวกพ้อง',
+ 'ห้ามแยกบิลหลบการตรวจ หรือสั่งซื้อร้านเครือญาติโดยไม่เปิดเผย'
+];
+/* bad: index ของบรรทัดที่มีพิรุธ (null = เอกสารสุจริต อนุมัติได้), save: งบที่ปกป้องได้ถ้าตีกลับถูก */
+const CASES=[
+ {id:0,lv:1,no:'BB-01',type:'ใบเสร็จเงินห้อง ป.2',who:'ผู้ส่ง: หัวหน้าห้อง ป.2',tag:'T',bad:2,save:150,
+  lines:['ซื้อชอล์กสี 1 กล่อง ราคา 40 บาท','ซื้อกระดาษสีติดบอร์ด ราคา 60 บาท','รวมยอดขอเบิกจากเงินห้อง = 250 บาท','มีใบเสร็จร้านสหกรณ์แนบ และครูประจำชั้นรับทราบ'],
+  ex:'40 + 60 = 100 บาท แต่เขียนขอเบิกถึง 250 บาท เกินจริง 150 บาท ถือเป็นการทุจริตบวกยอดเกิน ต้องตีกลับทันที'},
+ {id:1,lv:1,no:'BB-02',type:'ใบเบิกอุปกรณ์ทำเวร',who:'ผู้ส่ง: เวรทำความสะอาด ป.3',tag:'S',bad:1,save:85,
+  lines:['ซื้อไม้กวาดดอกหญ้า 1 ด้าม 45 บาท (ใช้ในห้องเรียน)','ซื้อการ์ดเกมสะสม 1 ชุด 85 บาท (เอาไว้เล่นเองที่บ้าน)','แนบใบเสร็จจากร้านสหกรณ์โรงเรียน','รวมยอดขอเบิก 130 บาท'],
+  ex:'เงินส่วนรวมของห้องต้องใช้เพื่อประโยชน์ส่วนรวม ห้ามปะปนซื้อของส่วนตัว การแยกแยะประโยชน์ส่วนตนกับส่วนรวมคือหัวใจสำคัญ'},
+ {id:2,lv:1,no:'BB-03',type:'ใบเสร็จขายขวดรีไซเคิล',who:'ผู้ส่ง: ธนาคารความดี ป.3',tag:'T',bad:null,save:0,
+  lines:['ขายขวดพลาสติก 5 กิโลกรัม กิโลละ 10 บาท = 50 บาท','ขายกระดาษลัง 4 กิโลกรัม กิโลละ 5 บาท = 20 บาท','นำเงินฝากเข้าบัญชีธนาคารความดีครบ 70 บาท','มีชื่อพยานผู้ตรวจนับ 2 คน และครูผู้ดูแลลงชื่อ'],
+  ex:'เอกสารนี้คำนวณถูกต้อง (50 + 20 = 70 บาท) เงินเข้าบัญชีครบถ้วน มีพยานตรวจสอบได้ โปร่งใสสมควรอนุมัติ!'},
+ {id:3,lv:1,no:'BB-04',type:'ใบยืมอุปกรณ์กีฬา',who:'ผู้ส่ง: ตัวแทนนักเรียน ป.3',tag:'G',bad:2,save:0,
+  lines:['ขอยืมลูกฟุตบอล 2 ลูก และกรวยฝึกซ้อม 4 อัน','ใช้ซ้อมเวลาพักกลางวันที่สนามฟุตบอล','หมายเหตุ: ให้เฉพาะกลุ่มเพื่อนสนิทเล่น คนอื่นห้ามแตะ','ลงชื่อผู้ยืมและครูโจ้ผู้ให้ยืมเรียบร้อย'],
+  ex:'อุปกรณ์กีฬาของโรงเรียนเป็นของส่วนรวม นักเรียนทุกคนมีสิทธิ์ใช้ร่วมกันอย่างเท่าเทียม ไม่ควรกีดกันหรือเลือกปฏิบัติ'},
+ {id:4,lv:1,no:'BB-05',type:'บัญชีเงินออมสหกรณ์',who:'ผู้ส่ง: เหรัญญิกห้อง ป.2',tag:'N',bad:null,save:0,
+  lines:['ยอดเงินออมยกมาเมื่อวาน 120 บาท','วันนี้สมาชิกฝากเพิ่ม 3 คน คนละ 20 บาท = 60 บาท','ยอดเงินรวมในสมุดบัญชีปัจจุบัน 180 บาท','ปิดประกาศยอดบัญชีบนบอร์ดห้องให้ทุกคนตรวจได้'],
+  ex:'คำนวณถูกต้อง (120 + 60 = 180 บาท) และเปิดเผยบนบอร์ดให้เพื่อนทุกคนตรวจสอบได้ เป็นแบบอย่างที่ดีของการทำบัญชีโปร่งใส'},
+ {id:5,lv:1,no:'BB-06',type:'ใบรับรางวัลธนาคารความดี',who:'ผู้ส่ง: นักเรียนชั้น ป.3',tag:'R',bad:1,save:50,
+  lines:['สะสมแต้มเก็บขยะครบ 20 แต้ม เพื่อแลกสมุดโน้ต 1 เล่ม','ให้เพื่อนช่วยเซ็นชื่อรับรองแต้มเพิ่มอีก 10 แต้ม ทั้งที่ไม่ได้ทำ','ยื่นขอแลกรางวัลชุดเครื่องเขียนมูลค่า 50 บาท','ยื่นคำร้องภายในเวลาที่ธนาคารความดีกำหนด'],
+  ex:'การปลอมแต้มหรือให้เพื่อนช่วยเซ็นรับรองเกินจริงคือการทุจริต แม้เป็นเรื่องเล็กในโรงเรียนก็ไม่ควรทำ'},
+ {id:6,lv:2,no:'BB-07',type:'ใบเบิกงบสีเหลือง วันกีฬาสี',who:'ผู้ส่ง: เหรัญญิกสีเหลือง',tag:'T',bad:2,save:320,
+  lines:['ซื้อน้ำดื่มให้นักกีฬา 4 แพ็ก แพ็กละ 50 บาท = 200 บาท','ซื้อผ้าทำป้ายเชียร์ 1 ผืน ราคา 120 บาท','ไม่มีใบเสร็จรับเงิน เพราะ "ลืมขอร้านมา แต่จำราคาได้"','ลงชื่อผู้เบิกเพียงคนเดียว ไม่มีพยานรับรอง'],
+  ex:'การเบิกจ่ายเงินส่วนรวมต้องมีหลักฐานใบเสร็จและผู้รับรองชัดเจน การอ้างว่าจำราคาได้โดยไร้หลักฐานไม่โปร่งใส ตรวจสอบไม่ได้'},
+ {id:7,lv:2,no:'BB-08',type:'ใบเสนอราคาจัดซื้อกระดาษ A4',who:'ผู้ส่ง: ฝ่ายพัสดุนักเรียน ป.6',tag:'S',bad:1,save:600,
+  lines:['ต้องการซื้อกระดาษ A4 จำนวน 5 รีม สำหรับทำใบงาน','ร้าน ก. เสนอราคา รีมละ 240 บาท (ราคาตลาดทั่วไป 120 บาท)','ร้าน ข. เสนอราคา รีมละ 120 บาท แต่ไม่ได้คัดเลือก','ขออนุมัติสั่งซื้อจากร้าน ก. รวมเป็นเงิน 1,200 บาท'],
+  ex:'ซื้อของแพงกว่าราคาตลาดถึง 2 เท่าโดยไม่เลือกเจ้าที่ถูกกว่าและคุณภาพเท่ากัน ทำให้โรงเรียนเสียประโยชน์ 600 บาท ขัดหลักพอเพียงและโปร่งใส'},
+ {id:8,lv:2,no:'BB-09',type:'รายชื่อผู้ขอรับทุนอาหารกลางวัน',who:'ผู้ส่ง: คณะกรรมการคัดกรอง',tag:'G',bad:null,save:0,
+  lines:['คัดเลือกตามเกณฑ์รายได้ครอบครัวและความจำเป็นจริง','แนบแบบสำรวจเยี่ยมบ้านโดยครูประจำชั้นครบทุกคน','ประกาศรายชื่อให้คณะกรรมการร่วมพิจารณาอย่างเปิดเผย','นักเรียนที่ได้รับทุนมีชื่อจริงและลายเซ็นผู้ปกครองครบถ้วน'],
+  ex:'มีการตรวจสอบตามเกณฑ์จริง มีหลักฐานเยี่ยมบ้าน และพิจารณาแบบเปิดเผย ยุติธรรมและโปร่งใส อนุมัติได้เลย!'},
+ {id:9,lv:2,no:'BB-10',type:'รายงานยืมหนังสือห้องสมุด',who:'ผู้ส่ง: ยุวบรรณารักษ์ ป.5',tag:'R',bad:2,save:180,
+  lines:['รายชื่อนักเรียนที่ส่งหนังสือคืนล่าช้าเกินกำหนด 5 คน','บันทึกวันยืมและวันคืนตรงตามสมุดทะเบียน','ลบชื่อเพื่อนสนิทออกจากบัญชีค่าปรับ 180 บาท โดยไม่แจ้งครูโอม','นำยอดค่าปรับที่เหลือส่งมอบห้องสมุดตามระเบียบ'],
+  ex:'การละเว้นกฎระเบียบให้เฉพาะเพื่อนสนิทคือการเลือกปฏิบัติและทุจริตต่อหน้าที่ ทำให้ระบบห้องสมุดขาดความเป็นธรรม'},
+ {id:10,lv:3,no:'BB-11',type:'ใบจัดซื้อชุดกีฬาประจำโรงเรียน',who:'ผู้ส่ง: กรรมการสภานักเรียน ม.2',tag:'O',bad:2,save:1500,
+  lines:['งบประมาณจัดซื้อเสื้อกีฬานักเรียน 30 ตัว งบ 4,500 บาท','เปรียบเทียบราคากับร้านค้าในอำเภอทั้งหมด 3 ร้าน','เลือกร้านของญาติผู้จัดซื้อที่แพงกว่า 1,500 บาท โดยไม่แจ้งความสัมพันธ์','กำหนดส่งมอบก่อนวันกีฬาสี 1 สัปดาห์'],
+  ex:'นี่คือ "ผลประโยชน์ทับซ้อน (Conflict of Interest)" ต้องเปิดเผยความสัมพันธ์และห้ามมีส่วนตัดสินใจเลือกร้านเครือญาติที่แพงกว่า'},
+ {id:11,lv:3,no:'BB-12',type:'ใบเบิกซ่อมคอมพิวเตอร์ห้อง 5',who:'ผู้ส่ง: ฝ่ายโสตทัศนศึกษา',tag:'T',bad:1,save:900,
+  lines:['ระเบียบโรงเรียน: ยอดซื้อเกิน 1,000 บาท ต้องให้คณะกรรมการ 3 คนอนุมัติ','แยกบิลซื้อเมาส์ 12 ตัว เป็น 2 บิล บิลละ 900 บาท วันเดียวกัน ร้านเดียวกัน','แนบใบเสร็จรับเงินทั้ง 2 ใบจากร้านเดียวกัน','ขอให้หัวหน้าฝ่ายเซ็นอนุมัติคนเดียวโดยไม่ต้องเข้าคณะกรรมการ'],
+  ex:'การ "แบ่งซื้อแบ่งจ้าง" (แตกบิล) เพื่อหลีกเลี่ยงเกณฑ์การตรวจสอบของคณะกรรมการ ถือเป็นการเลี่ยงระเบียบที่ไม่โปร่งใส'},
+ {id:12,lv:3,no:'BB-13',type:'ใบเบิกค่าวัสดุชมรมดนตรี',who:'ผู้ส่ง: ประธานชมรมดนตรี ม.3',tag:'T',bad:2,save:450,
+  lines:['ซื้อสายพิณและไม้ตีโปงลาง รวม 450 บาท วันที่ 12 พ.ย.','แนบภาพถ่ายสำเนาใบเสร็จ เลขที่ #8841','พบว่าบิลเลขที่ #8841 ถูกเบิกเงินไปแล้วเมื่อสัปดาห์ก่อน','ครูโดฟเดฟยังไม่ได้เซ็นรับรองการเบิกครั้งที่สอง'],
+  ex:'การใช้ใบเสร็จเดิมมาเบิกเงินซ้ำ (เบิกซ้ำซ้อน) เป็นการทุจริตชัดเจน ต้องตรวจเลขที่บิลและป้องกันการเบิกซ้ำเสมอ'},
+ {id:13,lv:3,no:'BB-14',type:'สรุปงบกิจกรรมวันเด็กแห่งชาติ',who:'ผู้ส่ง: สภานักเรียนโรงเรียนบ้านแบง',tag:'O',bad:null,save:0,
+  lines:['รายรับจากผู้บริจาคและงบโรงเรียนรวม 3,200 บาท (มีใบอนุโมทนาบัตร)','รายจ่ายค่าขนมและของรางวัล 2,850 บาท แนบใบเสร็จครบทุกรายการ','เงินคงเหลือ 350 บาท ส่งคืนคลังโรงเรียนพร้อมใบนำส่ง','ติดประกาศสรุปรายรับ-รายจ่ายหน้าเสาธงและเพจโรงเรียน'],
+  ex:'มีหลักฐานครบทั้งรับ-จ่าย คืนเงินเหลือตามจริง และเปิดเผยข้อมูลต่อสาธารณะ ตรงตามหลักความโปร่งใส (T) อนุมัติได้เต็มร้อย!'},
+ {id:14,lv:3,no:'BB-15',type:'ใบขออนุญาตจองโดมจัดกิจกรรม',who:'ผู้ส่ง: กลุ่มนักเรียน ม.2',tag:'R',bad:2,save:200,
+  lines:['ขอใช้โดมโรงเรียนหลังเลิกเรียนเพื่อซ้อมการแสดงวันวิทยาศาสตร์','ระบุวัน เวลา และชื่อครูที่ปรึกษาดูแลชัดเจน','แนบเงิน 200 บาท ให้เจ้าหน้าที่ "ช่วยลัดคิว" แซงกลุ่มที่จองไว้ก่อน','ตกลงว่าจะทำความสะอาดและปิดไฟหลังใช้งานเสร็จ'],
+  ex:'การให้เงินเพื่อลัดคิวหรือซื้อสิทธิ์พิเศษคือการ "ติดสินบน" แม้ผู้ให้จะอ้างว่าเพื่อความสะดวก แต่ทำลายความยุติธรรมของส่วนรวม'}
+];
+
+let S=null;
+function deskSVG(st){
+ const done=S?S.i:0,tot=S?S.list.length:0,saved=S?S.saved:0;
+ const stamp=st==='ok'?`<g transform="translate(470 58) rotate(-10)"><rect x="-60" y="-22" width="120" height="44" rx="8" fill="#1f9d61" stroke="#fff" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Mitr" font-size="22" fill="#fff">อนุมัติ ✓</text></g>`:
+  st==='no'?`<g transform="translate(470 58) rotate(-10)"><rect x="-60" y="-22" width="120" height="44" rx="8" fill="#d9412b" stroke="#fff" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Mitr" font-size="22" fill="#fff">ตีกลับ ✕</text></g>`:'';
+ return `<svg viewBox="0 0 600 130" role="img" aria-label="โต๊ะตรวจเอกสารความโปร่งใส">
+  <rect width="600" height="130" fill="#14362c"/>
+  <rect y="94" width="600" height="36" fill="#7c5230"/><rect y="94" width="600" height="5" fill="#a87549"/>
+  <rect x="20" y="18" width="175" height="62" rx="10" fill="#0d261f" stroke="#53c79e" stroke-width="2.5"/>
+  <text x="108" y="42" text-anchor="middle" font-family="Mitr" font-size="14" fill="#8be8c7">คณะกรรมการความโปร่งใส</text>
+  <text x="108" y="66" text-anchor="middle" font-family="Mitr" font-size="18" fill="#ffc531">${S?`แฟ้มที่ ${Math.min(done+1,tot)} / ${tot}`:'โรงเรียนบ้านแบง'}</text>
+  <g transform="translate(220 22)"><rect width="150" height="58" rx="8" fill="#fffdf6" stroke="#c7b892" stroke-width="3"/><rect x="14" y="12" width="90" height="6" rx="2" fill="#1e5c4a"/><rect x="14" y="26" width="120" height="5" rx="2" fill="#b7c2d0"/><rect x="14" y="38" width="100" height="5" rx="2" fill="#b7c2d0"/></g>
+  <g transform="translate(395 102)"><rect x="0" y="-14" width="54" height="14" rx="3" fill="#1f9d61"/><rect x="16" y="-28" width="22" height="14" rx="4" fill="#3a2a1e"/></g>
+  <g transform="translate(462 102)"><rect x="0" y="-14" width="54" height="14" rx="3" fill="#d9412b"/><rect x="16" y="-28" width="22" height="14" rx="4" fill="#3a2a1e"/></g>
+  <text x="582" y="118" text-anchor="end" font-family="Mitr" font-size="15" fill="#fff">ปกป้องงบ ฿${saved}</text>
+  ${stamp}
+ </svg>`}
+
+function title(){S=null;stopSpeak();mem=memGet(MK);$('desk').innerHTML=deskSVG();$('hint').textContent='เกมตรวจสอบเอกสาร · สื่อการเรียนรู้ต้านทุจริตศึกษา';
+ panel().innerHTML=`<div class="ttl"><h1>นักตรวจเงินบ้านแบง</h1><p class="sub">สวมบทคณะกรรมการตรวจสอบความโปร่งใสของโรงเรียน! อ่านใบเสร็จและคำร้องแต่ละฉบับ หากพบจุดพิรุธให้ <b>แตะชี้จุดที่ผิดปกติ</b> แล้วกด <b>ตีกลับ</b> แต่ถ้าเอกสารสุจริตถูกต้องให้กด <b>อนุมัติ</b><br>ฝึกทักษะสังเกตการทุจริตตามหลัก STRONG ทั้ง 6 ด้าน</p></div>
+ <form class="form" id="f">${formFields(mem,`
+  <p class="tag">ป.1–3 ตรวจ 6 เอกสาร · ป.4–6 ตรวจ 8 เอกสาร · ม.1 ขึ้นไป ตรวจ 10 เอกสาร</p>
+  <label class="chk"><input type="checkbox" id="au" ${mem.auto?'checked':''}> อ่านเอกสารออกเสียงอัตโนมัติ</label>`)}
+  <div style="text-align:center"><button class="go" type="submit">เริ่มตรวจเอกสาร ▶</button></div></form>
+ <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ const f=$('f');bindSeg(f);$('tl').onclick=teacher;
+ f.onsubmit=e=>{e.preventDefault();ac();const lv=segVal(f),name=$('nm').value.trim()||'ผู้เล่น',cls=$('cl').value.trim()||'บุคคลทั่วไป',rc=$('rc').value.trim();
+  memSet(MK,mem={name,cls,lv,rc,auto:$('au').checked});
+  const rnd=rc?mulberry(hashStr(rc.toLowerCase()+'|'+lv)):Math.random;
+  const pool=CASES.filter(c=>c.lv<=lv),cnt=[6,8,10][lv-1];
+  const clean=shuffle(pool.filter(c=>c.bad===null),rnd),badc=shuffle(pool.filter(c=>c.bad!==null),rnd);
+  const needClean=Math.min(clean.length,lv===1?2:3);
+  const list=shuffle([...clean.slice(0,needClean),...badc.slice(0,cnt-needClean)],rnd);
+  S={name,cls,lv,rc,auto:mem.auto,list,i:0,saved:0,log:[],spot:0,honest:0};
+  showCase()}}
+
+function showCase(){if(S.i>=S.list.length)return end();
+ const c=S.list[S.i];let picked=null;
+ $('desk').innerHTML=deskSVG();$('hint').textContent=`เอกสารที่ ${S.i+1}/${S.list.length} · อ่านละเอียดก่อนประทับตรา`;
+ panel().innerHTML=`<details class="rules-box"><summary>📋 คู่มือกฎความโปร่งใสโรงเรียนบ้านแบง (แตะเพื่อเปิด/ปิด)</summary><ul>${RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>
+  <div class="paper" id="pp">
+   <div class="paper-hd"><h3>${esc(c.type)}</h3><span class="paper-no">เลขที่ ${esc(c.no)}</span></div>
+   <div class="paper-meta">${esc(c.who)}<button class="spk" id="sp">ฟัง</button></div>
+   <p class="tag" style="margin:0 0 8px">ถ้าพบบรรทัดที่มีพิรุธ แตะเพื่อทำเครื่องหมาย แล้วกด "ตีกลับ" · ถ้าถูกต้องทุกข้อ กด "อนุมัติ"</p>
+   <div class="lines">${c.lines.map((l,i)=>`<button type="button" class="ln-btn" data-i="${i}"><span>${i+1}. ${esc(l)}</span><span class="flg">ปกติ</span></button>`).join('')}</div>
+  </div>
+  <div class="stamps"><button class="go st-ok" id="ok">✓ อนุมัติ (โปร่งใส)</button><button class="go st-no" id="no">✕ ตีกลับ (พบพิรุธ)</button></div>
+  <div id="fb"></div>`;
+ const rd=()=>speak(c.type+' '+c.who+' '+c.lines.map((l,i)=>`ข้อ ${i+1} ${l}`).join(' '));
+ $('sp').onclick=rd;if(S.auto)rd();
+ const btns=[...panel().querySelectorAll('.ln-btn')];
+ btns.forEach(b=>b.onclick=()=>{const idx=+b.dataset.i;picked=picked===idx?null:idx;
+  btns.forEach(x=>{const on=+x.dataset.i===picked;x.classList.toggle('mk',on);x.querySelector('.flg').textContent=on?'สงสัย!':'ปกติ'});
+  tone(picked!=null?580:420,0,.05)});
+ const decide=approve=>{
+  stopSpeak();
+  if(!approve&&picked===null){toast('แตะเลือกบรรทัดที่สงสัยว่ามีพิรุธก่อนกดตีกลับนะ');return}
+  $('ok').disabled=$('no').disabled=true;btns.forEach(b=>b.disabled=true);
+  stampSfx(approve);$('desk').innerHTML=deskSVG(approve?'ok':'no');
+  const mk=document.createElement('div');mk.className='stamp-mark '+(approve?'ok':'no');mk.textContent=approve?'อนุมัติ ✓':'ตีกลับ ✕';$('pp').appendChild(mk);
+  const isClean=c.bad===null;
+  let q=0,titleTxt='',clsName='bad';
+  if(isClean&&approve){q=2;S.honest++;titleTxt='อนุมัติถูกต้อง! เอกสารนี้โปร่งใสจริง';clsName='good';good()}
+  else if(isClean&&!approve){q=0;titleTxt='ตีกลับผิดพลาด! เอกสารนี้สุจริตและถูกต้องครบถ้วน';clsName='bad';bad()}
+  else if(!isClean&&approve){q=0;titleTxt='พลาดแล้ว! เผลออนุมัติเอกสารที่มีพิรุธ';clsName='bad';bad()}
+  else if(!isClean&&!approve&&picked===c.bad){q=2;S.spot++;S.saved+=c.save;titleTxt='จับพิรุธได้แม่นยำ! ตีกลับถูกต้อง';clsName='good';good()}
+  else{q=1;S.saved+=c.save;titleTxt='ตีกลับถูก แต่ชี้บรรทัดพิรุธยังไม่ตรงจุด';clsName='mid';beep([523,659])}
+  if(!isClean){const rb=btns[c.bad];rb.classList.add(picked===c.bad?'ok-hit':'miss-hit');rb.querySelector('.flg').textContent='จุดพิรุธ!'}
+  S.log.push([c.id,q,approve?1:0]);
+  $('desk').innerHTML=deskSVG(approve?'ok':'no');
+  $('fb').innerHTML=`<div class="fb ${clsName}"><h3>${titleTxt}</h3><div>${esc(c.ex)}</div>
+   <p class="tag">หลัก STRONG: <b>${STRONG[c.tag]}</b>${!isClean&&c.save&&q>0?` · ปกป้องงบโรงเรียนได้ <b>${c.save} บาท</b>`:''}</p></div>
+   <div class="row" style="justify-content:flex-end"><button class="go" id="nx">${S.i+1<S.list.length?'เอกสารต่อไป →':'ดูผลสรุป →'}</button></div>`;
+  $('nx').onclick=()=>{S.i++;showCase()};$('nx').focus({preventScroll:true})};
+ $('ok').onclick=()=>decide(true);$('no').onclick=()=>decide(false)}
+
+const scoreOf=()=>S.log.length?Math.round(S.log.reduce((a,l)=>a+l[1],0)/(S.log.length*2)*100):0;
+const rankOf=sc=>sc>=85?'ผู้พิทักษ์ความโปร่งใส':sc>=65?'นักตรวจสอบมือทอง':sc>=45?'ผู้ช่วยตรวจสอบ':'ต้องฝึกอีกนิด';
+function end(){stopSpeak();const sc=scoreOf(),rk=rankOf(sc),perf=S.log.filter(l=>l[1]===2).length;
+ const code=CODEC.enc({n:S.name,c:S.cls,l:S.lv,rc:S.rc,sc,pf:perf,tot:S.list.length,sv:S.saved,ch:S.log});
+ const text=`เกมนักตรวจเงินบ้านแบง\nชื่อ: ${S.name} ชั้น/กลุ่ม: ${S.cls}\nคะแนน: ${sc}/100 (${rk}) · ตรวจแม่นยำ ${perf}/${S.list.length} · ปกป้องงบ ${S.saved} บาท${S.rc?`\nรหัสห้อง: ${S.rc}`:''}\nรหัสผล: ${code}`;
+ $('desk').innerHTML=deskSVG('ok');$('hint').textContent='ตรวจครบทุกแฟ้มแล้ว!';beep([523,659,784,1047,1319],.12);
+ panel().innerHTML=`<div class="ttl"><div class="who">${esc(S.name)} · ${esc(S.cls)}</div><h1 style="font-size:clamp(26px,7vw,36px)">${rk}</h1><div class="big">${sc}<span style="font-size:22px">/100</span></div></div>
+  <div class="sum"><div><b>${perf}/${S.list.length}</b>ตรวจแม่นยำ</div><div><b>${S.spot}</b>จับพิรุธตรงจุด</div><div><b>${S.honest}</b>อนุมัติเอกสารสุจริต</div><div><b>฿${S.saved}</b>งบที่ปกป้องได้</div></div>
+  <ul class="lg">${S.log.map(([id,q])=>{const c=CASES.find(x=>x.id===id);return`<li><span class="dot" style="background:${['var(--red)','#e0a100','var(--green)'][q]}">${['✕','~','✓'][q]}</span><div><b>${esc(c.type)}</b> (${STRONG[c.tag]})<br><small style="color:var(--mut)">${c.bad===null?'เอกสารสุจริต':'มีพิรุธ: '+esc(c.lines[c.bad])}</small></div></li>`}).join('')}</ul>
+  ${certHTML('นักตรวจเงินบ้านแบง','ต้านทุจริตศึกษา',S.name,S.cls,`ได้คะแนน ${sc} คะแนน ระดับ <b>${rk}</b>`)}${copyBlock(text,code)}`;
+ bindCopy(text,title);window.scrollTo({top:0})}
+
+function teacher(){teacherView({codec:CODEC,store:'kd-au-t',title:'นักตรวจเงินบ้านแบง',rank:rankOf,back:title,
+ cols:[['ตรวจแม่นยำ',r=>`${r.pf}/${r.tot}`,1],['ปกป้องงบ(฿)',r=>r.sv,1],['ผล',r=>rankOf(r.sc)]],
+ qtext:id=>{const c=CASES.find(x=>x.id===+id);return c?[`${c.type} (${c.bad===null?'สุจริต':'มีพิรุธ'})`,null,STRONG[c.tag]]:null}})}
+window.__au={get S(){return S},CASES,CODEC};
+addEventListener('hashchange',()=>{if(location.hash==='#teacher')teacher();else{document.body.classList.remove('tv');title()}});
+if(location.hash==='#teacher')teacher();else title();
+}
+</script>
+
+<!-- FULLSCREEN_TOGGLE -->
+<style>
+#kd-fs-btn{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:9999;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(15,23,42,.84);color:#fff;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.28);touch-action:manipulation}
+#kd-fs-btn:hover{background:rgba(15,23,42,.98)}
+body.kd-fs-on .wrap,body.kd-fs-on .shell,body.kd-fs-on main,:fullscreen .wrap,:fullscreen .shell,:fullscreen main{max-width:100%!important;width:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important}
+body.kd-fs-on .box,body.kd-fs-on .frame,:fullscreen .box,:fullscreen .frame{border-radius:0!important;min-height:100dvh!important;padding:8px 10px 14px!important;box-shadow:none!important}
+body.kd-fs-on .hud,:fullscreen .hud{padding-right:108px}
+@media(max-width:520px){#kd-fs-btn{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));min-height:32px;padding:0 10px;font-size:12px}body.kd-fs-on .hud,:fullscreen .hud{padding-right:96px}}
+</style>
+<button type="button" id="kd-fs-btn" aria-label="สลับโหมดเต็มจอ">⛶ เต็มจอ</button>
+<script>
+(()=>{
+ const b=document.getElementById('kd-fs-btn');if(!b)return;
+ const doc=document,el=doc.documentElement;
+ const nativeFs=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement||doc.msFullscreenElement);
+ const isFs=()=>nativeFs()||doc.body.classList.contains('kd-fs-on');
+ const sync=()=>{const on=isFs();b.textContent=on?'✕ ออกเต็มจอ':'⛶ เต็มจอ';b.setAttribute('aria-pressed',on)};
+ b.addEventListener('click',async()=>{
+  if(!isFs()){
+   doc.body.classList.add('kd-fs-on');sync();
+   try{
+    if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen());
+    else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    else if(el.msRequestFullscreen)el.msRequestFullscreen();
+   }catch(_){}
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(_){}
+   window.scrollTo(0,1);
+  }else{
+   doc.body.classList.remove('kd-fs-on');sync();
+   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_){}
+   try{
+    if(doc.fullscreenElement&&doc.exitFullscreen)await doc.exitFullscreen();
+    else if(doc.webkitFullscreenElement&&doc.webkitExitFullscreen)doc.webkitExitFullscreen();
+    else if(doc.msFullscreenElement&&doc.msExitFullscreen)doc.msExitFullscreen();
+   }catch(_){}
+  }
+  sync();
+ });
+ const onChg=()=>{if(!nativeFs())doc.body.classList.remove('kd-fs-on');sync()};
+ doc.addEventListener('fullscreenchange',onChg);
+ doc.addEventListener('webkitfullscreenchange',onChg);
+ doc.addEventListener('msfullscreenchange',onChg);
+ sync();
+})();
+</script>
+</body>
+</html>

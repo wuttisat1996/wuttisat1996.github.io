@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ซิมโฟนีเควสต์ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกม MMORPG วิชาดนตรี จอมเวทแห่งเสียงเพลง ปราบจอมมารไร้เสียง — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://krudovedave.netlify.app/games/symphony-quest/">
+<meta property="og:title" content="ซิมโฟนีเควสต์ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกม MMORPG วิชาดนตรี จอมเวทแห่งเสียงเพลง ปราบจอมมารไร้เสียง — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://krudovedave.netlify.app/img/games/symphony-quest.jpg">
+<meta property="og:url" content="https://krudovedave.netlify.app/games/symphony-quest/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a112b;--panel:#261a3f;--card:#322254;--acc:#14b8a6;--gold:#ffd23f;--good:#22c58b;--txt:#faf7ff;--mut:#c0b3db}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Mitr,Sarabun,sans-serif;margin:0;line-height:1.18}
+.shell{max-width:680px;margin:0 auto;padding:10px 10px 28px}
+.frame{background:var(--panel);border:2px solid rgba(255,255,255,.12);border-radius:22px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.hud{display:grid;grid-template-columns:1.15fr 1fr 1fr auto;gap:8px;align-items:center;padding:4px 4px 10px}
+.hstat{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:6px 10px}
+.hstat .hl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut)}
+.hstat .hl b{color:var(--txt)}
+.bar{height:7px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;transition:width .25s}
+.goldpill{background:linear-gradient(135deg,#ffd23f,#f59e0b);color:#1a1308;font:700 14px Mitr,sans-serif;padding:7px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 3px 10px rgba(245,158,11,.35)}
+.stage{position:relative;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.16);background:#000}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:pointer}
+.ztag{position:absolute;top:8px;left:8px;background:rgba(9,13,31,.82);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.2);color:#fff;padding:4px 11px;border-radius:999px;font:500 13px Mitr,sans-serif;pointer-events:none}
+.qtrack{position:absolute;bottom:8px;left:8px;right:8px;background:rgba(9,13,31,.82);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.18);color:#ffe799;padding:5px 12px;border-radius:10px;font:500 13px/1.35 Mitr,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.qtrack span{color:#7dd3fc;font-size:12px;white-space:nowrap}
+.toast{position:absolute;top:44px;left:50%;transform:translate(-50%,-8px);background:rgba(15,23,42,.94);color:#ffd23f;border:2px solid #ffd23f;padding:6px 14px;border-radius:999px;font:600 14px Mitr,sans-serif;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.panel{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin-top:10px}
+.ctrlrow{display:flex;align-items:center;justify-content:space-between;gap:10px;user-select:none;-webkit-user-select:none}
+.dpad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:4px}
+.dpad button{border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.dpad button:active,.dpad button.on{transform:translateY(2px);background:var(--acc)}
+.actcol{display:flex;flex-direction:column;gap:6px;flex:1}
+.chatbox{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:7px 10px;font-size:12.5px;color:var(--mut);min-height:54px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.chatbox b{color:#7dd3fc}
+.quickbtns{display:flex;flex-wrap:wrap;gap:6px}
+.qbtn{font:600 13px Mitr,sans-serif;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;min-height:38px}
+.qbtn:hover{background:rgba(255,255,255,.16)}
+.qbtn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.qbtn.gold{background:var(--gold);border-color:var(--gold);color:#1a1308}
+.qbtn.good{background:var(--good);border-color:var(--good);color:#06261b}
+.abtn{width:76px;height:76px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--acc),#f59e0b);color:#fff;font:700 15px/1.15 Mitr,sans-serif;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.45),0 0 18px rgba(255,210,63,.25);flex:none}
+.abtn:active{transform:translateY(3px)}
+.titlebox{text-align:center;padding:4px 2px}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(255,210,63,.16);border:1px solid rgba(255,210,63,.45);color:var(--gold);font:600 13px Mitr,sans-serif;margin-bottom:6px}
+.titlebox h1{font-size:clamp(28px,6.5vw,38px);color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+.titlebox p{margin:6px 0 14px;color:var(--mut);font-size:14.5px}
+.form{display:grid;gap:10px;text-align:left;max-width:460px;margin:0 auto}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:13px;font-weight:700;color:var(--mut);display:block}
+input,textarea{width:100%;margin-top:4px;font:15px Sarabun,sans-serif;padding:9px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.15);background:rgba(0,0,0,.32);color:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.classes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.cls{font:inherit;text-align:center;background:rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 6px;color:#fff;cursor:pointer;transition:.15s}
+.cls.on{border-color:var(--gold);background:rgba(255,210,63,.14);transform:translateY(-2px)}
+.cls .ci{font-size:26px;display:block;margin-bottom:2px}
+.cls b{font-family:Mitr;font-size:14px;display:block}
+.cls small{font-size:11.5px;color:var(--mut);display:block;margin-top:2px}
+.startbtn{width:100%;min-height:50px;border:0;border-radius:14px;background:linear-gradient(135deg,#ffd23f,#f59e0b);color:#1b1306;font:700 18px Mitr,sans-serif;cursor:pointer;box-shadow:0 5px 0 #a16207;margin-top:6px}
+.startbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #a16207}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.bhead h3{font-size:19px}
+.combo{padding:3px 10px;border-radius:999px;background:rgba(255,210,63,.18);color:var(--gold);font:700 13px Mitr,sans-serif}
+.bq{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;font-size:16px;font-weight:700;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{font:600 14.5px/1.35 Sarabun,sans-serif;text-align:left;padding:10px 12px;min-height:48px;border-radius:12px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--gold);background:rgba(255,210,63,.12)}
+.opt.ok{border-color:#22c58b;background:rgba(34,197,139,.25)}
+.opt.no{border-color:#ef4444;background:rgba(239,68,68,.25)}
+.bacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.bact{font:600 14.5px Mitr,sans-serif;min-height:46px;padding:8px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.bact:hover:not(:disabled){border-color:var(--gold)}
+.bact:disabled{opacity:.4;cursor:not-allowed}
+.bact.atk{background:linear-gradient(135deg,#ef4444,#f97316);border-color:transparent}
+.bact.ult{background:linear-gradient(135deg,#8b5cf6,#ec4899);border-color:transparent}
+.bact.heal{background:linear-gradient(135deg,#10b981,#06b6d4);border-color:transparent;color:#052019}
+.bfblog{min-height:22px;margin:8px 0 0;font-weight:700;font-size:14px;color:var(--gold)}
+.shoplist{display:grid;gap:8px;margin-top:10px}
+.sitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+.sitem b{display:block;font-family:Mitr;font-size:15px}
+.sitem small{color:var(--mut);font-size:12.5px}
+.board{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.board li{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:7px 12px;font-size:14px}
+.board li.me{border-color:var(--gold);background:rgba(255,210,63,.14)}
+.codebox{background:rgba(0,0,0,.35);border:1px dashed var(--gold);border-radius:10px;padding:8px 10px;font-family:monospace;font-size:13px;word-break:break-all;margin:8px 0;color:var(--gold)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.tcard{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px;text-align:center}
+.tcard b{display:block;font:700 24px Mitr,sans-serif;color:var(--gold)}
+.tcard span{font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+th,td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}
+th{color:var(--mut);font-family:Mitr;font-weight:500}
+.tlnk{background:none;border:0;color:var(--mut);text-decoration:underline;font:500 13px Mitr,sans-serif;cursor:pointer;margin-top:8px}
+@media(max-width:560px){.hud{grid-template-columns:1fr 1fr}.opts,.frow,.classes{grid-template-columns:1fr}.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}}
+</style>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="shell"><div class="frame" id="app">
+ <div class="hud" id="hud"></div>
+ <div class="stage" id="stageWrap">
+  <canvas id="cv" width="640" height="360"></canvas>
+  <div class="ztag" id="ztag">ซิมโฟนีเควสต์</div>
+  <div class="toast" id="toast"></div>
+  <div class="qtrack" id="qtrack"><span>MMORPG</span></div>
+ </div>
+ <div class="panel" id="panel"></div>
+</div></div>
+<script>
+const CFG={"slug":"symphony-quest","code":"SQ","store":"mmo-sq-t","title":"ซิมโฟนีเควสต์","subtitle":"MMORPG จอมเวทแห่งเสียงเพลง","subject":"ดนตรี","biome":"music","colors":{"bg":"#1a112b","panel":"#261a3f","card":"#322254","acc":"#14b8a6","gold":"#ffd23f","good":"#22c58b","txt":"#faf7ff","mut":"#c0b3db","sky1":"#2e1a54","ground1":"#2e8b76","ground2":"#267866","road":"#f2e8cf"},"zones":["ป่าคีย์เปียโน","ลำธารบรรทัด 5 เส้น","วิหารแห่งความเงียบ"],"classes":[{"id":"drum","name":"อัศวินกลองศึก","icon":"🥁","col":"#f59e0b","hp":130,"atk":16,"crit":0.15,"bonus":"จังหวะหนักแน่น +30 HP","ult":"กลองสะบัดชัยสะท้านฟ้า"},{"id":"harp","name":"นักเวทพิณทอง","icon":"🎸","col":"#a855f7","hp":100,"atk":20,"crit":0.2,"bonus":"เวททำนองแรงพิเศษ","ult":"โซโล่พิณแสงจันทร์"},{"id":"flute","name":"จอมธนูขลุ่ยลม","icon":"🎵","col":"#14b8a6","hp":110,"atk":18,"crit":0.32,"bonus":"คริติคอลสูง 32%","ult":"พายุโน้ตเขบ็ต"}],"npcShop":{"name":"ร้านเครื่องดนตรีในตำนาน","icon":"🎼","x":250,"y":210},"fountain":{"name":"น้ำพุเมโลดี้","x":160,"y":390},"bots":[{"name":"น้องโดเรมี","lv":4,"col":"#2dd4bf","chats":["ตัวกลมมี 4 จังหวะ จำแม่นเลย!","ไปปราบจอมมารไร้เสียงกัน!","พิณทองในร้านตีแรงมาก ♪"]},{"name":"พี่ซอลลา","lv":5,"col":"#fbbf24","chats":["กุญแจซอล เส้นล่างคือเสียงมี (E)!","คอมโบ 4 ครั้งติดคริรัว ๆ","แวะน้ำพุเมโลดี้ฟื้นพลังก่อนนะ"]},{"name":"ขลุ่ยลม","lv":3,"col":"#c084fc","chats":["แคนเป็นเครื่องเป่าของอีสาน~","ฟาร์มสไลม์เพี้ยนคีย์แป๊บเดียวเวลอัป","เสียงสกิลเพราะจัง!"]},{"name":"ตี๋ระนาด","lv":2,"col":"#fb7185","chats":["ระนาดเอกนำวงปี่พาทย์!","ซื้อไม้ระนาดทองคำแล้ว!","สู้ ๆ นะทุกคน ♫"]}],"monsters":[{"id":"m1","name":"สไลม์เพี้ยนคีย์","lv":1,"hp":55,"atk":10,"exp":35,"gold":25,"col":"#2dd4bf","shape":"slime","x":470,"y":240},{"id":"m2","name":"ค้างคาวผิดจังหวะ","lv":2,"hp":80,"atk":14,"exp":55,"gold":40,"col":"#a855f7","shape":"goblin","x":700,"y":190},{"id":"m3","name":"ก๊อบลินหูตึง","lv":3,"hp":105,"atk":17,"exp":75,"gold":55,"col":"#f59e0b","shape":"imp","x":640,"y":460},{"id":"m4","name":"อัศวินไร้ทำนอง","lv":4,"hp":135,"atk":21,"exp":95,"gold":75,"col":"#6366f1","shape":"golem","x":960,"y":380},{"id":"boss","name":"จอมมารเงียบงัน ไซเลนซ์","lv":6,"hp":220,"atk":27,"exp":200,"gold":180,"col":"#e11d48","shape":"boss","boss":true,"x":1180,"y":260}],"shop":[{"id":"pot","type":"pot","name":"ยาเมโลดี้ (+55 HP)","price":25,"val":55,"icon":"🧪"},{"id":"w1","type":"wpn","name":"ไม้ระนาดทองคำ (+8 ATK)","price":60,"val":8,"icon":"🥢"},{"id":"w2","type":"wpn","name":"พิณแสงจันทร์ในตำนาน (+18 ATK)","price":140,"val":18,"icon":"🎸"},{"id":"a1","type":"arm","name":"เกราะกุญแจซอล (+40 MaxHP)","price":70,"val":40,"icon":"🛡️"},{"id":"a2","type":"arm","name":"ผ้าคลุมวาทยกรเทพ (+90 MaxHP)","price":150,"val":90,"icon":"👑"}],"questions":[{"q":"ในอัตราจังหวะ 4/4 โน้ตตัวกลม (Whole note) มีค่ากี่จังหวะ?","a":"4 จังหวะ","o":["1 จังหวะ","2 จังหวะ","3 จังหวะ"]},{"q":"โน้ตตัวขาว 1 ตัว มีค่าเท่ากับโน้ตตัวดำกี่ตัว?","a":"2 ตัว","o":["1 ตัว","4 ตัว","8 ตัว"]},{"q":"โน้ตตัวเขบ็ต 1 ชั้น (Eighth note) มีค่ากี่จังหวะในอัตรา 4/4?","a":"½ จังหวะ","o":["1 จังหวะ","2 จังหวะ","¼ จังหวะ"]},{"q":"บนบรรทัด 5 เส้น กุญแจซอล โน้ตที่อยู่บน “เส้นที่ 1” (เส้นล่างสุด) คือเสียงอะไร?","a":"มี (E)","o":["โด (C)","เสียงฟา (F)","ซอล (G)"]},{"q":"บนบรรทัด 5 เส้น กุญแจซอล โน้ตใน “ช่องที่ 1” (ช่องล่างสุด) คือเสียงอะไร?","a":"ฟา (F)","o":["มี (E)","ลา (A)","ซอล (G)"]},{"q":"บนบรรทัด 5 เส้น กุญแจซอล โน้ตที่อยู่บน “เส้นน้อยใต้บรรทัด” คือเสียงใด?","a":"โดกลาง (C)","o":["ซอลสูง (G)","เสียงที (B)","ฟา (F)"]},{"q":"เครื่องหมาย f (Forte) ในโน้ตดนตรีสากลหมายถึงอะไร?","a":"บรรเลงเสียงดัง","o":["บรรเลงเสียงเบา","บรรเลงให้ช้าลง","หยุดพักการเล่น"]},{"q":"เครื่องหมาย p (Piano) ในโน้ตดนตรีสากลหมายถึงอะไร?","a":"บรรเลงเสียงเบา","o":["บรรเลงเสียงดังมาก","บรรเลงเร็วมาก","เล่นท่อนเดิมซ้ำ"]},{"q":"เครื่องหมายชาร์ป (♯) ทำให้ระดับเสียงของตัวโน้ตเปลี่ยนไปอย่างไร?","a":"สูงขึ้นครึ่งเสียง","o":["ต่ำลงครึ่งเสียง","กลับเป็นเสียงปกติ","ยาวขึ้น 2 เท่า"]},{"q":"เครื่องหมายแฟลต (♭) ทำให้ระดับเสียงของตัวโน้ตเปลี่ยนไปอย่างไร?","a":"ต่ำลงครึ่งเสียง","o":["สูงขึ้นครึ่งเสียง","เสียงดังขึ้นมาก","จังหวะเร็วขึ้น"]},{"q":"ศัพท์ดนตรี “Allegro” (อัลเลโกร) หมายถึงความเร็วแบบใด?","a":"เร็ว สนุกสนาน","o":["ช้าและเนิบ","ค่อย ๆ เบาลง","หยุดเล่นทันที"]},{"q":"“แคน” เครื่องดนตรีพื้นบ้านอีสาน บรรเลงด้วยวิธีใด?","a":"เป่าและดูดลม","o":["ดีดสายให้ดัง","สีด้วยคันชัก","ตีด้วยไม้ตี"]},{"q":"“โปงลาง” และ “ขิม” จัดอยู่ในเครื่องดนตรีประเภทใดตามวิธีบรรเลง?","a":"เครื่องตี","o":["เครื่องดีด","เครื่องสี","เครื่องเป่า"]},{"q":"“พิณอีสาน” และ “จะเข้” บรรเลงด้วยวิธีใด?","a":"ดีด","o":["สี","ตี","เป่า"]},{"q":"“ซอด้วง” และ “ซออู้” บรรเลงด้วยวิธีใด?","a":"สี","o":["ดีด","ตี","เป่า"]},{"q":"เครื่องดนตรีใดทำหน้าที่ควบคุมจังหวะหลักในวงดนตรีไทย?","a":"ฉิ่ง","o":["ขลุ่ย","ซอด้วง","จะเข้"]},{"q":"วงดนตรีไทยที่มีครบทั้ง ดีด สี ตี และเป่า คือวงใด?","a":"วงมโหรี","o":["วงปี่พาทย์","วงเครื่องสาย","วงกลองยาว"]},{"q":"“ฟลุต” และ “คลาริเน็ต” อยู่ในกลุ่มเครื่องดนตรีสากลประเภทใด?","a":"ประเภทเครื่องลมไม้","o":["เครื่องลมทองเหลือง","ประเภทเครื่องสาย","ประเภทเครื่องกระทบ"]},{"q":"“ทรัมเป็ต” และ “ทรอมโบน” อยู่ในกลุ่มเครื่องดนตรีสากลประเภทใด?","a":"เครื่องลมทองเหลือง","o":["ประเภทเครื่องลมไม้","ประเภทเครื่องสาย","ประเภทเครื่องกระทบ"]},{"q":"ในกลุ่มเครื่องสายของวงออร์เคสตรา เครื่องใดมีเสียงต่ำที่สุด?","a":"ดับเบิลเบส (Bass)","o":["ไวโอลิน (Violin)","วิโอลา (Viola)","เชลโล (Cello)"]}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let actx=null;
+function sfx(notes,dur=.11,type='triangle',vol=.18){
+ try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+  notes.forEach((f,i)=>{const t=actx.currentTime+i*(dur*.85),o=actx.createOscillator(),g=actx.createGain();
+   o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.015);
+   g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+.02)})}catch(_){}
+}
+
+const W=1360,H=580,CW=640,CH=360;
+const keys={};
+let state=null,view='title',battle=null,floats=[],particles=[],chatLog=[],lastTs=0,toastT=null,cam={x:0,y:0},walkTarget=null;
+let qPool=[];
+const nextQ=()=>{if(!qPool.length)qPool=shuf(CFG.questions);const q=qPool.pop();return{...q,opts:shuf([q.a,...q.o])}};
+
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)}
+function addChat(who,msg){chatLog.push({who,msg});if(chatLog.length>3)chatLog.shift();if(view==='map')renderChat()}
+
+function newGame(name,cls,heroId){
+ const h=CFG.classes.find(c=>c.id===heroId)||CFG.classes[0];
+ state={
+  name:name.trim()||'ผู้กล้า',cls:cls.trim()||'-',hero:h,
+  x:200,y:300,dir:1,step:0,
+  lv:1,exp:0,expNeed:60,hp:h.hp,maxHp:h.hp,mp:40,maxMp:60,atk:h.atk,wpnAtk:0,
+  gold:30,pot:2,wpn:'อาวุธเริ่มต้น',arm:'เกราะเริ่มต้น',owned:{},
+  kills:0,bossDead:false,asked:0,right:0,combo:0,maxCombo:0,
+  mobs:CFG.monsters.map(m=>({...m,curHp:m.hp,alive:true,respawn:0,ox:m.x,oy:m.y,ang:Math.random()*6.28})),
+  bots:CFG.bots.map((b,i)=>({...b,x:320+i*180,y:210+(i%2)*190,tx:320+i*180,ty:250,talk:'',talkT:2+i*2.5}))
+ };
+ qPool=shuf(CFG.questions);
+ chatLog=[{who:'ระบบเซิร์ฟเวอร์',msg:`ยินดีต้อนรับ ${state.name} (${h.name}) เข้าสู่ ${CFG.title}!`}];
+ view='map';battle=null;walkTarget=null;
+ sfx([523,659,784,1047],.12);
+ renderHud();renderMapPanel();
+}
+
+function calcScore(){
+ const acc=state.asked?state.right/state.asked:0;
+ const base=Math.min(50,state.kills*8+(state.bossDead?25:0))+Math.round(acc*50);
+ return Math.max(0,Math.min(100,base));
+}
+function makeCode(){
+ const acc=state.asked?Math.round(state.right/state.asked*100):0;
+ const p={n:state.name,c:state.cls,h:state.hero.name,l:state.lv,s:calcScore(),a:acc,k:state.kills,b:state.bossDead?1:0,t:Date.now()};
+ const b64=btoa(unescape(encodeURIComponent(JSON.stringify(p))));
+ return CFG.code+'-'+b64;
+}
+function parseCode(str){
+ try{const m=str.match(new RegExp(CFG.code+'-([A-Za-z0-9+/=]+)'));if(!m)return null;
+  return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(_){return null}
+}
+function saveRecord(){
+ try{
+  const list=JSON.parse(localStorage.getItem(CFG.store)||'[]');
+  const rec={n:state.name,c:state.cls,h:state.hero.name,l:state.lv,s:calcScore(),a:state.asked?Math.round(state.right/state.asked*100):0,k:state.kills,b:state.bossDead?1:0,t:Date.now()};
+  list.unshift(rec);localStorage.setItem(CFG.store,JSON.stringify(list.slice(0,120)));
+ }catch(_){}
+}
+
+function renderHud(){
+ if(!state||view==='title'||view==='teacher'){
+  $('hud').innerHTML=`<div class="hstat" style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center"><span>⚔️ ${esc(CFG.title)} · ${esc(CFG.subject)}</span><b style="color:var(--gold)">MMORPG ออนไลน์ 128 ผู้เล่น</b></div>`;
+  return;
+ }
+ const hpPct=Math.max(0,Math.min(100,state.hp/state.maxHp*100));
+ const mpPct=Math.max(0,Math.min(100,state.mp/state.maxMp*100));
+ const expPct=Math.max(0,Math.min(100,state.exp/state.expNeed*100));
+ $('hud').innerHTML=`
+  <div class="hstat"><div class="hl"><span>${state.hero.icon} ${esc(state.name)}</span><b>Lv.${state.lv}</b></div><div class="bar"><i style="width:${expPct}%;background:#ffd23f"></i></div></div>
+  <div class="hstat"><div class="hl"><span>❤️ HP</span><b>${state.hp}/${state.maxHp}</b></div><div class="bar"><i style="width:${hpPct}%;background:#ef4444"></i></div></div>
+  <div class="hstat"><div class="hl"><span>⚡ MP</span><b>${state.mp}/${state.maxMp}</b></div><div class="bar"><i style="width:${mpPct}%;background:#38bdf8"></i></div></div>
+  <div class="goldpill">🪙 ${state.gold}</div>`;
+ const qText=!state.bossDead
+  ?(state.kills<3?`🎯 เควสต์หลัก: ปราบมอนสเตอร์ (${state.kills}/3) แล้วอัปเกรดอาวุธ`:'🔥 เควสต์บอส: เดินไปทางขวาสุดเพื่อปราบ '+CFG.monsters[4].name+'!')
+  :'👑 ปราบบอสสำเร็จ! ฟาร์มเวลต่อหรือกดดูใบประกาศได้';
+ $('qtrack').innerHTML=`<div>${esc(qText)}</div><span>ATK ${state.atk} · 🧪${state.pot}</span>`;
+}
+
+function renderChat(){
+ const el=$('chatbox');if(!el)return;
+ el.innerHTML=chatLog.map(c=>`<div><b>[${esc(c.who)}]</b> ${esc(c.msg)}</div>`).join('');
+}
+
+function renderTitle(){
+ view='title';$('stageWrap').hidden=false;renderHud();
+ $('ztag').textContent=CFG.subject+' · MMORPG';
+ $('qtrack').innerHTML='<div>เดินแผนที่ ตีมอน อัปเวล ซื้ออาวุธ ปราบบอส!</div><span>รองรับมือถือ & คอม</span>';
+ let sel=CFG.classes[0].id;
+ const savedName=localStorage.getItem('mmo-name')||'';
+ const savedCls=localStorage.getItem('mmo-cls')||'';
+ $('panel').innerHTML=`<div class="titlebox">
+  <span class="badge">⚔️ ${esc(CFG.subject)} · MMORPG</span>
+  <h1>${esc(CFG.title)}</h1>
+  <p>${esc(CFG.subtitle)} — ผจญภัยโลกกว้าง ตีมอนสเตอร์ตอบคำถาม อัปเลเวล สะสมทองซื้ออาวุธในตำนาน แล้วโค่นบอสประจำโลก!</p>
+  <div class="form">
+   <div class="frow">
+    <label>ชื่อผู้กล้า<input id="in-name" placeholder="เช่น น้องภูมิ" value="${esc(savedName)}"></label>
+    <label>ชั้นเรียน<input id="in-cls" placeholder="เช่น ป.5/1" value="${esc(savedCls)}"></label>
+   </div>
+   <div><label>เลือกอาชีพฮีโร่</label>
+    <div class="classes" id="clspick">${CFG.classes.map(c=>`<button type="button" class="cls${c.id===sel?' on':''}" data-c="${c.id}"><span class="ci">${c.icon}</span><b>${esc(c.name)}</b><small>${esc(c.bonus)}</small></button>`).join('')}</div>
+   </div>
+   <button type="button" class="startbtn" id="btn-go">⚔️ เข้าสู่โลก MMORPG</button>
+  </div>
+  <button type="button" class="tlnk" id="btn-teacher">📊 หน้าสรุปผลสำหรับครู (#teacher)</button>
+ </div>`;
+ $('clspick').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;sel=b.dataset.c;$('clspick').querySelectorAll('.cls').forEach(x=>x.classList.toggle('on',x.dataset.c===sel));sfx([523,659],.08)});
+ $('btn-go').addEventListener('click',()=>{
+  const n=$('in-name').value.trim()||'ผู้กล้า',c=$('in-cls').value.trim()||'-';
+  try{localStorage.setItem('mmo-name',n);localStorage.setItem('mmo-cls',c)}catch(_){}
+  newGame(n,c,sel);
+ });
+ $('btn-teacher').addEventListener('click',()=>renderTeacher());
+}
+
+function renderMapPanel(){
+ view='map';renderHud();
+ $('panel').innerHTML=`
+  <div class="ctrlrow">
+   <div class="dpad" id="dpad">
+    <div></div><button type="button" data-k="ArrowUp">▲</button><div></div>
+    <button type="button" data-k="ArrowLeft">◀</button><button type="button" data-act="1">⚔</button><button type="button" data-k="ArrowRight">▶</button>
+    <div></div><button type="button" data-k="ArrowDown">▼</button><div></div>
+   </div>
+   <div class="actcol">
+    <div class="chatbox" id="chatbox"></div>
+    <div class="quickbtns">
+     <button type="button" class="qbtn gold" id="m-shop">🏪 ร้านค้า</button>
+     <button type="button" class="qbtn good" id="m-heal">🧪 โพชัน (${state.pot})</button>
+     <button type="button" class="qbtn" id="m-rank">🏆 อันดับ</button>
+     <button type="button" class="qbtn pri" id="m-done">📜 สรุปผล</button>
+    </div>
+   </div>
+   <button type="button" class="abtn" id="m-act">สำรวจ /<br>โจมตี</button>
+  </div>
+  <div style="font-size:12px;color:var(--mut);text-align:center;margin-top:8px">เดินด้วยปุ่มลูกศร / WASD หรือ <b>แตะบนแผนที่เพื่อเดินไปจุดนั้นทันที</b></div>`;
+ renderChat();
+ const bindHold=(btn,k)=>{
+  const on=e=>{e.preventDefault();walkTarget=null;keys[k]=true;btn.classList.add('on')};
+  const off=()=>{keys[k]=false;btn.classList.remove('on')};
+  btn.addEventListener('pointerdown',on);btn.addEventListener('pointerup',off);btn.addEventListener('pointerleave',off);btn.addEventListener('pointercancel',off);
+ };
+ $('dpad').querySelectorAll('[data-k]').forEach(b=>bindHold(b,b.dataset.k));
+ $('dpad').querySelector('[data-act]').addEventListener('click',interactNearby);
+ $('m-act').addEventListener('click',interactNearby);
+ $('m-shop').addEventListener('click',renderShop);
+ $('m-heal').addEventListener('click',usePotionMap);
+ $('m-rank').addEventListener('click',renderLeaderboard);
+ $('m-done').addEventListener('click',renderSummary);
+}
+
+function usePotionMap(){
+ if(state.pot<=0){toast('โพชันหมด! แวะซื้อที่ร้านค้าได้นะ');sfx([220,180],.1);return}
+ if(state.hp>=state.maxHp){toast('HP เต็มอยู่แล้ว!');return}
+ state.pot--;state.hp=Math.min(state.maxHp,state.hp+55);
+ sfx([523,659,784],.09);toast('ดื่มโพชัน ฟื้นฟู +55 HP!');renderMapPanel();
+}
+
+function interactNearby(){
+ if(view!=='map'||!state)return;
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ if(dist(state,CFG.npcShop)<85){renderShop();return}
+ if(dist(state,CFG.fountain)<85){
+  state.hp=state.maxHp;state.mp=state.maxMp;sfx([523,659,784,1047],.1);
+  toast('✨ น้ำพุฟื้นฟู HP & MP เต็ม 100%!');renderHud();return;
+ }
+ let near=null,best=95;
+ state.mobs.forEach(m=>{if(m.alive){const d=dist(state,m);if(d<best){best=d;near=m}}});
+ if(near){startBattle(near);return}
+ toast('เดินเข้าใกล้มอนสเตอร์ ร้านค้า หรือน้ำพุ แล้วกดปุ่มอีกครั้ง');
+}
+
+function renderShop(){
+ view='shop';walkTarget=null;renderHud();
+ $('panel').innerHTML=`
+  <div class="bhead"><h3>🏪 ${esc(CFG.npcShop.name)}</h3><button type="button" class="qbtn" id="s-back">← กลับแผนที่</button></div>
+  <div style="font-size:13.5px;color:var(--mut)">ทองของคุณ: <b style="color:var(--gold)">🪙 ${state.gold}</b> · อาวุธ: ${esc(state.wpn)} · เกราะ: ${esc(state.arm)}</div>
+  <div class="shoplist">${CFG.shop.map(it=>{
+   const bought=it.type!=='pot'&&state.owned[it.id];
+   const can=!bought&&state.gold>=it.price;
+   return `<div class="sitem"><div><b>${it.icon} ${esc(it.name)}</b><small>ราคา 🪙 ${it.price} ทอง</small></div>
+    <button type="button" class="qbtn ${bought?'':'gold'}" data-buy="${it.id}" ${can?'':'disabled'}>${bought?'มีแล้ว ✓':state.gold>=it.price?'ซื้อเลย':'ทองไม่พอ'}</button></div>`;
+  }).join('')}</div>`;
+ $('s-back').addEventListener('click',renderMapPanel);
+ $('panel').querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>{
+  const it=CFG.shop.find(x=>x.id===b.dataset.buy);
+  if(!it||state.gold<it.price)return;
+  state.gold-=it.price;
+  if(it.type==='pot'){state.pot++;toast('ซื้อโพชันเพิ่ม +1 ขวด!')}
+  else if(it.type==='wpn'){state.owned[it.id]=true;state.wpnAtk=Math.max(state.wpnAtk,it.val);state.atk=state.hero.atk+(state.lv-1)*4+state.wpnAtk;state.wpn=it.name;toast('ติดตั้ง '+it.name+'!')}
+  else if(it.type==='arm'){state.owned[it.id]=true;state.maxHp+=it.val;state.hp=state.maxHp;state.arm=it.name;toast('สวมใส่ '+it.name+'!')}
+  sfx([587,784,988],.09);renderShop();
+ }));
+}
+
+function renderLeaderboard(){
+ view='shop';walkTarget=null;
+ const list=[
+  ...CFG.bots.map(b=>({n:b.name,lv:b.lv,sc:b.lv*15+10,me:false})),
+  {n:state.name+' (คุณ)',lv:state.lv,sc:calcScore(),me:true}
+ ].sort((a,b)=>b.sc-a.sc);
+ $('panel').innerHTML=`
+  <div class="bhead"><h3>🏆 อันดับผู้กล้าบนเซิร์ฟเวอร์</h3><button type="button" class="qbtn" id="l-back">← กลับแผนที่</button></div>
+  <ol class="board">${list.map((x,i)=>`<li class="${x.me?'me':''}"><span><b>#${i+1}</b> ${esc(x.n)} · Lv.${x.lv}</span><b style="color:var(--gold)">${x.sc} แต้ม</b></li>`).join('')}</ol>`;
+ $('l-back').addEventListener('click',renderMapPanel);
+}
+
+function startBattle(mob){
+ view='battle';walkTarget=null;
+ battle={mob,mode:'menu',q:null,ult:false,msg:`พบ ${mob.name} (Lv.${mob.lv})! เลือกคำสั่งต่อสู้ได้เลย`,shake:0,heroHit:0,mobHit:0,slash:0};
+ sfx([330,392,523],.1,'sawtooth',.14);
+ renderBattle();
+}
+
+function renderBattle(){
+ renderHud();
+ const m=battle.mob;
+ const comboTxt=state.combo>=2?`🔥 คอมโบ x${(1+Math.min(state.combo,5)*.2).toFixed(1)}`:'พร้อมต่อสู้';
+ if(battle.mode==='menu'){
+  const canUlt=state.mp>=35;
+  $('panel').innerHTML=`
+   <div class="bhead"><h3>⚔️ ปะทะ ${esc(m.name)} (Lv.${m.lv})</h3><span class="combo">${comboTxt}</span></div>
+   <div style="font-size:13.5px;color:var(--mut);margin-bottom:6px">HP มอนสเตอร์: <b style="color:#f87171">${m.curHp}/${m.hp}</b> · ตอบคำถามถูกเพื่อโจมตี!</div>
+   <div class="bacts">
+    <button type="button" class="bact atk" id="ba-atk">⚔️ โจมตี (ตอบคำถาม)</button>
+    <button type="button" class="bact ult" id="ba-ult" ${canUlt?'':'disabled'}>⚡ ${esc(state.hero.ult)} (35 MP)</button>
+    <button type="button" class="bact heal" id="ba-heal" ${state.pot>0?'':'disabled'}>🧪 ดื่มโพชัน (${state.pot})</button>
+    <button type="button" class="bact" id="ba-run">🏃 ถอยตั้งหลัก</button>
+   </div>
+   <p class="bfblog">${esc(battle.msg)}</p>`;
+  $('ba-atk').addEventListener('click',()=>{battle.ult=false;battle.q=nextQ();battle.mode='quiz';renderBattle()});
+  $('ba-ult').addEventListener('click',()=>{if(state.mp<35)return;battle.ult=true;battle.q=nextQ();battle.mode='quiz';renderBattle()});
+  $('ba-heal').addEventListener('click',()=>{
+   if(state.pot<=0)return;state.pot--;state.hp=Math.min(state.maxHp,state.hp+55);
+   floats.push({x:185,y:175,txt:'+55 HP',col:'#4ade80',t:1});sfx([523,659,784],.09);
+   battle.msg='ดื่มโพชันฟื้นฟู +55 HP! เลือกโจมตีต่อได้เลย';renderBattle();
+  });
+  $('ba-run').addEventListener('click',()=>{toast('ถอยกลับไปตั้งหลักที่แผนที่แล้ว');renderMapPanel()});
+ }else if(battle.mode==='quiz'){
+  const q=battle.q;
+  $('panel').innerHTML=`
+   <div class="bhead"><h3>${battle.ult?'⚡ ชาร์จท่าไม้ตาย: '+esc(state.hero.ult):'⚔️ ตอบคำถามเพื่อโจมตี!'}</h3><span class="combo">${comboTxt}</span></div>
+   <div class="bq">${esc(q.q)}</div>
+   <div class="opts" id="bopts">${q.opts.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+   <p class="bfblog" id="bfb"></p>`;
+  $('bopts').addEventListener('click',e=>{
+   const b=e.target.closest('.opt');if(!b||b.disabled)return;
+   const pick=q.opts[+b.dataset.i],ok=pick===q.a;
+   $('bopts').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(q.opts[+o.dataset.i]===q.a)o.classList.add('ok');else if(o===b)o.classList.add('no')});
+   state.asked++;
+   if(ok){
+    state.right++;state.combo++;state.maxCombo=Math.max(state.maxCombo,state.combo);
+    const mult=1+Math.min(state.combo-1,5)*.2;
+    const crit=Math.random()<state.hero.crit;
+    let dmg=Math.round(state.atk*mult*(battle.ult?2.2:1)*(crit?1.45:1));
+    if(battle.ult)state.mp=Math.max(0,state.mp-35);else state.mp=Math.min(state.maxMp,state.mp+20);
+    m.curHp=Math.max(0,m.curHp-dmg);battle.mobHit=1;battle.slash=1;battle.shake=12;
+    floats.push({x:450,y:150,txt:(crit?'CRIT! ':'')+'-'+dmg,col:battle.ult?'#f0abfc':crit?'#ffd23f':'#fff',t:1.1});
+    sfx(battle.ult?[523,659,784,1047,1319]:[523,784],.09,'triangle',.22);
+    $('bfb').textContent=`ถูกต้อง! โจมตี ${m.name} -${dmg} ดาเมจ!${crit?' (คริติคอล!)':''}`;
+    setTimeout(()=>{
+     if(m.curHp<=0)winBattle();
+     else{battle.mode='menu';battle.msg=`เข้าเป้า! โจมตีไป -${dmg} ดาเมจ · คอมโบ ${state.combo} ต่อเนื่อง!`;renderBattle()}
+    },850);
+   }else{
+    state.combo=0;
+    const mdmg=Math.max(6,m.atk-Math.floor(state.lv*1.2));
+    state.hp=Math.max(0,state.hp-mdmg);battle.heroHit=1;battle.shake=10;
+    floats.push({x:185,y:155,txt:'-'+mdmg,col:'#ef4444',t:1.1});
+    sfx([220,170],.14,'sawtooth',.16);
+    $('bfb').textContent=`ยังไม่ถูก! เฉลยคือ “${q.a}” · โดนโต้กลับ -${mdmg} HP`;
+    setTimeout(()=>{
+     if(state.hp<=0){
+      state.hp=Math.round(state.maxHp*.7);state.x=180;state.y=340;
+      toast('หมดสติ! ถูกวาร์ปกลับมาฟื้นพลังที่น้ำพุ');renderMapPanel();
+     }else{battle.mode='menu';battle.msg=`โดนสวนกลับ -${mdmg} HP · เฉลยเมื่อกี้คือ “${q.a}”`;renderBattle()}
+    },1350);
+   }
+   renderHud();
+  });
+ }
+}
+
+function winBattle(){
+ const m=battle.mob;
+ m.alive=false;m.respawn=m.boss?40:16;
+ state.kills++;state.exp+=m.exp;state.gold+=m.gold;
+ let lvUp=false;
+ while(state.exp>=state.expNeed){
+  state.exp-=state.expNeed;state.lv++;state.expNeed=Math.round(state.expNeed*1.35);
+  state.maxHp+=20;state.hp=state.maxHp;state.mp=state.maxMp;state.atk+=4;lvUp=true;
+ }
+ if(m.boss)state.bossDead=true;
+ saveRecord();
+ sfx(m.boss?[523,659,784,1047,1319,1568]:[523,659,784,1047],.12);
+ addChat('ระบบ',`${state.name} ปราบ ${m.name} ได้รับ +${m.exp} EXP และ +${m.gold} ทอง!`);
+ battle.mode='win';renderHud();
+ $('panel').innerHTML=`<div class="titlebox">
+  <span class="badge">${m.boss?'👑 ปราบบอสประจำโลกสำเร็จ!!':'🎉 ชัยชนะ!'}</span>
+  <h2>ปราบ ${esc(m.name)} สำเร็จ!</h2>
+  <p>ได้รับ <b style="color:#ffd23f">+${m.exp} EXP</b> · <b style="color:#ffd23f">+🪙 ${m.gold} ทอง</b>${lvUp?`<br><b style="color:#4ade80;font-size:18px">⭐ LEVEL UP! ขึ้นเป็น Lv.${state.lv} (HP เต็ม +4 ATK)</b>`:''}</p>
+  <div class="quickbtns" style="justify-content:center;margin-top:10px">
+   <button type="button" class="qbtn gold" id="w-map">🗺️ ผจญภัยต่อ</button>
+   ${m.boss?'<button type="button" class="qbtn pri" id="w-sum">📜 รับใบประกาศ & รหัสส่งครู</button>':''}
+  </div>
+ </div>`;
+ $('w-map').addEventListener('click',renderMapPanel);
+ if($('w-sum'))$('w-sum').addEventListener('click',renderSummary);
+}
+
+function renderSummary(){
+ view='summary';walkTarget=null;saveRecord();
+ const sc=calcScore(),acc=state.asked?Math.round(state.right/state.asked*100):0,code=makeCode();
+ const rank=sc>=90?'ตำนานแห่งอาณาจักร':sc>=75?'อัศวินระดับทอง':sc>=55?'นักผจญภัยมืออาชีพ':'ผู้กล้าฝึกหัด';
+ const shareTxt=`${CFG.title} (${CFG.subject})\nชื่อ: ${state.name} ชั้น: ${state.cls} อาชีพ: ${state.hero.name}\nเลเวล: Lv.${state.lv} · คะแนน: ${sc}/100 (${rank}) · ตอบถูก ${acc}% · ปราบมอน ${state.kills} ตัว${state.bossDead?' · ปราบบอสแล้ว!':''}\nรหัสส่งครู: ${code}`;
+ $('panel').innerHTML=`<div class="titlebox">
+  <span class="badge">📜 ใบประกาศผู้กล้า · ${esc(CFG.subject)}</span>
+  <h2>${esc(state.name)} (${esc(state.cls)})</h2>
+  <p>อาชีพ ${state.hero.icon} ${esc(state.hero.name)} · เลเวล <b>Lv.${state.lv}</b> · ฉายา <b style="color:var(--gold)">${rank}</b></p>
+  <div class="tgrid">
+   <div class="tcard"><b>${sc}</b><span>คะแนนรวม /100</span></div>
+   <div class="tcard"><b>${acc}%</b><span>ตอบถูก (${state.right}/${state.asked})</span></div>
+   <div class="tcard"><b>${state.kills}</b><span>มอนสเตอร์ที่ปราบ</span></div>
+   <div class="tcard"><b>${state.bossDead?'✓':'-'}</b><span>ปราบบอสโลก</span></div>
+  </div>
+  <div style="text-align:left;font-size:13px;color:var(--mut)">รหัสผลสำหรับส่งครู (วางในหน้า #teacher):</div>
+  <div class="codebox">${esc(code)}</div>
+  <div class="quickbtns" style="justify-content:center;margin-top:10px">
+   <button type="button" class="qbtn gold" id="sum-cp">📋 คัดลอกผลส่งครู</button>
+   <button type="button" class="qbtn good" id="sum-go">🗺️ กลับไปผจญภัยต่อ</button>
+   <button type="button" class="qbtn" id="sum-new">เริ่มตัวละครใหม่</button>
+  </div>
+ </div>`;
+ $('sum-cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareTxt);$('sum-cp').textContent='คัดลอกแล้ว ✓'}catch(_){toast('คัดลอกรหัสในกรอบด้านบนได้เลย')}});
+ $('sum-go').addEventListener('click',renderMapPanel);
+ $('sum-new').addEventListener('click',renderTitle);
+}
+
+function renderTeacher(){
+ view='teacher';$('stageWrap').hidden=true;renderHud();
+ const load=()=>{try{return JSON.parse(localStorage.getItem(CFG.store)||'[]')}catch(_){return[]}};
+ const draw=()=>{
+  const list=load();
+  const avg=list.length?Math.round(list.reduce((a,x)=>a+x.s,0)/list.length):0;
+  const avgAcc=list.length?Math.round(list.reduce((a,x)=>a+x.a,0)/list.length):0;
+  const bossN=list.filter(x=>x.b).length;
+  $('panel').innerHTML=`
+   <div class="bhead"><h3>📊 หน้าสรุปผลสำหรับครู — ${esc(CFG.title)}</h3><button type="button" class="qbtn" id="t-back">← กลับหน้าเกม</button></div>
+   <div style="font-size:13.5px;color:var(--mut)">วิชา${esc(CFG.subject)} · บันทึกผลจากเครื่องนี้อัตโนมัติ หรือวางรหัสผล (${CFG.code}-...) ที่นักเรียนส่งมาหลายบรรทัดพร้อมกันได้</div>
+   <textarea id="t-in" rows="3" placeholder="วางรหัสผลจากนักเรียนที่นี่ (เช่น ${CFG.code}-eyJu...)"></textarea>
+   <div class="quickbtns" style="margin-top:8px">
+    <button type="button" class="qbtn gold" id="t-add">+ นำเข้ารหัสผล</button>
+    <button type="button" class="qbtn" id="t-clr">ล้างข้อมูลทั้งหมด</button>
+   </div>
+   <div class="tgrid">
+    <div class="tcard"><b>${list.length}</b><span>นักเรียนทั้งหมด</span></div>
+    <div class="tcard"><b>${avg}</b><span>คะแนนเฉลี่ย</span></div>
+    <div class="tcard"><b>${avgAcc}%</b><span>ความแม่นยำเฉลี่ย</span></div>
+    <div class="tcard"><b>${bossN}</b><span>ปราบบอสสำเร็จ</span></div>
+   </div>
+   ${list.length?`<div style="overflow-x:auto"><table><thead><tr><th>ชื่อ</th><th>ชั้น</th><th>อาชีพ</th><th>Lv</th><th>คะแนน</th><th>แม่นยำ</th><th>บอส</th></tr></thead>
+    <tbody>${list.map(r=>`<tr><td><b>${esc(r.n)}</b></td><td>${esc(r.c)}</td><td>${esc(r.h)}</td><td>${r.l}</td><td style="color:var(--gold);font-weight:700">${r.s}</td><td>${r.a}%</td><td>${r.b?'👑 ผ่าน':'-'}</td></tr>`).join('')}</tbody></table></div>`
+    :'<p style="color:var(--mut);text-align:center;margin:16px 0">ยังไม่มีข้อมูลผลคะแนนนักเรียน</p>'}`;
+  $('t-back').addEventListener('click',()=>{location.hash='';renderTitle()});
+  $('t-add').addEventListener('click',()=>{
+   const raw=$('t-in').value.trim();if(!raw)return;
+   const lines=raw.split(/[\r\n\s]+/);const cur=load();let added=0;
+   lines.forEach(ln=>{const r=parseCode(ln);if(r){cur.unshift(r);added++}});
+   localStorage.setItem(CFG.store,JSON.stringify(cur.slice(0,200)));
+   toast(added?`นำเข้าสำเร็จ ${added} รายการ`:'ไม่พบรหัสผลที่ถูกต้อง');draw();
+  });
+  $('t-clr').addEventListener('click',()=>{if(confirm('ล้างข้อมูลผลคะแนนทั้งหมดในเครื่องนี้?')){localStorage.removeItem(CFG.store);draw()}});
+ };
+ draw();
+}
+
+// ---------- CANVAS RENDERER (MMORPG WORLD + ANIMATED BATTLE) ----------
+const cv=$('cv'),ctx=cv.getContext('2d');
+cv.addEventListener('pointerdown',e=>{
+ if(view!=='map'||!state)return;
+ const r=cv.getBoundingClientRect();
+ const wx=(e.clientX-r.left)/r.width*CW+cam.x;
+ const wy=(e.clientY-r.top)/r.height*CH+cam.y;
+ walkTarget={x:Math.max(40,Math.min(W-40,wx)),y:Math.max(70,Math.min(H-40,wy))};
+ particles.push({x:walkTarget.x,y:walkTarget.y,t:1,col:'#ffd23f'});
+});
+addEventListener('keydown',e=>{
+ keys[e.key]=true;
+ if((e.key===' '||e.key==='Enter')&&view==='map'){e.preventDefault();interactNearby()}
+});
+addEventListener('keyup',e=>{keys[e.key]=false});
+
+function drawHeroSprite(x,y,col,lv,name,step,scale=1){
+ ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+ const bob=Math.sin(step*10)*2;
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,18,14,5,0,0,7);ctx.fill();
+ // cape
+ ctx.fillStyle=col;ctx.fillRect(-10,-6+bob,20,20);
+ // body
+ ctx.fillStyle='#f8fafc';ctx.fillRect(-8,-4+bob,16,14);
+ ctx.fillStyle=col;ctx.fillRect(-8,2+bob,16,8);
+ // head
+ ctx.fillStyle='#fed7aa';ctx.fillRect(-8,-20+bob,16,15);
+ // hair/helm
+ ctx.fillStyle='#1e293b';ctx.fillRect(-9,-23+bob,18,6);
+ ctx.fillStyle='#1e293b';ctx.fillRect(-4,-13+bob,2.5,3);ctx.fillRect(2,-13+bob,2.5,3);
+ // weapon
+ ctx.fillStyle='#ffd23f';ctx.fillRect(10,-14+bob,4,20);ctx.fillRect(7,-2+bob,10,3);
+ // name tag
+ if(name){
+  ctx.font='600 11px Mitr,sans-serif';ctx.textAlign='center';
+  const lbl=`Lv.${lv} ${name}`;const tw=ctx.measureText(lbl).width+10;
+  ctx.fillStyle='rgba(10,14,30,.78)';ctx.fillRect(-tw/2,-39,tw,14);
+  ctx.fillStyle='#fff';ctx.fillText(lbl,0,-29);
+ }
+ ctx.restore();
+}
+
+function drawMobSprite(m,t,x,y,scale=1){
+ ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+ const bob=Math.sin(t*4+m.ox)*3;
+ const big=m.boss?1.5:1;
+ ctx.scale(big,big);
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,18,15,6,0,0,7);ctx.fill();
+ if(m.boss){
+  ctx.strokeStyle='rgba(255,70,120,.55)';ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(0,0,24+Math.sin(t*5)*3,0,7);ctx.stroke();
+ }
+ ctx.fillStyle=m.col;
+ if(m.shape==='slime'){
+  ctx.beginPath();ctx.arc(0,4+bob,15,Math.PI,0);ctx.lineTo(15,14+bob);ctx.lineTo(-15,14+bob);ctx.closePath();ctx.fill();
+ }else if(m.shape==='boss'){
+  ctx.fillRect(-16,-14+bob,32,28);
+  ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.moveTo(-14,-14+bob);ctx.lineTo(-18,-26+bob);ctx.lineTo(-6,-14+bob);ctx.moveTo(14,-14+bob);ctx.lineTo(18,-26+bob);ctx.lineTo(6,-14+bob);ctx.fill();
+ }else{
+  ctx.fillRect(-13,-12+bob,26,24);
+  ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(-9,-8+bob,18,8);
+ }
+ // eyes
+ ctx.fillStyle='#fff';ctx.fillRect(-7,-2+bob,5,5);ctx.fillRect(2,-2+bob,5,5);
+ ctx.fillStyle='#111';ctx.fillRect(-5,0+bob,2.5,2.5);ctx.fillRect(4,0+bob,2.5,2.5);
+ ctx.restore();
+ // label & hp
+ ctx.save();ctx.translate(x,y-(m.boss?44:28)*scale);
+ ctx.font='600 11px Mitr,sans-serif';ctx.textAlign='center';
+ const lbl=`Lv.${m.lv} ${m.name}`;const tw=ctx.measureText(lbl).width+10;
+ ctx.fillStyle=m.boss?'rgba(185,28,28,.9)':'rgba(10,14,30,.78)';ctx.fillRect(-tw/2,-12,tw,15);
+ ctx.fillStyle='#fff';ctx.fillText(lbl,0,-1);
+ ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(-20,6,40,4);
+ ctx.fillStyle=m.boss?'#ffd23f':'#ef4444';ctx.fillRect(-20,6,40*(m.curHp/m.hp),4);
+ ctx.restore();
+}
+
+function drawWorld(t,dt){
+ const c=CFG.colors;
+ if(state&&view==='map'){
+  let vx=0,vy=0;
+  if(keys.ArrowLeft||keys.a||keys.A)vx-=1;
+  if(keys.ArrowRight||keys.d||keys.D)vx+=1;
+  if(keys.ArrowUp||keys.w||keys.W)vy-=1;
+  if(keys.ArrowDown||keys.s||keys.S)vy+=1;
+  if(vx||vy){
+   const len=Math.hypot(vx,vy);const spd=195;
+   state.x=Math.max(36,Math.min(W-36,state.x+vx/len*spd*dt));
+   state.y=Math.max(76,Math.min(H-36,state.y+vy/len*spd*dt));
+   state.step+=dt;walkTarget=null;
+  }else if(walkTarget){
+   const dx=walkTarget.x-state.x,dy=walkTarget.y-state.y,d=Math.hypot(dx,dy);
+   if(d<8){walkTarget=null;interactNearby()}
+   else{const spd=205;state.x+=dx/d*spd*dt;state.y+=dy/d*spd*dt;state.step+=dt}
+  }
+  state.mobs.forEach(m=>{
+   if(!m.alive){m.respawn-=dt;if(m.respawn<=0){m.alive=true;m.curHp=m.hp}}
+   else if(!m.boss){m.ang+=dt*.7;m.x=m.ox+Math.cos(m.ang)*28;m.y=m.oy+Math.sin(m.ang*.8)*18}
+  });
+  state.bots.forEach(b=>{
+   const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy);
+   if(d<10){b.tx=120+Math.random()*(W-340);b.ty=130+Math.random()*(H-200)}
+   else{b.x+=dx/d*48*dt;b.y+=dy/d*48*dt}
+   b.talkT-=dt;
+   if(b.talkT<=0){b.talk=b.chats[Math.floor(Math.random()*b.chats.length)];b.talkT=8+Math.random()*7;addChat(b.name,b.talk)}
+  });
+  cam.x=Math.max(0,Math.min(W-CW,state.x-CW/2));
+  cam.y=Math.max(0,Math.min(H-CH,state.y-CH/2));
+  const zi=state.x<460?0:state.x<920?1:2;
+  $('ztag').textContent='🗺️ '+CFG.zones[zi];
+ }else{
+  cam.x=Math.sin(t*.25)*140+140;cam.y=70;
+ }
+
+ ctx.save();ctx.translate(-cam.x,-cam.y);
+ // Ground tiles
+ ctx.fillStyle=c.ground1;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=c.ground2;
+ for(let x=0;x<W;x+=64)for(let y=0;y<H;y+=64)if(((x+y)/64)%2===0)ctx.fillRect(x,y,64,64);
+ // Biome accents
+ if(CFG.biome==='cyber'){
+  ctx.strokeStyle='rgba(0,212,255,.18)';ctx.lineWidth=1;
+  for(let x=0;x<W;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+  for(let y=0;y<H;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ }else if(CFG.biome==='music'){
+  ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=2;
+  for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(0,260+i*14);ctx.lineTo(W,260+i*14);ctx.stroke()}
+ }
+ // Main road
+ ctx.fillStyle=c.road;ctx.fillRect(60,268,W-140,48);
+ ctx.fillRect(226,180,48,220);
+ // Boss arena zone
+ ctx.fillStyle='rgba(127,29,29,.28)';ctx.beginPath();ctx.arc(1180,260,125,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(255,210,63,.45)';ctx.lineWidth=3;ctx.setLineDash([8,6]);ctx.stroke();ctx.setLineDash([]);
+ // Decorative trees / pillars
+ for(let i=0;i<18;i++){
+  const tx=90+(i*73)%1180,ty=(i%2===0)?68:H-62;
+  if(CFG.biome==='cyber'){ctx.fillStyle='#0ea5e9';ctx.fillRect(tx-8,ty-20,16,32);ctx.fillStyle='#38bdf8';ctx.fillRect(tx-4,ty-14,8,10)}
+  else{ctx.fillStyle='#5c3a21';ctx.fillRect(tx-5,ty,10,18);ctx.fillStyle='#15803d';ctx.beginPath();ctx.arc(tx,ty-6,18,0,7);ctx.fill()}
+ }
+ // Shop NPC
+ const sh=CFG.npcShop;
+ ctx.fillStyle='#78350f';ctx.fillRect(sh.x-30,sh.y-28,60,36);
+ ctx.fillStyle=c.acc;ctx.fillRect(sh.x-36,sh.y-36,72,14);
+ ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText(sh.icon,sh.x,sh.y);
+ ctx.font='600 11px Mitr,sans-serif';ctx.fillStyle='#ffd23f';ctx.fillText(sh.name,sh.x,sh.y-42);
+ // Healing Fountain
+ const ft=CFG.fountain;
+ ctx.fillStyle='#0284c7';ctx.beginPath();ctx.arc(ft.x,ft.y,26,0,7);ctx.fill();
+ ctx.fillStyle='#7dd3fc';ctx.beginPath();ctx.arc(ft.x,ft.y,16+Math.sin(t*4)*2,0,7);ctx.fill();
+ ctx.font='600 11px Mitr,sans-serif';ctx.fillStyle='#e0f2fe';ctx.fillText('⛲ '+ft.name,ft.x,ft.y-32);
+
+ // Bots
+ const bots=state?state.bots:CFG.bots.map((b,i)=>({...b,x:320+i*180,y:210+(i%2)*190,talk:b.chats[0]}));
+ bots.forEach(b=>{
+  drawHeroSprite(b.x,b.y,b.col,b.lv,b.name,t*.7);
+  if(b.talk&&view==='map'){
+   ctx.font='600 10.5px Sarabun,sans-serif';ctx.textAlign='center';
+   const tw=ctx.measureText(b.talk).width+12;
+   ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillRect(b.x-tw/2,b.y-58,tw,16);
+   ctx.fillStyle='#111827';ctx.fillText(b.talk,b.x,b.y-46);
+  }
+ });
+ // Mobs
+ const mobs=state?state.mobs:CFG.monsters.map(m=>({...m,curHp:m.hp,alive:true,ox:m.x}));
+ mobs.forEach(m=>{if(m.alive)drawMobSprite(m,t,m.x,m.y)});
+ // Player
+ if(state)drawHeroSprite(state.x,state.y,state.hero.col,state.lv,state.name,state.step,1.1);
+ // Click ripples
+ particles=particles.filter(p=>p.t>0);
+ particles.forEach(p=>{p.t-=dt*2;ctx.strokeStyle=p.col;ctx.lineWidth=2;ctx.globalAlpha=Math.max(0,p.t);ctx.beginPath();ctx.arc(p.x,p.y,(1-p.t)*24,0,7);ctx.stroke();ctx.globalAlpha=1});
+ ctx.restore();
+
+ // Title Banner Overlay on title screen
+ if(view==='title'){
+  ctx.fillStyle='rgba(9,13,31,.58)';ctx.fillRect(0,0,CW,CH);
+  ctx.textAlign='center';
+  ctx.font='700 44px Mitr,sans-serif';ctx.fillStyle='#111';ctx.fillText(CFG.title,CW/2+3,CH/2-12);
+  ctx.fillStyle='#ffd23f';ctx.fillText(CFG.title,CW/2,CH/2-15);
+  ctx.font='500 18px Mitr,sans-serif';ctx.fillStyle='#fff';ctx.fillText(CFG.subtitle,CW/2,CH/2+20);
+  ctx.font='600 13px Sarabun,sans-serif';ctx.fillStyle='#7dd3fc';ctx.fillText('⚔️ เดินแผนที่โลกกว้าง · ตีมอนสเตอร์ · อัปเลเวล · ปราบบอสประจำโลก',CW/2,CH/2+50);
+  return;
+ }
+
+ // Minimap
+ if(state){
+  const mw=112,mh=48,mx=CW-mw-8,my=8;
+  ctx.fillStyle='rgba(9,13,31,.78)';ctx.fillRect(mx,my,mw,mh);
+  ctx.strokeStyle='rgba(255,255,255,.25)';ctx.strokeRect(mx,my,mw,mh);
+  const dot=(x,y,col,r)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(mx+x/W*mw,my+y/H*mh,r,0,7);ctx.fill()};
+  dot(ft.x,ft.y,'#38bdf8',2.5);dot(sh.x,sh.y,'#f59e0b',2.5);
+  state.mobs.forEach(m=>{if(m.alive)dot(m.x,m.y,m.boss?'#f43f5e':'#ef4444',m.boss?4:2.5)});
+  dot(state.x,state.y,'#ffd23f',3.5);
+ }
+}
+
+function drawBattle(t,dt){
+ const c=CFG.colors,m=battle.mob;
+ const sx=battle.shake>0?(Math.random()-.5)*battle.shake:0;
+ const sy=battle.shake>0?(Math.random()-.5)*battle.shake:0;
+ battle.shake=Math.max(0,battle.shake-dt*36);
+ battle.mobHit=Math.max(0,battle.mobHit-dt*3);
+ battle.heroHit=Math.max(0,battle.heroHit-dt*3);
+ battle.slash=Math.max(0,battle.slash-dt*3.5);
+
+ ctx.save();ctx.translate(sx,sy);
+ const g=ctx.createLinearGradient(0,0,0,CH);g.addColorStop(0,c.sky1);g.addColorStop(.62,c.panel);g.addColorStop(1,c.ground2);
+ ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH);
+ // Arena platforms
+ ctx.fillStyle='rgba(0,0,0,.3)';
+ ctx.beginPath();ctx.ellipse(185,255,78,24,0,0,7);ctx.fill();
+ ctx.beginPath();ctx.ellipse(455,245,86,26,0,0,7);ctx.fill();
+ // Hero & Mob
+ const hx=185+(battle.slash>0?40*battle.slash:0)+(battle.heroHit>0?-12:0);
+ drawHeroSprite(hx,220,state.hero.col,state.lv,state.name,t*1.2,2.1);
+ if(m.curHp>0){
+  const mx=455+(battle.mobHit>0?14:0);
+  drawMobSprite(m,t,mx,210,1.9);
+ }
+ // Slash / Ult visual
+ if(battle.slash>0){
+  ctx.strokeStyle=battle.ult?'#f0abfc':'#ffd23f';ctx.lineWidth=battle.ult?9:5;
+  ctx.beginPath();ctx.moveTo(410,150);ctx.lineTo(500,245);ctx.moveTo(500,155);ctx.lineTo(415,240);ctx.stroke();
+ }
+ // Floating numbers
+ floats=floats.filter(f=>f.t>0);
+ floats.forEach(f=>{f.t-=dt*1.1;f.y-=dt*40;ctx.font='700 24px Mitr,sans-serif';ctx.textAlign='center';ctx.fillStyle='#000';ctx.fillText(f.txt,f.x+2,f.y+2);ctx.fillStyle=f.col;ctx.fillText(f.txt,f.x,f.y)});
+ ctx.restore();
+}
+
+function loop(ts){
+ const dt=Math.min(.05,(ts-lastTs)/1000||.016);lastTs=ts;const t=ts/1000;
+ if(view==='battle'&&battle)drawBattle(t,dt);
+ else if(view!=='teacher')drawWorld(t,dt);
+ requestAnimationFrame(loop);
+}
+
+const boot=()=>{if(location.hash==='#teacher')renderTeacher();else renderTitle()};
+addEventListener('hashchange',boot);
+boot();requestAnimationFrame(loop);
+</script>
+
+<!-- FULLSCREEN_TOGGLE -->
+<style>
+#kd-fs-btn{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:9999;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(15,23,42,.84);color:#fff;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.28);touch-action:manipulation}
+#kd-fs-btn:hover{background:rgba(15,23,42,.98)}
+body.kd-fs-on .wrap,body.kd-fs-on .shell,body.kd-fs-on main,:fullscreen .wrap,:fullscreen .shell,:fullscreen main{max-width:100%!important;width:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important}
+body.kd-fs-on .box,body.kd-fs-on .frame,:fullscreen .box,:fullscreen .frame{border-radius:0!important;min-height:100dvh!important;padding:8px 10px 14px!important;box-shadow:none!important}
+body.kd-fs-on .hud,:fullscreen .hud{padding-right:108px}
+@media(max-width:520px){#kd-fs-btn{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));min-height:32px;padding:0 10px;font-size:12px}body.kd-fs-on .hud,:fullscreen .hud{padding-right:96px}}
+</style>
+<button type="button" id="kd-fs-btn" aria-label="สลับโหมดเต็มจอ">⛶ เต็มจอ</button>
+<script>
+(()=>{
+ const b=document.getElementById('kd-fs-btn');if(!b)return;
+ const doc=document,el=doc.documentElement;
+ const nativeFs=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement||doc.msFullscreenElement);
+ const isFs=()=>nativeFs()||doc.body.classList.contains('kd-fs-on');
+ const sync=()=>{const on=isFs();b.textContent=on?'✕ ออกเต็มจอ':'⛶ เต็มจอ';b.setAttribute('aria-pressed',on)};
+ b.addEventListener('click',async()=>{
+  if(!isFs()){
+   doc.body.classList.add('kd-fs-on');sync();
+   try{
+    if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen());
+    else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    else if(el.msRequestFullscreen)el.msRequestFullscreen();
+   }catch(_){}
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(_){}
+   window.scrollTo(0,1);
+  }else{
+   doc.body.classList.remove('kd-fs-on');sync();
+   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_){}
+   try{
+    if(doc.fullscreenElement&&doc.exitFullscreen)await doc.exitFullscreen();
+    else if(doc.webkitFullscreenElement&&doc.webkitExitFullscreen)doc.webkitExitFullscreen();
+    else if(doc.msFullscreenElement&&doc.msExitFullscreen)doc.msExitFullscreen();
+   }catch(_){}
+  }
+  sync();
+ });
+ const onChg=()=>{if(!nativeFs())doc.body.classList.remove('kd-fs-on');sync()};
+ doc.addEventListener('fullscreenchange',onChg);
+ doc.addEventListener('webkitfullscreenchange',onChg);
+ doc.addEventListener('msfullscreenchange',onChg);
+ sync();
+})();
+</script>
+</body>
+</html>

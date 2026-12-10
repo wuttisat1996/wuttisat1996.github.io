@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Melody Land ดินแดนแห่งเสียงเพลง | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมผจญภัยดนตรี Melody Land เล่นเปียโนให้ตรงจังหวะเพื่อผ่านด่าน — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://krudovedave.netlify.app/games/melody-land/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#1c2454;font-family:Mitr,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+.bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;background:#141a3d;border-bottom:1px solid rgba(255,255,255,.12);color:#fff}
+.bar a{color:#cbd5e1;text-decoration:none;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.bar a:hover{color:#ffd23f}
+.bar b{color:#ffd23f;font-size:14px;font-weight:600}
+#kd-fs-btn{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.32);background:rgba(15,23,42,.82);color:#fff;font:600 13px Mitr,sans-serif;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#kd-fs-btn:hover{background:rgba(255,255,255,.2)}
+iframe{flex:1;width:100%;height:100%;border:0;display:block}
+body.kd-rot{position:fixed;top:0;left:100vw;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:top left;overflow:hidden}
+body.kd-fs-on .bar,:fullscreen .bar{position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));z-index:9999;background:transparent;border:0;padding:0;width:auto}
+body.kd-fs-on .bar a,:fullscreen .bar a{display:none}
+body.kd-fs-on iframe,:fullscreen iframe{position:fixed;inset:0;width:100%;height:100%}
+</style>
+</head>
+<body>
+<div class="bar">
+ <a href="../../#games">← กลับคลังสื่อ · <b>Melody Land</b></a>
+ <button type="button" id="kd-fs-btn" aria-label="สลับโหมดเต็มจอแนวนอน">⛶ เต็มจอแนวนอน</button>
+</div>
+<iframe src="https://melody-land.netlify.app" title="Melody Land ดินแดนแห่งเสียงเพลง" allow="fullscreen; midi; autoplay" allowfullscreen></iframe>
+<script>
+(()=>{
+ const b=document.getElementById('kd-fs-btn'),doc=document,el=doc.documentElement;
+ const nativeFs=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement||doc.msFullscreenElement);
+ const isFs=()=>nativeFs()||doc.body.classList.contains('kd-fs-on');
+ const sync=()=>{const on=isFs();b.textContent=on?'✕ ออกเต็มจอ':'⛶ เต็มจอแนวนอน';b.setAttribute('aria-pressed',on)};
+ const applyLand=()=>{doc.body.classList.toggle('kd-rot',isFs()&&window.innerHeight>window.innerWidth)};
+ b.addEventListener('click',async()=>{
+  if(!isFs()){
+   doc.body.classList.add('kd-fs-on');
+   try{if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen());else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}catch(_){}
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){}
+   window.scrollTo(0,1);
+  }else{
+   doc.body.classList.remove('kd-fs-on','kd-rot');
+   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_){}
+   try{if(doc.fullscreenElement&&doc.exitFullscreen)await doc.exitFullscreen();else if(doc.webkitFullscreenElement&&doc.webkitExitFullscreen)doc.webkitExitFullscreen()}catch(_){}
+  }
+  sync();applyLand();setTimeout(applyLand,180);
+ });
+ const onChg=()=>{if(!nativeFs())doc.body.classList.remove('kd-fs-on','kd-rot');sync();applyLand()};
+ doc.addEventListener('fullscreenchange',onChg);
+ doc.addEventListener('webkitfullscreenchange',onChg);
+ window.addEventListener('resize',()=>{if(isFs())applyLand()});
+ sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ครัวบ้านแบง | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมวิชาการงานอาชีพ ทำอาหารแข่งเวลาและฝึกคิดเงินทอน — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://krudovedave.netlify.app/games/kitchen-banbaeng/">
+<meta property="og:title" content="ครัวบ้านแบง | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมวิชาการงานอาชีพ ทำอาหารแข่งเวลาและฝึกคิดเงินทอน — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://krudovedave.netlify.app/img/games/kitchen-banbaeng.jpg">
+<meta property="og:url" content="https://krudovedave.netlify.app/games/kitchen-banbaeng/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ครัวบ้านแบง — ชุดเกมการเรียนรู้โรงเรียนบ้านแบง โดยครูวุฒิศาสตร์ เทพอินแดง */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1424);--card:light-dark(#fff,#161f36);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--line:light-dark(#d3dbe9,#2a3658);--acc:#1d3a7a;--sun:#ffc531;--red:#d9412b;--green:#1f9d61}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:12px 10px 40px}
+.box{background:var(--acc);border-radius:26px;padding:12px;box-shadow:0 12px 30px rgba(20,33,61,.3)}
+.panel{background:var(--card);border-radius:16px;padding:16px;border:3px solid rgba(0,0,0,.25)}
+h1,h2,h3{font-family:Mitr,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+.go{display:inline-block;min-height:48px;font:600 17px Mitr,sans-serif;color:#14213d;background:var(--sun);border:3px solid #14213d;border-radius:8px;padding:8px 20px;cursor:pointer;box-shadow:4px 4px 0 #14213d}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #14213d}.go:disabled{opacity:.5;cursor:not-allowed}
+.go.ghost{background:var(--card);color:var(--ink)}.go.sm{min-height:44px;font-size:15px;padding:6px 14px}
+.btn{display:block;width:100%;min-height:48px;text-align:left;font:600 16px/1.45 Sarabun,sans-serif;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:hover{border-color:var(--acc)}.btn:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ttl{text-align:center}.ttl h1{font-size:clamp(32px,8vw,46px);color:var(--acc);text-shadow:3px 3px 0 var(--sun)}
+:root[data-theme=dark] .ttl h1{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ttl h1{color:#fff}}
+.sub{color:var(--mut);margin:8px 0 14px}.tag{font-size:14px;color:var(--mut);margin:6px 0 0}.tag b{color:var(--ink)}.note{font-size:14px;color:var(--mut);text-align:center;margin:10px 0 0}
+.txt{font-size:17px;margin:6px 0 10px}.who{font:500 14px Mitr,sans-serif;color:var(--red)}
+.form{display:grid;gap:12px;text-align:left;max-width:420px;margin:0 auto}
+label{font-weight:600;font-size:15px}
+input,textarea{width:100%;font:16px Sarabun,sans-serif;padding:10px 12px;border-radius:6px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.seg button{min-height:44px;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:500 14px/1.2 Mitr,sans-serif;cursor:pointer;padding:4px}
+.seg button[aria-checked=true]{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:22px;height:22px;margin:0;flex:none}
+.lnk{background:none;border:0;color:var(--acc);text-decoration:underline;font:500 15px Mitr,sans-serif;cursor:pointer;min-height:40px}
+:root[data-theme=dark] .lnk{color:#8fb0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lnk{color:#8fb0ff}}
+.credit{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.fb{border-radius:8px;padding:12px;border:3px solid transparent;margin-top:10px}.fb h3{font-size:19px;margin-bottom:4px}
+.fb.good{background:light-dark(#e3f6ec,#123526);border-color:var(--green)}.fb.mid{background:light-dark(#fff4d6,#3a3014);border-color:#e0a100}.fb.bad{background:light-dark(#fde6e2,#3d1a16);border-color:var(--red)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);max-width:min(560px,92vw);background:rgba(14,32,80,.95);color:#fff;border:2px solid #fff;padding:8px 14px;font:500 15px/1.4 Mitr,sans-serif;opacity:0;transition:.2s;pointer-events:none;z-index:50;border-radius:8px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.big{font:600 50px/1 Mitr,sans-serif;margin:6px 0 2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:14px}.sum div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--mut);text-align:center}.sum b{display:block;font:600 24px Mitr,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{font:500 13px Mitr,sans-serif;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}
+.qa{border:2px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}.qh{font:500 14px Mitr,sans-serif;color:var(--red);margin-bottom:4px}
+.board{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.board li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.board li.top{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}.board .no{font:600 22px Mitr,sans-serif;text-align:center}.board .nm{font:500 17px Mitr,sans-serif}.board small{display:block;font:400 12px Sarabun,sans-serif;color:var(--mut)}.board .pt{font:600 24px Mitr,sans-serif;text-align:right}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 10px;margin-top:8px;font-size:14px}.grow .bar{grid-column:1;height:8px;background:var(--line)}.grow .bar i{display:block;height:100%}.grow b{grid-row:1/3;grid-column:2;align-self:center;font:600 18px Mitr,sans-serif;text-align:right}.grow small{color:var(--mut)}
+.cert{border:6px double #c9952e;background:light-dark(#fffaf0,#2a2416);padding:8px;margin-top:8px;text-align:center}.ci{border:2px solid #c9952e;padding:18px 12px}.ci h2{font-size:34px;color:#b07d1e;margin:4px 0 8px}.ci p{margin:6px 0}
+.cn{font:600 clamp(24px,7vw,32px)/1.2 Mitr,sans-serif;color:var(--acc)}:root[data-theme=dark] .cn{color:#ffd45e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cn{color:#ffd45e}}
+.cs{font-size:13px;color:var(--mut)}.sig{margin:18px auto 0;width:min(240px,90%);font-size:14px}.sig span{display:block;border-bottom:1px dotted var(--mut);height:28px;margin-bottom:4px}
+.code{font-size:12px;overflow-wrap:anywhere;background:var(--bg);padding:2px 6px;border-radius:4px;display:inline-block;max-width:100%}
+.spk{float:right;font:500 13px Mitr,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:2px 10px;min-height:32px;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+:root{--acc:#a8461d}
+.hint{color:#fff;font:500 14px/1.4 Mitr,sans-serif;padding:8px 4px 6px;min-height:30px}
+body.tv .game{display:none}
+.top{border:4px solid #14213d;border-radius:12px;overflow:hidden;background:#ffe9c7}.top svg{display:block;width:100%;height:auto}
+.ord{display:flex;gap:12px;align-items:center;justify-content:space-between}.ord h3{font-size:22px}.ord small{font:400 14px Sarabun;color:var(--mut)}
+.pat{height:12px;background:var(--line);border-radius:6px;margin-top:8px;overflow:hidden;width:min(260px,52vw)}.pat i{display:block;height:100%;width:100%;background:#2fb36a;transition:width .2s linear}
+.rcp{margin:10px 0 4px;padding-left:22px;font-size:15px}.rcp li.dn{color:var(--green);text-decoration:line-through}.rcp li.more{list-style:none;color:var(--mut);margin-left:-22px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.st{min-height:62px;border:3px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 15px/1.3 Sarabun,sans-serif;padding:8px;cursor:pointer;box-shadow:3px 3px 0 var(--line);touch-action:manipulation}
+.st.ok{background:light-dark(#e3f6ec,#123526);border-color:var(--green);color:var(--ink);opacity:.75}.st.bad{background:light-dark(#fde6e2,#3d1a16);border-color:var(--red);text-decoration:line-through}
+.st.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cash{display:flex;gap:8px;justify-content:center;margin:6px 0}.nt{display:inline-block;padding:10px 18px;border:3px solid #14213d;border-radius:6px;font:600 22px Mitr,sans-serif;color:#14213d}.n20{background:#7fd17f}.n50{background:#7fb0ff}.n100{background:#ff8f8f}.n5{background:#ddd;border-radius:50%;padding:10px 14px}
+</style>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap"><div class="box"><div class="game"><div class="top" id="top"></div></div><div class="hint" id="hint"></div><div class="panel" id="panel"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+
+/* ---------- ส่วนกลาง ---------- */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tT=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2600)}
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function tone(f,t0,d,type='square',v=.06){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.03)}
+function toneAt(f,n,d,type='square',v=.06){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.03)}
+function noiseAt(n,d,v=.15,hp=0){const a=ac();if(!a)return;const b=a.createBuffer(1,Math.max(1,a.sampleRate*d|0),a.sampleRate),q=b.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*(1-i/q.length);
+ const s=a.createBufferSource(),g=a.createGain();g.gain.value=v;s.buffer=b;if(hp){const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;s.connect(f).connect(g)}else s.connect(g);g.connect(a.destination);s.start(n)}
+const noise=(t0,d,v)=>{const a=ac();if(a)noiseAt(a.currentTime+t0,d,v)};
+const NT_=n=>261.63*Math.pow(2,n/12);
+const beep=(fs,d=.08)=>fs.forEach((f,i)=>tone(f,i*d,d*1.2));
+const good=()=>beep([523,659,784,1047]),bad=()=>beep([392,330,262],.12);
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak){toast('อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function stopSpeak(){try{canSpeak&&speechSynthesis.cancel()}catch(e){}}
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LVN=['','ป.1–3','ป.4–6','ม.1 ขึ้นไป / ทั่วไป'];
+function mkCodec(P){return{enc:o=>P+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+ dec:c=>{try{let b=c.slice(P.length).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}},
+ re:new RegExp(P.replace('-','\\-')+'[A-Za-z0-9_-]+','g')}}
+const memGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+const memSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const panel=()=>$('panel');
+function formFields(mem,extra=''){return `
+  <label>ชื่อผู้เล่น<input id="nm" maxlength="40" required value="${esc(mem.name||'')}" placeholder="ชื่อหรือชื่อเล่นก็ได้"></label>
+  <label>ชั้นเรียน / กลุ่ม <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="cl" maxlength="30" list="cls" value="${esc(mem.cls||'')}" placeholder="เช่น ป.4, ม.2/1, ครู, ผู้ปกครอง"></label>
+  <datalist id="cls">${['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6','ครู','ผู้ปกครอง','บุคคลทั่วไป'].map(c=>`<option value="${c}">`).join('')}</datalist>
+  <div><label>ระดับ</label><div class="seg" role="radiogroup">${[1,2,3].map(l=>`<button type="button" role="radio" data-l="${l}" aria-checked="${(mem.lv||3)===l}">${LVN[l]}</button>`).join('')}</div></div>
+  <label>รหัสห้องเรียน <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="rc" maxlength="30" value="${esc(mem.rc||'')}" placeholder="ครูกำหนด ใส่เหมือนกันทั้งห้องจะได้โจทย์ชุดเดียวกัน"></label>${extra}`}
+function bindSeg(root,cb){root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{root.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));cb&&cb(+b.dataset.l)})}
+const segVal=root=>+(root.querySelector('.seg button[aria-checked=true]')||{dataset:{l:3}}).dataset.l;
+function certHTML(game,subj,name,cls,line){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+ return `<div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+ <p class="cn">${esc(name)}</p><p>${esc(cls)}</p><p>ผ่านการเรียนรู้วิชา${subj}ด้วยเกม "${game}"<br>${line}</p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
+ <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div><p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>`}
+function copyBlock(text,code){return `<div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
+ <p class="note" id="msg">กดคัดลอกผล แล้ววางส่งครูในไลน์ได้เลย</p><p class="tag" style="text-align:center">รหัสผล: <code class="code">${code}</code></p>`}
+function bindCopy(text,again){$('again').onclick=again;$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('msg').textContent='คัดลอกแล้ว นำไปวางส่งครูในไลน์ได้เลย'}catch(e){$('msg').textContent=text}}}
+/* หน้าสำหรับครู: cfg={codec,store,title,cols:[[หัวคอลัมน์,r=>ค่า,n?]],qtext:id=>[คำถาม,ตัวเลือก[],ประเภท]|null,rank:sc=>ชื่อ,back} */
+function teacherView(cfg){stopSpeak();document.body.classList.add('tv');let saved='';try{saved=localStorage.getItem(cfg.store)||''}catch(e){}
+ if(location.hash!=='#teacher')try{history.replaceState(null,'','#teacher')}catch(e){}
+ panel().innerHTML=`<h2 style="font-size:26px">${esc(cfg.title)} · สรุปผลทั้งห้อง</h2>
+ <p class="tag">ให้นักเรียนกด "คัดลอกผลส่งครู" ตอนจบเกม แล้วส่งในไลน์ ครูคัดลอกข้อความทั้งหมดมาวางในช่องนี้ ระบบจะดึงเฉพาะรหัสผลของเกมนี้ให้เอง</p>
+ <textarea id="ta" rows="6" placeholder="วางข้อความหรือรหัสผลของนักเรียนที่นี่">${esc(saved)}</textarea>
+ <div class="row" style="justify-content:flex-start"><button class="go" id="run">ประมวลผล</button><button class="go ghost sm" id="clr">ล้างข้อมูล</button><button class="go ghost sm" id="back">กลับไปหน้าเกม</button></div><div id="out"></div>`;
+ const run=txt=>{const rows=[...new Set(txt.match(cfg.codec.re)||[])].map(cfg.codec.dec).filter(r=>r&&r.n!=null);
+  if(!rows.length){$('out').innerHTML='<p class="note">ยังไม่พบรหัสผล ลองวางข้อความที่นักเรียนส่งมาอีกครั้ง</p>';return}
+  rows.sort((a,b)=>b.sc-a.sc);const avg=Math.round(rows.reduce((a,r)=>a+r.sc,0)/rows.length);
+  const gp={};rows.forEach(r=>{const k=(r.rc?r.rc+' · ':'')+(r.c||'-');const o=gp[k]=gp[k]||{n:0,t:0};o.n++;o.t+=r.sc});const gs=Object.entries(gp).map(([k,o])=>({k,n:o.n,a:Math.round(o.t/o.n)})).sort((a,b)=>b.a-a.a);
+  const qs={};rows.forEach(r=>(r.ch||[]).forEach(([id,q,k])=>{const o=qs[id]=qs[id]||{n:0,g:0,ch:{}};o.n++;if(q===2)o.g++;if(k!=null)o.ch[k]=(o.ch[k]||0)+1}));
+  const qa=Object.entries(qs).map(([id,o])=>({id,...o,pc:Math.round(o.g/o.n*100)})).sort((a,b)=>a.pc-b.pc);
+  const cnt={};rows.forEach(r=>{const k=cfg.rank(r.sc);cnt[k]=(cnt[k]||0)+1});
+  $('out').innerHTML=`<div class="sum"><div><b>${rows.length}</b>ผู้เล่น</div><div><b>${avg}</b>คะแนนเฉลี่ย</div>${Object.entries(cnt).map(([k,v])=>`<div><b>${v}</b>${esc(k)}</div>`).join('')}</div>
+  <h3 style="margin-top:16px">บอร์ดอันดับประจำสัปดาห์</h3><ol class="board">${rows.slice(0,10).map((r,i)=>`<li class="${i<3?'top':''}"><span class="no">${i+1}</span><span class="nm">${esc(r.n)}<small>${esc(r.c||'')}</small></span><span class="pt">${+r.sc}</span></li>`).join('')}</ol>
+  ${gs.length>1?`<h3 style="margin-top:16px">เปรียบเทียบแต่ละห้อง</h3>${gs.map((g,i)=>`<div class="grow"><span>${i+1}. ${esc(g.k)} <small>(${g.n} คน)</small></span><div class="bar"><i style="width:${g.a}%;background:${i===0?'#ffc531':'#7fb0ff'}"></i></div><b>${g.a}</b></div>`).join('')}`:''}
+  <h3 style="margin-top:16px">คะแนนรายคน</h3><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>ชื่อ</th><th>ชั้น/กลุ่ม</th><th>รหัสห้อง</th><th>ระดับ</th><th class="n">คะแนน</th>${cfg.cols.map(c=>`<th${c[2]?' class="n"':''}>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td>${esc(r.c||'')}</td><td>${esc(r.rc||'-')}</td><td>${esc(LVN[r.l]||'-')}</td><td class="n"><b>${+r.sc}</b></td>${cfg.cols.map(c=>`<td${c[2]?' class="n"':''}>${esc(c[1](r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${qa.length?`<h3 style="margin-top:16px">ข้อที่ควรนำมาอภิปรายในห้อง</h3><p class="tag">เรียงจากข้อที่ทำได้ดีที่สุดน้อยที่สุด</p>${qa.slice(0,10).map(o=>{const q=cfg.qtext(o.id);if(!q)return'';const wk=Object.entries(o.ch).filter(([k])=>q[1]&&q[1][k]&&q[3]&&q[3][k]!==2).sort((a,b)=>b[1]-a[1])[0];
+   return `<div class="qa"><div class="qh"><b>${o.pc}%</b> ทำได้ดีที่สุด · ${o.n} ครั้ง${q[2]?' · '+esc(q[2]):''}</div><div>${esc(q[0])}</div>${wk?`<div class="tag">คำตอบที่ไม่ดีที่ถูกเลือกมากที่สุด: <b>${esc(q[1][wk[0]])}</b> (${wk[1]} ครั้ง)</div>`:''}</div>`}).join('')}`:''}
+  <div class="row" style="justify-content:flex-start"><button class="go" id="tsv">คัดลอกเป็นตาราง</button></div><p class="note" id="tmsg">วางใน Excel หรือ Google Sheets ได้ทันที</p>`;
+  $('tsv').onclick=async()=>{const t=[['ลำดับ','ชื่อ','ชั้น/กลุ่ม','รหัสห้อง','ระดับ','คะแนน',...cfg.cols.map(c=>c[0])].join('\t'),...rows.map((r,i)=>[i+1,r.n,r.c||'',r.rc||'',LVN[r.l]||'',r.sc,...cfg.cols.map(c=>c[1](r))].join('\t'))].join('\n');
+   try{await navigator.clipboard.writeText(t);$('tmsg').textContent='คัดลอกแล้ว วางในตารางได้เลย'}catch(e){$('tmsg').textContent='คัดลอกไม่ได้ในอุปกรณ์นี้ ลองใช้คอมพิวเตอร์'}}};
+ $('run').onclick=()=>{try{localStorage.setItem(cfg.store,$('ta').value)}catch(e){}run($('ta').value)};
+ $('clr').onclick=()=>{$('ta').value='';$('out').innerHTML='';try{localStorage.removeItem(cfg.store)}catch(e){}};
+ $('back').onclick=()=>{document.body.classList.remove('tv');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}cfg.back()};if(saved)run(saved)}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+
+/* ---------- ครัวบ้านแบง ---------- */
+const CODEC=mkCodec('KK1-'),MK='kd-kc';let mem=memGet(MK);
+const RECIPES=[
+ {n:'ไข่เจียว',p:25,cost:12,col:'#f2c230',s:['ล้างมือให้สะอาด','ตอกไข่ใส่ชาม','ตีไข่ ใส่น้ำปลาเล็กน้อย','ตั้งกระทะ ใส่น้ำมัน','ทอดไข่จนเหลืองฟู','ตักใส่จานพร้อมเสิร์ฟ']},
+ {n:'ผัดผักบุ้ง',p:35,cost:18,col:'#3f9b45',s:['ล้างมือให้สะอาด','ล้างผักบุ้งผ่านน้ำไหล','หั่นผักบุ้งเป็นท่อน','ผัดกระเทียมกับพริก','ใส่ผักบุ้งและซอสปรุงรส','ตักใส่จานพร้อมเสิร์ฟ']},
+ {n:'ส้มตำ',p:30,cost:15,col:'#e8a05a',s:['ล้างมือให้สะอาด','ปอกและล้างมะละกอ','สับมะละกอเป็นเส้น','โขลกกระเทียมกับพริก','ใส่มะละกอและปรุงรส','ตักใส่จานพร้อมเสิร์ฟ']},
+ {n:'ข้าวผัด',p:40,cost:20,col:'#f0d48a',s:['ล้างมือให้สะอาด','ล้างและหั่นผัก','ตั้งกระทะ ใส่น้ำมัน','ผัดไข่ให้สุก','ใส่ข้าวและปรุงรส','ตักใส่จานพร้อมเสิร์ฟ']},
+ {n:'แกงจืดผักกาด',p:45,cost:22,col:'#b8e0a0',s:['ล้างมือให้สะอาด','ล้างผักกาด','ต้มน้ำซุปให้เดือด','ใส่หมูสับปั้นก้อน','ใส่ผักกาดและปรุงรส','ตักใส่ถ้วยพร้อมเสิร์ฟ']},
+ {n:'น้ำมะนาว',p:20,cost:8,col:'#f4ef9a',s:['ล้างมือให้สะอาด','ล้างผิวมะนาว','ผ่าและคั้นน้ำมะนาว','ผสมน้ำเชื่อม','ใส่น้ำแข็ง','เทใส่แก้วพร้อมเสิร์ฟ']}];
+const BADS=[['หั่นผักบนเขียงที่เพิ่งหั่นเนื้อดิบ ไม่ล้างก่อน','เชื้อโรคจากเนื้อดิบจะปนเปื้อนผัก ควรแยกเขียงหรือล้างให้สะอาด'],
+ ['ชิมด้วยช้อนแล้วใส่ช้อนคืนในหม้อ','น้ำลายและเชื้อโรคจะปนลงในอาหาร ควรใช้ช้อนชิมแยก'],['เปิดแก๊สทิ้งไว้แล้วเดินไปทำอย่างอื่น','เสี่ยงไฟไหม้ ห้ามทิ้งเตาขณะเปิดไฟ'],
+ ['ใช้มือเปล่าหยิบอาหารใส่จาน','มือมีเชื้อโรค ควรใช้ที่คีบหรือถุงมือ'],['ไอจามใกล้อาหารโดยไม่ปิดปาก','ละอองน้ำลายมีเชื้อโรค ควรปิดปากและหันออกจากอาหาร'],
+ ['ใช้ไข่ที่เปลือกร้าวและมีกลิ่นเหม็น','วัตถุดิบเสียทำให้ท้องเสียได้ ต้องเลือกวัตถุดิบสดใหม่'],['วางมีดไว้ที่ขอบโต๊ะ ปลายมีดยื่นออกมา','มีดอาจตกใส่เท้าหรือบาดคนเดินผ่าน ควรวางไว้ในที่ปลอดภัย']];
+const KQ=[
+ {id:0,k:'price',lv:1,q:'ต้นทุนไข่เจียว 12 บาท ควรตั้งราคาขายเท่าไรดี',c:[['25 บาท',2,'ราคานี้ครอบคลุมต้นทุนและมีกำไรพอสมควร'],['10 บาท',0,'ขายต่ำกว่าต้นทุน ขายยิ่งมากยิ่งขาดทุน'],['100 บาท',0,'แพงเกินไป ลูกค้าจะไม่ซื้อ']]},
+ {id:1,k:'price',lv:2,q:'ขายข้าวผัดจานละ 40 บาท ต้นทุนจานละ 20 บาท ขายได้ 10 จาน ได้กำไรเท่าไร',c:[['200 บาท',2,'กำไรต่อจาน 40 - 20 = 20 บาท × 10 จาน = 200 บาท'],['400 บาท',0,'400 บาทคือรายรับ ยังไม่ได้หักต้นทุน'],['20 บาท',1,'20 บาทคือกำไรของ 1 จานเท่านั้น']]},
+ {id:2,k:'price',lv:3,q:'ต้นทุนแกงจืด 22 บาท ต้องการกำไร 50% ควรขายราคาเท่าไร',c:[['33 บาท',2,'50% ของ 22 คือ 11 บาท ราคาขาย 22 + 11 = 33 บาท'],['44 บาท',1,'เป็นกำไร 100% สูงกว่าที่ต้องการ'],['27 บาท',0,'กำไรแค่ 5 บาท ไม่ถึง 50%']]},
+ {id:3,k:'price',lv:1,q:'วันนี้มะนาวราคาแพงขึ้นมาก ร้านควรทำอย่างไร',c:[['คำนวณต้นทุนใหม่แล้วปรับราคาพอดี',2,'ผู้ประกอบการต้องติดตามต้นทุนเสมอ'],['ขายราคาเดิมต่อไปแม้จะขาดทุนก็ตาม',0,'ถ้าขาดทุนต่อเนื่อง ร้านจะอยู่ไม่ได้'],['แอบลดน้ำมะนาวลงโดยไม่บอกลูกค้า',0,'เป็นการเอาเปรียบลูกค้า ไม่ซื่อสัตย์']]},
+ {id:4,k:'safe',lv:1,q:'น้ำมันในกระทะติดไฟ ควรทำอย่างไร',c:[['ปิดแก๊สแล้วปิดฝากระทะทันที',2,'ตัดออกซิเจนทำให้ไฟดับ'],['รีบเทน้ำเปล่าใส่ลงในกระทะ',0,'อันตรายมาก น้ำมันจะกระเด็นลุกลาม'],['ใช้ปากเป่าไฟในกระทะให้ดับ',0,'ไฟจะลุกแรงขึ้น']]},
+ {id:5,k:'safe',lv:1,q:'ล้างผักให้สะอาดและปลอดภัย ควรทำอย่างไร',c:[['แช่น้ำแล้วล้างผ่านน้ำไหลซ้ำ ๆ',2,'ช่วยลดสารพิษตกค้างและสิ่งสกปรก'],['ล้างผ่านน้ำเปล่าแค่ครั้งเดียว',1,'อาจยังมีสารตกค้างอยู่'],['ไม่ต้องล้างเพราะผักสดอยู่แล้ว',0,'เสี่ยงสารเคมีและเชื้อโรค']]},
+ {id:6,k:'safe',lv:1,q:'อาหารที่ทำเสร็จแล้ว ควรปิดฝาหรือใช้ฝาชีครอบเพราะอะไร',c:[['ป้องกันแมลงวันและฝุ่นละออง',2,'แมลงวันเป็นพาหะนำโรค'],['ช่วยให้อาหารร้อนเร็วขึ้น',0,'ไม่ใช่เหตุผลหลัก'],['ช่วยให้อาหารดูสวยงามขึ้น',1,'ดูสวยด้วย แต่เหตุผลหลักคือความสะอาด']]},
+ {id:7,k:'safe',lv:2,q:'เก็บเนื้อสัตว์ดิบในตู้เย็น ควรวางไว้ตรงไหน',c:[['ชั้นล่างสุดในกล่องปิดสนิท',2,'ป้องกันน้ำจากเนื้อดิบหยดใส่อาหารอื่น'],['ชั้นบนสุดของตู้เย็นได้เลย',0,'น้ำจากเนื้อดิบอาจหยดใส่อาหารชั้นล่าง'],['วางไว้นอกตู้เย็นตลอดทั้งวัน',0,'เชื้อโรคเจริญเติบโตเร็วที่อุณหภูมิห้อง']]},
+ {id:8,k:'safe',lv:2,q:'การแต่งกายที่เหมาะสมในการประกอบอาหาร คือข้อใด',c:[['ใส่ผ้ากันเปื้อนและหมวกคลุมผม',2,'ป้องกันเส้นผมและสิ่งสกปรกตกลงในอาหาร'],['สวมใส่เครื่องประดับให้เต็มมือ',0,'เครื่องประดับสะสมเชื้อโรค'],['ปล่อยผมยาวสยายโดยไม่ต้องมัด',0,'ผมอาจตกลงในอาหาร']]},
+ {id:9,k:'safe',lv:2,q:'บรรจุภัณฑ์ใดเป็นมิตรกับสิ่งแวดล้อมที่สุด',c:[['ใบตองหรือกล่องชานอ้อย',2,'ย่อยสลายได้ตามธรรมชาติ'],['กล่องโฟมสำหรับใส่อาหาร',0,'ย่อยสลายยากมาก'],['ถุงพลาสติกซ้อนหลายชั้น',0,'เพิ่มขยะพลาสติก']]},
+ {id:10,k:'safe',lv:1,q:'อาชีพใดทำงานเกี่ยวกับการประกอบอาหารโดยตรง',c:[['พ่อครัว แม่ครัว หรือเชฟ',2,'เป็นอาชีพที่ต้องมีทักษะการประกอบอาหารและสุขอนามัย'],['ช่างซ่อมระบบไฟฟ้าทั่วไป',0,'ทำงานเกี่ยวกับระบบไฟฟ้า'],['บรรณารักษ์ประจำห้องสมุด',0,'ดูแลห้องสมุด']]},
+ {id:11,k:'safe',lv:3,q:'การจดบัญชีรายรับรายจ่ายของร้านอาหาร ช่วยอะไร',c:[['รู้กำไรขาดทุนและคุมต้นทุน',2,'บัญชีเป็นเครื่องมือสำคัญของผู้ประกอบการ'],['ช่วยให้อาหารมีรสชาติอร่อย',0,'ไม่เกี่ยวข้องกัน'],['ไม่ได้ช่วยอะไรในการขายเลย',0,'การไม่จดบัญชีทำให้ไม่รู้สถานะร้าน']]}];
+const QTXT={};KQ.forEach(q=>QTXT['Q'+q.id]=[q.q,q.c.map(c=>c[0]),q.k==='price'?'การตั้งราคา':'สุขอนามัยและความปลอดภัย',q.c.map(c=>c[1])]);
+RECIPES.forEach((r,i)=>QTXT['R'+i]=['ทำ'+r.n+'ตามขั้นตอนอย่างถูกสุขอนามัย',null,'ทำอาหาร']);QTXT.CH=['ทอนเงินลูกค้า',null,'คิดเงิน'];
+const NAMES=['ป้าแดง','ลุงสมศักดิ์','น้องฟ้า','พี่ต้น','ยายบุญ','ครูโอม','ครูโจ้','น้องมะลิ','พี่หมอก','ลุงยาม'];
+let S=null,raf=0;
+function title(){cancelAnimationFrame(raf);S=null;stopSpeak();mem=memGet(MK);$('top').innerHTML=scene(null);$('hint').textContent='เกมทำอาหารแข่งเวลา · สื่อการเรียนรู้การงานอาชีพ';
+ panel().innerHTML=`<div class="ttl"><h1>ครัวบ้านแบง</h1><p class="sub">เปิดร้านอาหาร 3 วัน ลูกค้าเข้ามาสั่งอาหาร ทำตามขั้นตอนให้ถูกต้องและถูกสุขอนามัยก่อนลูกค้ารอนานเกินไป คิดเงินทอนให้ถูก และตอบคำถามเรื่องการตั้งราคาและความปลอดภัย<br>เล่นได้ทุกวัย · ระดับ ป.1–3 มีสูตรให้ดูครบทุกขั้น</p></div>
+ <form class="form" id="f">${formFields(mem,`<label class="chk"><input type="checkbox" id="au" ${mem.auto?'checked':''}> อ่านคำถามออกเสียงอัตโนมัติ</label>`)}<div style="text-align:center"><button class="go" type="submit">เปิดร้าน ▶</button></div></form>
+ <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ const f=$('f');bindSeg(f);$('tl').onclick=teacher;
+ f.onsubmit=e=>{e.preventDefault();ac();const lv=segVal(f),name=$('nm').value.trim()||'ผู้เล่น',cls=$('cl').value.trim()||'บุคคลทั่วไป',rc=$('rc').value.trim();memSet(MK,mem={name,cls,lv,rc,auto:$('au').checked});
+  const rnd=rc?mulberry(hashStr(rc.toLowerCase()+'|'+lv)):Math.random,per=[4,5,6][lv-1];
+  S={name,cls,lv,rc,auto:mem.auto,rnd,day:0,money:0,log:[],stars:0,served:0,mist:0,chg:[0,0],
+   days:[0,1,2].map(d=>shuffle(RECIPES.map((r,i)=>i),rnd).concat(shuffle(RECIPES.map((r,i)=>i),rnd)).slice(0,per).map(i=>({r:i,who:NAMES[Math.floor(rnd()*NAMES.length)]}))),
+   qp:shuffle(KQ.filter(q=>q.k==='price'&&q.lv<=lv),rnd),qs:shuffle(KQ.filter(q=>q.k==='safe'&&q.lv<=lv),rnd)};startDay()}}
+function scene(c,pat){const face=(x,col,s=1,op=1)=>`<g transform="translate(${x} ${18+(1-s)*50}) scale(${s})" opacity="${op}"><rect x="-22" y="44" width="44" height="40" rx="10" fill="${col}"/><circle cx="0" cy="28" r="22" fill="#f2c29b"/><path d="M-22 22 q22 -30 44 0 v-8 q-22 -22 -44 0z" fill="#3a2a1e"/><circle cx="-8" cy="28" r="3" fill="#222"/><circle cx="8" cy="28" r="3" fill="#222"/><path d="M-7 38 q7 6 14 0" stroke="#a5523b" stroke-width="2.5" fill="none"/></g>`;
+ const q=S&&S.days[S.day]&&c?S.days[S.day].length-S.ci-1:0;
+ return `<svg viewBox="0 0 600 150" role="img" aria-label="หน้าร้าน"><rect width="600" height="150" fill="#ffe9c7"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*75}" y="0" width="38" height="26" fill="#e8453c"/>`).join('')}<rect y="26" width="600" height="4" fill="#b8321f"/>
+ <rect y="112" width="600" height="38" fill="#a8774a"/><rect y="112" width="600" height="6" fill="#c99a63"/><text x="300" y="140" text-anchor="middle" font-family="Mitr" font-size="18" fill="#fff">ร้านครัวบ้านแบง</text>
+ ${c?face(110,'#4f8fe8'):''}${c?`<g transform="translate(160 34)"><rect width="260" height="54" rx="12" fill="#fff" stroke="#14213d" stroke-width="3"/><path d="M0 26 l-14 8 l14 4z" fill="#fff" stroke="#14213d" stroke-width="3"/><text x="14" y="23" font-family="Mitr" font-size="16" fill="#566079">${esc(c.who)}</text><text x="14" y="45" font-family="Mitr" font-size="20" fill="#14213d">ขอ${esc(RECIPES[c.r].n)} 1 ที่จ้า</text></g>`:''}
+ ${Array.from({length:Math.max(0,Math.min(4,q))},(_,i)=>face(462+i*34,'#9a8fb8',.6,.6)).join('')}
+ ${S&&c?`<text x="590" y="58" text-anchor="end" font-family="Mitr" font-size="15" fill="#14213d">รออีก ${Math.max(0,q)} คน</text>`:''}</svg>`}
+function startDay(){S.ci=0;const pq=S.qp[S.day%S.qp.length];$('hint').textContent=`วันที่ ${S.day+1} · ก่อนเปิดร้าน`;$('top').innerHTML=scene(null);
+ ask(pq,`วันที่ ${S.day+1} ก่อนเปิดร้าน`,()=>nextCustomer())}
+function ask(q,head,then){const ord=shuffle([0,1,2]);panel().innerHTML=`<div class="who">${esc(head)} · คำถาม${q.k==='price'?'การตั้งราคา':'ความปลอดภัย'}<button class="spk" id="sp">ฟัง</button></div><p class="txt">${esc(q.q)}</p><div id="chs">${ord.map((i,n)=>`<button class="btn" data-i="${i}">${'กขค'[n]}. ${esc(q.c[i][0])}</button>`).join('')}</div><div id="fb"></div>`;
+ const rd=()=>speak(q.q+' '+ord.map((i,n)=>'กขค'[n]+' '+q.c[i][0]).join(' '));$('sp').onclick=rd;if(S.auto)rd();
+ panel().querySelectorAll('#chs .btn').forEach(b=>b.onclick=()=>{stopSpeak();const i=+b.dataset.i,c=q.c[i];S.log.push(['Q'+q.id,c[1],i]);c[1]===2?good():c[1]===1?beep([523,659]):bad();
+  $('chs').innerHTML=`<p class="tag">คุณตอบ: <b>${esc(c[0])}</b></p>`;$('fb').innerHTML=`<div class="fb ${['bad','mid','good'][c[1]]}"><h3>${['ยังไม่ถูก','พอใช้ได้','ถูกต้อง!'][c[1]]}</h3><div>${esc(c[2])}</div>${c[1]<2?`<p class="tag">คำตอบที่ดีที่สุด: <b>${esc(q.c.find(x=>x[1]===2)[0])}</b></p>`:''}</div><div class="row" style="justify-content:flex-end"><button class="go" id="nx">ไปต่อ →</button></div>`;
+  $('nx').onclick=then;$('nx').focus({preventScroll:true})})}
+function nextCustomer(){const list=S.days[S.day];if(S.ci>=list.length)return endDay();const c=list[S.ci],R=RECIPES[c.r],lv=S.lv,nb=lv;
+ const bads=shuffle(BADS,S.rnd).slice(0,nb),btns=shuffle([...R.s.map((t,i)=>({t,i})),...bads.map((b,j)=>({t:b[0],b:j,ex:b[1]}))]);
+ const T0=[50,40,32][lv-1],o={step:0,mist:0,left:T0,T:T0,done:false};S.cur=o;
+ $('top').innerHTML=scene(c);$('hint').textContent=`วันที่ ${S.day+1} · ลูกค้าคนที่ ${S.ci+1}/${list.length} · ฿${S.money}`;tone(988,0,.08);tone(1319,.1,.1);
+ const show=lv===1?R.s.length:lv===2?3:0;
+ panel().innerHTML=`<div class="ord"><div><h3>${esc(R.n)} <small>ราคา ${R.p} บาท</small></h3><div class="pat"><i id="pt"></i></div></div>${dish(R,0)}</div>
+ ${show?`<ol class="rcp">${R.s.slice(0,show).map((t,i)=>`<li id="rs${i}">${esc(t)}</li>`).join('')}${show<R.s.length?'<li class="more">ขั้นตอนต่อไปต้องจำเอง</li>':''}</ol>`:'<p class="tag">ระดับนี้ต้องจำขั้นตอนเอง กดให้ถูกลำดับ ระวังขั้นตอนที่ผิดสุขอนามัย</p>'}
+ <div class="steps">${btns.map((b,k)=>`<button class="st" data-k="${k}">${esc(b.t)}</button>`).join('')}</div><p class="note" id="sm">กดขั้นตอนตามลำดับ</p>`;
+ panel().querySelectorAll('.st').forEach(el=>el.onclick=()=>{if(o.done)return;const b=btns[+el.dataset.k];
+  if(b.b!=null){o.mist++;o.left-=4;el.classList.add('bad');el.disabled=true;bad();toast('ไม่ควรทำ! '+b.ex);$('sm').textContent='ผิดสุขอนามัยหรือความปลอดภัย เสียเวลา 4 วินาที';return}
+  if(b.i!==o.step){o.left-=2;el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),300);tone(220,0,.12);$('sm').textContent=`ยังไม่ถึงขั้นนี้ ขั้นต่อไปคือขั้นที่ ${o.step+1}`;return}
+  o.step++;el.classList.add('ok');el.disabled=true;tone(500+o.step*90,0,.08);if($('rs'+b.i))$('rs'+b.i).classList.add('dn');panel().querySelector('.ord svg').outerHTML=dish(R,o.step);
+  if(o.step>=R.s.length){o.done=true;serve(c,o)}else $('sm').textContent=`เยี่ยม! ขั้นที่ ${o.step}/${R.s.length}`});
+ let last=performance.now();const tick=now=>{if(!S||S.cur!==o||o.done)return;o.left-=(now-last)/1000;last=now;const pc=Math.max(0,o.left/o.T*100);const pt=$('pt');if(pt){pt.style.width=pc+'%';pt.style.background=pc>50?'#2fb36a':pc>25?'#f2b705':'#e8453c'}
+  if(o.left<=0){o.done=true;timeout(c,o);return}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+function dish(R,st){const k=st/R.s.length;return `<svg viewBox="0 0 120 90" width="120" height="90" aria-label="ความคืบหน้า"><ellipse cx="60" cy="68" rx="52" ry="14" fill="#fff" stroke="#14213d" stroke-width="3"/><ellipse cx="60" cy="64" rx="${12+30*k}" ry="${4+8*k}" fill="${R.col}" opacity="${k?1:0}"/>${k>.5?`<circle cx="${50}" cy="${58}" r="${4*k}" fill="#d9412b"/><circle cx="72" cy="60" r="${3*k}" fill="#2f8a3a"/>`:''}${k>=1?'<path d="M40 30 q5 -10 0 -18 M60 28 q5 -10 0 -18 M80 30 q5 -10 0 -18" stroke="#bbb" stroke-width="3" fill="none"/>':''}</svg>`}
+function timeout(c,o){S.log.push(['R'+c.r,0,null]);S.mist+=o.mist;bad();toast(`${c.who} รอนานเกินไป เดินออกจากร้านแล้ว`);
+ panel().innerHTML=`<div class="fb bad"><h3>หมดเวลา! ${esc(c.who)} รอไม่ไหว</h3><div>ลองจำขั้นตอนให้คล่อง และหลีกเลี่ยงขั้นตอนที่ผิดสุขอนามัย จะทำได้เร็วขึ้น</div><p class="tag">ขั้นตอนที่ถูกต้อง: ${RECIPES[c.r].s.map(esc).join(' → ')}</p></div><div class="row" style="justify-content:flex-end"><button class="go" id="nx">ลูกค้าคนต่อไป →</button></div>`;
+ $('nx').onclick=()=>{S.ci++;nextCustomer()}}
+function serve(c,o){cancelAnimationFrame(raf);const R=RECIPES[c.r],q=o.mist===0?2:o.mist===1?1:0,st=o.left/o.T>.5?3:o.left/o.T>.25?2:1;S.log.push(['R'+c.r,q,null]);S.mist+=o.mist;S.stars+=st;S.served++;
+ const ok_=[20,50,100].filter(n=>n>=R.p),pay=S.lv===1?ok_[0]:S.lv===2?ok_[Math.min(1,ok_.length-1)]:ok_[Math.floor(S.rnd()*ok_.length)],extra=S.lv===3&&S.rnd()<.5?5:0,given=pay+extra,ans=given-R.p;
+ const opts=shuffle([...new Set([ans,ans+5,Math.max(0,ans-5),ans+10])].slice(0,3));beep([784,988,1175]);
+ panel().innerHTML=`<div class="fb good"><h3>เสิร์ฟ${esc(R.n)}แล้ว! ${'★'.repeat(st)}${'☆'.repeat(3-st)}</h3><div>${o.mist?`ทำผิดสุขอนามัย ${o.mist} ครั้ง`:'ทำถูกสุขอนามัยทุกขั้นตอน'}</div></div>
+ <div class="pay"><p class="txt">${esc(c.who)} จ่ายเงิน <b>${given} บาท</b> ค่า${esc(R.n)} ${R.p} บาท<br>ต้องทอนเงินเท่าไร</p><div class="cash">${[pay,...(extra?[5]:[])].map(n=>`<span class="nt n${n}">${n}</span>`).join('')}</div>
+ <div id="chs">${opts.map((v,n)=>`<button class="btn" data-v="${v}">${'กขค'[n]}. ${v} บาท</button>`).join('')}</div><div id="fb"></div></div>`;
+ panel().querySelectorAll('#chs .btn').forEach(b=>b.onclick=()=>{const v=+b.dataset.v,ok=v===ans;S.log.push(['CH',ok?2:0,null]);S.chg[ok?0:1]++;if(ok){S.money+=R.p;good()}else{S.money+=R.p-Math.max(0,v-ans);bad()}
+  $('chs').innerHTML='';$('fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><h3>${ok?'ทอนเงินถูกต้อง!':'ทอนเงินผิด'}</h3><div>${given} - ${R.p} = <b>${ans} บาท</b>${ok?'':v>ans?' (ทอนเกินไป ร้านเสียเงิน)':' (ทอนขาด ลูกค้าไม่พอใจ)'}</div></div><div class="row" style="justify-content:flex-end"><button class="go" id="nx">ลูกค้าคนต่อไป →</button></div>`;
+  $('top').innerHTML=scene(null);$('nx').onclick=()=>{S.ci++;nextCustomer()};$('nx').focus({preventScroll:true})})}
+function endDay(){const q=S.qs[S.day%S.qs.length];$('top').innerHTML=scene(null);$('hint').textContent=`ปิดร้านวันที่ ${S.day+1} · ฿${S.money}`;
+ ask(q,`ปิดร้านวันที่ ${S.day+1}`,()=>{S.day++;if(S.day>=3)return end();startDay()})}
+const scoreOf=()=>S.log.length?Math.round(S.log.reduce((a,l)=>a+l[1],0)/(S.log.length*2)*100):0;
+const rankOf=sc=>sc>=85?'เชฟมืออาชีพ':sc>=65?'แม่ครัวพ่อครัวฝีมือดี':sc>=45?'เชฟฝึกหัด':'ต้องฝึกอีกนิด';
+function end(){cancelAnimationFrame(raf);const sc=scoreOf(),rk=rankOf(sc),nq=S.log.filter(l=>l[0][0]==='Q'),kq=nq.length?Math.round(nq.reduce((a,l)=>a+l[1],0)/(nq.length*2)*100):0,ro=S.log.filter(l=>l[0][0]==='R'),cook=ro.length?Math.round(ro.reduce((a,l)=>a+l[1],0)/(ro.length*2)*100):0;
+ const code=CODEC.enc({n:S.name,c:S.cls,l:S.lv,rc:S.rc,sc,m:S.money,sv:S.served,st:S.stars,mi:S.mist,cg:S.chg,ck:cook,kq,ch:S.log.filter(l=>l[0][0]==='Q')});
+ const text=`เกมครัวบ้านแบง\nชื่อ: ${S.name} ชั้น/กลุ่ม: ${S.cls}\nคะแนน: ${sc}/100 (${rk})\nเสิร์ฟ ${S.served} จาน · ดาว ${S.stars} ดวง · ทอนเงินถูก ${S.chg[0]}/${S.chg[0]+S.chg[1]} · รายรับ ${S.money} บาท${S.rc?`\nรหัสห้อง: ${S.rc}`:''}\nรหัสผล: ${code}`;
+ $('top').innerHTML=scene(null);$('hint').textContent='ปิดร้านครบ 3 วันแล้ว';beep([523,659,784,1047,1319],.12);
+ panel().innerHTML=`<div class="ttl"><div class="who">${esc(S.name)} · ${esc(S.cls)}</div><h1 style="font-size:clamp(28px,7vw,38px)">${rk}</h1><div class="big">${sc}<span style="font-size:22px">/100</span></div></div>
+ <div class="sum"><div><b>${S.served}</b>จานที่เสิร์ฟ</div><div><b>${S.stars}</b>ดาวจากลูกค้า</div><div><b>${cook}%</b>ทำอาหารถูกสุขอนามัย</div><div><b>${S.chg[0]}/${S.chg[0]+S.chg[1]}</b>ทอนเงินถูก</div><div><b>${kq}%</b>ตอบคำถามถูก</div><div><b>฿${S.money}</b>รายรับ</div></div>
+ <p class="tag">อาชีพที่เกี่ยวข้อง: พ่อครัว แม่ครัว เชฟ ผู้ประกอบการร้านอาหาร นักโภชนาการ พนักงานบริการ</p>
+ ${certHTML('ครัวบ้านแบง','การงานอาชีพ',S.name,S.cls,`ได้คะแนน ${sc} คะแนน ระดับ <b>${rk}</b>`)}${copyBlock(text,code)}`;bindCopy(text,title);window.scrollTo({top:0})}
+function teacher(){teacherView({codec:CODEC,store:'kd-kc-t',title:'ครัวบ้านแบง',rank:rankOf,back:title,
+ cols:[['จานที่เสิร์ฟ',r=>r.sv,1],['ดาว',r=>r.st,1],['ทำอาหารถูก%',r=>r.ck,1],['ทอนถูก',r=>`${r.cg[0]}/${r.cg[0]+r.cg[1]}`,1],['คำถามถูก%',r=>r.kq,1],['ผิดสุขอนามัย',r=>r.mi,1],['รายรับ',r=>r.m,1]],
+ qtext:id=>QTXT[id]||null})}
+window.__kc={get S(){return S},RECIPES,CODEC};
+if(location.hash==='#teacher')teacher();else title();
+
+}
+</script>
+
+<!-- FULLSCREEN_TOGGLE -->
+<style>
+#kd-fs-btn{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:9999;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(15,23,42,.84);color:#fff;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.28);touch-action:manipulation}
+#kd-fs-btn:hover{background:rgba(15,23,42,.98)}
+body.kd-fs-on .wrap,body.kd-fs-on .shell,body.kd-fs-on main,:fullscreen .wrap,:fullscreen .shell,:fullscreen main{max-width:100%!important;width:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important}
+body.kd-fs-on .box,body.kd-fs-on .frame,:fullscreen .box,:fullscreen .frame{border-radius:0!important;min-height:100dvh!important;padding:8px 10px 14px!important;box-shadow:none!important}
+body.kd-fs-on .hud,:fullscreen .hud{padding-right:108px}
+@media(max-width:520px){#kd-fs-btn{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));min-height:32px;padding:0 10px;font-size:12px}body.kd-fs-on .hud,:fullscreen .hud{padding-right:96px}}
+</style>
+<button type="button" id="kd-fs-btn" aria-label="สลับโหมดเต็มจอ">⛶ เต็มจอ</button>
+<script>
+(()=>{
+ const b=document.getElementById('kd-fs-btn');if(!b)return;
+ const doc=document,el=doc.documentElement;
+ const nativeFs=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement||doc.msFullscreenElement);
+ const isFs=()=>nativeFs()||doc.body.classList.contains('kd-fs-on');
+ const sync=()=>{const on=isFs();b.textContent=on?'✕ ออกเต็มจอ':'⛶ เต็มจอ';b.setAttribute('aria-pressed',on)};
+ b.addEventListener('click',async()=>{
+  if(!isFs()){
+   doc.body.classList.add('kd-fs-on');sync();
+   try{
+    if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen());
+    else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    else if(el.msRequestFullscreen)el.msRequestFullscreen();
+   }catch(_){}
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(_){}
+   window.scrollTo(0,1);
+  }else{
+   doc.body.classList.remove('kd-fs-on');sync();
+   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_){}
+   try{
+    if(doc.fullscreenElement&&doc.exitFullscreen)await doc.exitFullscreen();
+    else if(doc.webkitFullscreenElement&&doc.webkitExitFullscreen)doc.webkitExitFullscreen();
+    else if(doc.msFullscreenElement&&doc.msExitFullscreen)doc.msExitFullscreen();
+   }catch(_){}
+  }
+  sync();
+ });
+ const onChg=()=>{if(!nativeFs())doc.body.classList.remove('kd-fs-on');sync()};
+ doc.addEventListener('fullscreenchange',onChg);
+ doc.addEventListener('webkitfullscreenchange',onChg);
+ doc.addEventListener('msfullscreenchange',onChg);
+ sync();
+})();
+</script>
+</body>
+</html>

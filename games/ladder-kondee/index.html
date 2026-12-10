@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>บันไดคนดี | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมต้านทุจริตศึกษา กระดานบันไดงู เล่นเดี่ยวหรือแข่งทีม — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://krudovedave.netlify.app/games/ladder-kondee/">
+<meta property="og:title" content="บันไดคนดี | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมต้านทุจริตศึกษา กระดานบันไดงู เล่นเดี่ยวหรือแข่งทีม — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://krudovedave.netlify.app/img/games/ladder-kondee.jpg">
+<meta property="og:url" content="https://krudovedave.netlify.app/games/ladder-kondee/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* บันไดคนดี — ชุดเกมการเรียนรู้โรงเรียนบ้านแบง โดยครูวุฒิศาสตร์ เทพอินแดง */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1424);--card:light-dark(#fff,#161f36);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--line:light-dark(#d3dbe9,#2a3658);--acc:#1d3a7a;--sun:#ffc531;--red:#d9412b;--green:#1f9d61}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:12px 10px 40px}
+.box{background:var(--acc);border-radius:26px;padding:12px;box-shadow:0 12px 30px rgba(20,33,61,.3)}
+.panel{background:var(--card);border-radius:16px;padding:16px;border:3px solid rgba(0,0,0,.25)}
+h1,h2,h3{font-family:Mitr,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+.go{display:inline-block;min-height:48px;font:600 17px Mitr,sans-serif;color:#14213d;background:var(--sun);border:3px solid #14213d;border-radius:8px;padding:8px 20px;cursor:pointer;box-shadow:4px 4px 0 #14213d}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #14213d}.go:disabled{opacity:.5;cursor:not-allowed}
+.go.ghost{background:var(--card);color:var(--ink)}.go.sm{min-height:44px;font-size:15px;padding:6px 14px}
+.btn{display:block;width:100%;min-height:48px;text-align:left;font:600 16px/1.45 Sarabun,sans-serif;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:hover{border-color:var(--acc)}.btn:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ttl{text-align:center}.ttl h1{font-size:clamp(32px,8vw,46px);color:var(--acc);text-shadow:3px 3px 0 var(--sun)}
+:root[data-theme=dark] .ttl h1{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ttl h1{color:#fff}}
+.sub{color:var(--mut);margin:8px 0 14px}.tag{font-size:14px;color:var(--mut);margin:6px 0 0}.tag b{color:var(--ink)}.note{font-size:14px;color:var(--mut);text-align:center;margin:10px 0 0}
+.txt{font-size:17px;margin:6px 0 10px}.who{font:500 14px Mitr,sans-serif;color:var(--red)}
+.form{display:grid;gap:12px;text-align:left;max-width:420px;margin:0 auto}
+label{font-weight:600;font-size:15px}
+input,textarea{width:100%;font:16px Sarabun,sans-serif;padding:10px 12px;border-radius:6px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.seg button{min-height:44px;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:500 14px/1.2 Mitr,sans-serif;cursor:pointer;padding:4px}
+.seg button[aria-checked=true]{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:22px;height:22px;margin:0;flex:none}
+.lnk{background:none;border:0;color:var(--acc);text-decoration:underline;font:500 15px Mitr,sans-serif;cursor:pointer;min-height:40px}
+:root[data-theme=dark] .lnk{color:#8fb0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lnk{color:#8fb0ff}}
+.credit{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.fb{border-radius:8px;padding:12px;border:3px solid transparent;margin-top:10px}.fb h3{font-size:19px;margin-bottom:4px}
+.fb.good{background:light-dark(#e3f6ec,#123526);border-color:var(--green)}.fb.mid{background:light-dark(#fff4d6,#3a3014);border-color:#e0a100}.fb.bad{background:light-dark(#fde6e2,#3d1a16);border-color:var(--red)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);max-width:min(560px,92vw);background:rgba(14,32,80,.95);color:#fff;border:2px solid #fff;padding:8px 14px;font:500 15px/1.4 Mitr,sans-serif;opacity:0;transition:.2s;pointer-events:none;z-index:50;border-radius:8px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.big{font:600 50px/1 Mitr,sans-serif;margin:6px 0 2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:14px}.sum div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--mut);text-align:center}.sum b{display:block;font:600 24px Mitr,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{font:500 13px Mitr,sans-serif;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}
+.qa{border:2px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}.qh{font:500 14px Mitr,sans-serif;color:var(--red);margin-bottom:4px}
+.board{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.board li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.board li.top{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}.board .no{font:600 22px Mitr,sans-serif;text-align:center}.board .nm{font:500 17px Mitr,sans-serif}.board small{display:block;font:400 12px Sarabun,sans-serif;color:var(--mut)}.board .pt{font:600 24px Mitr,sans-serif;text-align:right}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 10px;margin-top:8px;font-size:14px}.grow .bar{grid-column:1;height:8px;background:var(--line)}.grow .bar i{display:block;height:100%}.grow b{grid-row:1/3;grid-column:2;align-self:center;font:600 18px Mitr,sans-serif;text-align:right}.grow small{color:var(--mut)}
+.cert{border:6px double #c9952e;background:light-dark(#fffaf0,#2a2416);padding:8px;margin-top:8px;text-align:center}.ci{border:2px solid #c9952e;padding:18px 12px}.ci h2{font-size:34px;color:#b07d1e;margin:4px 0 8px}.ci p{margin:6px 0}
+.cn{font:600 clamp(24px,7vw,32px)/1.2 Mitr,sans-serif;color:var(--acc)}:root[data-theme=dark] .cn{color:#ffd45e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cn{color:#ffd45e}}
+.cs{font-size:13px;color:var(--mut)}.sig{margin:18px auto 0;width:min(240px,90%);font-size:14px}.sig span{display:block;border-bottom:1px dotted var(--mut);height:28px;margin-bottom:4px}
+.code{font-size:12px;overflow-wrap:anywhere;background:var(--bg);padding:2px 6px;border-radius:4px;display:inline-block;max-width:100%}
+.spk{float:right;font:500 13px Mitr,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:2px 10px;min-height:32px;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+:root{--acc:#7a2b1d}
+.hint{color:#fff;font:500 14px/1.4 Mitr,sans-serif;padding:8px 4px 6px;min-height:30px}
+body.tv .game{display:none}
+.bd{background:#fff7e0;border:4px solid #14213d;border-radius:12px;padding:6px}.bd svg{display:block;width:100%;height:auto}
+.tok.act circle:nth-child(2){animation:pulse 1s infinite}@keyframes pulse{50%{stroke:#ffc531;stroke-width:6}}
+.pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pl span{background:rgba(255,255,255,.12);color:#fff;border:2px solid var(--c);border-radius:20px;padding:3px 10px;font:500 13px Mitr,sans-serif}.pl span.on{background:var(--c)}.pl b{font-weight:600}
+.turn{text-align:center;border:4px solid var(--c);border-radius:12px;padding:14px}.turn h3{font-size:24px;color:var(--c)}.die{margin:10px auto}
+.lg{list-style:none;padding:0;margin:6px 0 0}.lg li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:6px 0;border-top:2px dashed var(--line);font-size:15px}
+.dot{width:22px;height:22px;color:#fff;font:700 13px/22px Sarabun;text-align:center;border-radius:4px}
+</style>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap"><div class="box"><div class="game"><div class="bd" id="bd"></div><div class="pl" id="pl"></div></div><div class="hint" id="hint"></div><div class="panel" id="panel"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const BANK=[{"id": 0, "lv": 1, "tag": "T", "x": "วันนี้คุณมาสาย 5 นาที เพื่อนที่เป็นเวรประตูกระซิบว่า \"ให้ขนมเราห่อนึง เดี๋ยวไม่จดชื่อให้\"", "c": [{"x": "ยอมรับว่ามาสาย ให้เพื่อนจดชื่อตามจริง", "q": 2, "f": "การยอมรับผิดตรง ๆ คือความซื่อสัตย์ การให้ของเพื่อแลกกับการไม่ถูกลงโทษก็คือการติดสินบน แม้จะเป็นแค่ขนมห่อเดียว"}, {"x": "ยื่นขนมให้เพื่อน แลกกับไม่ต้องถูกจดชื่อ", "q": 0, "f": "นี่คือการให้สินบน ทั้งคนให้และคนรับทำผิดทั้งคู่ เรื่องเล็กวันนี้ถ้าทำจนเคยชิน จะกลายเป็นเรื่องใหญ่ในอนาคต"}, {"x": "เดินอ้อมไปปีนรั้วหลังโรงเรียนเข้าไปเงียบ ๆ", "q": 0, "f": "การหลบเลี่ยงกฎไม่ได้แก้ปัญหา และยังเสี่ยงอันตราย ควรยอมรับผลของการกระทำของตัวเอง"}]}, {"id": 1, "lv": 2, "tag": "G", "x": "ครูให้ทำงานกลุ่ม เพื่อนสนิทไม่ช่วยทำอะไรเลย แต่ขอให้ใส่ชื่อในรายงานด้วย \"เราเพื่อนกันนะ\"", "c": [{"x": "ชวนเพื่อนมาช่วยทำก่อน แล้วค่อยใส่ชื่อ", "q": 2, "f": "เพื่อนที่ดีช่วยให้เพื่อนได้ทำหน้าที่ ไม่ใช่ช่วยให้เพื่อนได้ผลงานที่ไม่ได้ทำ นี่คือการแยกแยะเรื่องส่วนตัวกับส่วนรวม"}, {"x": "ใส่ชื่อให้เลย เพราะเป็นเพื่อนสนิทกัน", "q": 0, "f": "การช่วยพวกพ้องให้ได้ประโยชน์ที่ไม่สมควรคือระบบอุปถัมภ์ ไม่ยุติธรรมกับเพื่อนคนอื่นที่ตั้งใจทำงาน"}, {"x": "รีบไปฟ้องครูทันที โดยไม่คุยกับเพื่อน", "q": 1, "f": "คุณซื่อสัตย์ แต่ลองให้โอกาสเพื่อนปรับตัวก่อน ถ้าเพื่อนยังไม่ช่วยจริง ๆ ค่อยแจ้งครู จะดีต่อทั้งงานและความสัมพันธ์"}]}, {"id": 2, "lv": 1, "tag": "S", "x": "คุณซื้อข้าว 20 บาท จ่ายแบงก์ 50 แม่ค้ายุ่งมาก ทอนเงินให้คุณ 40 บาท เกินมา 10 บาท", "c": [{"x": "บอกแม่ค้าและคืนเงินที่ทอนเกินให้", "q": 2, "f": "เงินนั้นไม่ใช่ของเรา แม้ไม่มีใครเห็นก็ควรคืน คนซื่อสัตย์คือคนที่ทำดีแม้ไม่มีใครมอง"}, {"x": "เก็บเงินไว้เงียบ ๆ ถือว่าโชคดีไป", "q": 0, "f": "ได้เงินเพิ่ม 10 บาท แต่เสียความซื่อสัตย์ แม่ค้าต้องขาดทุนเพราะเรา การเอาของคนอื่นโดยไม่สมควรคือการเอาเปรียบ"}, {"x": "นำเงินที่เกินไปซื้อขนมร้านเดิมเพิ่ม", "q": 0, "f": "ดูเหมือนเงินกลับไปที่ร้าน แต่จริง ๆ เราได้ขนมฟรีจากความผิดพลาดของเขา ควรบอกตามตรง"}]}, {"id": 3, "lv": 1, "tag": "O", "x": "วันนี้เป็นเวรทำความสะอาดห้อง เพื่อนอีก 2 คนในเวรชวนหนีไปเล่นที่สนาม \"ไม่มีใครรู้หรอก\"", "c": [{"x": "ทำส่วนของตนให้เสร็จ แล้วชวนเพื่อนช่วย", "q": 2, "f": "ความรับผิดชอบต่อหน้าที่ของตัวเองเป็นพื้นฐานของคนดี และการชวนเพื่อนให้ทำหน้าที่คือการช่วยให้ส่วนรวมดีขึ้น"}, {"x": "หนีไปเล่นที่สนามกับเพื่อนตามที่ชวน", "q": 0, "f": "ห้องเรียนเป็นของทุกคน ถ้าทุกคนหนีหน้าที่ ส่วนรวมก็เสียหาย ความไม่รับผิดชอบเล็ก ๆ สะสมเป็นนิสัย"}, {"x": "ทำแทนทั้งหมด แล้วโพสต์ประจานในกลุ่ม", "q": 1, "f": "คุณรับผิดชอบดีมาก แต่การประจานทำให้เพื่อนอับอาย ควรพูดคุยตรง ๆ หรือแจ้งครูประจำชั้นแทน"}]}, {"id": 4, "lv": 2, "tag": "R", "x": "ระหว่างสอบย่อย มีเพื่อนส่งรูปเฉลยมาในไลน์กลุ่ม แล้วพิมพ์ว่า \"รีบดูก่อนครูมา\"", "c": [{"x": "ไม่เปิดดู ทำข้อสอบด้วยความรู้ตัวเอง", "q": 2, "f": "คะแนนที่ได้จากความรู้จริงมีค่ากว่าคะแนนเต็มที่ได้จากการโกง การไม่ทนต่อการทุจริตเริ่มจากการไม่ทำเองก่อน"}, {"x": "แอบเปิดดูนิดเดียว เฉพาะข้อที่ไม่แน่ใจ", "q": 0, "f": "โกงนิดเดียวก็คือการโกง การทุจริตในการสอบคือการเอาเปรียบเพื่อนที่ตั้งใจอ่านหนังสือ"}, {"x": "ส่งต่อให้เพื่อนอีกกลุ่ม จะได้ช่วยกัน", "q": 0, "f": "การเผยแพร่การโกงทำให้ความเสียหายขยายวงกว้าง นี่ไม่ใช่การช่วยเพื่อน แต่เป็นการชวนเพื่อนทำผิด"}]}, {"id": 5, "lv": 1, "tag": "S", "x": "คุณเจอกระเป๋าสตางค์ตกอยู่กลางสนามฟุตบอล ข้างในมีเงิน 300 บาทกับบัตรนักเรียนของรุ่นพี่", "c": [{"x": "นำไปส่งครูเวรหรือธุรการ เพื่อคืนเจ้าของ", "q": 2, "f": "ยอดเยี่ยม! เจ้าของคงกำลังกังวลมาก การคืนของให้เจ้าของคือความซื่อสัตย์และความเอื้ออาทรต่อผู้อื่น"}, {"x": "เอาเงินไว้ แล้ววางกระเป๋าคืนไว้ที่เดิม", "q": 0, "f": "นี่คือการลักทรัพย์ แม้จะไม่มีใครเห็น ความอยากได้ของที่ไม่ใช่ของเราคือจุดเริ่มต้นของการทุจริต"}, {"x": "เก็บไว้ก่อน รอดูว่าจะมีคนประกาศหาไหม", "q": 1, "f": "ตั้งใจดี แต่ช้าเกินไป และอาจถูกเข้าใจผิดได้ ทางที่ดีที่สุดคือส่งให้ครูทันที"}]}, {"id": 6, "lv": 2, "tag": "N", "x": "วันนี้เลือกตั้งประธานนักเรียน ผู้สมัครเบอร์ 2 แจกขนมพร้อมพูดว่า \"รับไปนะ แล้วอย่าลืมกาเบอร์ 2\"", "c": [{"x": "ปฏิเสธอย่างสุภาพ แล้วเลือกตามนโยบาย", "q": 2, "f": "การแจกของแลกคะแนนคือการซื้อเสียง ผู้เลือกที่ดีต้องใช้ความรู้พิจารณานโยบาย ไม่ใช่สิ่งของ"}, {"x": "รับขนมไว้ แล้วกาเบอร์ 2 ตามที่เพื่อนขอ", "q": 0, "f": "การขายเสียงทำให้เราได้ผู้นำที่ไม่ได้เก่งที่สุด แต่จ่ายมากที่สุด ส่วนรวมคือผู้เสียประโยชน์"}, {"x": "รับขนมไว้ก่อน แต่แอบไปกาเบอร์อื่นแทน", "q": 1, "f": "ไม่ได้ขายเสียงก็จริง แต่การรับของแบบนี้เท่ากับยอมรับวิธีซื้อเสียงอยู่ ควรปฏิเสธตั้งแต่ต้น"}]}, {"id": 7, "lv": 2, "tag": "R", "x": "ครูให้พิมพ์รายงานในห้องคอมพิวเตอร์ เพื่อนชวนแอบเปิดเกมออนไลน์เล่นด้วยกัน และจะพรินต์รูปการ์ตูนกลับบ้านหลายแผ่น", "c": [{"x": "ใช้เครื่องทำงาน และเตือนเรื่องของส่วนรวม", "q": 2, "f": "คอมพิวเตอร์ กระดาษ และหมึกพิมพ์ซื้อด้วยงบประมาณส่วนรวม การใช้เพื่อประโยชน์ส่วนตัวคือการทุจริตแบบหนึ่ง"}, {"x": "แอบเล่นเกมด้วยกัน แล้วพรินต์รูปไปแบ่ง", "q": 0, "f": "การใช้ทรัพย์สินของโรงเรียนเพื่อตัวเองคือการเบียดบังของส่วนรวม ถ้าผู้ใหญ่ทำแบบนี้กับของหลวง คือการทุจริต"}, {"x": "ตั้งใจทำงานตัวเอง ไม่สนใจตักเตือนเพื่อน", "q": 1, "f": "คุณทำหน้าที่ดี แต่ถ้ากล้าเตือนเพื่อนอย่างสุภาพด้วย จะช่วยปกป้องของส่วนรวมได้มากขึ้น"}]}, {"id": 8, "lv": 1, "tag": "G", "x": "คุณเห็นก๊อกน้ำหลังอาคารข้างห้องน้ำเปิดทิ้งไว้ น้ำไหลไม่หยุด และพัดลมในห้องว่างก็เปิดค้างไว้", "c": [{"x": "ปิดน้ำปิดพัดลม แล้วแจ้งภารโรงให้มาซ่อม", "q": 2, "f": "ค่าน้ำค่าไฟของโรงเรียนคือเงินของทุกคน การดูแลของส่วนรวมเหมือนของตัวเองคือจิตสาธารณะ"}, {"x": "เดินผ่านไปเลย เพราะไม่ใช่เรื่องของเรา", "q": 0, "f": "ถ้าทุกคนคิดว่าไม่ใช่เรื่องของเรา ส่วนรวมก็จะไม่มีใครดูแล"}, {"x": "ถ่ายคลิปลงโซเชียล ว่าโรงเรียนไม่ดูแล", "q": 1, "f": "การชี้ปัญหาไม่ผิด แต่ควรแก้ไขเฉพาะหน้าก่อน และแจ้งผู้รับผิดชอบโดยตรงจะได้ผลเร็วกว่า"}]}, {"id": 9, "lv": 3, "tag": "T", "x": "คุณเป็นเหรัญญิกห้อง ดูแลขวดพลาสติกที่ทั้งห้องช่วยกันเก็บมาทั้งเดือน เพื่อนกระซิบว่า \"แบ่งขวดครึ่งนึงแลกแต้มเข้าชื่อเราสองคนเถอะ ไม่มีใครรู้หรอก\"", "c": [{"x": "แลกเข้าห้องทั้งหมด และจดติดบอร์ดให้ดู", "q": 2, "f": "ขวดที่ทุกคนช่วยกันเก็บเป็นของส่วนรวม ต้องใช้เพื่อส่วนรวม และการจดบันทึกให้ตรวจสอบได้คือความโปร่งใส"}, {"x": "แบ่งขวดครึ่งหนึ่งแลกแต้มเข้าชื่อสองคน", "q": 0, "f": "นี่คือการยักยอกของส่วนรวมมาเป็นของตัวเอง การทุจริตของผู้ใหญ่หลายคนก็เริ่มจากความคิดว่า \"นิดหน่อยไม่มีใครรู้\""}, {"x": "แลกเข้าห้องทั้งหมด แต่ไม่จดบันทึกไว้", "q": 1, "f": "คุณซื่อสัตย์ แต่ถ้าไม่มีหลักฐานก็ตรวจสอบไม่ได้ และอาจถูกสงสัย การจดบันทึกช่วยปกป้องทั้งของส่วนรวมและตัวคุณเอง"}]}, {"id": 10, "lv": 1, "tag": "O", "x": "คุณยืมหนังสือจากห้องสมุดบ้านพ่อพอเพียงไป แล้วน้องที่บ้านทำปกขาด วันนี้ถึงกำหนดคืน", "c": [{"x": "แจ้งบรรณารักษ์ตามจริง และขอชดใช้", "q": 2, "f": "การรับผิดชอบต่อสิ่งที่เกิดขึ้น แม้ไม่ได้ตั้งใจ คือคุณธรรมสำคัญ เสียเงินเล็กน้อยแต่ได้ความไว้ใจกลับมา"}, {"x": "แอบเสียบคืนบนชั้น ไม่บอกให้ใครรู้", "q": 0, "f": "คนถัดไปที่ยืมอาจถูกเข้าใจผิด การปกปิดความผิดทำให้คนอื่นเดือดร้อนแทน"}, {"x": "โกหกว่าตอนยืมไป ปกมันขาดอยู่แล้ว", "q": 0, "f": "การโกหกเพื่อเลี่ยงความรับผิดชอบทำลายความน่าเชื่อถือ และทำให้ส่วนรวมเสียหาย"}]}, {"id": 11, "lv": 2, "tag": "G", "x": "คุณเห็นรุ่นพี่กลุ่มหนึ่งล้อมน้องตัวเล็ก ๆ ไว้ในสวนป่า แล้วบังคับเอาเงินค่าขนม", "c": [{"x": "รีบไปแจ้งครูเวรทันที แล้วอยู่ช่วยน้อง", "q": 2, "f": "การไม่นิ่งเฉยต่อความไม่ถูกต้องคือหัวใจของการต้านทุจริต การแจ้งผู้มีหน้าที่ปลอดภัยและได้ผลที่สุด"}, {"x": "ทำเป็นไม่เห็น เพราะไม่อยากมีเรื่อง", "q": 0, "f": "ความเงียบของคนที่เห็นเหตุการณ์ทำให้คนทำผิดกล้าทำต่อ เราไม่ต้องสู้เอง แต่ต้องบอกคนที่ช่วยได้"}, {"x": "วิ่งเข้าไปต่อยรุ่นพี่เพื่อช่วยน้อง", "q": 1, "f": "ใจกล้าและอยากช่วย แต่การใช้ความรุนแรงอาจทำให้ทุกคนบาดเจ็บ และกลายเป็นคุณที่ทำผิดเสียเอง"}]}, {"id": 12, "lv": 1, "tag": "T", "x": "กิจกรรมจิตอาสาเก็บขยะรอบโรงเรียน ได้คะแนนจิตอาสา เพื่อนบอก \"ลงชื่อให้เราด้วยนะ เราขอไปนั่งเล่นเกม\"", "c": [{"x": "ไปเก็บขยะจริง ลงชื่อแค่ตน และชวนเพื่อน", "q": 2, "f": "จิตอาสาที่แท้คือการลงมือทำ ไม่ใช่แค่ชื่อในใบลงเวลา การลงชื่อแทนคือการปลอมแปลงหลักฐาน"}, {"x": "ลงชื่อให้เพื่อน แล้วไปเก็บขยะคนเดียว", "q": 0, "f": "คุณทำดีเอง แต่ช่วยเพื่อนได้คะแนนโดยไม่ได้ทำ ซึ่งไม่ยุติธรรมกับคนที่มาทำจริง"}, {"x": "ฝากคนอื่นลงชื่อให้ แล้วหนีไปเล่นเกม", "q": 0, "f": "เป็นการโกงคะแนนและทิ้งหน้าที่ต่อส่วนรวม เอาประโยชน์ส่วนตนมาก่อนส่วนรวม"}]}, {"id": 13, "lv": 2, "tag": "N", "x": "ครูให้ประเมินเพื่อนในกลุ่ม เพื่อนสนิทแทบไม่ได้ช่วยงาน แต่กระซิบขอ \"ให้เราเต็มนะ\"", "c": [{"x": "ให้คะแนนตามจริง และชี้แจงเหตุผลสุภาพ", "q": 2, "f": "การประเมินตามจริงคือความเป็นธรรม ความสนิทไม่ควรอยู่เหนือความถูกต้อง"}, {"x": "ให้คะแนนเต็มเลย เพราะเป็นเพื่อนสนิท", "q": 0, "f": "เอาความสัมพันธ์ส่วนตัวมาตัดสินเรื่องส่วนรวม เป็นผลประโยชน์ทับซ้อนรูปแบบหนึ่ง"}, {"x": "แกล้งให้คะแนนคนที่เราไม่ชอบน้อยลง", "q": 0, "f": "ใช้อคติส่วนตัวตัดสินคนอื่น ไม่ยุติธรรมเช่นกัน ความเป็นธรรมต้องใช้กับทุกคนเท่ากัน"}]}, {"id": 14, "lv": 1, "tag": "S", "x": "แม่ให้เงิน 100 บาทมาซื้ออุปกรณ์ทำโครงงานที่สหกรณ์ในโรงอาหาร ของทั้งหมดราคา 70 บาท แม่ไม่รู้ราคาของ", "c": [{"x": "เก็บใบเสร็จ แล้วคืนเงินทอน 30 บาทให้แม่", "q": 2, "f": "ความซื่อสัตย์เริ่มที่บ้าน การใช้เงินตามจริงและมีหลักฐานคือความพอเพียงและความโปร่งใส"}, {"x": "บอกแม่ว่าของราคา 100 พอดี แล้วเก็บ 30 ไว้เอง", "q": 0, "f": "การโกหกเรื่องเงินกับคนในครอบครัวก็คือการคดโกง ความไว้ใจที่เสียไปซื้อคืนด้วยเงินไม่ได้"}, {"x": "ใช้ 30 บาทซื้อขนมเลย แล้วค่อยบอกแม่ทีหลัง", "q": 1, "f": "ไม่ได้ปิดบัง แต่ใช้เงินก่อนขออนุญาต ควรถามเจ้าของเงินก่อนเสมอ"}]}, {"id": 15, "lv": 1, "tag": "G", "x": "ทุกคนต่อแถวรอเล่นชิงช้า เพื่อนสนิทที่อยู่หน้าแถวกวักมือเรียก \"มาแทรกตรงนี้เลย เร็ว ๆ\"", "c": [{"x": "ขอบคุณเพื่อน แล้วไปต่อท้ายแถวตามลำดับ", "q": 2, "f": "การเข้าคิวคือความยุติธรรมกับทุกคน การแซงคิวเพราะมีพวกพ้องคือการเอาเปรียบคนอื่น"}, {"x": "รีบไปแทรกแถวเลย เพราะเพื่อนเป็นคนชวน", "q": 0, "f": "การได้สิทธิ์ก่อนเพราะรู้จักคนข้างหน้า ไม่ยุติธรรมกับคนที่รอมาก่อน นี่คือระบบพวกพ้องเล็ก ๆ"}, {"x": "ไปแทรกแถว แต่ให้น้องที่รอนานเล่นก่อน", "q": 1, "f": "มีน้ำใจกับน้องดีมาก แต่การแทรกแถวก็ยังไม่ยุติธรรมกับคนอื่นที่รออยู่"}]}, {"id": 16, "lv": 1, "tag": "S", "x": "คุณเห็นยางลบลายการ์ตูนสวยมากตกอยู่ใต้โต๊ะของเพื่อน เพื่อนยังไม่รู้ตัวว่าทำหาย", "c": [{"x": "หยิบยางลบขึ้นมาส่งคืนให้เพื่อนทันที", "q": 2, "f": "ของของคนอื่นต่อให้เล็กแค่ไหนก็ไม่ใช่ของเรา การคืนของคือความซื่อสัตย์"}, {"x": "แอบเก็บใส่กระเป๋า เพราะไม่มีใครเห็น", "q": 0, "f": "การเอาของคนอื่นมาเป็นของตัวเองคือการขโมย แม้จะเป็นของชิ้นเล็ก ๆ"}, {"x": "นำไปวางไว้บนโต๊ะครู โดยไม่บอกใครเลย", "q": 1, "f": "ไม่ได้เอาไปเองก็ดี แต่เพื่อนอาจหาไม่เจอ ส่งคืนเจ้าของโดยตรงจะดีที่สุด"}]}, {"id": 17, "lv": 1, "tag": "O", "x": "กินข้าวเสร็จแล้ว เพื่อนลุกเดินไปเลยแล้วบอกว่า \"ทิ้งจานไว้บนโต๊ะเถอะ เดี๋ยวแม่ค้าก็เก็บ\"", "c": [{"x": "เก็บจานเข้าที่ แล้วชวนเพื่อนมาเก็บด้วย", "q": 2, "f": "โต๊ะอาหารเป็นที่ของทุกคน การเก็บจานเองคือความรับผิดชอบและการไม่เอาเปรียบคนอื่น"}, {"x": "ทิ้งจานไว้บนโต๊ะตามเพื่อน ไม่ต้องเก็บ", "q": 0, "f": "การผลักภาระให้คนอื่นทำแทนคือการเอาเปรียบ คนต่อไปที่มานั่งก็เดือดร้อน"}, {"x": "เก็บแค่จานตัวเอง แล้วเดินหนีไปเงียบ ๆ", "q": 1, "f": "คุณรับผิดชอบดี ถ้าชวนเพื่อนให้ทำด้วยจะช่วยส่วนรวมได้มากขึ้น"}]}, {"id": 18, "lv": 1, "tag": "O", "x": "คุณเตะบอลแรงไปโดนกระถางต้นไม้หน้าศาลาแดงแตก ไม่มีครูเห็น เพื่อนบอก \"วิ่งกลับบ้านเลย\"", "c": [{"x": "ไปบอกครูตามจริง ขอโทษ และช่วยเก็บกวาด", "q": 2, "f": "การยอมรับผิดและรับผิดชอบแม้ไม่มีใครเห็น คือความกล้าหาญที่แท้จริง"}, {"x": "รีบวิ่งหนีกลับบ้านไปพร้อมกับเพื่อน", "q": 0, "f": "การหนีความผิดทำให้คนอื่นต้องมาเก็บกวาดแทน และความผิดก็ยังอยู่"}, {"x": "ถ้าครูถาม จะโยนความผิดให้เด็กห้องอื่น", "q": 0, "f": "การโทษคนอื่นคือการโกหกและทำให้ผู้อื่นเดือดร้อน เป็นความผิดซ้ำสอง"}]}, {"id": 19, "lv": 1, "tag": "S", "x": "คุณเจอรูปสวยมากในหนังสือของห้องสมุด อยากได้ไปแปะในสมุดงาน เพื่อนกระซิบว่า \"ฉีกไปเลย ไม่มีใครรู้\"", "c": [{"x": "ยืมตามระเบียบ แล้ววาดหรือถ่ายเอกสาร", "q": 2, "f": "หนังสือห้องสมุดเป็นของส่วนรวม คนอื่นก็อยากอ่านเหมือนกัน เราใช้ได้แต่ต้องไม่ทำลาย"}, {"x": "ฉีกหน้านั้นไปเลย เพราะไม่มีใครรู้หรอก", "q": 0, "f": "การทำลายของส่วนรวมเพื่อประโยชน์ของตัวเอง ทำให้คนอื่นเสียสิทธิ์ไปด้วย"}, {"x": "แอบเอาหนังสือกลับบ้านโดยไม่ลงชื่อยืม", "q": 1, "f": "ไม่ได้ทำลายหนังสือ แต่ไม่ทำตามระเบียบ ห้องสมุดจะไม่รู้ว่าหนังสืออยู่ที่ไหน"}]}, {"id": 20, "lv": 1, "tag": "O", "x": "ได้ยินเสียงเพลงชาติแล้ว ทุกคนกำลังเข้าแถว เพื่อนชวน \"แอบไปซื้อขนมหลังโรงอาหารกันเถอะ ครูไม่เห็นหรอก\"", "c": [{"x": "เข้าแถวเคารพธงชาติ และชวนเพื่อนมาด้วย", "q": 2, "f": "การทำหน้าที่ของตัวเองแม้ไม่มีใครบังคับ คือวินัยและความรับผิดชอบ"}, {"x": "แอบไปซื้อขนมกับเพื่อน เพราะครูไม่เห็น", "q": 0, "f": "การหลบหน้าที่เมื่อคิดว่าไม่มีใครเห็น คือนิสัยที่นำไปสู่การทุจริตเมื่อโตขึ้น"}, {"x": "มาเข้าแถว แต่ยืนคุยเล่นกับเพื่อนตลอด", "q": 1, "f": "มาเข้าแถวแล้วดี แต่ควรตั้งใจและให้เกียรติกิจกรรมของส่วนรวมด้วย"}]}, {"id": 21, "lv": 1, "tag": "O", "x": "ระหว่างซ้อมดนตรี คุณเผลอทำไม้ตีระนาดของโรงเรียนหัก เพื่อนบอก \"เอาไปซ่อนไว้หลังตู้สิ\"", "c": [{"x": "บอกครูดนตรีตามจริง และขอโทษทันที", "q": 2, "f": "ของในโรงเรียนเป็นของส่วนรวม ถ้าทำเสียหายต้องบอกตามจริง ครูจะได้ซ่อมให้คนต่อไปได้ใช้"}, {"x": "แอบซ่อนไม้ระนาดไว้หลังตู้เลย", "q": 0, "f": "การปกปิดความเสียหายทำให้คนต่อไปเดือดร้อน และอาจถูกเข้าใจผิดแทนเรา"}, {"x": "วางไว้ที่เดิม แล้วรีบออกจากห้อง", "q": 0, "f": "ทำเหมือนไม่มีอะไรเกิดขึ้นก็คือการปกปิด คนที่หยิบไปใช้ต่ออาจถูกโทษแทน"}]}, {"id": 22, "lv": 2, "tag": "N", "x": "ครูให้ทุกคนโหวตเลือกตัวแทนไปแข่งร้องเพลง เพื่อนสนิทร้องไม่เก่งเท่าคนอื่น แต่ขอร้องว่า \"โหวตให้เรานะ เราเพื่อนกัน\"", "c": [{"x": "โหวตคนที่ร้องดีที่สุด และให้กำลังใจเพื่อน", "q": 2, "f": "การเลือกตัวแทนต้องดูจากความสามารถ ไม่ใช่ความสนิท เพื่อให้ส่วนรวมได้ประโยชน์สูงสุด"}, {"x": "โหวตให้เพื่อนสนิท แม้จะร้องไม่เก่งเท่า", "q": 0, "f": "เอาความสัมพันธ์ส่วนตัวมาก่อนประโยชน์ส่วนรวม คือผลประโยชน์ทับซ้อน"}, {"x": "ไม่โหวตใครเลย เพื่อจะได้ไม่ผิดใจกับเพื่อน", "q": 1, "f": "ไม่ได้ทำผิด แต่ทิ้งสิทธิ์ของตัวเอง การเลือกอย่างมีเหตุผลคือหน้าที่ของทุกคน"}]}, {"id": 23, "lv": 2, "tag": "S", "x": "ลุงยามให้ช่วยจัดกล่องของหาย คุณเห็นหูฟังราคาแพงที่ไม่มีใครมารับ เพื่อนบอก \"เอาไปเลย ไม่มีใครมาเอาหรอก\"", "c": [{"x": "เก็บไว้ในกล่องตามเดิม เพื่อรอเจ้าของ", "q": 2, "f": "ของหายยังมีเจ้าของเสมอ ผู้ที่ได้รับความไว้ใจต้องไม่ใช้โอกาสเพื่อประโยชน์ตัวเอง"}, {"x": "เอาหูฟังใส่กระเป๋าแล้วกลับบ้านไปเลย", "q": 0, "f": "การใช้ตำแหน่งหน้าที่ที่ได้รับความไว้ใจหยิบของไปเป็นของตัวเอง คือการทุจริต"}, {"x": "ยืมไปใช้ก่อน ถ้ามีคนถามค่อยเอามาคืน", "q": 0, "f": "ใช้ของคนอื่นโดยไม่ได้รับอนุญาตก็คือการเอาเปรียบ แม้จะตั้งใจคืนก็ตาม"}]}, {"id": 24, "lv": 2, "tag": "N", "x": "ครูให้ทำรายงานเรื่องพลเมืองดี เพื่อนบอก \"ก๊อปบทความในเน็ตมาทั้งหมดแล้วใส่ชื่อเราก็เสร็จแล้ว\"", "c": [{"x": "ค้นคว้าหลายแหล่ง เรียบเรียงเองและอ้างอิง", "q": 2, "f": "งานที่เขียนเองพร้อมบอกแหล่งที่มาคือความซื่อสัตย์ทางวิชาการ"}, {"x": "คัดลอกทั้งหมดจากเน็ต แล้วใส่ชื่อตัวเอง", "q": 0, "f": "การเอางานของคนอื่นมาเป็นของตัวเองคือการลักลอกผลงาน เป็นการทุจริตรูปแบบหนึ่ง"}, {"x": "คัดลอกบางส่วน แต่ระบุแหล่งที่มาชัดเจน", "q": 1, "f": "บอกแหล่งที่มาดีแล้ว แต่ควรเรียบเรียงด้วยภาษาของตัวเองให้มากขึ้น"}]}, {"id": 25, "lv": 2, "tag": "T", "x": "คุณเป็นกรรมการตัดสินวอลเลย์บอล ลูกตกนอกเส้นชัดเจน แต่ทีมเพื่อนสนิทตะโกนว่า \"ลงในเส้น! ช่วยเราหน่อย\"", "c": [{"x": "ตัดสินตามที่เห็นจริงว่าลูกออกนอกเส้น", "q": 2, "f": "กรรมการต้องเป็นกลางและตรงไปตรงมา ความยุติธรรมสำคัญกว่าความสนิท"}, {"x": "ตัดสินว่าลงในเส้น เพื่อช่วยทีมเพื่อน", "q": 0, "f": "การใช้อำนาจหน้าที่ช่วยพวกพ้องคือการทุจริตต่อหน้าที่"}, {"x": "ไม่ตัดสิน ปล่อยให้สองทีมเถียงกันเอง", "q": 1, "f": "ไม่ได้เข้าข้างใคร แต่การไม่ทำหน้าที่ทำให้เกิดความขัดแย้ง"}]}, {"id": 26, "lv": 2, "tag": "R", "x": "คุณเห็นเพื่อนเอาตะปูขีดรถของครูที่จอดในโรงรถเล่นสนุก แล้วหันมาบอก \"อย่าบอกใครนะ\"", "c": [{"x": "ห้ามเพื่อนทันที และไปแจ้งครู", "q": 2, "f": "การไม่นิ่งเฉยเมื่อเห็นการทำลายทรัพย์สินคือความกล้าหาญทางจริยธรรม"}, {"x": "หัวเราะตาม แล้วเดินผ่านไป", "q": 0, "f": "การเห็นด้วยกับการกระทำผิด ทำให้คนทำผิดกล้าทำอีก"}, {"x": "ห้ามเพื่อน แต่ไม่บอกใคร", "q": 1, "f": "ห้ามได้ดีแล้ว แต่ครูควรรู้เพื่อดูแลความเสียหาย การเงียบอาจทำให้เรื่องเกิดซ้ำ"}]}, {"id": 27, "lv": 3, "tag": "T", "x": "ครูธนาคารความดีฝากให้คุณช่วยจดจำนวนขวดของทุกห้องเพื่อแข่งขัน เพื่อนกระซิบ \"เติมขวดให้ห้องเราเพิ่มอีก 20 ใบสิ ห้องเราจะได้ชนะ\"", "c": [{"x": "จดบันทึกตามจำนวนขวดจริงของทุกห้อง", "q": 2, "f": "ผู้ที่ได้รับมอบหมายต้องรักษาความถูกต้อง ตัวเลขที่ซื่อตรงคือหัวใจของความโปร่งใส"}, {"x": "แอบเติมตัวเลขให้ห้องตัวเองเพิ่มขึ้น", "q": 0, "f": "การแก้ตัวเลขเพื่อพวกพ้องคือการปลอมแปลงเอกสาร เป็นการทุจริตแบบเดียวกับผู้ใหญ่ที่โกงบัญชี"}, {"x": "จดตามจริง แต่นับห้องคู่แข่งแบบลวก ๆ", "q": 0, "f": "การตั้งใจทำงานไม่เต็มที่กับฝ่ายตรงข้ามคือความลำเอียง ไม่ยุติธรรมเช่นกัน"}]}, {"id": 28, "lv": 3, "tag": "T", "x": "คุณเป็นหัวหน้าห้อง ครูให้คัดเพื่อน 2 คนไปทัศนศึกษาฟรีตามคะแนนจิตอาสา เพื่อนสนิทคะแนนไม่ถึง แต่ขอให้เลือกตัวเอง", "c": [{"x": "คัดตามเกณฑ์คะแนน และแจ้งให้ทุกคนรู้", "q": 2, "f": "การคัดเลือกที่มีเกณฑ์ชัดเจนและเปิดเผย คือความโปร่งใสและเป็นธรรม"}, {"x": "เลือกเพื่อนสนิทไปด้วย แม้คะแนนไม่ถึง", "q": 0, "f": "ใช้ตำแหน่งหน้าที่ให้ประโยชน์กับพวกพ้อง คือระบบอุปถัมภ์และผลประโยชน์ทับซ้อน"}, {"x": "ไม่ช่วยคัด ให้ครูเป็นคนตัดสินเองหมด", "q": 1, "f": "หลีกเลี่ยงความลำเอียงได้ แต่ก็ไม่ได้ทำหน้าที่ที่ได้รับมอบหมาย"}]}, {"id": 29, "lv": 3, "tag": "S", "x": "คุณเป็นกรรมการนักเรียนที่ช่วยประเมินร้านค้า แม่ค้าบอก \"ให้ขนมฟรีทุกวันเลย ถ้าช่วยประเมินให้ร้านป้าผ่าน\"", "c": [{"x": "ปฏิเสธอย่างสุภาพ และประเมินตามจริง", "q": 2, "f": "ผู้ประเมินต้องไม่รับประโยชน์จากผู้ถูกประเมิน การรับของคือการรับสินบน"}, {"x": "รับขนมฟรีไว้ แล้วให้คะแนนร้านนี้สูง", "q": 0, "f": "การรับประโยชน์แลกกับการตัดสินที่ไม่ตรงความจริง คือการรับสินบนเต็มรูปแบบ"}, {"x": "รับขนมฟรีไว้ แต่ประเมินร้านตามจริง", "q": 1, "f": "ประเมินตรงไปตรงมาดีแล้ว แต่การรับของจากผู้ถูกประเมินก็ทำให้คนอื่นสงสัยได้"}]}, {"id": 30, "lv": 1, "tag": "G", "x": "พรุ่งนี้วันเกิดคุณแม่ เพื่อนชวน \"เด็ดดอกไม้ในสวนป่าของโรงเรียนไปให้แม่สิ สวยดีนะ\"", "c": [{"x": "ไม่เด็ดดอกไม้ แล้ววาดการ์ดให้แม่แทน", "q": 2, "f": "ดอกไม้ในโรงเรียนเป็นของส่วนรวมที่ทุกคนได้ชื่นชม ของขวัญที่ทำเองก็มีค่าไม่แพ้กัน"}, {"x": "เด็ดดอกไม้ในสวนป่าไปให้แม่หลายดอก", "q": 0, "f": "การเอาของส่วนรวมไปใช้ส่วนตัว แม้จะตั้งใจดีก็ยังไม่ถูกต้อง"}, {"x": "เด็ดไปแค่ดอกเดียว คงไม่เป็นไรหรอก", "q": 0, "f": "ถ้าทุกคนคิดว่าดอกเดียวไม่เป็นไร สวนก็จะไม่เหลือดอกไม้เลย"}]}];
+/* ---------- ส่วนกลาง ---------- */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tT=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2600)}
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function tone(f,t0,d,type='square',v=.06){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.03)}
+function toneAt(f,n,d,type='square',v=.06){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.03)}
+function noiseAt(n,d,v=.15,hp=0){const a=ac();if(!a)return;const b=a.createBuffer(1,Math.max(1,a.sampleRate*d|0),a.sampleRate),q=b.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*(1-i/q.length);
+ const s=a.createBufferSource(),g=a.createGain();g.gain.value=v;s.buffer=b;if(hp){const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;s.connect(f).connect(g)}else s.connect(g);g.connect(a.destination);s.start(n)}
+const noise=(t0,d,v)=>{const a=ac();if(a)noiseAt(a.currentTime+t0,d,v)};
+const NT_=n=>261.63*Math.pow(2,n/12);
+const beep=(fs,d=.08)=>fs.forEach((f,i)=>tone(f,i*d,d*1.2));
+const good=()=>beep([523,659,784,1047]),bad=()=>beep([392,330,262],.12);
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak){toast('อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function stopSpeak(){try{canSpeak&&speechSynthesis.cancel()}catch(e){}}
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LVN=['','ป.1–3','ป.4–6','ม.1 ขึ้นไป / ทั่วไป'];
+function mkCodec(P){return{enc:o=>P+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+ dec:c=>{try{let b=c.slice(P.length).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}},
+ re:new RegExp(P.replace('-','\\-')+'[A-Za-z0-9_-]+','g')}}
+const memGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+const memSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const panel=()=>$('panel');
+function formFields(mem,extra=''){return `
+  <label>ชื่อผู้เล่น<input id="nm" maxlength="40" required value="${esc(mem.name||'')}" placeholder="ชื่อหรือชื่อเล่นก็ได้"></label>
+  <label>ชั้นเรียน / กลุ่ม <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="cl" maxlength="30" list="cls" value="${esc(mem.cls||'')}" placeholder="เช่น ป.4, ม.2/1, ครู, ผู้ปกครอง"></label>
+  <datalist id="cls">${['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6','ครู','ผู้ปกครอง','บุคคลทั่วไป'].map(c=>`<option value="${c}">`).join('')}</datalist>
+  <div><label>ระดับ</label><div class="seg" role="radiogroup">${[1,2,3].map(l=>`<button type="button" role="radio" data-l="${l}" aria-checked="${(mem.lv||3)===l}">${LVN[l]}</button>`).join('')}</div></div>
+  <label>รหัสห้องเรียน <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="rc" maxlength="30" value="${esc(mem.rc||'')}" placeholder="ครูกำหนด ใส่เหมือนกันทั้งห้องจะได้โจทย์ชุดเดียวกัน"></label>${extra}`}
+function bindSeg(root,cb){root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{root.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));cb&&cb(+b.dataset.l)})}
+const segVal=root=>+(root.querySelector('.seg button[aria-checked=true]')||{dataset:{l:3}}).dataset.l;
+function certHTML(game,subj,name,cls,line){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+ return `<div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+ <p class="cn">${esc(name)}</p><p>${esc(cls)}</p><p>ผ่านการเรียนรู้วิชา${subj}ด้วยเกม "${game}"<br>${line}</p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
+ <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div><p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>`}
+function copyBlock(text,code){return `<div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
+ <p class="note" id="msg">กดคัดลอกผล แล้ววางส่งครูในไลน์ได้เลย</p><p class="tag" style="text-align:center">รหัสผล: <code class="code">${code}</code></p>`}
+function bindCopy(text,again){$('again').onclick=again;$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('msg').textContent='คัดลอกแล้ว นำไปวางส่งครูในไลน์ได้เลย'}catch(e){$('msg').textContent=text}}}
+/* หน้าสำหรับครู: cfg={codec,store,title,cols:[[หัวคอลัมน์,r=>ค่า,n?]],qtext:id=>[คำถาม,ตัวเลือก[],ประเภท]|null,rank:sc=>ชื่อ,back} */
+function teacherView(cfg){stopSpeak();document.body.classList.add('tv');let saved='';try{saved=localStorage.getItem(cfg.store)||''}catch(e){}
+ if(location.hash!=='#teacher')try{history.replaceState(null,'','#teacher')}catch(e){}
+ panel().innerHTML=`<h2 style="font-size:26px">${esc(cfg.title)} · สรุปผลทั้งห้อง</h2>
+ <p class="tag">ให้นักเรียนกด "คัดลอกผลส่งครู" ตอนจบเกม แล้วส่งในไลน์ ครูคัดลอกข้อความทั้งหมดมาวางในช่องนี้ ระบบจะดึงเฉพาะรหัสผลของเกมนี้ให้เอง</p>
+ <textarea id="ta" rows="6" placeholder="วางข้อความหรือรหัสผลของนักเรียนที่นี่">${esc(saved)}</textarea>
+ <div class="row" style="justify-content:flex-start"><button class="go" id="run">ประมวลผล</button><button class="go ghost sm" id="clr">ล้างข้อมูล</button><button class="go ghost sm" id="back">กลับไปหน้าเกม</button></div><div id="out"></div>`;
+ const run=txt=>{const rows=[...new Set(txt.match(cfg.codec.re)||[])].map(cfg.codec.dec).filter(r=>r&&r.n!=null);
+  if(!rows.length){$('out').innerHTML='<p class="note">ยังไม่พบรหัสผล ลองวางข้อความที่นักเรียนส่งมาอีกครั้ง</p>';return}
+  rows.sort((a,b)=>b.sc-a.sc);const avg=Math.round(rows.reduce((a,r)=>a+r.sc,0)/rows.length);
+  const gp={};rows.forEach(r=>{const k=(r.rc?r.rc+' · ':'')+(r.c||'-');const o=gp[k]=gp[k]||{n:0,t:0};o.n++;o.t+=r.sc});const gs=Object.entries(gp).map(([k,o])=>({k,n:o.n,a:Math.round(o.t/o.n)})).sort((a,b)=>b.a-a.a);
+  const qs={};rows.forEach(r=>(r.ch||[]).forEach(([id,q,k])=>{const o=qs[id]=qs[id]||{n:0,g:0,ch:{}};o.n++;if(q===2)o.g++;if(k!=null)o.ch[k]=(o.ch[k]||0)+1}));
+  const qa=Object.entries(qs).map(([id,o])=>({id,...o,pc:Math.round(o.g/o.n*100)})).sort((a,b)=>a.pc-b.pc);
+  const cnt={};rows.forEach(r=>{const k=cfg.rank(r.sc);cnt[k]=(cnt[k]||0)+1});
+  $('out').innerHTML=`<div class="sum"><div><b>${rows.length}</b>ผู้เล่น</div><div><b>${avg}</b>คะแนนเฉลี่ย</div>${Object.entries(cnt).map(([k,v])=>`<div><b>${v}</b>${esc(k)}</div>`).join('')}</div>
+  <h3 style="margin-top:16px">บอร์ดอันดับประจำสัปดาห์</h3><ol class="board">${rows.slice(0,10).map((r,i)=>`<li class="${i<3?'top':''}"><span class="no">${i+1}</span><span class="nm">${esc(r.n)}<small>${esc(r.c||'')}</small></span><span class="pt">${+r.sc}</span></li>`).join('')}</ol>
+  ${gs.length>1?`<h3 style="margin-top:16px">เปรียบเทียบแต่ละห้อง</h3>${gs.map((g,i)=>`<div class="grow"><span>${i+1}. ${esc(g.k)} <small>(${g.n} คน)</small></span><div class="bar"><i style="width:${g.a}%;background:${i===0?'#ffc531':'#7fb0ff'}"></i></div><b>${g.a}</b></div>`).join('')}`:''}
+  <h3 style="margin-top:16px">คะแนนรายคน</h3><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>ชื่อ</th><th>ชั้น/กลุ่ม</th><th>รหัสห้อง</th><th>ระดับ</th><th class="n">คะแนน</th>${cfg.cols.map(c=>`<th${c[2]?' class="n"':''}>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td>${esc(r.c||'')}</td><td>${esc(r.rc||'-')}</td><td>${esc(LVN[r.l]||'-')}</td><td class="n"><b>${+r.sc}</b></td>${cfg.cols.map(c=>`<td${c[2]?' class="n"':''}>${esc(c[1](r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${qa.length?`<h3 style="margin-top:16px">ข้อที่ควรนำมาอภิปรายในห้อง</h3><p class="tag">เรียงจากข้อที่ทำได้ดีที่สุดน้อยที่สุด</p>${qa.slice(0,10).map(o=>{const q=cfg.qtext(o.id);if(!q)return'';const wk=Object.entries(o.ch).filter(([k])=>q[1]&&q[1][k]&&q[3]&&q[3][k]!==2).sort((a,b)=>b[1]-a[1])[0];
+   return `<div class="qa"><div class="qh"><b>${o.pc}%</b> ทำได้ดีที่สุด · ${o.n} ครั้ง${q[2]?' · '+esc(q[2]):''}</div><div>${esc(q[0])}</div>${wk?`<div class="tag">คำตอบที่ไม่ดีที่ถูกเลือกมากที่สุด: <b>${esc(q[1][wk[0]])}</b> (${wk[1]} ครั้ง)</div>`:''}</div>`}).join('')}`:''}
+  <div class="row" style="justify-content:flex-start"><button class="go" id="tsv">คัดลอกเป็นตาราง</button></div><p class="note" id="tmsg">วางใน Excel หรือ Google Sheets ได้ทันที</p>`;
+  $('tsv').onclick=async()=>{const t=[['ลำดับ','ชื่อ','ชั้น/กลุ่ม','รหัสห้อง','ระดับ','คะแนน',...cfg.cols.map(c=>c[0])].join('\t'),...rows.map((r,i)=>[i+1,r.n,r.c||'',r.rc||'',LVN[r.l]||'',r.sc,...cfg.cols.map(c=>c[1](r))].join('\t'))].join('\n');
+   try{await navigator.clipboard.writeText(t);$('tmsg').textContent='คัดลอกแล้ว วางในตารางได้เลย'}catch(e){$('tmsg').textContent='คัดลอกไม่ได้ในอุปกรณ์นี้ ลองใช้คอมพิวเตอร์'}}};
+ $('run').onclick=()=>{try{localStorage.setItem(cfg.store,$('ta').value)}catch(e){}run($('ta').value)};
+ $('clr').onclick=()=>{$('ta').value='';$('out').innerHTML='';try{localStorage.removeItem(cfg.store)}catch(e){}};
+ $('back').onclick=()=>{document.body.classList.remove('tv');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}cfg.back()};if(saved)run(saved)}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+
+/* ---------- บันไดคนดี ---------- */
+const STRONG={S:'S พอเพียง',T:'T โปร่งใส',R:'R ตื่นรู้',O:'O มุ่งไปข้างหน้า',N:'N ความรู้',G:'G เอื้ออาทร'};
+const CODEC=mkCodec('KL1-'),MK='kd-ld';let mem=memGet(MK);
+const N=30,LAD={3:[11,'คืนของหาย'],8:[16,'ช่วยเพื่อนทำการบ้าน'],14:[23,'แจ้งครูเมื่อเห็นการรีดไถ']},SNK={13:[5,'ลอกข้อสอบ'],19:[9,'รับสินบน'],27:[18,'โกงตาชั่ง']};
+const REST=new Set([7,21,24]),CARD=new Set();for(let i=2;i<30;i++)if(!REST.has(i))CARD.add(i);
+const COLORS=[['ทีมแดง','#e8453c'],['ทีมฟ้า','#2f8fe8'],['ทีมเขียว','#2fb36a'],['ทีมเหลือง','#f2b705']];
+let G=null;
+const cxy=i=>{const r=Math.floor((i-1)/6),c=r%2===0?(i-1)%6:5-(i-1)%6;return[c*100+50,(4-r)*100+50]};
+function boardSVG(){if(!G)return'';const sq=[];for(let i=1;i<=N;i++){const[x,y]=cxy(i),sp=CARD.has(i)?'card':LAD[i]?'lad':SNK[i]?'snk':'';
+  const fill=i===N?'#ffc531':sp==='card'?'#fff1b8':sp==='lad'?'#c9f0d6':sp==='snk'?'#ffd6d1':(Math.floor((i-1)/6)+i)%2?'#ffffff':'#eef2fb';
+  sq.push(`<rect x="${x-48}" y="${y-48}" width="96" height="96" rx="10" fill="${fill}" stroke="#14213d" stroke-width="2"/><text x="${x-38}" y="${y-28}" font-size="20" font-family="Mitr" fill="#14213d">${i}</text>${sp==='card'?`<text x="${x+2}" y="${y+22}" text-anchor="middle" font-size="44" font-family="Mitr" fill="#c98a00">?</text>`:''}${sp==='rest'?`<text x="${x}" y="${y+20}" text-anchor="middle" font-size="18" font-family="Mitr" fill="#566079">ช่องพัก</text>`:''}${i===N?`<text x="${x}" y="${y+18}" text-anchor="middle" font-size="22" font-family="Mitr" fill="#14213d">เส้นชัย</text>`:''}${i===1?`<text x="${x}" y="${y+18}" text-anchor="middle" font-size="20" font-family="Mitr" fill="#14213d">เริ่ม</text>`:''}`)}
+ const lad=Object.entries(LAD).map(([a,[b]])=>{const[x1,y1]=cxy(+a),[x2,y2]=cxy(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L*12,ny=dx/L*12,steps=Math.floor(L/26);
+  return `<g opacity=".9"><line x1="${x1+nx}" y1="${y1+ny}" x2="${x2+nx}" y2="${y2+ny}" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><line x1="${x1-nx}" y1="${y1-ny}" x2="${x2-nx}" y2="${y2-ny}" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>${Array.from({length:steps},(_,k)=>{const t=(k+1)/(steps+1),px=x1+dx*t,py=y1+dy*t;return`<line x1="${px+nx}" y1="${py+ny}" x2="${px-nx}" y2="${py-ny}" stroke="#b07a45" stroke-width="5"/>`}).join('')}</g>`}).join('');
+ const snk=Object.entries(SNK).map(([a,[b]])=>{const[x1,y1]=cxy(+a),[x2,y2]=cxy(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),px=-dy/L*45,py=dx/L*45,d=`M${x1} ${y1} C ${x1+dx/3+px} ${y1+dy/3+py} ${x1+2*dx/3-px} ${y1+2*dy/3-py} ${x2} ${y2}`;
+  return `<g opacity=".92"><path d="${d}" fill="none" stroke="#2c7a3a" stroke-width="14" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#8ed16f" stroke-width="6" stroke-dasharray="6 10" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="13" fill="#2c7a3a"/><circle cx="${x1-4}" cy="${y1-3}" r="2.5" fill="#fff"/><circle cx="${x1+4}" cy="${y1-3}" r="2.5" fill="#fff"/><path d="M${x1} ${y1+10} l-3 7 l3 -2 l3 2z" fill="#d9412b"/></g>`}).join('');
+ const tk=G.ps.map((p,k)=>{const[x,y]=cxy(Math.max(1,Math.min(N,p.pos))),ox=[-18,18,-18,18][k],oy=[-14,-14,18,18][k];
+  return `<g class="${G.turn===k&&!G.over?'tok act':'tok'}"><circle cx="${x+ox}" cy="${y+oy+4}" r="15" fill="rgba(0,0,0,.25)"/><circle cx="${x+ox}" cy="${y+oy}" r="15" fill="${p.col}" stroke="#14213d" stroke-width="3"/><text x="${x+ox}" y="${y+oy+6}" text-anchor="middle" font-size="16" font-family="Mitr" fill="#fff">${k+1}</text></g>`}).join('');
+ return `<svg viewBox="0 0 600 500" role="img" aria-label="กระดานบันไดคนดี">${sq.join('')}${lad}${snk}${tk}</svg>`}
+function draw(){$('bd').innerHTML=boardSVG();$('pl').innerHTML=G?G.ps.map((p,k)=>`<span class="${G.turn===k&&!G.over?'on':''}" style="--c:${p.col}"><b>${esc(p.name)}</b> ช่อง ${Math.min(p.pos,N)}</span>`).join(''):''}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function move(p,steps){const dir=Math.sign(steps);for(let i=0;i<Math.abs(steps);i++){p.pos=Math.max(1,Math.min(N,p.pos+dir));tone(dir>0?660+p.pos*8:400,0,.06);draw();await sleep(220);if(p.pos===N)break}}
+function title(){G=null;stopSpeak();draw();mem=memGet(MK);$('hint').textContent='ปาร์ตี้เกมกระดาน · สื่อการเรียนรู้ต้านทุจริตศึกษา';
+ panel().innerHTML=`<div class="ttl"><h1>บันไดคนดี</h1><p class="sub">ทอยลูกเต๋า เดินบนกระดาน ตกช่อง ? ต้องตอบการ์ดสถานการณ์ ทำดีได้ไปต่อ เลือกโกงต้องถอยหลัง ขึ้นบันไดความดี ระวังงูทุจริต ใครถึงเส้นชัยก่อนชนะ<br>เล่นคนเดียวกับบอท หรือแข่งเป็นทีมบนจอเดียวกันได้ 2–4 ทีม</p></div>
+ <form class="form" id="f">${formFields(mem,`
+  <div><label>รูปแบบการเล่น</label><div class="seg mode" role="radiogroup">${[['1','คนเดียวกับบอท'],['2','2 ทีม'],['3','3 ทีม']].map(([v,t])=>`<button type="button" role="radio" data-m="${v}" aria-checked="${(mem.mode||'1')===v}">${t}</button>`).join('')}</div></div>
+  <div id="tn"></div>
+  <label class="chk"><input type="checkbox" id="au" ${mem.auto?'checked':''}> อ่านสถานการณ์ออกเสียงอัตโนมัติ</label>`)}
+  <div style="text-align:center"><button class="go" type="submit">เริ่มเกม ▶</button></div></form>
+ <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ const f=$('f');f.querySelectorAll('.seg:not(.mode) button').forEach(b=>b.onclick=()=>{f.querySelectorAll('.seg:not(.mode) button').forEach(x=>x.setAttribute('aria-checked',x===b))});
+ const tn=()=>{const m=+(f.querySelector('.mode [aria-checked=true]').dataset.m);$('tn').innerHTML=m>1?`<label>ชื่อทีม (ทีมแรกใช้ชื่อผู้เล่นด้านบน)</label>${COLORS.slice(1,m).map((c,i)=>`<input class="tm" maxlength="30" value="${esc((mem.teams||[])[i]||c[0])}">`).join('')}`:'<p class="tag">จะมีบอท 2 ตัวมาแข่งด้วย</p>'};
+ f.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{f.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-checked',x===b));tn()});tn();
+ $('tl').onclick=teacher;
+ f.onsubmit=e=>{e.preventDefault();ac();const lvb=f.querySelector('.seg:not(.mode) [aria-checked=true]'),lv=lvb?+lvb.dataset.l:3,m=+(f.querySelector('.mode [aria-checked=true]').dataset.m);
+  const name=$('nm').value.trim()||'ผู้เล่น',cls=$('cl').value.trim()||'บุคคลทั่วไป',rc=$('rc').value.trim(),teams=[...f.querySelectorAll('.tm')].map(x=>x.value.trim()||'ทีม');
+  memSet(MK,mem={name,cls,lv,rc,mode:String(m),teams,auto:$('au').checked});
+  const ps=m===1?[{name,col:COLORS[0][1]},{name:'บอทซื่อตรง',col:COLORS[1][1],bot:1},{name:'บอทขี้ลืม',col:COLORS[2][1],bot:1}]:[{name,col:COLORS[0][1]},...teams.map((t,i)=>({name:t,col:COLORS[i+1][1]}))];
+  const rnd=rc?mulberry(hashStr(rc.toLowerCase()+'|'+lv)):Math.random;
+  G={ps:ps.map(p=>Object.assign(p,{pos:1,log:[]})),turn:0,deck:shuffle(BANK.filter(s=>s.lv<=lv),rnd),di:0,lv,cls,rc,over:false,auto:$('au').checked};
+  draw();turnUI()}}
+function turnUI(){const p=G.ps[G.turn];draw();$('hint').textContent=`ตาของ ${p.name}`;
+ panel().innerHTML=`<div class="turn" style="--c:${p.col}"><h3>ตาของ ${esc(p.name)}</h3><div class="die" id="die">${dieSVG(1)}</div><button class="go" id="roll">${p.bot?'บอทกำลังทอย...':'ทอยลูกเต๋า'}</button></div>`;
+ if(p.bot){$('roll').disabled=true;setTimeout(roll,900)}else{$('roll').onclick=roll;$('roll').focus({preventScroll:true})}}
+const PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[28,26],[72,26],[28,50],[72,50],[28,74],[72,74]]};
+const dieSVG=n=>`<svg viewBox="0 0 100 100" width="90" height="90"><rect x="6" y="6" width="88" height="88" rx="16" fill="#fff" stroke="#14213d" stroke-width="5"/>${PIPS[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${n===1?'#e8453c':'#14213d'}"/>`).join('')}</svg>`;
+async function roll(){const btn=$('roll');btn.disabled=true;let n=1;for(let i=0;i<10;i++){n=1+Math.floor(Math.random()*6);$('die').innerHTML=dieSVG(n);tone(300+i*40,0,.03);await sleep(60)}
+ const p=G.ps[G.turn];$('hint').textContent=`${p.name} ทอยได้ ${n}`;await move(p,n);await land(p)}
+async function land(p){if(p.pos>=N)return finish(p);
+ if(LAD[p.pos]){const[t,why]=LAD[p.pos];toast(`ขึ้นบันไดความดี "${why}" ไปช่อง ${t}`);beep([523,659,784,1047]);await sleep(500);p.pos=t;draw();await sleep(500)}
+ else if(SNK[p.pos]){const[t,why]=SNK[p.pos];toast(`โดนงูทุจริต "${why}" ตกลงไปช่อง ${t}`);beep([392,330,262,196],.12);await sleep(500);p.pos=t;draw();await sleep(500)}
+ if(CARD.has(p.pos)&&!LAD[p.pos]&&!SNK[p.pos])return card(p);next()}
+function card(p){const sc=G.deck[G.di++%G.deck.length],ord=shuffle([0,1,2]);
+ panel().innerHTML=`<div class="who" style="color:${p.col}">การ์ดสถานการณ์ · ${esc(p.name)}<button class="spk" id="sp">ฟัง</button></div><p class="txt">${esc(sc.x)}</p><div id="chs">${ord.map((k,n)=>`<button class="btn" data-k="${k}">${'กขค'[n]}. ${esc(sc.c[k].x)}</button>`).join('')}</div><div id="fb"></div>`;
+ const rd=()=>speak(sc.x+' '+ord.map((k,n)=>'กขค'[n]+' '+sc.c[k].x).join(' '));$('sp').onclick=rd;if(G.auto&&!p.bot)rd();
+ const pickK=async k=>{stopSpeak();const c=sc.c[k];p.log.push([sc.id,c.q,k]);c.q===2?good():c.q===1?beep([523,659]):bad();
+  const mv=c.q===2?2:c.q===1?0:-2;$('chs').innerHTML=`<p class="tag">${esc(p.name)} เลือก: <b>${esc(c.x)}</b></p>`;
+  $('fb').innerHTML=`<div class="fb ${['bad','mid','good'][c.q]}"><h3>${['เลือกแบบนี้ไม่ถูกต้อง ถอยหลัง 2 ช่อง','ดีแล้ว แต่ยังดีกว่านี้ได้ อยู่ที่เดิม','ยอดเยี่ยม! เดินหน้าเพิ่ม 2 ช่อง'][c.q]}</h3><div>${esc(c.f)}</div><p class="tag">หลัก STRONG: <b>${STRONG[sc.tag]}</b></p>${c.q<2?`<p class="tag">ทางที่ดีที่สุด: <b>${esc(sc.c.find(x=>x.q===2).x)}</b></p>`:''}</div>
+  <div class="row" style="justify-content:flex-end"><button class="go" id="nx">${p.bot?'ต่อไป':'เดินต่อ'}</button></div>`;
+  $('nx').onclick=async()=>{$('nx').disabled=true;if(mv){await move(p,mv);if(p.pos>=N)return finish(p);if(LAD[p.pos]||SNK[p.pos])return land(p)}next()};
+  if(p.bot)setTimeout(()=>{const b=$('nx');if(b&&!b.disabled)b.click()},2600)};
+ if(p.bot){const k=p.name==='บอทซื่อตรง'?(Math.random()<.75?0:1):Math.floor(Math.random()*3);setTimeout(()=>pickK(k),1800)}
+ else panel().querySelectorAll('#chs .btn').forEach(b=>b.onclick=()=>pickK(+b.dataset.k))}
+function next(){G.turn=(G.turn+1)%G.ps.length;turnUI()}
+const scoreOf=p=>p.log.length?Math.round(p.log.reduce((a,l)=>a+l[1],0)/(p.log.length*2)*100):0;
+const rankOf=sc=>sc>=85?'คนดีศรีบ้านแบง':sc>=65?'คนดีต้นแบบ':sc>=45?'คนดีกำลังพัฒนา':'ต้องฝึกอีกนิด';
+function finish(w){G.over=true;draw();beep([523,659,784,1047,1319],.12);stopSpeak();const order=G.ps.slice().sort((a,b)=>b.pos-a.pos),hum=G.ps.filter(p=>!p.bot);
+ const res=hum.map(p=>{const sc=scoreOf(p);return{p,sc,code:CODEC.enc({n:p.name,c:G.cls,l:G.lv,rc:G.rc,sc,win:p===w?1:0,nc:p.log.length,ch:p.log})}});
+ const text=`เกมบันไดคนดี\n${res.map(r=>`${r.p.name} (${G.cls}) คะแนนความดี ${r.sc}/100 · ${rankOf(r.sc)}${r.p===w?' · ชนะเกม':''}\nรหัสผล: ${r.code}`).join('\n')}`;
+ $('hint').textContent=`${w.name} ถึงเส้นชัยก่อน!`;
+ panel().innerHTML=`<div class="ttl"><p class="who">จบเกม</p><h1 style="font-size:clamp(28px,7vw,38px)">${esc(w.name)} ชนะ!</h1></div>
+ <ol class="board">${order.map((p,i)=>`<li class="${i===0?'top':''}"><span class="no">${i+1}</span><span class="nm" style="color:${p.col}">${esc(p.name)}<small>ช่อง ${Math.min(p.pos,N)} · ตอบการ์ด ${p.log.length} ใบ${p.bot?' · บอท':''}</small></span><span class="pt">${p.bot?'-':scoreOf(p)}<small>${p.bot?'':'คะแนนความดี'}</small></span></li>`).join('')}</ol>
+ <p class="tag">คะแนนความดีคิดจากการตอบการ์ดสถานการณ์ ไม่ได้ขึ้นกับว่าใครชนะ ทอยลูกเต๋าได้แต้มสูงก็ไปไกลได้ แต่คนดีจะได้คะแนนสูง</p>
+ ${res.map(r=>`<h3 style="margin-top:14px">${esc(r.p.name)} · ${rankOf(r.sc)}</h3><ul class="lg">${r.p.log.map(([id,q,k])=>{const s=BANK.find(b=>b.id===id);return`<li><span class="dot" style="background:${['var(--red)','#e0a100','var(--green)'][q]}">${['✕','~','✓'][q]}</span>${esc(s.c[k].x)}</li>`}).join('')||'<li style="display:block">ไม่ได้ตอบการ์ด</li>'}</ul>`).join('')}
+ ${hum.length===1?certHTML('บันไดคนดี','ต้านทุจริตศึกษา',res[0].p.name,G.cls,`ได้คะแนนความดี ${res[0].sc} คะแนน ระดับ <b>${rankOf(res[0].sc)}</b>`):''}
+ ${copyBlock(text,res.map(r=>r.code).join(' '))}`;bindCopy(text,title);window.scrollTo({top:0})}
+function teacher(){teacherView({codec:CODEC,store:'kd-ld-t',title:'บันไดคนดี',rank:rankOf,back:title,
+ cols:[['การ์ดที่ตอบ',r=>r.nc,1],['ชนะเกม',r=>r.win?'ชนะ':'-'],['ผล',r=>rankOf(r.sc)]],
+ qtext:id=>{const s=BANK.find(b=>b.id===+id);return s?[s.x,s.c.map(c=>c.x),STRONG[s.tag],s.c.map(c=>c.q)]:null}})}
+window.__ld={get G(){return G},CODEC};
+if(location.hash==='#teacher')teacher();else title();
+
+}
+</script>
+
+<!-- FULLSCREEN_TOGGLE -->
+<style>
+#kd-fs-btn{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:9999;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(15,23,42,.84);color:#fff;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.28);touch-action:manipulation}
+#kd-fs-btn:hover{background:rgba(15,23,42,.98)}
+body.kd-fs-on .wrap,body.kd-fs-on .shell,body.kd-fs-on main,:fullscreen .wrap,:fullscreen .shell,:fullscreen main{max-width:100%!important;width:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important}
+body.kd-fs-on .box,body.kd-fs-on .frame,:fullscreen .box,:fullscreen .frame{border-radius:0!important;min-height:100dvh!important;padding:8px 10px 14px!important;box-shadow:none!important}
+body.kd-fs-on .hud,:fullscreen .hud{padding-right:108px}
+@media(max-width:520px){#kd-fs-btn{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));min-height:32px;padding:0 10px;font-size:12px}body.kd-fs-on .hud,:fullscreen .hud{padding-right:96px}}
+</style>
+<button type="button" id="kd-fs-btn" aria-label="สลับโหมดเต็มจอ">⛶ เต็มจอ</button>
+<script>
+(()=>{
+ const b=document.getElementById('kd-fs-btn');if(!b)return;
+ const doc=document,el=doc.documentElement;
+ const nativeFs=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement||doc.msFullscreenElement);
+ const isFs=()=>nativeFs()||doc.body.classList.contains('kd-fs-on');
+ const sync=()=>{const on=isFs();b.textContent=on?'✕ ออกเต็มจอ':'⛶ เต็มจอ';b.setAttribute('aria-pressed',on)};
+ b.addEventListener('click',async()=>{
+  if(!isFs()){
+   doc.body.classList.add('kd-fs-on');sync();
+   try{
+    if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen());
+    else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    else if(el.msRequestFullscreen)el.msRequestFullscreen();
+   }catch(_){}
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(_){}
+   window.scrollTo(0,1);
+  }else{
+   doc.body.classList.remove('kd-fs-on');sync();
+   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_){}
+   try{
+    if(doc.fullscreenElement&&doc.exitFullscreen)await doc.exitFullscreen();
+    else if(doc.webkitFullscreenElement&&doc.webkitExitFullscreen)doc.webkitExitFullscreen();
+    else if(doc.msFullscreenElement&&doc.msExitFullscreen)doc.msExitFullscreen();
+   }catch(_){}
+  }
+  sync();
+ });
+ const onChg=()=>{if(!nativeFs())doc.body.classList.remove('kd-fs-on');sync()};
+ doc.addEventListener('fullscreenchange',onChg);
+ doc.addEventListener('webkitfullscreenchange',onChg);
+ doc.addEventListener('msfullscreenchange',onChg);
+ sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ไซโลโฟนบ้านแบง | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมวิชาดนตรี ตีไซโลโฟน ฟังเสียงตาม อ่านโน้ตและบรรทัด 5 เส้น — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://krudovedave.netlify.app/games/ponglang-banbaeng/">
+<meta property="og:title" content="ไซโลโฟนบ้านแบง | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมวิชาดนตรี ตีไซโลโฟน ฟังเสียงตาม อ่านโน้ตและบรรทัด 5 เส้น — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://krudovedave.netlify.app/img/games/ponglang-banbaeng.jpg">
+<meta property="og:url" content="https://krudovedave.netlify.app/games/ponglang-banbaeng/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ไซโลโฟนบ้านแบง — ชุดเกมการเรียนรู้โรงเรียนบ้านแบง โดยครูวุฒิศาสตร์ เทพอินแดง */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1424);--card:light-dark(#fff,#161f36);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--line:light-dark(#d3dbe9,#2a3658);--acc:#7c2d6e;--sun:#ffc531;--red:#d9412b;--green:#1f9d61}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:12px 10px 40px}
+.box{background:var(--acc);border-radius:26px;padding:12px;box-shadow:0 12px 30px rgba(20,33,61,.3)}
+.panel{background:var(--card);border-radius:16px;padding:16px;border:3px solid rgba(0,0,0,.25)}
+h1,h2,h3{font-family:Mitr,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+.go{display:inline-block;min-height:48px;font:600 17px Mitr,sans-serif;color:#14213d;background:var(--sun);border:3px solid #14213d;border-radius:8px;padding:8px 20px;cursor:pointer;box-shadow:4px 4px 0 #14213d}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #14213d}.go:disabled{opacity:.5;cursor:not-allowed}
+.go.ghost{background:var(--card);color:var(--ink)}.go.sm{min-height:44px;font-size:15px;padding:6px 14px}
+.btn{display:block;width:100%;min-height:48px;text-align:left;font:600 16px/1.45 Sarabun,sans-serif;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:hover{border-color:var(--acc)}.btn:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ttl{text-align:center}.ttl h1{font-size:clamp(30px,8vw,44px);color:var(--acc);text-shadow:3px 3px 0 var(--sun)}
+:root[data-theme=dark] .ttl h1{color:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ttl h1{color:#fff}}
+.sub{color:var(--mut);margin:8px 0 14px}.tag{font-size:14px;color:var(--mut);margin:6px 0 0}.tag b{color:var(--ink)}.note{font-size:14px;color:var(--mut);text-align:center;margin:10px 0 0}
+.txt{font-size:17px;margin:6px 0 10px}.who{font:500 14px Mitr,sans-serif;color:var(--red)}
+.form{display:grid;gap:12px;text-align:left;max-width:420px;margin:0 auto}
+label{font-weight:600;font-size:15px}
+input,textarea{width:100%;font:16px Sarabun,sans-serif;padding:10px 12px;border-radius:6px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.seg button{min-height:44px;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:500 14px/1.2 Mitr,sans-serif;cursor:pointer;padding:4px}
+.seg button[aria-checked=true]{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:22px;height:22px;margin:0;flex:none}
+.lnk{background:none;border:0;color:var(--acc);text-decoration:underline;font:500 15px Mitr,sans-serif;cursor:pointer;min-height:40px}
+:root[data-theme=dark] .lnk{color:#f0a8e2}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lnk{color:#f0a8e2}}
+.credit{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.fb{border-radius:8px;padding:12px;border:3px solid transparent;margin-top:10px}.fb h3{font-size:19px;margin-bottom:4px}
+.fb.good{background:light-dark(#e3f6ec,#123526);border-color:var(--green)}.fb.mid{background:light-dark(#fff4d6,#3a3014);border-color:#e0a100}.fb.bad{background:light-dark(#fde6e2,#3d1a16);border-color:var(--red)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);max-width:min(560px,92vw);background:rgba(14,32,80,.95);color:#fff;border:2px solid #fff;padding:8px 14px;font:500 15px/1.4 Mitr,sans-serif;opacity:0;transition:.2s;pointer-events:none;z-index:50;border-radius:8px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.big{font:600 50px/1 Mitr,sans-serif;margin:6px 0 2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:14px}.sum div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--mut);text-align:center}.sum b{display:block;font:600 24px Mitr,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{font:500 13px Mitr,sans-serif;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}
+.qa{border:2px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}.qh{font:500 14px Mitr,sans-serif;color:var(--red);margin-bottom:4px}
+.board{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.board li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.board li.top{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}.board .no{font:600 22px Mitr,sans-serif;text-align:center}.board .nm{font:500 17px Mitr,sans-serif}.board small{display:block;font:400 12px Sarabun,sans-serif;color:var(--mut)}.board .pt{font:600 24px Mitr,sans-serif;text-align:right}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 10px;margin-top:8px;font-size:14px}.grow .bar{grid-column:1;height:8px;background:var(--line)}.grow .bar i{display:block;height:100%}.grow b{grid-row:1/3;grid-column:2;align-self:center;font:600 18px Mitr,sans-serif;text-align:right}.grow small{color:var(--mut)}
+.cert{border:6px double #c9952e;background:light-dark(#fffaf0,#2a2416);padding:8px;margin-top:8px;text-align:center}.ci{border:2px solid #c9952e;padding:18px 12px}.ci h2{font-size:34px;color:#b07d1e;margin:4px 0 8px}.ci p{margin:6px 0}
+.cn{font:600 clamp(24px,7vw,32px)/1.2 Mitr,sans-serif;color:var(--acc)}:root[data-theme=dark] .cn{color:#ffd45e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cn{color:#ffd45e}}
+.cs{font-size:13px;color:var(--mut)}.sig{margin:18px auto 0;width:min(240px,90%);font-size:14px}.sig span{display:block;border-bottom:1px dotted var(--mut);height:28px;margin-bottom:4px}
+.code{font-size:12px;overflow-wrap:anywhere;background:var(--bg);padding:2px 6px;border-radius:4px;display:inline-block;max-width:100%}
+.spk{float:right;font:500 13px Mitr,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:2px 10px;min-height:32px;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.hint{color:#fff;font:500 14px/1.4 Mitr,sans-serif;padding:8px 4px 6px;min-height:30px}
+body.tv .game{display:none}
+.rack{background:linear-gradient(180deg,#2c1e38,#452d59);border:4px solid #1d1226;border-radius:14px;padding:14px 10px 12px;position:relative;overflow:hidden}
+.rack::before,.rack::after{content:'';position:absolute;left:10px;right:10px;height:7px;background:linear-gradient(180deg,#d8a862,#9e6d2c);border-radius:4px;opacity:.9}
+.rack::before{top:26px}.rack::after{bottom:26px}
+.bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:168px;position:relative;z-index:2;touch-action:manipulation}
+.bar-key{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 4px;border-radius:10px;border:3px solid #2b1307;background:linear-gradient(180deg,var(--c1),var(--c2));color:#fff;font:600 22px Mitr,sans-serif;cursor:pointer;box-shadow:0 5px 0 #2b1307;transition:transform .08s,filter .08s;user-select:none;-webkit-tap-highlight-color:transparent}
+.bar-key small{font:500 12px Mitr,sans-serif;opacity:.88;background:rgba(0,0,0,.22);padding:1px 6px;border-radius:999px}
+.bar-key.lit,.bar-key:active{transform:translateY(3px) scale(1.03);filter:brightness(1.3);box-shadow:0 0 16px #ffc531,0 2px 0 #2b1307}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
+.sl{min-width:44px;height:44px;padding:0 10px;border-radius:10px;border:3px solid var(--line);background:var(--bg);font:600 20px Mitr,sans-serif;display:grid;place-items:center;color:var(--mut)}
+.sl.cur{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810);color:var(--ink)}
+.sl.ok{border-color:var(--green);background:light-dark(#e3f6ec,#123526);color:var(--green)}
+.sl.err{border-color:var(--red);background:light-dark(#fde6e2,#3d1a16);color:var(--red)}
+.staff-wrap{background:light-dark(#fffdf8,#1d263d);border:2px solid var(--line);border-radius:10px;padding:6px;margin:8px 0}
+.staff-wrap svg{display:block;width:100%;height:auto}
+.lg{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.lg li{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font:600 14px Mitr,sans-serif;display:grid;place-items:center}
+@media(max-width:420px){.bars{gap:5px;height:152px}.bar-key{font-size:19px;padding:8px 2px}}
+</style>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap"><div class="box">
+  <div class="game">
+    <div class="rack"><div class="bars" id="bars"></div></div>
+    <div class="hint" id="hint"></div>
+  </div>
+  <div class="panel" id="panel"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* ---------- ส่วนกลาง ---------- */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tT=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2600)}
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function tone(f,t0,d,type='square',v=.06){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.03)}
+function noiseAt(n,d,v=.15,hp=0){const a=ac();if(!a)return;const b=a.createBuffer(1,Math.max(1,a.sampleRate*d|0),a.sampleRate),q=b.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*(1-i/q.length);const s=a.createBufferSource(),g=a.createGain();g.gain.value=v;s.buffer=b;if(hp){const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;s.connect(f).connect(g)}else s.connect(g);g.connect(a.destination);s.start(n)}
+const beep=(fs,d=.08)=>fs.forEach((f,i)=>tone(f,i*d,d*1.2));
+const good=()=>beep([523,659,784,1047]),bad=()=>beep([392,330,262],.12);
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak){toast('อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function stopSpeak(){try{canSpeak&&speechSynthesis.cancel()}catch(e){}}
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LVN=['','ป.1–3','ป.4–6','ม.1 ขึ้นไป / ทั่วไป'];
+function mkCodec(P){return{enc:o=>P+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+ dec:c=>{try{let b=c.slice(P.length).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}},
+ re:new RegExp(P.replace('-','\\-')+'[A-Za-z0-9_-]+','g')}}
+const memGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+const memSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const panel=()=>$('panel');
+function formFields(mem,extra=''){return `
+  <label>ชื่อผู้เล่น<input id="nm" maxlength="40" required value="${esc(mem.name||'')}" placeholder="ชื่อหรือชื่อเล่นก็ได้"></label>
+  <label>ชั้นเรียน / กลุ่ม <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="cl" maxlength="30" list="cls" value="${esc(mem.cls||'')}" placeholder="เช่น ป.4, ม.2/1, ครู, ผู้ปกครอง"></label>
+  <datalist id="cls">${['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6','ครู','ผู้ปกครอง','บุคคลทั่วไป'].map(c=>`<option value="${c}">`).join('')}</datalist>
+  <div><label>ระดับ</label><div class="seg" role="radiogroup">${[1,2,3].map(l=>`<button type="button" role="radio" data-l="${l}" aria-checked="${(mem.lv||3)===l}">${LVN[l]}</button>`).join('')}</div></div>
+  <label>รหัสห้องเรียน <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="rc" maxlength="30" value="${esc(mem.rc||'')}" placeholder="ครูกำหนด ใส่เหมือนกันทั้งห้องจะได้โจทย์ชุดเดียวกัน"></label>${extra}`}
+function bindSeg(root,cb){root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{root.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));cb&&cb(+b.dataset.l)})}
+const segVal=root=>+(root.querySelector('.seg button[aria-checked=true]')||{dataset:{l:3}}).dataset.l;
+function certHTML(game,subj,name,cls,line){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+ return `<div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+ <p class="cn">${esc(name)}</p><p>${esc(cls)}</p><p>ผ่านการเรียนรู้วิชา${subj}ด้วยเกม "${game}"<br>${line}</p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
+ <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div><p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>`}
+function copyBlock(text,code){return `<div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
+ <p class="note" id="msg">กดคัดลอกผล แล้ววางส่งครูในไลน์ได้เลย</p><p class="tag" style="text-align:center">รหัสผล: <code class="code">${code}</code></p>`}
+function bindCopy(text,again){$('again').onclick=again;$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('msg').textContent='คัดลอกแล้ว นำไปวางส่งครูในไลน์ได้เลย'}catch(e){$('msg').textContent=text}}}
+function teacherView(cfg){stopSpeak();document.body.classList.add('tv');let saved='';try{saved=localStorage.getItem(cfg.store)||''}catch(e){}
+ if(location.hash!=='#teacher')try{history.replaceState(null,'','#teacher')}catch(e){}
+ panel().innerHTML=`<h2 style="font-size:26px">${esc(cfg.title)} · สรุปผลทั้งห้อง</h2>
+ <p class="tag">ให้นักเรียนกด "คัดลอกผลส่งครู" ตอนจบเกม แล้วส่งในไลน์ ครูคัดลอกข้อความทั้งหมดมาวางในช่องนี้ ระบบจะดึงเฉพาะรหัสผลของเกมนี้ให้เอง</p>
+ <textarea id="ta" rows="6" placeholder="วางข้อความหรือรหัสผลของนักเรียนที่นี่">${esc(saved)}</textarea>
+ <div class="row" style="justify-content:flex-start"><button class="go" id="run">ประมวลผล</button><button class="go ghost sm" id="clr">ล้างข้อมูล</button><button class="go ghost sm" id="back">กลับไปหน้าเกม</button></div><div id="out"></div>`;
+ const run=txt=>{const rows=[...new Set(txt.match(cfg.codec.re)||[])].map(cfg.codec.dec).filter(r=>r&&r.n!=null);
+  if(!rows.length){$('out').innerHTML='<p class="note">ยังไม่พบรหัสผล ลองวางข้อความที่นักเรียนส่งมาอีกครั้ง</p>';return}
+  rows.sort((a,b)=>b.sc-a.sc);const avg=Math.round(rows.reduce((a,r)=>a+r.sc,0)/rows.length);
+  const gp={};rows.forEach(r=>{const k=(r.rc?r.rc+' · ':'')+(r.c||'-');const o=gp[k]=gp[k]||{n:0,t:0};o.n++;o.t+=r.sc});const gs=Object.entries(gp).map(([k,o])=>({k,n:o.n,a:Math.round(o.t/o.n)})).sort((a,b)=>b.a-a.a);
+  const qs={};rows.forEach(r=>(r.ch||[]).forEach(([id,q])=>{const o=qs[id]=qs[id]||{n:0,g:0};o.n++;if(q===2)o.g++}));
+  const qa=Object.entries(qs).map(([id,o])=>({id,...o,pc:Math.round(o.g/o.n*100)})).sort((a,b)=>a.pc-b.pc);
+  const cnt={};rows.forEach(r=>{const k=cfg.rank(r.sc);cnt[k]=(cnt[k]||0)+1});
+  $('out').innerHTML=`<div class="sum"><div><b>${rows.length}</b>ผู้เล่น</div><div><b>${avg}</b>คะแนนเฉลี่ย</div>${Object.entries(cnt).map(([k,v])=>`<div><b>${v}</b>${esc(k)}</div>`).join('')}</div>
+  <h3 style="margin-top:16px">บอร์ดอันดับประจำสัปดาห์</h3><ol class="board">${rows.slice(0,10).map((r,i)=>`<li class="${i<3?'top':''}"><span class="no">${i+1}</span><span class="nm">${esc(r.n)}<small>${esc(r.c||'')}</small></span><span class="pt">${+r.sc}</span></li>`).join('')}</ol>
+  ${gs.length>1?`<h3 style="margin-top:16px">เปรียบเทียบแต่ละห้อง</h3>${gs.map((g,i)=>`<div class="grow"><span>${i+1}. ${esc(g.k)} <small>(${g.n} คน)</small></span><div class="bar"><i style="width:${g.a}%;background:${i===0?'#ffc531':'#7fb0ff'}"></i></div><b>${g.a}</b></div>`).join('')}`:''}
+  <h3 style="margin-top:16px">คะแนนรายคน</h3><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>ชื่อ</th><th>ชั้น/กลุ่ม</th><th>รหัสห้อง</th><th>ระดับ</th><th class="n">คะแนน</th>${cfg.cols.map(c=>`<th${c[2]?' class="n"':''}>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td>${esc(r.c||'')}</td><td>${esc(r.rc||'-')}</td><td>${esc(LVN[r.l]||'-')}</td><td class="n"><b>${+r.sc}</b></td>${cfg.cols.map(c=>`<td${c[2]?' class="n"':''}>${esc(c[1](r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${qa.length?`<h3 style="margin-top:16px">บทฝึกที่ควรทบทวนในห้อง</h3><p class="tag">เรียงจากข้อที่ทำได้เต็มคะแนนน้อยที่สุด</p>${qa.slice(0,10).map(o=>{const q=cfg.qtext(o.id);if(!q)return'';return `<div class="qa"><div class="qh"><b>${o.pc}%</b> ทำได้ดีเยี่ยม · ${o.n} ครั้ง · ${esc(q[1])}</div><div>${esc(q[0])}</div></div>`}).join('')}`:''}
+  <div class="row" style="justify-content:flex-start"><button class="go" id="tsv">คัดลอกเป็นตาราง</button></div><p class="note" id="tmsg">วางใน Excel หรือ Google Sheets ได้ทันที</p>`;
+  $('tsv').onclick=async()=>{const t=[['ลำดับ','ชื่อ','ชั้น/กลุ่ม','รหัสห้อง','ระดับ','คะแนน',...cfg.cols.map(c=>c[0])].join('\t'),...rows.map((r,i)=>[i+1,r.n,r.c||'',r.rc||'',LVN[r.l]||'',r.sc,...cfg.cols.map(c=>c[1](r))].join('\t'))].join('\n');
+   try{await navigator.clipboard.writeText(t);$('tmsg').textContent='คัดลอกแล้ว วางในตารางได้เลย'}catch(e){$('tmsg').textContent='คัดลอกไม่ได้ในอุปกรณ์นี้ ลองใช้คอมพิวเตอร์'}}};
+ $('run').onclick=()=>{try{localStorage.setItem(cfg.store,$('ta').value)}catch(e){}run($('ta').value)};
+ $('clr').onclick=()=>{$('ta').value='';$('out').innerHTML='';try{localStorage.removeItem(cfg.store)}catch(e){}};
+ $('back').onclick=()=>{document.body.classList.remove('tv');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}cfg.back()};if(saved)run(saved)}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+
+/* ---------- ไซโลโฟนบ้านแบง ---------- */
+const CODEC=mkCodec('KP1-'),MK='kd-pl';let mem=memGet(MK);
+/* บันไดเสียง 5 เสียง (Pentatonic: C D E G A C5) */
+const NOTES=[
+ {n:'ด',en:'C',f:261.63,k:'a',k2:'1',h:162,c1:'#d9412b',c2:'#992414',sy:92},
+ {n:'ร',en:'D',f:293.66,k:'s',k2:'2',h:150,c1:'#e67e22',c2:'#a8500a',sy:85},
+ {n:'ม',en:'E',f:329.63,k:'d',k2:'3',h:138,c1:'#e0a800',c2:'#9e7400',sy:78},
+ {n:'ซ',en:'G',f:392.00,k:'f',k2:'4',h:126,c1:'#1f9d61',c2:'#11633b',sy:64},
+ {n:'ล',en:'A',f:440.00,k:'g',k2:'5',h:114,c1:'#2f8fe8',c2:'#18589c',sy:57},
+ {n:"ด'",en:'C5',f:523.25,k:'h',k2:'6',h:102,c1:'#8e44ad',c2:'#582070',sy:43}
+];
+/* CHAL: type='echo' (ฟังแล้วตีตาม) | 'read' (อ่านโน้ต/บรรทัด 5 เส้นแล้วตี) */
+const CHALS=[
+ {id:'M1',lv:1,ty:'echo',cat:'ฟังแล้วตีตาม',n:'ทักทายไซโลโฟน',seq:[0,1,2],tip:'ลูกไม้ยาวด้านซ้ายเสียงต่ำ (ด) · ลูกไม้สั้นด้านขวาเสียงสูง (ด\')'},
+ {id:'M2',lv:1,ty:'read',cat:'อ่านโน้ต',n:'เดินเล่นยามเช้า',seq:[0,2,3,4],tip:'ดูชื่อโน้ตแล้วตีไล่ระดับเสียงจากต่ำขึ้นสูง'},
+ {id:'M3',lv:1,ty:'echo',cat:'ฟังแล้วตีตาม',n:'สายลมบ้านแบง',seq:[3,2,1,0],tip:'ทำนองนี้ไล่เสียงลงจาก ซ ลงมาหา ด'},
+ {id:'M4',lv:1,ty:'read',cat:'อ่านโน้ต/บรรทัด 5 เส้น',n:'ระฆังเข้าแถว',seq:[0,2,3,2,0],tip:'สังเกตทำนองขึ้นแล้วลงกลับมาจบที่ ด'},
+ {id:'M5',lv:2,ty:'echo',cat:'ฟังแล้วตีตาม',n:'ทำนองดาวระยิบ',seq:[2,3,4,3,2],tip:'ลองฮัมในใจตามจังหวะ 5 ตัวโน้ต'},
+ {id:'M6',lv:2,ty:'read',cat:'อ่านบรรทัด 5 เส้น',n:'บันไดเสียงหรรษา',seq:[0,3,4,5,4,3],tip:'โน้ตยิ่งอยู่สูงบนบรรทัด 5 เส้น เสียงยิ่งสูง'},
+ {id:'M7',lv:3,ty:'echo',cat:'ฟังเสียงล้วน (Ear Training)',n:'เสียงใสในห้องดนตรี',seq:[4,3,2,3,4,5],tip:'ระดับนี้ไม่สว่างลูกไม้ ต้องตั้งใจฟังความสูง-ต่ำของเสียง'},
+ {id:'M8',lv:3,ty:'read',cat:'อ่านบรรทัด 5 เส้นขั้นสูง',n:'คอนเสิร์ตไซโลโฟน',seq:[0,2,3,5,4,3,2,0],tip:'ทำนองนี้ใช้บันไดเสียง 5 เสียง (Pentatonic: ด ร ม ซ ล)'}
+];
+const MQZ=[
+ {id:'Q0',lv:1,q:'ลูกไม้ไซโลโฟนที่ "ยาวกว่า" (ทางซ้าย) จะให้เสียงแบบใดเมื่อเทียบกับลูกไม้ที่สั้นกว่า',c:[['เสียงต่ำและทุ้มกว่า',2,'ลูกไม้ยิ่งยาว ยิ่งสั่นสะเทือนช้า จึงให้เสียงต่ำ ส่วนลูกไม้สั้นทางขวาให้เสียงสูง'],['เสียงสูงและแหลมกว่า',0,'ลูกไม้สั้นทางขวาต่างหากที่ให้เสียงสูง'],['เสียงเหมือนกันทุกอัน',0,'ขนาดความยาวของลูกไม้กำหนดระดับเสียงสูงต่ำ']]},
+ {id:'Q1',lv:1,q:'ไซโลโฟน (Xylophone) จัดเป็นเครื่องดนตรีสากลประเภทใด',c:[['เครื่องตีทำนอง (Percussion)',2,'ไซโลโฟนเป็นเครื่องตีที่มีระดับเสียงแน่นอน สามารถบรรเลงเป็นทำนองเพลงได้'],['เครื่องเป่าลมไม้ (Woodwind)',0,'ไซโลโฟนใช้ไม้ตี ไม่ได้ใช้เป่า'],['เครื่องดนตรีสาย (Strings)',0,'ไซโลโฟนไม่มีสาย ใช้ลูกไม้เรียงระดับเสียง']]},
+ {id:'Q2',lv:2,q:'ทำนองในเกมนี้ใช้บันไดเสียง 5 เสียง (Pentatonic Scale) ประกอบด้วยโน้ตใดบ้าง',c:[['โน้ต ด ร ม ซ ล',2,'บันไดเสียง 5 เสียง (C D E G A) ไม่มี ฟ และ ท เป็นบันไดเสียงพื้นฐานที่ฟังไพเราะทั่วโลก'],['โน้ต ด ร ม ฟ ซ ท',0,'มี 6 เสียงและรวม ฟ ท ไม่ใช่บันไดเสียง 5 เสียงหลัก'],['มีแค่โน้ต ด เดียว',0,'เสียงเดียวไม่สามารถสร้างทำนองได้']]},
+ {id:'Q3',lv:3,q:'เครื่องดนตรีตระกูลลูกระนาดของสากลที่มีขนาดใหญ่กว่าไซโลโฟนและให้เสียงทุ้มนุ่มกว่า คือข้อใด',c:[['มาริมบา (Marimba)',2,'มาริมบามีลูกไม้ขนาดใหญ่และท่อขยายเสียงยาวกว่าไซโลโฟน จึงให้เสียงทุ้มกังวานนุ่มนวลกว่า'],['ทรัมเป็ต (Trumpet)',0,'ทรัมเป็ตเป็นเครื่องเป่าทองเหลือง ไม่ใช่เครื่องตี'],['ไวโอลิน (Violin)',0,'ไวโอลินเป็นเครื่องสี ไม่ใช่ตระกูลลูกระนาด']]}
+];
+
+let S=null,playLock=false,onHit=null,playTok=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function hitWood(i,flash=true){
+ const N=NOTES[i],a=ac();
+ if(a){
+  const n=a.currentTime;
+  const o=a.createOscillator(),g=a.createGain();
+  o.type='sine';o.frequency.setValueAtTime(N.f,n);
+  g.gain.setValueAtTime(.36,n);g.gain.exponentialRampToValueAtTime(.001,n+.48);
+  o.connect(g).connect(a.destination);o.start(n);o.stop(n+.5);
+  const o2=a.createOscillator(),g2=a.createGain();
+  o2.type='triangle';o2.frequency.setValueAtTime(N.f*2.75,n);
+  g2.gain.setValueAtTime(.09,n);g2.gain.exponentialRampToValueAtTime(.001,n+.12);
+  o2.connect(g2).connect(a.destination);o2.start(n);o2.stop(n+.14);
+  noiseAt(n,.022,.14,2200);
+ }
+ if(flash){
+  const el=$('bars').querySelector(`[data-i="${i}"]`);
+  if(el){el.classList.add('lit');setTimeout(()=>el.classList.remove('lit'),190)}
+ }}
+
+function buildRack(){
+ $('bars').innerHTML=NOTES.map((n,i)=>`<button type="button" class="bar-key" data-i="${i}" style="height:${n.h}px;--c1:${n.c1};--c2:${n.c2}"><span>${n.n}</span><small>${n.k.toUpperCase()}</small></button>`).join('');
+ $('bars').querySelectorAll('.bar-key').forEach(b=>b.onpointerdown=e=>{
+  e.preventDefault();const i=+b.dataset.i;hitWood(i,true);if(onHit&&!playLock)onHit(i);
+ })}
+
+function staffSVG(seq,curIdx){
+ const W=Math.max(360,90+seq.length*56),H=118;
+ const lines=[36,50,64,78,92].map(y=>`<line x1="20" y1="${y}" x2="${W-16}" y2="${y}" stroke="currentColor" stroke-opacity=".38" stroke-width="2"/>`).join('');
+ const notes=seq.map((ni,idx)=>{
+  const x=86+idx*54,y=NOTES[ni].sy,done=idx<curIdx,cur=idx===curIdx;
+  const col=done?'#1f9d61':cur?'#d9412b':'currentColor';
+  const ledger=ni===0?`<line x1="${x-14}" y1="92" x2="${x+14}" y2="92" stroke="${col}" stroke-width="2.5"/>`:'';
+  return `${ledger}<ellipse cx="${x}" cy="${y}" rx="9" ry="7" fill="${col}" transform="rotate(-18 ${x} ${y})"/><line x1="${x+8}" y1="${y}" x2="${x+8}" y2="${y-30}" stroke="${col}" stroke-width="2.5"/>${cur?`<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="#ffc531" stroke-width="3"/>`:''}`;
+ }).join('');
+ return `<div class="staff-wrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="โน้ตบนบรรทัด 5 เส้น">${lines}
+  <text x="26" y="76" font-size="44" font-family="serif" fill="currentColor">𝄞</text>
+  <text x="58" y="30" font-size="12" font-family="Mitr" fill="currentColor" opacity=".6">ต่ำ → สูง</text>
+  ${notes}</svg></div>`}
+
+function title(){playTok++;playLock=false;onHit=null;S=null;stopSpeak();mem=memGet(MK);buildRack();
+ $('hint').textContent='แตะลูกไซโลโฟนด้านบนเพื่อลองฟังเสียง · สื่อการเรียนรู้วิชาดนตรี';
+ panel().innerHTML=`<div class="ttl"><h1>ไซโลโฟนบ้านแบง</h1><p class="sub">ฝึกตีไซโลโฟน (Xylophone) จริงบนหน้าจอ! ฟังทำนองแล้วตีตาม อ่านโน้ตและบรรทัด 5 เส้น เรียนรู้ระดับเสียงสูง-ต่ำ บันไดเสียง 5 เสียง (ด ร ม ซ ล ด') และดนตรีสากลเบื้องต้น<br><b>เปิดเสียงหรือใส่หูฟัง</b> · แตะลูกไม้ด้านบนหรือกดคีย์ A S D F G H ได้เลย</p></div>
+ <form class="form" id="f">${formFields(mem,`
+  <p class="tag">ป.1–3 เล่น 4 บทฝึก (มีไฟนำทาง + โน้ตอักษร) · ป.4–6 เล่น 6 บทฝึก (+บรรทัด 5 เส้น) · ม.1 ขึ้นไป เล่นครบ 8 บทฝึก (+ฟังเสียงล้วน)</p>
+  <label class="chk"><input type="checkbox" id="au" ${mem.auto?'checked':''}> อ่านคำถามออกเสียงอัตโนมัติ</label>`)}
+  <div style="text-align:center"><button class="go" type="submit">จับไม้ตีไซโลโฟน ▶</button></div></form>
+ <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ const f=$('f');bindSeg(f);$('tl').onclick=teacher;
+ f.onsubmit=e=>{e.preventDefault();ac();const lv=segVal(f),name=$('nm').value.trim()||'ผู้เล่น',cls=$('cl').value.trim()||'บุคคลทั่วไป',rc=$('rc').value.trim();
+  memSet(MK,mem={name,cls,lv,rc,auto:$('au').checked});
+  const rnd=rc?mulberry(hashStr(rc.toLowerCase()+'|'+lv)):Math.random;
+  const list=CHALS.filter(c=>c.lv<=lv),qs=shuffle(MQZ.filter(q=>q.lv<=lv),rnd).slice(0,2);
+  S={name,cls,lv,rc,auto:mem.auto,rnd,list,qs,i:0,qi:0,log:[],stars:0,pts:0,maxPts:0};
+  runChal()}}
+
+async function playDemo(seq,showLight,tok){
+ playLock=true;
+ for(let k=0;k<seq.length;k++){
+  if(tok!==playTok)return;
+  const flash=showLight==='all'||(showLight==='first'&&k===0);
+  hitWood(seq[k],flash);
+  await sleep(460);
+ }
+ if(tok===playTok)playLock=false}
+
+function runChal(){if(S.i>=S.list.length)return askQuiz();
+ const C=S.list[S.i],tok=++playTok;
+ let pos=0,mist=0,done=false;
+ const isEcho=C.ty==='echo',useStaff=!isEcho&&(S.lv>=2&&C.lv>=2||C.id==='M4'&&S.lv>=2||S.lv===3);
+ const showLight=S.lv===1?'all':S.lv===2?'first':'none';
+ $('hint').textContent=`บทฝึกที่ ${S.i+1}/${S.list.length} · ${C.n}`;
+
+ const drawUI=()=>{
+  const slots=C.seq.map((ni,idx)=>{
+   const st=idx<pos?'ok':idx===pos?'cur':'';
+   const lbl=idx<pos?NOTES[ni].n:isEcho?'?':useStaff?(idx===pos?'▶':'•'):NOTES[ni].n;
+   return `<span class="sl ${st}">${lbl}</span>`;
+  }).join('');
+  panel().innerHTML=`<div class="who">${esc(C.cat)} · บทฝึกที่ ${S.i+1}/${S.list.length}</div>
+   <h3>${esc(C.n)}</h3>
+   <p class="tag">${isEcho?(showLight==='none'?'ฟังเสียงทำนองจากครูโดฟเดฟ แล้วตีตามบนไซโลโฟนด้านบน (ไม่มีไฟนำทาง)':'ฟังทำนองตัวอย่าง แล้วตีตามบนไซโลโฟนด้านบน'):(useStaff?'อ่านโน้ตบนบรรทัด 5 เส้นด้านล่าง แล้วตีบนไซโลโฟนตามลำดับ':'อ่านชื่อโน้ตด้านล่าง แล้วตีบนไซโลโฟนตามลำดับ')}</p>
+   ${useStaff?staffSVG(C.seq,pos):''}
+   <div class="slots" id="sls">${slots}</div>
+   <p class="tag" style="text-align:center">💡 ${esc(C.tip)}</p>
+   <div class="row">${isEcho?'<button class="go ghost sm" id="rep">🔊 ฟังทำนองอีกครั้ง</button>':'<button class="go ghost sm" id="rep">🔊 ฟังเสียงตัวอย่าง</button>'}</div>
+   <div id="fb"></div>`;
+  const rb=$('rep');if(rb)rb.onclick=()=>{if(!playLock&&!done)playDemo(C.seq,isEcho?showLight:'all',tok)};
+ };
+ drawUI();
+ if(isEcho)setTimeout(()=>playDemo(C.seq,showLight,tok),320);
+ else playLock=false;
+
+ onHit=idx=>{
+  if(done||playLock)return;
+  if(idx===C.seq[pos]){
+   pos++;drawUI();
+   if(pos>=C.seq.length){
+    done=true;onHit=null;
+    const st=mist===0?3:mist<=2?2:1,q=st===3?2:st===2?1:0;
+    S.stars+=st;S.pts+=q;S.maxPts+=2;S.log.push([C.id,q]);
+    setTimeout(()=>good(),220);
+    $('fb').innerHTML=`<div class="fb good"><h3>ไพเราะมาก! ${'★'.repeat(st)}${'☆'.repeat(3-st)}</h3><div>ตีเพลง "${esc(C.n)}" ครบ ${C.seq.length} โน้ต${mist?` · พลาด ${mist} ครั้ง`:' · แม่นยำไร้ที่ติ!'}</div></div>
+     <div class="row" style="justify-content:flex-end"><button class="go" id="nx">${S.i+1<S.list.length?'บทฝึกต่อไป →':'คำถามความรู้ดนตรี →'}</button></div>`;
+    $('nx').onclick=()=>{S.i++;runChal()};$('nx').focus({preventScroll:true});
+   }
+  }else{
+   mist++;
+   const curSlot=$('sls')?.children[pos];
+   if(curSlot){curSlot.classList.add('err');setTimeout(()=>curSlot.classList.remove('err'),300)}
+   toast(`ยังไม่ใช่นะ! ลองฟังดูใหม่ (คุณตี "${NOTES[idx].n}")`);
+  }}}
+
+function askQuiz(){onHit=null;if(S.qi>=S.qs.length)return end();
+ const q=S.qs[S.qi],ord=shuffle([0,1,2],S.rnd);
+ $('hint').textContent=`คำถามความรู้ดนตรี ${S.qi+1}/${S.qs.length}`;
+ panel().innerHTML=`<div class="who">ความรู้ดนตรี · ข้อ ${S.qi+1}/${S.qs.length}<button class="spk" id="sp">ฟัง</button></div>
+  <p class="txt"><b>${esc(q.q)}</b></p>
+  <div id="chs">${ord.map((k,n)=>`<button class="btn" data-k="${k}">${'กขค'[n]}. ${esc(q.c[k][0])}</button>`).join('')}</div><div id="fb"></div>`;
+ const rd=()=>speak(q.q+' '+ord.map((k,n)=>'กขค'[n]+' '+q.c[k][0]).join(' '));
+ $('sp').onclick=rd;if(S.auto)rd();
+ panel().querySelectorAll('#chs .btn').forEach(b=>b.onclick=()=>{stopSpeak();const k=+b.dataset.k,c=q.c[k];
+  S.pts+=c[1];S.maxPts+=2;S.log.push([q.id,c[1]]);c[1]===2?good():bad();
+  $('chs').innerHTML=`<p class="tag">คุณตอบ: <b>${esc(c[0])}</b></p>`;
+  $('fb').innerHTML=`<div class="fb ${c[1]===2?'good':'bad'}"><h3>${c[1]===2?'ถูกต้อง!':'ยังไม่ถูกนะ'}</h3><div>${esc(c[2])}</div>${c[1]<2?`<p class="tag">คำตอบที่ถูก: <b>${esc(q.c.find(x=>x[1]===2)[0])}</b></p>`:''}</div>
+   <div class="row" style="justify-content:flex-end"><button class="go" id="nx">${S.qi+1<S.qs.length?'ข้อต่อไป →':'ดูผลสรุป →'}</button></div>`;
+  $('nx').onclick=()=>{S.qi++;askQuiz()};$('nx').focus({preventScroll:true})})}
+
+const scoreOf=()=>S.maxPts?Math.round(S.pts/S.maxPts*100):0;
+const rankOf=sc=>sc>=85?'ยอดนักตีไซโลโฟนบ้านแบง':sc>=65?'นักดนตรีไซโลโฟนฝีมือดี':sc>=45?'นักตีไซโลโฟนฝึกหัด':'ต้องฝึกอีกนิด';
+function end(){playTok++;playLock=false;onHit=null;stopSpeak();const sc=scoreOf(),rk=rankOf(sc),mxSt=S.list.length*3;
+ const code=CODEC.enc({n:S.name,c:S.cls,l:S.lv,rc:S.rc,sc,lvp:S.list.length,st:S.stars,ms:mxSt,ch:S.log});
+ const text=`เกมไซโลโฟนบ้านแบง\nชื่อ: ${S.name} ชั้น/กลุ่ม: ${S.cls}\nคะแนน: ${sc}/100 (${rk}) · ผ่านครบ ${S.list.length} บทฝึก · ดาว ${S.stars}/${mxSt}${S.rc?`\nรหัสห้อง: ${S.rc}`:''}\nรหัสผล: ${code}`;
+ $('hint').textContent='จบการแสดงแล้ว! แตะลูกไซโลโฟนด้านบนเล่นอิสระได้เลย';beep([523,659,784,1047,1319],.12);
+ panel().innerHTML=`<div class="ttl"><div class="who">${esc(S.name)} · ${esc(S.cls)}</div><h1 style="font-size:clamp(26px,7vw,36px)">${rk}</h1><div class="big">${sc}<span style="font-size:22px">/100</span></div></div>
+  <div class="sum"><div><b>${S.list.length}</b>บทฝึกที่ผ่าน</div><div><b>${S.stars}/${mxSt}</b>ดาวทำนอง</div><div><b>${S.log.filter(l=>l[0][0]==='Q'&&l[1]===2).length}/${S.qs.length}</b>ตอบคำถามถูก</div></div>
+  <div class="row"><button class="go ghost sm" id="show">🎶 ฟังเพลงปิดการแสดงไซโลโฟน</button></div>
+  <ul class="lg">${S.log.filter(l=>l[0][0]==='M').map(([id,q])=>{const C=CHALS.find(x=>x.id===id);return`<li><span class="dot" style="background:${['var(--red)','#e0a100','var(--green)'][q]}">${['1★','2★','3★'][q]}</span><div><b>${esc(C.n)}</b> (${esc(C.cat)})</div></li>`}).join('')}</ul>
+  ${certHTML('ไซโลโฟนบ้านแบง','ดนตรี',S.name,S.cls,`ผ่านครบ ${S.list.length} บทฝึก ได้คะแนน ${sc} คะแนน ระดับ <b>${rk}</b>`)}${copyBlock(text,code)}`;
+ $('show').onclick=()=>{const tok=++playTok;playDemo([0,2,3,4,5,4,3,2,3,4,3,2,0], 'all', tok)};
+ bindCopy(text,title);window.scrollTo({top:0})}
+
+function teacher(){teacherView({codec:CODEC,store:'kd-pl-t',title:'ไซโลโฟนบ้านแบง',rank:rankOf,back:title,
+ cols:[['บทฝึกที่ผ่าน',r=>r.lvp,1],['ดาว',r=>`${r.st}/${r.ms}`,1],['ผล',r=>rankOf(r.sc)]],
+ qtext:id=>{const C=CHALS.find(x=>x.id===id);if(C)return[C.n,C.cat];const Q=MQZ.find(x=>x.id===id);return Q?[Q.q,'ความรู้ดนตรี']:null}})}
+
+addEventListener('keydown',e=>{
+ if(/INPUT|TEXTAREA/.test(e.target.tagName)||e.repeat)return;
+ const k=e.key.toLowerCase(),i=NOTES.findIndex(n=>n.k===k||n.k2===k);
+ if(i>=0){e.preventDefault();hitWood(i,true);if(onHit&&!playLock)onHit(i)}
+});
+window.__pl={get S(){return S},CHALS,NOTES,CODEC};
+addEventListener('hashchange',()=>{if(location.hash==='#teacher')teacher();else{document.body.classList.remove('tv');title()}});
+if(location.hash==='#teacher')teacher();else title();
+}
+</script>
+
+<!-- FULLSCREEN_TOGGLE -->
+<style>
+#kd-fs-btn{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:9999;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(15,23,42,.84);color:#fff;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.28);touch-action:manipulation}
+#kd-fs-btn:hover{background:rgba(15,23,42,.98)}
+body.kd-fs-on .wrap,body.kd-fs-on .shell,body.kd-fs-on main,:fullscreen .wrap,:fullscreen .shell,:fullscreen main{max-width:100%!important;width:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important}
+body.kd-fs-on .box,body.kd-fs-on .frame,:fullscreen .box,:fullscreen .frame{border-radius:0!important;min-height:100dvh!important;padding:8px 10px 14px!important;box-shadow:none!important}
+body.kd-fs-on .hud,:fullscreen .hud{padding-right:108px}
+@media(max-width:520px){#kd-fs-btn{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));min-height:32px;padding:0 10px;font-size:12px}body.kd-fs-on .hud,:fullscreen .hud{padding-right:96px}}
+</style>
+<button type="button" id="kd-fs-btn" aria-label="สลับโหมดเต็มจอ">⛶ เต็มจอ</button>
+<script>
+(()=>{
+ const b=document.getElementById('kd-fs-btn');if(!b)return;
+ const doc=document,el=doc.documentElement;
+ const nativeFs=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement||doc.msFullscreenElement);
+ const isFs=()=>nativeFs()||doc.body.classList.contains('kd-fs-on');
+ const sync=()=>{const on=isFs();b.textContent=on?'✕ ออกเต็มจอ':'⛶ เต็มจอ';b.setAttribute('aria-pressed',on)};
+ b.addEventListener('click',async()=>{
+  if(!isFs()){
+   doc.body.classList.add('kd-fs-on');sync();
+   try{
+    if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen());
+    else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    else if(el.msRequestFullscreen)el.msRequestFullscreen();
+   }catch(_){}
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(_){}
+   window.scrollTo(0,1);
+  }else{
+   doc.body.classList.remove('kd-fs-on');sync();
+   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_){}
+   try{
+    if(doc.fullscreenElement&&doc.exitFullscreen)await doc.exitFullscreen();
+    else if(doc.webkitFullscreenElement&&doc.webkitExitFullscreen)doc.webkitExitFullscreen();
+    else if(doc.msFullscreenElement&&doc.msExitFullscreen)doc.msExitFullscreen();
+   }catch(_){}
+  }
+  sync();
+ });
+ const onChg=()=>{if(!nativeFs())doc.body.classList.remove('kd-fs-on');sync()};
+ doc.addEventListener('fullscreenchange',onChg);
+ doc.addEventListener('webkitfullscreenchange',onChg);
+ doc.addEventListener('msfullscreenchange',onChg);
+ sync();
+})();
+</script>
+</body>
+</html>

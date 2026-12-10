@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>นักสืบไซเบอร์บ้านแบง | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมวิทยาการคำนวณ RPG สืบคดีความปลอดภัยไซเบอร์ รู้เท่าทันภัยออนไลน์ — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://krudovedave.netlify.app/games/cyber-detective/">
+<meta property="og:title" content="นักสืบไซเบอร์บ้านแบง | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมวิทยาการคำนวณ RPG สืบคดีความปลอดภัยไซเบอร์ รู้เท่าทันภัยออนไลน์ — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://krudovedave.netlify.app/img/games/cyber-detective.jpg">
+<meta property="og:url" content="https://krudovedave.netlify.app/games/cyber-detective/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: เกม RPG พิกเซลยุค 16 บิต สดใส อบอุ่น ข้อคิดชัด
+   IDEA: เครื่องเกมพกพา — จอพิกเซลด้านบน ปุ่มกดด้านล่าง
+   PICTURE: แผนที่โรงเรียนบ้านแบงแบบมองจากด้านบน เดินได้ทั่ว มีอาคาร เสาธง โรงอาหาร สนาม
+   COLOUR and TYPE: กรมท่าชุดนักเรียน + เหลืองแดด + แดงหลังคา / Mitr หัวเรื่อง, Sarabun เนื้อหา
+   LAYOUT: กรอบเครื่องเกม จอบน แผงควบคุมหรือกล่องสนทนาล่าง */
+:root{color-scheme:light dark;--bg:light-dark(#dfe7f5,#0b1222);--card:light-dark(#fff,#151f38);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--navy:#1d3a7a;--sun:#ffc531;--red:#d9412b;--green:#1f9d61;--line:light-dark(#cfd8e8,#2a3658)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",sans-serif;overflow-x:clip}
+.wrap{max-width:600px;margin:0 auto;padding:12px 10px 40px}
+.box{background:var(--navy);border-radius:26px;padding:12px;box-shadow:0 12px 30px rgba(20,33,61,.3)}
+h1,h2,h3{font-family:Mitr,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px 4px 10px;color:#fff}
+.st{font-size:13px;opacity:.95}.st b{float:right}
+.bar{height:8px;background:#0e2050;margin-top:2px;border:2px solid #0e2050}.bar i{display:block;height:100%;transition:width .5s}
+.view{position:relative;border:4px solid #0e2050;border-radius:8px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none}
+.chip{position:absolute;top:8px;left:8px;background:#fff;color:#14213d;padding:2px 10px;font:500 14px Mitr,sans-serif;border:2px solid #14213d;box-shadow:2px 2px 0 #14213d}
+.money{left:auto;right:8px}
+.hint{color:#ffe7a0;font:500 14px/1.4 Mitr,sans-serif;padding:8px 4px 4px;min-height:30px}
+.panel{background:var(--card);border-radius:16px;padding:14px;margin-top:6px;border:3px solid #0e2050}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:10px;user-select:none;-webkit-user-select:none;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:2px}
+.dpad button{background:#2b3550;color:#fff;border:0;font-size:20px;border-radius:8px;box-shadow:0 4px 0 #11182b;touch-action:none;cursor:pointer}
+.dpad button:active,.dpad button.on{transform:translateY(3px);box-shadow:0 1px 0 #11182b}
+.abtn{width:84px;height:84px;border-radius:50%;background:var(--red);color:#fff;border:0;font:600 18px/1.1 Mitr,sans-serif;box-shadow:0 5px 0 #8e2516;touch-action:none;cursor:pointer}
+.abtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8e2516}
+.keys{font-size:13px;color:var(--mut);text-align:center;flex:1}
+.who{font:500 14px Mitr,sans-serif;color:var(--red)}
+.txt{font-size:17px;margin:6px 0 12px}
+.btn{display:block;width:100%;min-height:48px;text-align:left;font:600 16px/1.45 Sarabun,sans-serif;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:8px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:hover{border-color:var(--navy)}
+.btn:focus-visible,.go:focus-visible,input:focus-visible,select:focus-visible,.pick button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{display:inline-block;min-height:48px;font:600 17px Mitr,sans-serif;color:#14213d;background:var(--sun);border:3px solid #14213d;border-radius:6px;padding:8px 22px;cursor:pointer;box-shadow:4px 4px 0 #14213d}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #14213d}
+.ghost{background:var(--card);color:var(--ink)}
+.fb{border-radius:8px;padding:12px;border:3px solid transparent}
+.fb.good{background:light-dark(#e3f6ec,#123526);border-color:var(--green)}.fb.mid{background:light-dark(#fff4d6,#3a3014);border-color:#e0a100}.fb.bad{background:light-dark(#fde6e2,#3d1a16);border-color:var(--red)}
+.fb h3{font-size:19px;margin-bottom:6px}
+.delta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.delta span{font-size:13px;font-weight:700;border-radius:4px;padding:1px 8px;background:var(--card);white-space:nowrap}
+.tag{font-size:14px;color:var(--mut);margin:6px 0 0}.tag b{color:var(--ink)}
+.ttl{text-align:center}
+.ttl h1{font-size:clamp(32px,8vw,44px);color:var(--navy);text-shadow:3px 3px 0 var(--sun)}
+:root[data-theme=dark] .ttl h1{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ttl h1{color:#fff}}
+.sub{color:var(--mut);margin:8px 0 14px}
+.form{display:grid;gap:12px;text-align:left;max-width:400px;margin:0 auto}
+label{font-weight:600;font-size:15px}
+input,select{width:100%;font:16px Sarabun,sans-serif;padding:10px 12px;border-radius:6px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.pick button{background:var(--bg);border:3px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;color:var(--ink);font:500 15px Mitr,sans-serif}
+.pick button[aria-pressed=true]{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}
+.pick canvas{width:64px;margin:0 auto 4px}
+.credit{font-size:13px;color:var(--mut);margin-top:14px;text-align:center}
+.big{font:600 50px/1 Mitr,sans-serif;margin:6px 0 2px}
+.log{list-style:none;padding:0;margin:10px 0 0}
+.log li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-top:2px dashed var(--line);font-size:15px}
+.dot{width:22px;height:22px;color:#fff;font:700 13px/22px Sarabun;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.note{font-size:14px;color:var(--mut);text-align:center;margin:10px 0 0}
+.toast{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(14,32,80,.94);color:#fff;border:2px solid #fff;padding:6px 10px;font:500 15px/1.4 Mitr,sans-serif;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.mid{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
+.go.sm{min-height:44px;font-size:15px;padding:6px 14px}
+.tip{font-size:13px;color:var(--mut);margin:10px 0 0;text-align:center}
+.mh{font-size:20px}.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.spk{float:right;font:500 13px Mitr,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:2px 10px;min-height:32px;cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.seg button{min-height:44px;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:500 14px/1.2 Mitr,sans-serif;cursor:pointer;padding:4px}
+.seg button[aria-checked=true]{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}.chk input{width:22px;height:22px;margin:0;flex:none}
+.lnk{background:none;border:0;color:var(--navy);text-decoration:underline;font:500 15px Mitr,sans-serif;cursor:pointer;min-height:40px}
+:root[data-theme=dark] .lnk{color:#8fb0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lnk{color:#8fb0ff}}
+.box.tv .hud,.box.tv .view,.box.tv .hint{display:none}.box.tv .panel{margin-top:0}
+textarea{width:100%;font:15px/1.5 Sarabun,sans-serif;padding:10px;border-radius:6px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:14px}.sum div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--mut);text-align:center}.sum b{display:block;font:600 26px Mitr,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{font:500 13px Mitr,sans-serif;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.qa{border:2px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}.qh{font:500 14px Mitr,sans-serif;color:var(--red);margin-bottom:4px}
+.bdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:8px}.bdg div{border:2px dashed var(--line);border-radius:8px;padding:8px;opacity:.5}.bdg div.on{opacity:1;border:3px solid var(--sun);background:light-dark(#fff8e0,#2e2810)}.bdg b{display:block;font:600 15px Mitr,sans-serif}.bdg span{font-size:13px;color:var(--mut)}
+.code{font-size:12px;overflow-wrap:anywhere;background:var(--bg);padding:2px 6px;border-radius:4px;display:inline-block;max-width:100%}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}}
+.resume{border:3px solid var(--sun);border-radius:10px;padding:12px;margin:0 auto 14px;max-width:400px;text-align:center;background:light-dark(#fff8e0,#2e2810)}
+.goal{display:grid;grid-template-columns:repeat(3,1fr);height:110px;border:6px solid #fff;border-bottom:0;background:repeating-linear-gradient(45deg,#2c6b3a 0 6px,#2f7a40 6px 12px);margin:10px 0;outline:3px solid #14213d}
+.goal div{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:6px;gap:4px;flex-wrap:wrap}
+.kp{background:#ffc531;color:#14213d;font:500 12px Mitr,sans-serif;padding:2px 6px;border:2px solid #14213d}
+.bl{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #222}
+.cert{border:6px double #c9952e;background:light-dark(#fffaf0,#2a2416);padding:8px;margin-top:8px;text-align:center;color:var(--ink)}
+.ci{border:2px solid #c9952e;padding:18px 12px}.ci h2{font-size:34px;color:#b07d1e;margin:4px 0 8px}.ci p{margin:6px 0}
+.cn{font:600 clamp(24px,7vw,32px)/1.2 Mitr,sans-serif;color:var(--navy)}
+:root[data-theme=dark] .cn{color:#ffd45e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cn{color:#ffd45e}}
+.cs{font-size:13px;color:var(--mut)}.sig{margin:18px auto 0;width:min(240px,90%);font-size:14px}.sig span{display:block;border-bottom:1px dotted var(--mut);height:28px;margin-bottom:4px}
+.rk{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0 8px;font-size:14px}.rk b{font:600 16px Mitr,sans-serif}.rk span{font-size:13px;color:var(--mut)}.rk .bar{border-color:var(--line);background:var(--line);margin:4px 0}
+.xp{margin-top:12px}.up{font:600 20px Mitr,sans-serif;color:#b07d1e;text-align:center;margin:6px 0}
+.board{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.board li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.board li.top{border-color:var(--sun);background:light-dark(#fff8e0,#2e2810)}.board .no{font:600 22px Mitr,sans-serif;text-align:center}.board .nm{font:500 17px Mitr,sans-serif}.board small{display:block;font:400 12px Sarabun,sans-serif;color:var(--mut)}.board .pt{font:600 24px Mitr,sans-serif;text-align:right}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 10px;margin-top:8px;font-size:14px}.grow .bar{grid-column:1;border-color:var(--line);background:var(--line)}.grow b{grid-row:1/3;grid-column:2;align-self:center;font:600 18px Mitr,sans-serif;text-align:right}.grow small{color:var(--mut)}
+.tips{margin-top:14px;border:2px solid var(--line);border-radius:8px;padding:10px 12px}.tips summary{font:500 15px Mitr,sans-serif;cursor:pointer}.tips ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+@media(max-width:420px){.dpad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}.abtn{width:76px;height:76px}.keys{display:none}.st{font-size:12px}.chip{font-size:12px;padding:1px 6px;top:6px}.chip:first-of-type{left:6px}.money{right:6px}}
+.box{background:#10284a}.hint{color:#9fe8ff}.ttl h1{color:#0f5c8a;text-shadow:3px 3px 0 #6fe3ff}
+.phone{background:#1b2236;border-radius:18px;padding:10px;border:4px solid #0d1322;max-width:420px;margin:8px auto 0;display:grid;gap:6px}
+.ph{color:#cfe3ff;font:500 13px Mitr,sans-serif;padding:2px 6px 6px;border-bottom:1px solid #33405e}
+.ev{text-align:left;font:500 15px/1.45 Sarabun,sans-serif;background:#2a3550;color:#fff;border:2px solid transparent;border-radius:12px;padding:9px 12px;min-height:44px;cursor:pointer}
+.k-sms .ev,.k-chat .ev{border-radius:16px 16px 16px 4px;background:#36435f}.k-web .ev,.k-pc .ev,.k-app .ev,.k-note .ev{border-radius:6px;background:#26314a}.k-post .ev{background:#2c3a5a}.k-mail .ev{background:#283754}
+.ev[aria-pressed=true]{border-color:#ffc531;background:#5a4a12}
+.ev.hit{border-color:#4fd18b;background:#14492f}.ev.miss{border-color:#ff9f43;background:#4a3212}.ev.wrong{border-color:#ff5c5c;background:#4a1a1a}.ev.okx{opacity:.6}
+.ev:disabled{cursor:default;color:#fff}.clue{margin:8px 0 0;font-size:15px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap"><div class="box">
+ <div class="hud" id="hud"></div>
+ <div class="view"><canvas id="cv" aria-label="แผนที่โรงเรียนบ้านแบง"></canvas><span class="chip" id="cday">โรงเรียนบ้านแบง</span><span class="chip money" id="cmon">฿20</span><div class="toast" id="toast" role="status"></div></div>
+ <div class="hint" id="hint">ยินดีต้อนรับสู่โรงเรียนบ้านแบง</div>
+ <div class="panel" id="panel"></div>
+</div></div>
+
+<script>
+{
+const DAYS=["วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์"];
+const TINT={"เช้า": "rgba(255,190,110,.13)", "คาบเรียน": "rgba(0,0,0,0)", "พักเที่ยง": "rgba(255,255,200,.06)", "หลังเลิกเรียน": "rgba(255,100,30,.24)"};
+const STRONG={"SEC": "ความปลอดภัยออนไลน์", "PRIV": "ความเป็นส่วนตัว", "MEDIA": "รู้เท่าทันสื่อ", "ETH": "จริยธรรมดิจิทัล", "KIND": "ไม่กลั่นแกล้งออนไลน์", "BAL": "ใช้เทคโนโลยีอย่างสมดุล"};
+const PAL={"stu": {"s": "#c8946c", "h": "#3a2a1e", "sh": "#fff", "p": "#4b5a78"}, "stuG": {"s": "#f0c09a", "h": "#1b1b1b", "sh": "#fff", "p": "#1d3a7a", "g": 1}, "tch": {"s": "#e8b48e", "h": "#2b2b2b", "sh": "#6c8fd6", "p": "#333", "g": 1}, "vend": {"s": "#c98a62", "h": "#2b2b2b", "sh": "#f08c3a", "p": "#5b3a2a", "g": 1}, "big": {"s": "#b9805a", "h": "#111", "sh": "#fff", "p": "#2c2c2c"}, "kid": {"s": "#f2c29b", "h": "#1b1b1b", "sh": "#fff", "p": "#1d3a7a"}, "cand": {"s": "#e0aa82", "h": "#1b1b1b", "sh": "#fff", "p": "#1d3a7a", "g": 1}};
+const BANK=[{"t": "เช้า", "pl": "ป้อมยาม", "who": "ลุงยาม", "mp": "guard", "n": [5, 4], "np": "big", "tag": "SEC", "lv": 1, "x": "ลุงยามยื่นโทรศัพท์ให้ดู \"หลานช่วยดูหน่อย ลุงได้ข้อความว่าได้รางวัลโทรศัพท์ จะกดรับดีไหม\"", "e": {"k": "sms", "h": "ข้อความจาก +66 9X-XXX-1234", "L": [["ยินดีด้วย! คุณได้รับรางวัลโทรศัพท์มือถือมูลค่า 30,000 บาท", "ไม่เคยร่วมกิจกรรมใด แต่จู่ ๆ ได้รางวัลใหญ่ เป็นกลลวงที่พบบ่อย"], ["กดลิงก์เพื่อรับรางวัลภายใน 10 นาที มิฉะนั้นสิทธิ์จะหมด", "เร่งให้รีบตัดสินใจ ไม่ให้มีเวลาคิด"], ["bit.ly/rangwan-free99", "ลิงก์ย่อหรือชื่อแปลก ไม่ใช่เว็บไซต์ทางการ"], ["กรอกเลขบัตรประชาชนและรหัส ATM เพื่อยืนยันตัวตน", "หน่วยงานจริงจะไม่ขอรหัส ATM ทางข้อความ"], ["ขอบคุณที่ใช้บริการ", 0]]}, "c": [{"x": "เตือนลุงว่าหลอกลวง ไม่กดลิงก์และลบทิ้ง", "q": 2, "f": "ข้อความแจ้งรางวัลที่เราไม่เคยร่วมกิจกรรม มักเป็นมิจฉาชีพที่ต้องการข้อมูลและเงินของเรา", "s": 8, "p": 6, "fx": "warn_ok"}, {"x": "ให้ลุงลองกดลิงก์ดูก่อน ถ้าไม่ใช่ค่อยปิด", "q": 0, "f": "แค่กดลิงก์ก็อาจโดนติดตั้งมัลแวร์ หรือถูกหลอกให้กรอกข้อมูล", "s": -10, "fx": "scam"}, {"x": "ส่งต่อให้เพื่อน ๆ ไปช่วยกันลุ้นรางวัล", "q": 0, "f": "เป็นการช่วยกระจายกลลวงไปยังคนอื่น", "s": -6, "r": -6}], "id": 0}, {"t": "คาบเรียน", "pl": "ห้องเรียน อาคาร ๑", "who": "เพื่อนสนิท", "mp": "c1", "n": [4, 5], "np": "stu", "tag": "SEC", "lv": 1, "x": "เพื่อนเปิดสมุดให้ดู \"นี่คือรหัสผ่านทุกแอปของเรา จำง่ายดีใช่ไหม\"", "e": {"k": "note", "h": "สมุดจดของเพื่อน", "L": [["รหัสผ่าน: 123456", "รหัสที่เดาง่ายที่สุดในโลก ใครก็เดาได้"], ["ใช้รหัสเดียวกันทุกแอป ทั้งเกม เฟซบุ๊ก และอีเมล", "ถ้ารหัสหลุดหนึ่งที่ บัญชีอื่นจะโดนหมดทุกบัญชี"], ["จดรหัสไว้บนกระดาษแปะข้างจอคอม", "คนอื่นเห็นและแอบใช้ได้ง่าย"], ["เปิดการยืนยันตัวตนสองขั้นตอนแล้ว", 0]]}, "c": [{"x": "ช่วยตั้งรหัสใหม่ให้ซับซ้อนและไม่บอกใคร", "q": 2, "f": "รหัสผ่านที่ดีควรยาว เดายาก แยกแต่ละบัญชี และเก็บเป็นความลับ", "s": 8, "r": 4}, {"x": "บอกให้เปลี่ยนเป็นวันเกิดแทน จะได้จำง่าย", "q": 0, "f": "วันเกิดเดาง่าย เพราะหาได้จากโซเชียล", "s": -6}, {"x": "ขอจดรหัสเพื่อนเก็บไว้ เผื่อเพื่อนลืมเอง", "q": 0, "f": "รหัสผ่านไม่ควรบอกใคร แม้แต่เพื่อนสนิท", "s": -8}], "id": 1}, {"t": "พักเที่ยง", "pl": "โรงอาหาร", "who": "เพื่อนร่วมโต๊ะ", "mp": "can", "n": [6, 5], "np": "stuG", "tag": "MEDIA", "lv": 1, "x": "เพื่อนยื่นมือถือให้ดู \"โพสต์นี้คนแชร์เป็นหมื่นเลย เราแชร์ต่อให้ที่บ้านดีไหม\"", "e": {"k": "post", "h": "โพสต์จากเพจ \"สุขภาพดีทันใจ\"", "L": [["ด่วนที่สุด!! ดื่มน้ำมะนาวผสมโซดา ฆ่าเชื้อโรคได้ 100%", "ใช้คำเร้าใจและอ้างผลเกินจริง เช่น 100%"], ["แชร์ต่อ 10 คน ไม่อย่างนั้นจะโชคร้ายทั้งปี", "ข่มขู่ให้แชร์ เป็นลักษณะของข่าวปลอม"], ["ข้อมูลจาก: เพื่อนของเพื่อนที่เป็นหมอ", "ไม่บอกแหล่งที่มาที่ตรวจสอบได้"], ["โพสต์เมื่อ 2 ชั่วโมงที่แล้ว", 0]]}, "c": [{"x": "เช็กจากแหล่งทางการก่อนแล้วค่อยตัดสินใจ", "q": 2, "f": "คิดก่อนแชร์ ตรวจสอบแหล่งที่มา คือหัวใจของการรู้เท่าทันสื่อ", "p": 10}, {"x": "รีบแชร์ทันทีเพราะหวังดีกับคนในบ้าน", "q": 0, "f": "ข่าวปลอมเรื่องสุขภาพอาจทำให้คนที่เรารักได้รับอันตราย", "p": -10, "r": -4, "fx": "fake"}, {"x": "แชร์ต่อเลย แต่พิมพ์บอกว่ายังไม่แน่ใจ", "q": 1, "f": "ยังคงเป็นการกระจายข้อมูลที่ไม่ถูกต้อง ควรตรวจสอบก่อน", "p": -2}], "id": 2}, {"t": "พักเที่ยง", "pl": "สนามเด็กเล่น", "who": "น้อง ป.3", "mp": "out", "n": [15, 22], "np": "kid", "tag": "PRIV", "lv": 1, "x": "น้องวิ่งมาหา \"พี่ ๆ มีคนแปลกหน้าทักแชทในเกมมา หนูควรตอบไหม\"", "e": {"k": "chat", "h": "แชทในเกม จากผู้เล่น \"พี่ใจดี_99\"", "L": [["สวัสดีจ้า พี่เป็นแมวมองหาเด็กไปเป็นดารา", "อ้างตัวเพื่อให้เด็กไว้ใจและอยากคุยต่อ"], ["ส่งรูปตัวเองมาให้พี่ดูหน่อยนะ", "ขอรูปหรือข้อมูลส่วนตัวจากเด็ก เป็นสัญญาณอันตราย"], ["อย่าบอกพ่อแม่นะ เป็นความลับของเราสองคน", "ขอให้เก็บเป็นความลับจากผู้ปกครอง เป็นสัญญาณอันตรายที่ชัดเจนที่สุด"], ["น้องเล่นเกมนี้นานแล้วเหรอ", 0]]}, "c": [{"x": "ให้น้องหยุดคุย บล็อกแล้วรีบบอกพ่อแม่", "q": 2, "f": "คนแปลกหน้าที่ขอรูปและขอให้ปิดเป็นความลับ อาจเป็นอันตราย ต้องบอกผู้ใหญ่ที่ไว้ใจทันที", "s": 10, "r": 6, "fx": "child_ok"}, {"x": "ให้น้องลองส่งรูปไป เผื่อได้เป็นดารา", "q": 0, "f": "อันตรายมาก รูปและข้อมูลอาจถูกนำไปใช้ในทางที่ไม่ดี", "s": -14, "fx": "stranger"}, {"x": "ให้น้องคุยต่อได้ แต่ห้ามส่งรูปตัวเอง", "q": 1, "f": "ยังเสี่ยงอยู่ คนแปลกหน้าอาจหลอกถามข้อมูลอื่นต่อ ควรหยุดคุยและบอกผู้ใหญ่", "s": -4}], "id": 3}, {"t": "เช้า", "pl": "ห้องเรียน อาคาร ๒", "who": "เพื่อนในห้อง", "mp": "c2", "n": [4, 5], "np": "stu", "tag": "KIND", "lv": 1, "x": "คุณเห็นกลุ่มแชทของห้องกำลังคึกคัก มีเพื่อนคนหนึ่งเงียบไปเลย", "e": {"k": "chat", "h": "กลุ่มไลน์ \"ห้องเราน่ารัก\"", "L": [["ดูรูปนี้สิ ตอนเพื่อนหกล้มเมื่อวาน 555", "นำรูปที่น่าอับอายของเพื่อนมาล้อเลียน คือการกลั่นแกล้งออนไลน์"], ["ส่งต่อให้ทุกห้องเลย จะได้ฮากันทั้งโรงเรียน", "ยิ่งส่งต่อ ยิ่งทำร้ายเพื่อนมากขึ้น"], ["ตั้งฉายาใหม่ให้เลย \"ไอ้ขาเป๋\"", "การตั้งฉายาล้อเลียนเป็นการกลั่นแกล้ง"], ["พรุ่งนี้มีสอบคณิตนะทุกคน", 0]]}, "c": [{"x": "ห้ามเพื่อน ปลอบคนที่ถูกแกล้ง และแจ้งครู", "q": 2, "f": "การไม่นิ่งเฉยต่อการกลั่นแกล้งออนไลน์ ช่วยหยุดความรุนแรงได้", "r": 10, "p": 4, "fx": "kind_ok"}, {"x": "กดหัวเราะตามเพื่อนไป เพราะทุกคนก็ทำกัน", "q": 0, "f": "การกดหัวเราะคือการสนับสนุนการกลั่นแกล้ง", "r": -10, "fx": "bully"}, {"x": "รีบกดออกจากกลุ่มเงียบ ๆ เพื่อไม่ให้ยุ่ง", "q": 1, "f": "ไม่ได้ร่วมแกล้ง แต่เพื่อนยังถูกทำร้ายอยู่ ควรช่วยเหลือหรือบอกครู", "r": -2}], "id": 4}, {"t": "หลังเลิกเรียน", "pl": "สนามฟุตบอล", "who": "เพื่อนที่เตะบอลด้วยกัน", "mp": "out", "n": [20, 15], "np": "stu", "tag": "SEC", "lv": 1, "x": "เพื่อนชวนดูเว็บไซต์ \"เว็บนี้แจกเพชรในเกมฟรีจริงนะ แค่กรอกชื่อกับรหัสผ่านเกม\"", "e": {"k": "web", "h": "freegemz-hack.xyz", "L": [["แจกเพชรฟรี 99,999 เม็ด ไม่จำกัด!", "ของฟรีที่ดีเกินจริง มักเป็นกับดัก"], ["กรอกชื่อผู้ใช้และรหัสผ่านเกมของคุณ", "เว็บแปลกขอรหัสผ่าน เพื่อขโมยบัญชีเกม"], ["ที่อยู่เว็บ freegemz-hack.xyz", "ไม่ใช่เว็บทางการของเกม และมีคำว่า hack"], ["ปุ่มสีสวยงาม กดง่าย", 0]]}, "c": [{"x": "ปิดเว็บทันทีและเตือนว่าหลอกขโมยบัญชี", "q": 2, "f": "เกมไม่เคยแจกของฟรีผ่านเว็บแปลก ๆ และจะไม่ขอรหัสผ่านเรา", "s": 8, "p": 4}, {"x": "ลองกรอกข้อมูลดู เผื่อจะได้เพชรฟรีจริง", "q": 0, "f": "บัญชีเกมอาจถูกขโมยไปทันที", "s": -10, "fx": "account"}, {"x": "ให้เพื่อนลองกรอกก่อน ถ้าได้ค่อยทำตาม", "q": 0, "f": "ปล่อยให้เพื่อนเสี่ยงแทน ไม่ใช่การช่วยเพื่อน", "s": -4, "r": -6}], "id": 5}, {"t": "คาบเรียน", "pl": "โดมอเนกประสงค์", "who": "เพื่อนสนิท", "mp": "dome", "n": [8, 6], "np": "stuG", "tag": "PRIV", "lv": 1, "x": "เพื่อนกำลังจะโพสต์รูป \"รูปนี้ตลกดี ลงเฟซเลยนะ\"", "e": {"k": "post", "h": "กำลังจะโพสต์", "L": [["รูปเพื่อนอีกคนกำลังนอนหลับอ้าปากในห้อง", "โพสต์รูปคนอื่นโดยไม่ได้ขออนุญาต ละเมิดความเป็นส่วนตัว"], ["แท็กชื่อจริง นามสกุล และชื่อโรงเรียน", "เปิดเผยข้อมูลส่วนตัวต่อสาธารณะ"], ["ตั้งค่าโพสต์เป็นสาธารณะ ใครก็เห็นได้", "คนแปลกหน้าทั่วโลกเห็นได้"], ["แคปชัน: วันนี้สนุกมาก", 0]]}, "c": [{"x": "ขออนุญาตเจ้าของรูปก่อนค่อยโพสต์", "q": 2, "f": "ภาพของคนอื่นเป็นข้อมูลส่วนบุคคล ต้องได้รับอนุญาตก่อนเผยแพร่", "s": 6, "r": 6}, {"x": "โพสต์ลงเฟซเลย แค่ลงขำ ๆ เท่านั้น", "q": 0, "f": "เจ้าของรูปอาจอับอาย และรูปอยู่บนอินเทอร์เน็ตตลอดไป", "r": -8, "s": -4}, {"x": "โพสต์ได้นะ แต่อย่าแท็กชื่อเพื่อน", "q": 1, "f": "ดีขึ้นบ้าง แต่ยังไม่ได้ขออนุญาตเจ้าของรูป", "r": -2}], "id": 6}, {"t": "คาบเรียน", "pl": "ห้องเรียน อาคาร ๓", "who": "เพื่อนในห้อง", "mp": "c3", "n": [8, 5], "np": "stu", "tag": "BAL", "lv": 1, "x": "เพื่อนหลับในห้องเรียนทุกวัน คุณเห็นรายงานเวลาใช้หน้าจอในมือถือของเพื่อน", "e": {"k": "app", "h": "รายงานเวลาใช้หน้าจอ", "L": [["เล่นเกมเฉลี่ยวันละ 7 ชั่วโมง", "ใช้เวลากับหน้าจอมากเกินไป กระทบสุขภาพและการเรียน"], ["ใช้มือถือครั้งล่าสุดตอนตี 2", "นอนดึก ร่างกายพักผ่อนไม่พอ"], ["การบ้านค้างส่ง 5 วิชา", "เสียสมดุลระหว่างการเล่นกับหน้าที่"], ["เรียนออนไลน์วันละ 1 ชั่วโมง", 0]]}, "c": [{"x": "ชวนแบ่งเวลาเล่นเกมและนอนให้เป็นเวลา", "q": 2, "f": "การใช้เทคโนโลยีอย่างสมดุลช่วยให้สุขภาพดีและเรียนได้ดี", "r": 8, "s": 4}, {"x": "บอกไม่เป็นไร เกมสนุกก็เล่นได้เต็มที่", "q": 0, "f": "การติดเกมส่งผลเสียต่อสุขภาพ สายตา และการเรียน", "r": -8}, {"x": "สั่งให้เพื่อนเลิกเล่นเกมไปเลยตลอดชีวิต", "q": 1, "f": "ตั้งใจดี แต่สุดโต่งเกินไป การแบ่งเวลาอย่างพอดีทำได้จริงกว่า", "r": 2}], "id": 7}, {"t": "เช้า", "pl": "ประตูโรงเรียน (ป้อมยาม)", "who": "เพื่อนในห้อง", "mp": "out", "n": [3, 7], "np": "stuG", "tag": "PRIV", "lv": 1, "x": "เพื่อนอวดโพสต์ที่เพิ่งลง \"ดูสิ เราเช็คอินบ้านใหม่ด้วย\"", "e": {"k": "post", "h": "โพสต์สาธารณะของเพื่อน", "L": [["เช็คอิน: บ้านเลขที่ 12 หมู่ 3 ตำบลบ้านแบง", "เปิดเผยที่อยู่บ้านต่อสาธารณะ"], ["พ่อแม่ไปต่างจังหวัด อยู่บ้านคนเดียวทั้งสัปดาห์", "บอกว่าอยู่คนเดียว อาจถูกผู้ไม่หวังดีใช้ประโยชน์"], ["รูปหน้าบ้านเห็นเลขที่บ้านชัดเจน", "ภาพบอกตำแหน่งบ้านได้"], ["วันนี้อากาศดีมาก", 0]]}, "c": [{"x": "แนะให้ลบโพสต์และปิดการแชร์ตำแหน่ง", "q": 2, "f": "ที่อยู่และข้อมูลว่าอยู่คนเดียว เป็นข้อมูลส่วนตัวที่อันตรายถ้าเปิดเผย", "s": 10}, {"x": "กดถูกใจให้เพื่อน เพราะบ้านใหม่สวยดี", "q": 0, "f": "ไม่ได้ช่วยเพื่อนให้ปลอดภัย", "s": -6}, {"x": "บอกเพื่อนให้ลบออกแค่รูปถ่ายหน้าบ้าน", "q": 1, "f": "ยังมีข้อมูลที่อยู่และการอยู่คนเดียวเหลืออยู่", "s": 2}], "id": 8}, {"t": "คาบเรียน", "pl": "ห้องเรียน อาคาร ๔", "who": "เพื่อนในห้อง", "mp": "c4", "n": [8, 5], "np": "stu", "tag": "PRIV", "lv": 1, "x": "เพื่อนกำลังคุยกับคนในเกมออนไลน์ \"เขาใจดีมาก ขอที่อยู่จะส่งของขวัญให้\"", "e": {"k": "chat", "h": "แชทในเกม จาก \"เพื่อนใหม่_007\"", "L": [["บ้านน้องอยู่ที่ไหน เดี๋ยวพี่ส่งของขวัญไปให้", "ขอที่อยู่บ้าน เป็นข้อมูลส่วนตัวที่ไม่ควรบอกคนแปลกหน้า"], ["ขอเบอร์โทรของพ่อแม่ด้วยนะ", "ขอข้อมูลครอบครัว อาจนำไปหลอกลวงต่อ"], ["เรียนโรงเรียนอะไร ชั้นไหน", "ข้อมูลที่ใช้ตามหาตัวเราได้"], ["เก่งมากเลย ด่านนี้ยากนะ", 0]]}, "c": [{"x": "ไม่บอกข้อมูล บล็อกแล้วแจ้งครูหรือพ่อแม่", "q": 2, "f": "ข้อมูลส่วนตัว เช่น ที่อยู่ เบอร์โทร โรงเรียน ไม่ควรบอกคนที่รู้จักในโลกออนไลน์", "s": 10}, {"x": "บอกที่อยู่ไปเลย เพราะอยากได้ของขวัญฟรี", "q": 0, "f": "คนแปลกหน้าอาจตามมาที่บ้าน หรือนำข้อมูลไปใช้หลอกลวง", "s": -12, "fx": "stranger"}, {"x": "บอกแค่ชื่อโรงเรียน ไม่ต้องบอกที่อยู่บ้าน", "q": 1, "f": "ชื่อโรงเรียนก็ใช้ตามหาตัวเราได้ ไม่ควรบอก", "s": -4}], "id": 9}, {"t": "คาบเรียน", "pl": "ห้องคอมพิวเตอร์ อาคาร ๕", "who": "เพื่อนข้างโต๊ะ", "mp": "com", "n": [6, 4], "np": "stu", "tag": "SEC", "lv": 1, "x": "เพื่อนเสียบแฟลชไดรฟ์ที่เก็บได้จากหน้าโรงเรียน \"เปิดดูหน่อย มีไฟล์อะไรบ้าง\"", "e": {"k": "pc", "h": "ไฟล์ในแฟลชไดรฟ์", "L": [["รูปลับห้ามดู.exe", "ไฟล์รูปไม่ควรเป็น .exe ซึ่งเป็นไฟล์โปรแกรม อาจเป็นไวรัส"], ["autorun.inf", "ไฟล์สั่งให้โปรแกรมทำงานเองทันทีที่เสียบ"], ["แฟลชไดรฟ์ไม่ทราบเจ้าของ เก็บได้หน้าโรงเรียน", "อุปกรณ์ไม่ทราบที่มาอาจมีมัลแวร์"], ["งานสังคมศึกษา.docx", 0]]}, "c": [{"x": "ถอดออกแล้วส่งให้ครูช่วยสแกนไวรัส", "q": 2, "f": "อุปกรณ์จากแหล่งไม่ทราบที่มา ต้องสแกนไวรัสก่อนใช้งาน", "s": 8, "r": 4}, {"x": "รีบดับเบิลคลิกเปิดดูไฟล์ข้างในเลย", "q": 0, "f": "อาจทำให้คอมพิวเตอร์ของโรงเรียนติดไวรัส", "s": -10, "r": -4, "fx": "virus"}, {"x": "คัดลอกไฟล์ทั้งหมดเก็บไว้ในเครื่อง", "q": 0, "f": "เป็นการพาไวรัสเข้าเครื่องโดยตรง", "s": -8}], "id": 10}, {"t": "พักเที่ยง", "pl": "โรงอาหาร", "who": "แม่ค้า", "mp": "can", "n": [14, 5], "np": "vend", "tag": "MEDIA", "lv": 1, "x": "แม่ค้าถามความเห็น \"ป้าเห็นโฆษณาครีมนี้ในเน็ต จะสั่งซื้อดีไหม\"", "e": {"k": "post", "h": "โฆษณาที่แม่ค้าเห็น", "L": [["ขาวใสใน 3 วัน เห็นผลจริง 100%", "อ้างผลลัพธ์เกินจริง ผลิตภัณฑ์จริงไม่เห็นผลทันที"], ["ลดราคา 90% เหลือวันนี้วันเดียว", "เร่งให้รีบซื้อ ไม่ให้มีเวลาคิด"], ["ไม่มีเลขทะเบียน อย.", "ไม่สามารถตรวจสอบความปลอดภัยของผลิตภัณฑ์ได้"], ["มีหลายสีให้เลือก", 0]]}, "c": [{"x": "แนะป้าเช็กเลข อย. และรีวิวก่อนซื้อ", "q": 2, "f": "ผู้บริโภคที่รู้เท่าทัน ตรวจสอบก่อนเชื่อและก่อนซื้อ", "p": 8, "s": 4}, {"x": "บอกให้ป้ารีบกดสั่งซื้อเลย ลดตั้ง 90%", "q": 0, "f": "อาจเสียเงินฟรี หรือได้รับสารอันตรายจากผลิตภัณฑ์", "p": -8}, {"x": "บอกป้าว่าไม่รู้เรื่อง ไม่ใช่ธุระของเรา", "q": 1, "f": "ไม่ผิด แต่ช่วยให้ป้าปลอดภัยได้ถ้าบอกวิธีตรวจสอบ", "p": -2}], "id": 11}, {"t": "หลังเลิกเรียน", "pl": "ห้องคอมพิวเตอร์ อาคาร ๕", "who": "เพื่อน", "mp": "com", "n": [6, 4], "np": "stuG", "tag": "ETH", "lv": 1, "x": "คุณเห็นคอมพิวเตอร์เครื่องหนึ่งที่เพื่อนลืมออกจากระบบ เพื่อนอีกคนบอก \"เข้าไปโพสต์แกล้งในเฟซเขาเลย\"", "e": {"k": "pc", "h": "หน้าจอคอมพิวเตอร์เครื่องที่ 7", "L": [["บัญชีเฟซบุ๊กของเพื่อนยังเข้าสู่ระบบค้างไว้", "ลืมออกจากระบบ คนอื่นใช้บัญชีแทนได้"], ["เพื่อนชวนโพสต์ข้อความแกล้งในชื่อเจ้าของบัญชี", "การแอบใช้บัญชีคนอื่นเป็นการละเมิดและผิดกฎหมาย"], ["รหัสผ่านถูกบันทึกในเบราว์เซอร์", "คนต่อไปที่ใช้เครื่องอาจเข้าบัญชีได้อีก"], ["วอลเปเปอร์รูปแมว", 0]]}, "c": [{"x": "ช่วยกดออกจากระบบให้โดยไม่ยุ่งบัญชี", "q": 2, "f": "การเคารพบัญชีและข้อมูลของผู้อื่นคือมารยาทพื้นฐานของพลเมืองดิจิทัล", "r": 8, "s": 4}, {"x": "แอบโพสต์แกล้งเพื่อนเล่นสักนิดหน่อย", "q": 0, "f": "การเข้าใช้บัญชีคนอื่นโดยไม่ได้รับอนุญาตผิดกฎหมายคอมพิวเตอร์", "r": -12, "fx": "account"}, {"x": "ปิดหน้าจอคอมทิ้งไว้เฉย ๆ ไม่ต้องทำอะไร", "q": 1, "f": "บัญชียังเข้าระบบค้างอยู่ คนอื่นยังใช้ได้", "r": 2}], "id": 12}, {"t": "หลังเลิกเรียน", "pl": "หน้าโรงรถ", "who": "เพื่อน", "mp": "out", "n": [25, 6], "np": "stu", "tag": "ETH", "lv": 1, "x": "เพื่อนเปิดคลิปให้ดู \"คลิปนักเรียนต่อยกันหลังโรงเรียน ส่งต่อกันทั้งกลุ่มแล้ว\"", "e": {"k": "post", "h": "คลิปที่ถูกส่งต่อในกลุ่ม", "L": [["คลิปนักเรียนทะเลาะกันเห็นหน้าชัดเจน", "การเผยแพร่คลิปทำให้ผู้ที่อยู่ในคลิปเสียหาย"], ["แคปชัน: ใครรู้จักช่วยแชร์ประจาน", "ชวนให้ประจาน ซ้ำเติมผู้อื่น"], ["ยอดแชร์ 500 ครั้งแล้ว", "ยิ่งแชร์ ยิ่งกระจายความเสียหาย"], ["ถ่ายเมื่อวานตอนเย็น", 0]]}, "c": [{"x": "ลบคลิป ไม่แชร์ต่อ และรีบแจ้งครู", "q": 2, "f": "การหยุดส่งต่อคลิปความรุนแรง ช่วยปกป้องทุกคนที่เกี่ยวข้อง", "r": 8, "p": 4}, {"x": "กดแชร์ต่อเลย เพราะใคร ๆ ก็ส่งกัน", "q": 0, "f": "การแชร์คลิปประจานอาจผิดกฎหมายและทำร้ายผู้อื่น", "r": -10}, {"x": "เปิดดูเฉย ๆ จนจบ แต่ไม่กดแชร์ต่อ", "q": 1, "f": "ไม่ได้ส่งต่อดีแล้ว แต่ควรแจ้งผู้ใหญ่เพื่อหยุดปัญหา", "r": 2}], "id": 13}, {"t": "เช้า", "pl": "ห้องเรียน อาคาร ๒", "who": "เพื่อนสนิท", "mp": "c2", "n": [8, 5], "np": "stuG", "tag": "ETH", "lv": 1, "x": "เพื่อนกระซิบ \"เมื่อคืนเราเติมเกมไป 1,500 บาท ใช้บัตรของแม่ที่ผูกไว้ในมือถือ\"", "e": {"k": "app", "h": "ประวัติการซื้อในเกม", "L": [["เติมเพชร 1,500 บาท", "ใช้เงินจำนวนมากกับของในเกม"], ["ชำระด้วยบัตรเครดิตของแม่ที่บันทึกไว้", "ใช้เงินของผู้อื่นโดยไม่ได้รับอนุญาต"], ["ไม่ได้ขออนุญาตแม่ก่อน", "การใช้เงินผู้อื่นโดยไม่บอก คือการกระทำที่ไม่ซื่อสัตย์"], ["ได้ชุดตัวละครใหม่", 0]]}, "c": [{"x": "แนะให้บอกแม่และขออนุญาตก่อนซื้อทุกครั้ง", "q": 2, "f": "ความซื่อสัตย์และการใช้เงินอย่างรับผิดชอบ สำคัญทั้งในโลกจริงและโลกออนไลน์", "r": 8, "s": 4}, {"x": "ชมเพื่อนว่าเท่มาก เดี๋ยวจะทำตามบ้าง", "q": 0, "f": "เป็นการใช้เงินผู้อื่นโดยไม่ได้รับอนุญาต", "r": -10}, {"x": "แนะให้ลบประวัติการซื้อ แม่จะได้ไม่รู้", "q": 0, "f": "การปกปิดทำให้ปัญหาใหญ่ขึ้น", "r": -12, "s": -2}], "id": 14}, {"t": "คาบเรียน", "pl": "ห้องคอมพิวเตอร์ อาคาร ๕", "who": "ครูห้องคอม", "mp": "com", "n": [6, 4], "np": "tch", "tag": "SEC", "lv": 2, "x": "ครูให้ดูอีเมลที่ได้รับ \"ใครหาจุดผิดสังเกตในอีเมลนี้ได้บ้าง\"", "e": {"k": "mail", "h": "กล่องจดหมาย", "L": [["จาก: bank-secure@verify-account.co", "ชื่ออีเมลไม่ใช่โดเมนทางการของธนาคาร"], ["บัญชีของท่านจะถูกระงับภายใน 24 ชั่วโมง", "ขู่ให้กลัวและรีบทำตาม"], ["คลิกที่นี่เพื่อยืนยันรหัสผ่านและเลข OTP", "ธนาคารไม่เคยขอรหัสผ่านหรือ OTP ทางอีเมล"], ["เรียน ลูกค้าผู้มีอุปการคุณ", 0]]}, "c": [{"x": "ลบอีเมล ไม่คลิกลิงก์ แล้วโทรถามธนาคาร", "q": 2, "f": "อีเมลฟิชชิงเลียนแบบหน่วยงานจริงเพื่อขโมยข้อมูล ตรวจสอบผ่านช่องทางทางการเสมอ", "s": 10, "p": 4}, {"x": "รีบคลิกลิงก์กรอกข้อมูล กลัวบัญชีถูกปิด", "q": 0, "f": "มิจฉาชีพจะเข้าถึงบัญชีและโอนเงินออกไป", "s": -12, "fx": "scam"}, {"x": "กดตอบกลับอีเมลนั้นเพื่อถามว่าจริงไหม", "q": 1, "f": "มิจฉาชีพจะตอบว่าจริง และอาจรู้ว่าอีเมลเรายังใช้งานอยู่", "s": -2}], "id": 15}, {"t": "คาบเรียน", "pl": "ห้องสมุดบ้านพ่อพอเพียง", "who": "เพื่อน", "mp": "lib", "n": [6, 5], "np": "stuG", "tag": "ETH", "lv": 2, "x": "เพื่อนเปิดเว็บไซต์ให้ดู \"เว็บนี้ดูหนังใหม่ได้ฟรี ไม่ต้องเสียเงิน\"", "e": {"k": "web", "h": "movie-free-hd.club", "L": [["ดูหนังเข้าใหม่ฟรี ทุกเรื่อง ไม่มีค่าใช้จ่าย", "หนังใหม่ที่ดูฟรีมักเป็นเว็บละเมิดลิขสิทธิ์"], ["ดาวน์โหลดไฟล์ player.exe ก่อนดู", "บังคับดาวน์โหลดโปรแกรม เสี่ยงมัลแวร์"], ["ป๊อปอัป: เครื่องของคุณติดไวรัส 5 ตัว กดล้างเลย", "ป๊อปอัปหลอกให้กลัว แล้วติดตั้งโปรแกรมอันตราย"], ["มีหมวดหนังการ์ตูน", 0]]}, "c": [{"x": "ปิดเว็บ แล้วดูผ่านช่องทางถูกลิขสิทธิ์", "q": 2, "f": "การสนับสนุนผลงานถูกลิขสิทธิ์เคารพผู้สร้าง และปลอดภัยต่ออุปกรณ์", "r": 6, "s": 6}, {"x": "ดาวน์โหลดโปรแกรมของเว็บนั้นมาดูหนังเลย", "q": 0, "f": "ละเมิดลิขสิทธิ์และอาจได้มัลแวร์มาด้วย", "s": -8, "r": -6, "fx": "virus"}, {"x": "เปิดดูหนังในเว็บได้ แค่ไม่กดป๊อปอัปพอ", "q": 1, "f": "ยังเป็นการละเมิดลิขสิทธิ์ และเว็บแบบนี้ยังเสี่ยงอยู่", "r": -4}], "id": 16}, {"t": "พักเที่ยง", "pl": "ลานอเนกประสงค์", "who": "พี่สภานักเรียน", "mp": "out", "n": [40, 21], "np": "stuG", "tag": "SEC", "lv": 2, "x": "พี่สภานักเรียนกำลังจะโอนเงินค่ากิจกรรม \"ใช้ไวไฟฟรีตรงนี้ได้ไหมนะ\"", "e": {"k": "web", "h": "รายชื่อไวไฟที่พบ", "L": [["Free_WiFi_ตลาด ไม่ต้องใส่รหัสผ่าน", "ไวไฟสาธารณะไม่มีรหัส ข้อมูลอาจถูกดักจับได้"], ["กำลังจะเปิดแอปธนาคารเพื่อโอนเงิน", "ไม่ควรทำธุรกรรมการเงินผ่านไวไฟสาธารณะ"], ["หน้าเว็บขึ้นต้นด้วย http:// ไม่มีรูปแม่กุญแจ", "ไม่มีการเข้ารหัส ข้อมูลไม่ปลอดภัย"], ["สัญญาณแรง 4 ขีด", 0]]}, "c": [{"x": "ใช้เน็ตมือถือตัวเองโอนเงินผ่านแอปทางการ", "q": 2, "f": "ไวไฟสาธารณะสะดวกแต่เสี่ยง ไม่ควรใช้ทำธุรกรรมการเงิน", "s": 10}, {"x": "ใช้ไวไฟฟรีตรงนี้โอนเงินเลย สะดวกและเร็ว", "q": 0, "f": "ข้อมูลบัญชีอาจถูกดักจับ", "s": -10, "fx": "scam"}, {"x": "ใช้ไวไฟฟรีโอนได้ แต่ให้รีบทำธุรกรรมให้ไว", "q": 0, "f": "ความเร็วไม่ได้ทำให้ปลอดภัยขึ้น", "s": -6}], "id": 17}, {"t": "หลังเลิกเรียน", "pl": "ป้อมยาม", "who": "ลุงยาม", "mp": "guard", "n": [5, 4], "np": "big", "tag": "SEC", "lv": 2, "x": "ลุงยามได้รับโทรศัพท์ \"เขาว่าเป็นเจ้าหน้าที่ธนาคาร ขอรหัส OTP 6 หลักที่เพิ่งส่งไป\"", "e": {"k": "sms", "h": "ข้อความล่าสุดในมือถือลุง", "L": [["รหัส OTP ของท่านคือ 482913 ห้ามบอกรหัสนี้แก่ผู้ใดทุกกรณี", "ข้อความเตือนเองว่าห้ามบอกใคร แม้แต่คนที่อ้างเป็นเจ้าหน้าที่"], ["ผู้โทรอ้างว่าเป็นเจ้าหน้าที่ธนาคาร ขอรหัส OTP", "เจ้าหน้าที่จริงจะไม่ขอ OTP จากลูกค้า"], ["ผู้โทรบอกว่าถ้าไม่บอกบัญชีจะถูกอายัดวันนี้", "ขู่ให้กลัวเพื่อให้รีบบอก"], ["ยอดเงินคงเหลือแจ้งเตือนเมื่อวาน", 0]]}, "c": [{"x": "วางสาย ห้ามบอก OTP แล้วโทรหาธนาคารเอง", "q": 2, "f": "OTP คือกุญแจสุดท้ายของบัญชี ห้ามบอกใครทุกกรณี", "s": 12}, {"x": "บอกรหัส OTP ไปเลย เพราะเป็นเจ้าหน้าที่", "q": 0, "f": "มิจฉาชีพจะใช้ OTP โอนเงินออกจากบัญชีทันที", "s": -14, "fx": "scam"}, {"x": "บอกรหัสไปแค่ 3 ตัวแรกก่อนเพื่อเช็กดู", "q": 0, "f": "ไม่ควรบอกแม้แต่บางส่วน", "s": -8}], "id": 18}, {"t": "เช้า", "pl": "ลานหน้าเสาธง", "who": "เพื่อนในห้อง", "mp": "out", "n": [6, 9], "np": "stu", "tag": "MEDIA", "lv": 3, "x": "เพื่อนวิ่งมาบอก \"ดูโพสต์นี้! ผอ.ประกาศหยุดเรียนพรุ่งนี้ จริงไหม\"", "e": {"k": "post", "h": "โพสต์จากบัญชี \"ข่าวบ้านแบงด่วน\"", "L": [["รูปประกาศมีตราโรงเรียน แต่ตัวอักษรเบี้ยวไม่ตรงกัน", "ร่องรอยการตัดต่อภาพ"], ["โพสต์โดยบัญชีที่เพิ่งสร้างเมื่อวาน ไม่ใช่เพจทางการ", "แหล่งที่มาไม่น่าเชื่อถือ"], ["ไม่มีประกาศนี้บนเพจทางการของโรงเรียน", "ข้อมูลจริงต้องตรวจสอบกับแหล่งทางการได้"], ["มีคนกดไลก์ 200 คน", 0]]}, "c": [{"x": "เช็กกับเพจโรงเรียนหรือถามครูก่อนเชื่อ", "q": 2, "f": "ภาพตัดต่อทำให้ดูน่าเชื่อได้ง่าย การตรวจสอบจากแหล่งทางการคือทางที่ถูกต้อง", "p": 10}, {"x": "เชื่อเลย แล้วรีบบอกทุกคนว่าพรุ่งนี้หยุด", "q": 0, "f": "ข้อมูลเท็จอาจทำให้เพื่อนหลายคนขาดเรียน", "p": -10, "r": -4, "fx": "fake"}, {"x": "รอดูว่ามีคนแชร์เยอะไหม ถ้าเยอะก็น่าจะจริง", "q": 0, "f": "จำนวนคนแชร์ไม่ได้บอกว่าข้อมูลจริง", "p": -6}], "id": 19}, {"t": "หลังเลิกเรียน", "pl": "สวนป่า", "who": "รุ่นพี่", "mp": "out", "n": [22, 21], "np": "big", "tag": "MEDIA", "lv": 3, "x": "รุ่นพี่ชวนว่า \"ลงทุนกับเว็บนี้สิ ลง 100 บาท ได้คืน 1,000 ในวันเดียว\"", "e": {"k": "chat", "h": "ข้อความชวนลงทุน", "L": [["ลงทุน 100 บาท ได้กำไร 1,000 บาทภายใน 1 วัน", "ผลตอบแทนสูงเกินจริงมาก"], ["ชวนเพื่อนมาสมัครได้ค่าคอมมิชชันคนละ 50 บาท", "เน้นหาสมาชิกใหม่ ลักษณะของแชร์ลูกโซ่"], ["การันตีไม่มีขาดทุน 100%", "การลงทุนจริงมีความเสี่ยงเสมอ"], ["ระบบเปิดให้ฝากได้ 24 ชั่วโมง", 0]]}, "c": [{"x": "ปฏิเสธและเตือนพี่ว่าเหมือนแชร์ลูกโซ่", "q": 2, "f": "ผลตอบแทนสูงผิดปกติและการเน้นหาสมาชิก คือสัญญาณของการหลอกลงทุน", "p": 10, "s": 4}, {"x": "ลองลงทุนแค่ 100 บาทดูก่อนเผื่อได้จริง", "q": 0, "f": "เงินมักหายไปทั้งหมด และอาจถูกชักชวนให้ลงเพิ่ม", "p": -8, "s": -4, "fx": "scam"}, {"x": "ชวนเพื่อน ๆ มาสมัครต่อเพื่อรับค่าคอม", "q": 0, "f": "เป็นการพาคนอื่นไปเสียเงินด้วย", "p": -8, "r": -8}], "id": 20}, {"t": "คาบเรียน", "pl": "ห้องเรียน อาคาร ๑", "who": "เพื่อนข้างโต๊ะ", "mp": "c1", "n": [8, 5], "np": "stu", "tag": "PRIV", "lv": 3, "x": "เพื่อนเพิ่งโหลดแอปไฟฉายมาใหม่ \"ทำไมแอปถามขอสิทธิ์เยอะจัง\"", "e": {"k": "app", "h": "แอป \"ไฟฉายสว่างสุด\" ขออนุญาต", "L": [["ขอเข้าถึงรายชื่อผู้ติดต่อทั้งหมด", "แอปไฟฉายไม่จำเป็นต้องใช้รายชื่อผู้ติดต่อ"], ["ขอเข้าถึงไมโครโฟนตลอดเวลา", "ไม่เกี่ยวกับการเปิดไฟฉาย อาจแอบฟัง"], ["ขอเข้าถึงตำแหน่งที่อยู่", "ไม่จำเป็นต่อการทำงานของไฟฉาย"], ["ขอเข้าถึงกล้องเพื่อเปิดแฟลช", 0]]}, "c": [{"x": "ลบแอป แล้วใช้ไฟฉายในตัวเครื่องแทน", "q": 2, "f": "อนุญาตเฉพาะสิทธิ์ที่จำเป็นต่อการทำงานของแอป เพื่อปกป้องข้อมูลส่วนตัว", "s": 10}, {"x": "กดอนุญาตทั้งหมด จะได้ใช้แอปได้เร็ว ๆ", "q": 0, "f": "ข้อมูลส่วนตัวและรายชื่อเพื่อนอาจรั่วไหล", "s": -10}, {"x": "กดอนุญาตไว้ก่อน แล้วค่อยไปปิดทีหลัง", "q": 1, "f": "ข้อมูลอาจถูกเก็บไปแล้วตั้งแต่ตอนที่อนุญาต", "s": -4}], "id": 21}, {"t": "คาบเรียน", "pl": "ห้องคอมพิวเตอร์ อาคาร ๕", "who": "เพื่อนข้างโต๊ะ", "mp": "com", "n": [6, 4], "np": "stu", "tag": "ETH", "lv": 1, "x": "วันอินเทอร์เน็ตปลอดภัย! โรงเรียนจัดประกวดโปสเตอร์ เพื่อนบอก \"เอารูปสวย ๆ จากเน็ตมาใส่ ไม่ต้องบอกที่มาก็ได้\"", "e": {"k": "web", "h": "ผลการค้นหารูปภาพ", "L": [["รูปภาพมีลายน้ำชื่อผู้สร้าง", "ผลงานมีเจ้าของ ต้องได้รับอนุญาตหรืออ้างอิง"], ["ข้อความใต้รูป: สงวนลิขสิทธิ์ ห้ามนำไปใช้", "ระบุชัดว่าห้ามนำไปใช้"], ["เพื่อนจะลบลายน้ำออกก่อนใช้", "การลบชื่อเจ้าของคือการละเมิดลิขสิทธิ์"], ["รูปมีความละเอียดสูง", 0]]}, "c": [{"x": "ใช้รูปที่อนุญาตและอ้างอิงที่มา", "q": 2, "f": "การเคารพลิขสิทธิ์และอ้างอิงแหล่งที่มาคือจริยธรรมของพลเมืองดิจิทัล", "r": 8, "p": 4}, {"x": "เอารูปนั้นมาใช้แล้วลบลายน้ำออก", "q": 0, "f": "เป็นการละเมิดลิขสิทธิ์ผลงานของผู้อื่น", "r": -10}, {"x": "เอารูปนั้นมาใช้โดยไม่ลบลายน้ำ", "q": 1, "f": "ดีกว่าลบลายน้ำ แต่รูปนี้ห้ามนำไปใช้ ควรเลือกรูปที่อนุญาต", "r": -2}], "ev": "วันอินเทอร์เน็ตปลอดภัย", "id": 22}, {"t": "เช้า", "pl": "โดมอเนกประสงค์ (งานวันเด็ก)", "who": "เพื่อน", "mp": "dome", "n": [8, 6], "np": "stuG", "tag": "SEC", "lv": 1, "x": "งานวันเด็กที่โดม เพื่อนเปิดข้อความให้ดู \"มีคนแจกบัตรของขวัญวันเด็กฟรี แค่กรอกข้อมูลพ่อแม่\"", "e": {"k": "sms", "h": "ข้อความจาก \"ของขวัญวันเด็ก\"", "L": [["รับบัตรของขวัญวันเด็กฟรี 1,000 บาท", "ของฟรีมูลค่าสูงที่ไม่รู้ที่มา น่าสงสัย"], ["กรอกชื่อ เบอร์โทร และเลขบัญชีของผู้ปกครอง", "ขอข้อมูลทางการเงินของครอบครัว"], ["สิทธิ์มีจำกัด 50 คนแรกเท่านั้น", "เร่งให้รีบ ไม่มีเวลาตรวจสอบ"], ["สุขสันต์วันเด็ก", 0]]}, "c": [{"x": "ไม่กรอกข้อมูล และรีบบอกครูกับพ่อแม่", "q": 2, "f": "มิจฉาชีพใช้เทศกาลมาหลอกขอข้อมูล ต้องระวังเป็นพิเศษ", "s": 10}, {"x": "ลองกรอกข้อมูลพ่อแม่ไป เผื่อได้รางวัล", "q": 0, "f": "ข้อมูลบัญชีของครอบครัวอาจถูกนำไปใช้ขโมยเงิน", "s": -12, "fx": "scam"}, {"x": "ส่งต่อข้อความนี้ให้เพื่อนในห้องทุกคน", "q": 0, "f": "เป็นการกระจายกลลวง", "s": -6, "r": -6}], "ev": "งานวันเด็ก", "id": 23}, {"t": "พักเที่ยง", "pl": "สนามฟุตบอล (งานกีฬาสี)", "who": "เพื่อนร่วมทีม", "mp": "out", "n": [14, 12], "np": "stu", "tag": "KIND", "lv": 1, "x": "งานกีฬาสี! เพื่อนร่วมทีมถ่ายคลิปทีมตรงข้ามหกล้ม \"ตัดต่อใส่เสียงล้อเลียนแล้วโพสต์ดีไหม\"", "e": {"k": "post", "h": "คลิปที่กำลังจะโพสต์", "L": [["คลิปเพื่อนทีมตรงข้ามหกล้มเห็นหน้าชัด", "นำความผิดพลาดของคนอื่นมาล้อเลียน"], ["ใส่เสียงหัวเราะและคำล้อเลียน", "การตัดต่อเพื่อเยาะเย้ยเป็นการกลั่นแกล้งออนไลน์"], ["ตั้งค่าสาธารณะ แท็กทั้งโรงเรียน", "ทำให้เพื่อนอับอายในวงกว้าง"], ["เพลงประกอบสนุก ๆ", 0]]}, "c": [{"x": "ไม่โพสต์และส่งกำลังใจให้ทุกทีม", "q": 2, "f": "น้ำใจนักกีฬาใช้ได้ทั้งในสนามและในโลกออนไลน์", "r": 10}, {"x": "รีบโพสต์ลงเน็ตเลย ดูตลกดีออก", "q": 0, "f": "ทำให้เพื่อนอับอาย และอาจลุกลามเป็นความขัดแย้ง", "r": -10, "fx": "bully"}, {"x": "โพสต์คลิปได้แต่ไม่ใส่เสียงล้อ", "q": 1, "f": "ยังเป็นการเผยแพร่ความผิดพลาดของคนอื่นโดยไม่ได้รับอนุญาต", "r": -2}], "ev": "งานกีฬาสี", "id": 24}];
+/* ---------- คลังสถานการณ์ สุ่มโจทย์ ผลที่ตามมา ป้าย ---------- */
+let SC=[];
+const TORD={'เช้า':0,'คาบเรียน':1,'พักเที่ยง':2,'หลังเลิกเรียน':3};
+const LVN=['','ป.1–3','ป.4–6','ม.1 ขึ้นไป / ทั่วไป'];
+const CONSEQ={
+ scam:{t:'มีคนในหมู่บ้านถูกหลอกโอนเงินจากข้อความแบบเดียวกัน ถ้าเราเตือนกันไว้ก่อนคงไม่เกิดเรื่อง',s:-3,h:-3},
+ fake:{t:'ข่าวปลอมที่ส่งต่อไปทำให้หลายคนเชื่อผิด ๆ ต้องตามแก้ข่าวกันวุ่นวาย',p:-3,h:-2},
+ stranger:{t:'ผู้ปกครองตกใจมากเมื่อรู้ว่ามีการให้ข้อมูลกับคนแปลกหน้า ครูต้องเรียกประชุมเรื่องความปลอดภัยออนไลน์',s:-4,h:-3},
+ bully:{t:'เพื่อนที่ถูกล้อเลียนไม่อยากมาโรงเรียน ครูต้องเรียกทั้งกลุ่มมาพูดคุย',r:-3,h:-4},
+ account:{t:'บัญชีถูกนำไปส่งข้อความหลอกลวงเพื่อนคนอื่นต่อ ต้องแจ้งปิดบัญชีและตั้งรหัสผ่านใหม่ทั้งหมด',s:-3,h:-3},
+ virus:{t:'คอมพิวเตอร์ในห้องคอมติดไวรัส ต้องงดใช้ทั้งห้อง 1 วันเพื่อกำจัดไวรัส',s:-3,r:-2},
+ warn_ok:{t:'ลุงยามเล่าให้ชาวบ้านฟัง ทุกคนรู้ทันมิจฉาชีพมากขึ้น ลุงฝากขอบคุณ',p:2,h:4},
+ child_ok:{t:'ผู้ปกครองของน้องมาขอบคุณ และครูนำเรื่องนี้ไปเตือนนักเรียนทั้งโรงเรียน',s:2,h:4},
+ kind_ok:{t:'เพื่อนที่ถูกแกล้งส่งข้อความมาขอบคุณ ห้องเราตั้งกติกาไม่แกล้งกันในกลุ่มแชท',r:2,h:4}};
+const BADGES=[['secret','นักล่าความลับ','ค้นพบความลับในโรงเรียน 3 อย่าง',()=>prof.found.length>=3],['style','แฟชั่นนิสตา','ใส่ของแต่งตัวพร้อมกัน 3 ชิ้น',()=>Object.values(prof.wear).filter(Boolean).length>=3],['race','นักเก็บขยะสายฟ้า','แข่งเก็บขยะได้ 8 ชิ้นขึ้นไป',()=>(st.best||0)>=8],['honest','นักสืบตาไว','ตัดสินใจถูกต้อง 10 คดี',()=>st.log.filter(l=>l.q===2).length>=10],['clue','ตาเหยี่ยว','หาจุดผิดสังเกตได้ครบ 5 คดี',()=>st.log.filter(l=>l.cl===2).length>=5],
+ ['trash','นักเก็บขยะ','เก็บขยะครบ 10 ชิ้น',()=>st.a.trash>=10],['eco','รักษ์โลก','สะสมแต้มความดีรวม 10 แต้ม',()=>st.ptAll>=10],
+ ['goal','นักเตะบ้านแบง','ยิงเข้าประตู 3 ลูก',()=>st.a.goal>=3],['read','หนอนหนังสือ','อ่านหนังสือ 5 ครั้ง',()=>st.a.read>=5],
+ ['music','นักดนตรีน้อย','เล่นดนตรี 5 ครั้ง',()=>st.a.music>=5],['play','เด็กร่าเริง','เล่นสนามเด็กเล่น 3 ครั้ง',()=>st.a.play>=3],
+ ['explore','นักสำรวจ','เข้าอาคารครบ 8 แห่ง',()=>st.vis.length>=8],['pray','ใจบุญ','ไหว้พระ 3 ครั้ง',()=>st.a.pray>=3],
+ ['save','พอเพียง','จบสัปดาห์โดยมีเงินเหลือ 30 บาทขึ้นไป',()=>mode==='end'&&st.m>=30]];
+function badges(){BADGES.forEach(([k,n,d,f])=>{if(!st.bd.includes(k)&&f()){st.bd.push(k);setTimeout(()=>{toast(`ได้รับป้าย "${n}" · ${d}`);beep([784,988,1175,1568],.09)},300)}})}
+const fxLine=e=>[['ปลอดภัย',e.s],['รู้เท่าทัน',e.p],['พลเมืองดี',e.r],['ความสุข',e.h]].filter(x=>x[1]).map(([n,v])=>`<span style="color:${v>0?'var(--green)':'var(--red)'}">${n} ${v>0?'+':''}${v}</span>`).join('');
+function applyFx(k){const e=CONSEQ[k];st.s=cl(st.s+(e.s||0));st.p=cl(st.p+(e.p||0));st.r=cl(st.r+(e.r||0));st.h=cl(st.h+(e.h||0));st.done.push(k)}
+function news(){const ks=st.fxq.splice(0);ks.forEach(applyFx);hud();mode='news';kdir=tdir=-1;
+ panel.innerHTML=`<h3 class="mh">เรื่องที่ตามมาจากการกระทำของคุณ</h3>${ks.map(k=>`<div class="fb ${(CONSEQ[k].h||0)+(CONSEQ[k].s||0)+(CONSEQ[k].p||0)>=0?'good':'bad'}" style="margin-top:10px"><div>${esc(CONSEQ[k].t)}</div><div class="delta">${fxLine(CONSEQ[k])}</div></div>`).join('')}
+ <div class="row" style="justify-content:space-between"><button class="go ghost sm" id="sp">ฟังออกเสียง</button><button class="go" id="ok">รับทราบ</button></div>`;
+ $('sp').onclick=()=>speak(ks.map(k=>CONSEQ[k].t).join(' '));$('ok').onclick=()=>{stopSpeak();mode='walk';controls();hint()};$('ok').focus({preventScroll:true});
+ if(st.auto)speak('เรื่องที่ตามมา '+ks.map(k=>CONSEQ[k].t).join(' '))}
+
+/* ---------- อ่านออกเสียง ---------- */
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak){toast('อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';u.rate=.92;
+ const v=speechSynthesis.getVoices().find(v=>/^th/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function stopSpeak(){try{canSpeak&&speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- รหัสผล ---------- */
+const enc=o=>'KC1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=c=>{try{let b=c.slice(4).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}};
+const rankOf=sc=>sc>=85?'ยอดนักสืบไซเบอร์':sc>=65?'นักสืบมือโปร':sc>=45?'นักสืบฝึกหัด':'ต้องฝึกอีกนิด';
+
+/* ---------- หน้าสำหรับครู ---------- */
+function teacher(){mode='teacher';stopSpeak();document.querySelector('.box').classList.add('tv');let saved='';try{saved=localStorage.getItem('kd-cy-t')||''}catch(e){}
+ if(location.hash!=='#teacher')try{history.replaceState(null,'','#teacher')}catch(e){}
+ panel.innerHTML=`<h2 class="mh" style="font-size:26px">สรุปผลทั้งห้อง สำหรับครู</h2>
+ <p class="tag">ให้นักเรียนกด "คัดลอกผลส่งครู" ตอนจบเกม แล้วส่งในไลน์ ครูคัดลอกข้อความทั้งหมดมาวางในช่องนี้ได้เลย ระบบจะดึงเฉพาะรหัสที่ขึ้นต้นด้วย KC1- ให้เอง</p>
+ <textarea id="ta" rows="6" placeholder="วางข้อความหรือรหัสผลของนักเรียนที่นี่">${esc(saved)}</textarea>
+ <div class="row" style="justify-content:flex-start"><button class="go" id="run">ประมวลผล</button><button class="go ghost sm" id="clr">ล้างข้อมูล</button><button class="go ghost sm" id="back">กลับไปหน้าเกม</button></div>
+ <div id="out"></div>`;
+ $('run').onclick=()=>{try{localStorage.setItem('kd-cy-t',$('ta').value)}catch(e){}tReport($('ta').value)};
+ $('clr').onclick=()=>{$('ta').value='';$('out').innerHTML='';try{localStorage.removeItem('kd-cy-t')}catch(e){}};
+ $('back').onclick=()=>{document.querySelector('.box').classList.remove('tv');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}title()};
+ if(saved)tReport(saved)}
+function tReport(txt){const codes=[...new Set(txt.match(/KC1-[A-Za-z0-9_-]+/g)||[])],rows=codes.map(dec).filter(r=>r&&r.n!=null);
+ if(!rows.length){$('out').innerHTML='<p class="note">ยังไม่พบรหัสผล ลองวางข้อความที่นักเรียนส่งมาอีกครั้ง</p>';return}
+ rows.sort((a,b)=>b.sc-a.sc);const avg=Math.round(rows.reduce((a,r)=>a+r.sc,0)/rows.length);
+ const qq=rows.filter(r=>r.q&&r.q[0]!=null&&r.q[1]!=null),qa0=qq.length?(qq.reduce((a,r)=>a+r.q[0],0)/qq.length).toFixed(1):'-',qa1=qq.length?(qq.reduce((a,r)=>a+r.q[1],0)/qq.length).toFixed(1):'-';const cnt={};rows.forEach(r=>{const k=rankOf(r.sc);cnt[k]=(cnt[k]||0)+1});
+ const qs={};rows.forEach(r=>(r.ch||[]).forEach(([id,q,k])=>{const o=qs[id]=qs[id]||{n:0,g:0,ch:[0,0,0]};o.n++;if(q===2)o.g++;o.ch[k]++}));
+ const qa=Object.entries(qs).map(([id,o])=>({id:+id,...o,pc:Math.round(o.g/o.n*100)})).sort((a,b)=>a.pc-b.pc);
+ const bn=k=>(BADGES.find(b=>b[0]===k)||[,'?'])[1];
+ $('out').innerHTML=`<div class="sum"><div><b>${rows.length}</b>ผู้เล่น</div><div><b>${avg}</b>คะแนนเฉลี่ย</div>${['ยอดนักสืบไซเบอร์','นักสืบมือโปร','นักสืบฝึกหัด','ต้องฝึกอีกนิด'].map(k=>`<div><b>${cnt[k]||0}</b>${k}</div>`).join('')}</div>
+ <h3 class="mh" style="margin-top:16px">บอร์ดยอดนักสืบไซเบอร์ประจำสัปดาห์</h3><p class="tag">แคปหน้าจอไปติดบอร์ดหน้าห้อง หรือฉายขึ้นจอได้เลย</p>
+ <ol class="board">${rows.slice(0,10).map((r,i)=>`<li class="${i<3?'top':''}"><span class="no">${i+1}</span><span class="nm">${esc(r.n)}<small>${esc(r.c)}${r.rk?' · '+esc(r.rk):''}</small></span><span class="pt">${+r.sc}<small>${(r.b||[]).length} ป้าย</small></span></li>`).join('')}</ol>
+ ${(()=>{const gp={};rows.forEach(r=>{const k=(r.rc?r.rc+' · ':'')+(r.c||'-');const o=gp[k]=gp[k]||{n:0,t:0,b:0};o.n++;o.t+=r.sc;o.b+=(r.b||[]).length});const gs=Object.entries(gp).map(([k,o])=>({k,n:o.n,a:Math.round(o.t/o.n),b:(o.b/o.n).toFixed(1)})).sort((a,b)=>b.a-a.a);
+  return gs.length>1?`<h3 class="mh" style="margin-top:16px">เปรียบเทียบแต่ละห้อง</h3>${gs.map((g,i)=>`<div class="grow"><span>${i+1}. ${esc(g.k)} <small>(${g.n} คน · ป้ายเฉลี่ย ${g.b})</small></span><div class="bar"><i style="width:${g.a}%;background:${i===0?'#ffc531':'#7fb0ff'}"></i></div><b>${g.a}</b></div>`).join('')}`:''})()}
+ <details class="tips"><summary>ไอเดียใช้เกมในห้องเรียนให้นักเรียนอยากเล่น</summary><ul>
+  <li>ติดบอร์ดอันดับ "ยอดนักสืบไซเบอร์ประจำสัปดาห์" หน้าห้อง</li>
+  <li>ให้ทุกห้องใช้รหัสห้องเดียวกัน แล้วแข่งคะแนนเฉลี่ยระหว่างห้อง</li>
+  <li>ให้รางวัลจริงคู่กับป้ายในเกม เช่น ได้ป้าย "นักเก็บขยะ" แล้วช่วยเก็บขยะจริง รับสติกเกอร์จากครู</li>
+  <li>บอกแค่ว่า "ในโรงเรียนมีความลับซ่อนอยู่ 6 อย่าง" ไม่ต้องบอกว่าอยู่ที่ไหน ให้นักเรียนสำรวจเอง</li>
+  <li>เปิด "ข้อที่ควรนำมาอภิปราย" ด้านล่างขึ้นจอ แล้วถามว่าทำไมหลายคนเลือกแบบนั้น</li></ul></details>
+ <h3 class="mh" style="margin-top:16px">คะแนนรายคน</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>ชื่อ</th><th>ชั้น/กลุ่ม</th><th>รหัสห้อง</th><th>ระดับโจทย์</th><th>ตำแหน่ง</th><th class="n">คะแนน</th><th>ผล</th><th class="n">ปลอดภัย</th><th class="n">รู้เท่าทัน</th><th class="n">พลเมืองดี</th><th>ป้าย</th></tr></thead><tbody>
+ ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td>${esc(r.c)}</td><td>${esc(r.rc||'-')}</td><td>${esc(LVN[r.l]||'-')}</td><td>${esc(r.rk||'-')}</td><td class="n"><b>${+r.sc}</b></td><td>${rankOf(r.sc)}</td><td class="n">${+r.s}</td><td class="n">${+r.p}</td><td class="n">${+r.r}</td><td>${(r.b||[]).map(bn).map(esc).join(', ')||'-'}</td></tr>`).join('')}</tbody></table></div>
+ <h3 class="mh" style="margin-top:16px">ข้อที่ควรนำมาอภิปรายในห้อง</h3><p class="tag">เรียงจากข้อที่นักเรียนเลือกทางที่ดีที่สุดได้น้อยที่สุด</p>
+ ${qa.slice(0,10).map(o=>{const sc=BANK[o.id];if(!sc)return'';const wi=[0,1,2].filter(i=>sc.c[i].q<2).sort((a,b)=>o.ch[b]-o.ch[a])[0];
+  return `<div class="qa"><div class="qh"><b>${o.pc}%</b> เลือกถูก · ตอบ ${o.n} คน · ${esc(sc.pl)}</div><div>${esc(sc.x)}</div>${o.ch[wi]?`<div class="tag">ตัวเลือกที่ผิดที่ถูกเลือกมากที่สุด: <b>${esc(sc.c[wi].x)}</b> (${o.ch[wi]} คน)</div>`:''}</div>`}).join('')}
+ <div class="row" style="justify-content:flex-start"><button class="go" id="tsv">คัดลอกเป็นตาราง</button></div><p class="note" id="tmsg">วางใน Excel หรือ Google Sheets ได้ทันที</p>`;
+ $('tsv').onclick=async()=>{const t=['ลำดับ\tชื่อ\tชั้น/กลุ่ม\tรหัสห้อง\tระดับโจทย์\tตำแหน่ง\tคะแนน\tผล\tปลอดภัย\tรู้เท่าทัน\tพลเมืองดี\tความสุข\tแต้มความดี\tป้าย',...rows.map((r,i)=>[i+1,r.n,r.c,r.rc||'',LVN[r.l]||'',r.rk||'',r.sc,rankOf(r.sc),r.s,r.p,r.r,r.h,r.pt,(r.b||[]).map(bn).join(', ')].join('\t'))].join('\n');
+  try{await navigator.clipboard.writeText(t);$('tmsg').textContent='คัดลอกแล้ว วางในตารางได้เลย'}catch(e){$('tmsg').textContent='คัดลอกไม่ได้ในอุปกรณ์นี้ ลองใช้คอมพิวเตอร์'}}}
+/* ---------- รหัสห้อง: สุ่มแบบกำหนดได้ ---------- */
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function buildRun(lv,code){const rnd=code?mulberry(hashStr(code.trim().toLowerCase()+'|'+lv)):Math.random;
+ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const pool=sh(BANK.filter(s=>!s.ev&&s.lv<=lv)).slice(0,15),ev=sh(BANK.filter(s=>s.ev))[0],evd=1+Math.floor(rnd()*4),run=[];
+ for(let d=0;d<5;d++){const day=pool.slice(d*3,d*3+3);if(d===evd)day.push(ev);day.sort((a,b)=>TORD[a.t]-TORD[b.t]).forEach(s=>run.push(Object.assign({},s,{d})))}return run}
+const evToday=()=>{const sc=SC[st.i];return sc?(SC.find(s=>s.ev&&s.d===sc.d)||{}).ev:null};
+
+
+/* ---------- แบบทดสอบ ---------- */
+const QUIZ=[
+ ['รหัสผ่านข้อใดปลอดภัยที่สุด',['Ban#Baeng2569!kd','123456','password','วันเกิดของตัวเอง']],
+ ['ได้ข้อความแจ้งว่าได้รางวัล ให้กดลิงก์ ควรทำอย่างไร',['ไม่กดลิงก์ และลบข้อความ','กดดูก่อน','ส่งต่อให้เพื่อน','กรอกข้อมูลให้ครบ']],
+ ['ข้อมูลใดไม่ควรเปิดเผยบนโลกออนไลน์',['ที่อยู่บ้านและเบอร์โทรศัพท์','สีที่ชอบ','อาหารที่ชอบ','การ์ตูนที่ชอบ']],
+ ['ก่อนแชร์ข่าว ควรทำอย่างไร',['ตรวจสอบแหล่งที่มาที่น่าเชื่อถือ','แชร์ทันทีถ้าคนแชร์เยอะ','ดูแค่หัวข้อข่าว','แชร์ถ้าเพื่อนส่งมา']],
+ ['ถ้าถูกกลั่นแกล้งทางออนไลน์ ควรทำอย่างไร',['เก็บหลักฐาน บล็อก และบอกผู้ใหญ่ที่ไว้ใจ','ตอบโต้กลับให้แรงกว่า','เก็บไว้คนเดียว','ลบบัญชีทิ้งทันที']],
+ ['รหัส OTP ควรบอกใครได้บ้าง',['ไม่บอกใครเลย','เจ้าหน้าที่ธนาคารที่โทรมา','เพื่อนสนิท','คนที่ส่งข้อความมาขอ']],
+ ['ไฟล์ใดน่าสงสัยว่าเป็นไวรัสมากที่สุด',['รูปภาพ.exe','รายงาน.docx','เพลง.mp3','ภาพ.jpg']],
+ ['การใช้อินเทอร์เน็ตอย่างสมดุล คือข้อใด',['แบ่งเวลาเรียน เล่น และพักผ่อนอย่างเหมาะสม','เล่นเกมทั้งคืน','ไม่นอนเพื่อดูคลิป','ใช้มือถือตลอดเวลาที่ว่าง']],
+ ['นำรูปภาพจากอินเทอร์เน็ตมาใช้ในงาน ควรทำอย่างไร',['ใช้รูปที่อนุญาตให้ใช้ และอ้างอิงแหล่งที่มา','ลบลายน้ำแล้วใช้','ใช้ได้เลยทุกรูป','บอกว่าวาดเอง']],
+ ['แอปไฟฉายขอเข้าถึงรายชื่อผู้ติดต่อ ควรทำอย่างไร',['ปฏิเสธ เพราะไม่จำเป็นต่อการใช้งาน','อนุญาตทุกอย่าง','อนุญาตแล้วค่อยลบ','ให้เพื่อนตัดสินใจแทน']]];
+function quiz(qs,title,intro,done){mode='quiz';kdir=tdir=-1;let i=0,ok=0;const res=[];
+ const show=()=>{const[q,opts]=qs[i],ord=[0,1,2,3].sort(()=>Math.random()-.5);
+  panel.innerHTML=`<div class="who">${esc(title)} · ข้อ ${i+1}/${qs.length}<button class="spk" id="sp">ฟังโจทย์</button></div>${i===0&&intro?`<p class="tag">${intro}</p>`:''}<p class="txt">${esc(q)}</p>
+  <div id="qo">${ord.map((k,n)=>`<button class="btn" data-k="${k}">${'กขคง'[n]}. ${esc(opts[k])}</button>`).join('')}</div><div id="qf" class="note"></div>`;
+  const rd=()=>speak(q+' '+ord.map((k,n)=>'กขคง'[n]+' '+opts[k]).join(' '));$('sp').onclick=rd;if(st.auto)rd();
+  panel.querySelectorAll('#qo .btn').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;stopSpeak();panel.querySelectorAll('#qo .btn').forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.style.borderColor='var(--green)'});
+   if(k===0){ok++;b.style.background='light-dark(#e3f6ec,#123526)';beep([784,1047])}else{b.style.borderColor='var(--red)';beep([330,262],.1)}res.push(k===0?1:0);
+   $('qf').innerHTML=k===0?'ถูกต้อง':'คำตอบที่ถูกคือ '+esc(opts[0]);setTimeout(()=>{i++;i<qs.length?show():fin()},k===0?700:1500)})};
+ const fin=()=>{panel.innerHTML=`<div class="ttl"><h3 class="mh">${esc(title)}</h3><div class="big">${ok}<span style="font-size:22px">/${qs.length}</span></div><p class="sub">ตอบถูก ${ok} ข้อ</p>
+  <button class="go" id="qd">ไปต่อ →</button></div>`;$('qd').onclick=()=>done(ok,res);$('qd').focus({preventScroll:true})};show()}
+
+/* ---------- บันทึกเกม ---------- */
+const SAVE='kd-cy-save';
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({st,SC,v:2}))}catch(e){}}
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE)||'null');return s&&s.v===2&&s.SC&&s.st&&s.st.i<s.SC.length?s:null}catch(e){return null}}
+function clearSave(){try{localStorage.removeItem(SAVE)}catch(e){}}
+function resume(){const s=loadSave();if(!s)return;Object.assign(st,s.st);SC=s.SC;loadProf(st.name);if(!st.fr)st.fr=[];mode='walk';startDay(true);pend='เล่นต่อจากที่ค้างไว้ · '+DAYS[SC[st.i].d];controls();hud();hint();window.scrollTo({top:0})}
+
+/* ---------- เพลงประกอบ 8 บิต ---------- */
+const TRK={เช้า:{sp:.17,l:[12,-1,14,16,19,-1,16,14,12,-1,9,-1,7,9,12,-1,14,-1,16,19,21,-1,19,16,14,-1,12,-1,14,-1,-1,-1],b:[0,0,5,7,0,0,7,7]},
+ คาบเรียน:{sp:.16,l:[7,9,12,9,14,12,9,7,4,7,9,-1,7,4,2,-1,4,7,9,12,14,-1,12,9,7,-1,9,7,4,-1,-1,-1],b:[0,9,5,7,0,9,7,7]},
+ พักเที่ยง:{sp:.14,l:[12,16,19,16,21,19,16,12,14,16,14,12,9,-1,12,-1,16,19,21,24,21,19,16,-1,14,12,9,12,14,-1,-1,-1],b:[0,0,5,5,7,7,0,0]},
+ หลังเลิกเรียน:{sp:.22,l:[16,-1,-1,14,12,-1,9,-1,7,-1,-1,9,7,-1,4,-1,7,-1,9,-1,12,-1,9,7,4,-1,2,-1,0,-1,-1,-1],b:[0,9,5,7,0,5,7,0]},
+ ใน:{sp:.18,l:[12,-1,16,-1,19,-1,16,-1,14,-1,17,-1,21,-1,17,-1,12,-1,16,-1,19,-1,24,-1,19,-1,16,-1,12,-1,-1,-1],b:[0,0,5,5,2,2,7,7]}};
+let bT=0,bI=0,bK='';
+function bgm(){if(!st.mus||!['walk','menu','play','news','talk','mini'].includes(mode)||!AC||AC.state!=='running')return;
+ const sc=SC[st.i],k=M!==OUT?'ใน':sc?sc.t:'เช้า',tr=TRK[k];if(k!==bK){bK=k;bI=0}
+ if(bT<AC.currentTime)bT=AC.currentTime+.05;
+ while(bT<AC.currentTime+.25){const n=tr.l[bI%tr.l.length],v=mode==='talk'?.008:.016;if(n>=0)tone(NT_(n),bT-AC.currentTime,tr.sp*.85,'square',v);
+  if(bI%4===0)tone(NT_(tr.b[(bI>>2)%tr.b.length]-12),bT-AC.currentTime,tr.sp*3.6,'triangle',v*1.8);bT+=tr.sp;bI++}}
+setInterval(()=>{try{bgm()}catch(e){}},60);
+
+/* ---------- มินิเกม ---------- */
+function mini(k){
+ if(k==='pk'){mode='mini';kdir=tdir=-1;let n=0,g=0;const draw=(msg,kp,bl)=>{panel.innerHTML=`<h3 class="mh">ยิงจุดโทษกับครูโจ้</h3><p class="tag">ยิง 5 ลูก เลือกมุมที่จะยิง ถ้าผู้รักษาประตูพุ่งไปผิดทาง ได้ประตู!</p>
+   <div class="goal">${[0,1,2].map(i=>`<div>${kp===i?'<span class="kp">ผู้รักษาประตู</span>':''}${bl===i?'<span class="bl"></span>':''}</div>`).join('')}</div>
+   <p class="txt" style="text-align:center">${msg} · ลูกที่ ${Math.min(n+1,5)}/5 · ได้ ${g} ประตู</p>
+   ${n<5?`<div class="seg">${['ซ้าย','กลาง','ขวา'].map((t,i)=>`<button type="button" data-i="${i}">ยิง${t}</button>`).join('')}</div>`:`<div style="text-align:right"><button class="go" id="mx">เสร็จแล้ว</button></div>`}`;
+   panel.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,kp=Math.floor(Math.random()*3);n++;noise(0,.06,.2);
+    if(kp!==i){g++;[0,4,7].forEach((x,j)=>tone(NT_(x+12),j*.08,.12))}else tone(220,0,.2);draw(kp!==i?'ประตู!':'ผู้รักษาประตูเซฟได้',kp,i)});
+   const mx=$('mx');if(mx)mx.onclick=()=>{st.a.goal+=g;addH(g*2);toast(`ยิงจุดโทษได้ ${g} ประตู · ความสุข +${g*2}`);closeMenu()}};draw('พร้อมแล้ว',1,-1)}
+ if(k==='race'){if(st.race){toast('กำลังแข่งอยู่ รีบเก็บขยะเลย!');return}
+  st.race={t:45000,n:0};let c=0,tries=0;while(c<12&&tries<800){tries++;const x=22+Math.floor(Math.random()*23),y=8+Math.floor(Math.random()*17),t=g(OUT,x,y);
+   if(![G,FL,P,PZ,FD,CT].includes(t)||occ(OUT,x,y,null)||litter.some(l=>l.x===x&&l.y===y))continue;litter.push({x,y,k:c%2,race:1});c++}
+  toast('เริ่ม! เก็บขยะให้ได้มากที่สุดใน 45 วินาที');beep([523,523,784],.15)}
+ if(k==='quiz'){const day=SC[st.i]?SC[st.i].d:0;if(st.qd===day){toast('ครูโอม: วันนี้ตอบไปแล้ว พรุ่งนี้มาใหม่นะ');return}
+  st.qd=day;const qs=QUIZ.slice().sort(()=>Math.random()-.5).slice(0,3);
+  quiz(qs,'ตอบคำถามที่ห้องสมุด','ตอบถูกข้อละ 1 แต้มความดี',ok=>{prof.pt+=ok;st.ptAll+=ok;st.a.read++;toast(`ได้ ${ok} แต้มความดีจากการตอบคำถาม`);mode='walk';closeMenu();hud()})}}
+function raceTick(dt){if(!st.race||mode!=='walk')return;st.race.t-=dt;
+ $('hint').textContent=`เก็บขยะแข่งเวลา: เหลือ ${Math.max(0,Math.ceil(st.race.t/1000))} วินาที · เก็บได้ ${st.race.n} ชิ้น`;
+ if(st.race.t<=0){const n=st.race.n;st.race=null;litter=litter.filter(l=>!l.race);st.best=Math.max(st.best||0,n);addH(Math.min(10,n));
+  toast(`หมดเวลา! เก็บได้ ${n} ชิ้น (สถิติสูงสุด ${st.best}) · ความสุข +${Math.min(10,n)}`);beep([784,659,784,1047]);hint()}}
+
+/* ---------- เกียรติบัตร ---------- */
+function cert(rank,score){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+ return `<div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+ <p class="cn">${esc(st.name)}</p><p>${esc(st.cls)}</p><p>ผ่านการเรียนรู้วิชาคอมพิวเตอร์ด้วยเกม "นักสืบไซเบอร์บ้านแบง" ได้คะแนน ${score} คะแนน<br>ระดับ <b>${esc(rank)}</b> · ป้ายความดี ${st.bd.length} ป้าย</p>
+ <p class="cs">ขอให้เป็นพลเมืองดิจิทัลที่ปลอดภัย รู้เท่าทัน และมีความรับผิดชอบ · ให้ไว้ ณ วันที่ ${d}</p>
+ <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div>`}
+/* ---------- ไทล์และแผนที่ ---------- */
+const T=16,S=3,VW=15,VH=11;
+const [G,P,TR,FN,RF,WL,WN,DR,FD,FL,PZ,BN,FP,TK,HG,CT,NT,PG,SW,SL,GF,CR,WD,TF,IW,IF,EX,DSK,BRD,PC,SH,TB,STL,COP,BNK,PIA,DRM,RN,STG,TDK,LF,PLT]=[...Array(42).keys()];
+const SOLID=new Set([TR,FN,RF,WL,WN,DR,BN,FP,TK,HG,NT,SW,SL,CR,IW,IF,DSK,BRD,PC,SH,TB,STL,COP,BNK,PIA,DRM,RN,TDK,LF,PLT]);
+const hs=(x,y)=>(((x*73856093)^(y*19349663))>>>0);
+const mk=(id,name,w,h)=>({id,name,w,h,t:new Uint8Array(w*h),rc:[],bid:[],labels:[],npcs:[]});
+const g=(M,x,y)=>(x<0||y<0||x>=M.w||y>=M.h)?(M.id==='out'?FN:IW):M.t[y*M.w+x];
+const s=(M,x,y,t)=>{if(x>=0&&y>=0&&x<M.w&&y<M.h)M.t[y*M.w+x]=t};
+const rr=(M,x,y,w,h,t)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)s(M,i,j,t)};
+const ROOMS={},DOORS={},RDOOR={};
+
+const OUT=mk('out','โรงเรียนบ้านแบง',48,30);
+{const M=OUT,set=(x,y,t)=>s(M,x,y,t),rect=(x,y,w,h,t)=>rr(M,x,y,w,h,t),get=(x,y)=>g(M,x,y),W=M.w,H=M.h;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(hs(x,y)%13===0)set(x,y,FL);
+ rect(0,0,W,1,FN);rect(0,H-1,W,1,FN);rect(0,0,1,H,FN);rect(W-1,0,1,H,FN);
+ rect(0,6,43,2,P);rect(7,6,2,19,P);rect(34,6,2,19,P);rect(0,23,36,2,P);
+ rect(10,10,21,11,FD);rect(31,10,3,4,CT);rect(31,14,3,1,NT);rect(31,15,3,4,CT);rect(32,19,2,4,PZ);
+ rect(12,21,7,2,PG);set(13,21,SW);set(14,21,SW);set(16,21,SL);
+ rect(3,8,4,2,PZ);set(4,8,FP);rect(37,19,8,5,PZ);
+ const bld=(x,y,w,h,r,col,doors,key)=>{rect(x,y,w,r,RF);rect(x,y+r,w,h-r,WL);
+  for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){M.rc[j*W+i]=col;M.bid[j*W+i]=key}
+  if(h-r>=2)for(let i=x;i<x+w;i++)if((i-x)%3===1)set(i,y+r,WN);
+  (doors||[]).forEach(([d,id])=>{set(d,y+h-1,DR);DOORS[d+','+(y+h-1)]=id;RDOOR[id]=[d,y+h-1]})};
+ const GRN='#6f9e5c',PUR='#8460a8';
+ bld(4,2,6,4,2,GRN,[[6,'c2']]);bld(11,2,6,4,2,GRN,[[13,'c1']]);bld(18,2,6,4,2,'#4f8f9a',[[20,'bank']]);
+ bld(25,2,2,2,2,'#7d8a96',[],'car');rect(25,4,2,2,CR);for(let j=4;j<6;j++)for(let i=25;i<27;i++)M.bid[j*W+i]='car';
+ bld(28,2,6,4,2,GRN,[[30,'com']]);bld(35,2,8,4,2,GRN,[[38,'c4']]);bld(1,4,2,2,1,'#a84a3a',[[1,'guard']]);bld(32,1,2,1,0,'#4f8f9a',[],'wc');
+ bld(1,8,2,2,1,'#e0b04a',[],'shrine');bld(10,8,2,2,1,'#8fb77a',[],'sala');bld(18,8,4,2,1,'#c8402c',[],'sala');bld(25,8,4,2,1,'#b9935a',[[26,'lib']]);
+ bld(2,10,5,5,3,'#e0b04a',[[4,'dome']]);bld(2,16,5,5,3,'#a86a4c',[[4,'can']]);
+ bld(37,8,3,2,1,'#5aa0d8',[],'water');bld(37,11,3,7,4,GRN,[[38,'c3']]);bld(41,10,4,4,2,'#d9822b',[[42,'mus']]);
+ bld(1,25,5,4,2,PUR,[],'pipe');bld(7,25,3,3,2,PUR,[],'house');bld(11,25,14,3,2,GRN,[],'kinder');bld(26,25,3,3,2,PUR,[],'house');bld(30,25,3,3,2,PUR,[],'house');bld(34,25,3,3,2,PUR,[],'house');bld(38,25,8,4,2,GRN,[],'sport');
+ [[8,1],[9,1],[10,1],[24,1],[25,1],[26,1],[40,17],[41,17]].forEach(([x,y])=>set(x,y,TK));
+ [[15,1],[16,1],[18,1],[19,1],[21,1],[22,1],[46,9],[46,10],[46,12],[46,13]].forEach(([x,y])=>set(x,y,HG));
+ [[13,8],[14,8],[16,8],[30,8],[31,8],[32,8],[33,8],[31,9],[32,9],[20,21],[21,22],[23,21],[29,21],[30,22],[24,22],[28,22],[1,20],[1,12],[46,6],[46,16],[46,22],[44,1],[2,1],[12,28],[22,28],[33,28],[37,28],[46,28]]
+  .forEach(([x,y])=>{const t=get(x,y);if(t===G||t===FL)set(x,y,TR)});
+ M.labels=[[7,2.9,'อาคาร ๒'],[14,2.9,'อาคาร ๑'],[21,2.9,'ธนาคารความดี'],[26,1.4,'โรงรถ'],[31,2.9,'อาคาร ๕'],[39,2.9,'อาคาร ๔'],[1.5,3.6,'ป้อม'],[33,0.6,'ห้องน้ำ'],
+  [2,8.4,'หอพระ'],[11,8.4,'ศาลา'],[20,8.4,'ศาลาแดง'],[27,8.4,'ห้องสมุดบ้านพ่อพอเพียง'],[4.5,11.2,'โดมอเนกประสงค์'],[4.5,17.2,'โรงอาหาร · สหกรณ์'],[20.5,12,'สนามฟุตบอล'],[32.5,10.6,'วอลเลย์บอล'],
+  [15.5,22.6,'สนามเด็กเล่น'],[26,21.3,'สวนป่า'],[38.5,8.4,'แท่นน้ำ'],[38.5,12.4,'อาคาร ๓'],[43,10.6,'อาคารดนตรี'],[41,20,'ลานอเนกประสงค์'],[3,25.8,'ประปา'],[8.5,25.8,'บ้านพักครู'],[18,25.8,'อาคารอนุบาล'],[27.5,25.8,'บ้านพักครู'],[31.5,25.8,'บ้านพักครู'],[35.5,25.8,'บ้านพักครู'],[42,25.8,'ศูนย์กีฬา']];
+}
+
+/* ---------- ห้องภายในอาคาร ---------- */
+const L={tch:['คิดก่อนคลิก คิดก่อนแชร์ นะนักเรียน','รหัสผ่านต้องเป็นความลับเสมอ','ถ้าเจออะไรแปลก ๆ ในโลกออนไลน์ มาบอกครูได้เลย'],
+ stu:['เมื่อวานมีคนส่งลิงก์แปลก ๆ มา เราไม่กดนะ','ตั้งรหัสผ่านใหม่แล้ว ยาวกว่าเดิมเยอะเลย','เห็นข่าวในเน็ต ต้องเช็กก่อนเชื่อ'],
+ lib:['ห้องสมุดมีหนังสือเรื่องความปลอดภัยออนไลน์ด้วยนะ','ข้อมูลในหนังสือตรวจสอบแหล่งที่มาได้','ตอบคำถามกับครูได้ วันละ 3 ข้อ'],
+ bank:['เอาขวดพลาสติกมาแลกแต้มความดีได้นะ','ขวด 1 ใบ ได้ 1 แต้ม สะสมแต้มแลกของรางวัลได้','ขยะบางอย่างมีค่า ถ้าเราแยกให้ถูก'],
+ vend:['ป้าเพิ่งรู้ว่าโฆษณาในเน็ตเชื่อไม่ได้ทุกอัน','ซื้อของออนไลน์ต้องดูรีวิวจริง','วันนี้มีข้าวมันไก่ อร่อยนะ'],
+ coop:['สหกรณ์มีขายแฟลชไดรฟ์ ใช้แล้วสแกนไวรัสด้วยนะ','เก็บใบเสร็จไว้ทุกครั้ง','จ่ายเงินแล้วตรวจเงินทอนด้วยนะ'],
+ guard:['ลุงได้ข้อความแปลก ๆ บ่อยมาก ต้องระวัง','ใครโทรมาขอรหัส ลุงไม่บอกแล้ว','ช่วยกันดูแลความปลอดภัยของโรงเรียน'],
+ mus:['ลองเล่นเครื่องดนตรีดูสิ กดปุ่ม A','เพลงในเน็ตก็มีลิขสิทธิ์นะ','ซ้อมทุกวัน เก่งขึ้นทุกวัน']};
+function room(id,name,w,h,floor,wall){const M=mk(id,name,w,h);rr(M,0,0,w,h,IW);rr(M,1,1,w-2,1,IF);rr(M,1,2,w-2,h-3,floor);
+ M.floor=floor;M.wall=wall;M.exit=[w>>1,h-1];s(M,w>>1,h-1,EX);M.labels=[[w/2,.5,name]];ROOMS[id]=M;return M}
+const npc=(x,y,p,nm,l,dir=0)=>({x,y,p,nm,l,dir});
+function cls(id,name){const M=room(id,name,12,9,WD,'#f1e3c2');rr(M,4,1,4,1,BRD);s(M,2,3,TDK);[3,5,7,9].forEach(x=>[4,6].forEach(y=>s(M,x,y,DSK)));
+ M.npcs=[npc(3,2,'tch','คุณครู',L.tch),npc(10,3,'stuG','เพื่อน',L.stu),npc(2,6,'stu','เพื่อน',L.stu,2)]}
+cls('c1','ห้องเรียน อาคาร ๑');cls('c2','ห้องเรียน อาคาร ๒');cls('c3','ห้องเรียน อาคาร ๓');cls('c4','ห้องเรียน อาคาร ๔');
+{const M=room('com','ห้องคอมพิวเตอร์ อาคาร ๕',12,9,TF,'#dfe8f2');rr(M,4,1,4,1,BRD);[3,5].forEach(y=>[2,3,4,8,9,10].forEach(x=>s(M,x,y,PC)));
+ M.npcs=[npc(3,4,'stu','เพื่อน',['ใช้คอมของโรงเรียนทำงานเท่านั้นนะ','อย่าลืมปิดเครื่องหลังใช้']),npc(10,2,'tch','ครูคอมพิวเตอร์',L.tch)]}
+{const M=room('lib','ห้องสมุดบ้านพ่อพอเพียง',12,9,WD,'#e9dcc0');rr(M,1,2,4,1,SH);rr(M,7,2,4,1,SH);[[3,5],[4,5],[8,5],[9,5]].forEach(([x,y])=>s(M,x,y,TB));s(M,1,6,PLT);
+ M.npcs=[npc(5,3,'tch','ครูโอม (ครูภาษาไทย)',L.lib),npc(10,6,'stuG','เพื่อน',['หนังสือเล่มนี้สนุกมาก','อ่านเงียบ ๆ นะ'],1)]}
+{const M=room('bank','ธนาคารความดี',10,8,TF,'#d8eef0');rr(M,2,3,6,1,BNK);s(M,1,6,PLT);s(M,8,6,PLT);
+ M.npcs=[npc(4,2,'tch','ครูธนาคารความดี',L.bank)]}
+{const M=room('can','โรงอาหาร · สหกรณ์',16,10,TF,'#f6e2c8');rr(M,2,3,7,1,STL);rr(M,11,3,4,1,COP);[2,3,4,11,12,13].forEach(x=>s(M,x,6,TB));
+ M.npcs=[npc(4,2,'vend','แม่ค้า',L.vend),npc(12,2,'tch','ครูสหกรณ์',L.coop),npc(3,7,'stu','เพื่อน',['ข้าวมันไก่ร้านนี้อร่อย','กินเสร็จแล้วไปเตะบอลกัน'],3)]}
+{const M=room('dome','โดมอเนกประสงค์',16,10,WD,'#f3e3b0');rr(M,4,2,8,2,STG);s(M,1,2,PLT);s(M,14,2,PLT);
+ M.npcs=[npc(2,5,'stuG','เพื่อน',['ขึ้นเวทีแล้วกด A ร้องเพลงได้นะ','วันศุกร์มีซ้อมการแสดง']),npc(13,6,'stu','เพื่อน',['โดมนี้ใช้จัดกิจกรรมของโรงเรียน'],1)]}
+{const M=room('mus','อาคารดนตรี',10,8,WD,'#f5d9b8');s(M,2,3,PIA);s(M,3,3,PIA);s(M,6,3,DRM);s(M,2,5,RN);s(M,3,5,RN);
+ M.npcs=[npc(8,3,'tch','ครูโดฟเดฟ',L.mus,1)]}
+{const M=room('guard','ป้อมยาม',8,7,TF,'#e6e0d4');s(M,2,3,TDK);s(M,5,2,LF);M.npcs=[npc(2,2,'big','ลุงยาม',L.guard)]}
+
+OUT.npcs=[Object.assign(npc(9,15,'tch','ครูโจ้',[]),{g:'pk',dir:2}),Object.assign(npc(36,21,'stuG','พี่สภานักเรียน',[]),{g:'race',dir:2})];
+ROOMS.lib.npcs[0].g='quiz';
+OUT.labels.push([9.5,14.3,'ยิงจุดโทษ'],[36.5,20.3,'แข่งเก็บขยะ']);
+/* ---------- วาดไทล์ ---------- */
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*a)));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+const isB=t=>t===RF||t===WL||t===WN||t===DR;
+const BOOKC=['#d9412b','#1d3a7a','#1f9d61','#e0b04a','#8460a8','#4f8f9a'];
+function drawTile(M,o,x,y){const t=g(M,x,y),X=x*T,Y=y*T,h=hs(x,y),c=M.rc[y*M.w+x]||'#c8402c';
+ const R=(col,a,b,w,hh)=>{o.fillStyle=col;o.fillRect(X+a,Y+b,w,hh)};
+ const grass=()=>{R('#6cc04a',0,0,16,16);for(let k=0;k<4;k++){const v=(h>>(k*5))&255;R('#58a83c',v%15,(v>>4)%15,1,2)}};
+ const floor=()=>{if(M.floor===WD){R('#c99a63',0,0,16,16);for(let k=0;k<4;k++)R('#b5874f',0,k*4+3,16,1);R('#b5874f',(x+y)%2?5:11,0,1,16)}else{R('#ece8df',0,0,16,16);R('#d6d0c4',0,0,16,1);R('#d6d0c4',0,0,1,16)}};
+ if([G,TR,FN,FL,TK,HG].includes(t))grass();
+ if(t===P){R('#c9cbc4',0,0,16,16);for(let k=0;k<3;k++){const v=(h>>(k*6))&255;R('#b6b8b0',v%14,(v>>3)%14,2,1)}}
+ if(t===PZ||t===FP||t===BN){R('#e6dcc4',0,0,16,16);R('#d3c7aa',0,0,16,1);R('#d3c7aa',0,0,1,16)}
+ if(t===FD)R(x%2?'#86c264':'#79b658',0,0,16,16);
+ if(t===CT||t===NT)R('#e4d6b0',0,0,16,16);
+ if(t===NT){R('#3a3a3a',0,6,16,3);R('#ddd',0,7,16,1)}
+ if(t===PG||t===SW||t===SL){R('#ecd9a4',0,0,16,16);R('#dcc68c',h%12,(h>>4)%12,2,2)}
+ if(t===SW){R('#d9412b',1,1,2,14);R('#d9412b',13,1,2,14);R('#d9412b',1,1,14,2);R('#555',5,3,1,8);R('#555',10,3,1,8);R('#1d3a7a',4,10,8,2);R('rgba(0,0,0,.15)',4,13,8,2)}
+ if(t===SL){R('#888',2,2,2,13);R('#888',5,2,1,13);for(let k=0;k<4;k++)R('#aaa',2,4+k*3,4,1);R('#d9412b',2,1,10,3);R('#ffc531',7,3,5,12);R('#f0a800',8,3,1,12)}
+ if(t===CR){R('#b8b8b0',0,0,16,16);R('#a3a39b',0,7,16,1);if(y===4)R('#8d8d86',0,0,16,3)}
+ if(t===FL){R('#ff6b8b',4,5,2,2);R('#ffe066',10,9,2,2);R('#fff',7,12,2,2)}
+ if(t===TR){R('#2d6b34',2,12,12,3);R('#7a4b2a',6,9,4,6);R('#2f8a3a',1,1,14,10);R('#2f8a3a',3,-2,10,3);R('#49b04a',3,1,6,4);R('#236b2c',1,9,14,2)}
+ if(t===TK){R('rgba(0,0,0,.2)',2,13,13,2);R('#b9733f',2,2,12,12);R('#d6965f',1,4,14,8);R('#e8b07c',3,3,4,3);R('#9a5c30',1,8,14,1)}
+ if(t===HG){R('#3e6b3a',0,2,16,13);R('#4f8248',1,3,14,4);R('#2f5530',0,13,16,2)}
+ if(t===FN){R('#9aa3b2',0,5,16,2);R('#9aa3b2',0,10,16,2);R('#6f7889',2,3,3,11);R('#6f7889',10,3,3,11)}
+ if(t===BN){R('#8a5a3b',1,6,14,3);R('#5d3a24',2,12,2,3)}
+ if(t===RF){R(c,0,0,16,16);R(shade(c,.82),0,4,16,1);R(shade(c,.82),0,10,16,1);if(!isB(g(M,x,y-1)))R(shade(c,1.2),0,0,16,2);if(g(M,x,y+1)!==RF)R(shade(c,.6),0,14,16,2);if(!isB(g(M,x-1,y)))R(shade(c,.7),0,0,1,16);if(!isB(g(M,x+1,y)))R(shade(c,.7),15,0,1,16)}
+ if(t===WL||t===WN||t===DR){R('#f6ecd6',0,0,16,16);R(shade(c,1.1),0,0,16,1);if(!isB(g(M,x,y+1)))R('#c9b58c',0,13,16,3);if(!isB(g(M,x-1,y)))R('#d8c8a6',0,0,1,16);if(!isB(g(M,x+1,y)))R('#d8c8a6',15,0,1,16)}
+ if(t===WN){R('#5c6f8f',2,2,12,10);R('#9fd3f5',3,3,10,8);R('#e3f4ff',4,4,3,3);R('#5c6f8f',7,3,1,8)}
+ if(t===DR){R('#5d3a24',2,0,12,16);R('#8a5a3b',3,1,10,15);R('#ffd34d',10,8,2,2)}
+ if(t===FP)R('#9aa3b2',5,11,6,4);
+ // ภายใน
+ if(t===IW)R('#2e2a40',0,0,16,16);
+ if(t===IF||t===BRD){R(M.wall,0,0,16,16);R(shade(M.wall,.8),0,13,16,3);if(t===IF&&x%4===2){R('#8a7a60',3,2,10,8);R('#9fd3f5',4,3,8,6);R('#e3f4ff',5,4,2,2)}}
+ if(t===BRD){R('#5d3a24',0,1,16,11);R('#2f6b4a',0,2,16,9);R('#e8f5ee',2+(x%3),4,6,1);R('#e8f5ee',3,7,8,1);if(x%2)R('#ffd34d',10,9,3,1)}
+ if([WD,TF,EX,DSK,PC,SH,TB,STL,COP,BNK,PIA,DRM,RN,TDK,LF,PLT].includes(t))floor();
+ if(t===EX){R('#8a3b2a',2,3,12,12);R('#b5533a',3,6,10,1);R('#b5533a',3,10,10,1)}
+ if(t===DSK){R('#4a6fa5',5,11,6,5);R('#b07a45',1,2,14,7);R('#8a5a3b',1,8,14,2);R('#6b4228',2,10,2,3);R('#6b4228',12,10,2,3);R('#fff',4,3,5,3)}
+ if(t===TDK){R('#8a5a3b',0,3,16,9);R('#6b4228',0,11,16,2);R('#d9412b',3,5,4,3);R('#fff',9,5,4,3)}
+ if(t===PC){R('#b07a45',1,6,14,6);R('#8a5a3b',1,11,14,2);R('#333',4,0,8,7);R('#5cc2ff',5,1,6,4);R('#ddd',4,8,8,2)}
+ if(t===SH){R('#6b4228',0,0,16,16);R('#4a2d1a',1,7,14,1);R('#4a2d1a',1,14,14,1);for(let k=0;k<7;k++){R(BOOKC[(h>>k)%6],1+k*2,1+(k%2),2,6-(k%2));R(BOOKC[(h>>(k+3))%6],1+k*2,9,2,5)}}
+ if(t===TB){R('#d9a066',1,3,14,9);R('#b5874f',1,11,14,2);R('#fff',4,5,4,3);R('#fff',9,6,3,3)}
+ if(t===STL){R('#e07b39',0,5,16,11);R('#c4652a',0,5,16,2);R('#f3efe6',0,2,16,4);R('#888',3,0,5,4);R('#ffd34d',10,1,4,3)}
+ if(t===COP){R('#4f7fc4',0,5,16,11);R('#3c64a3',0,5,16,2);R('#f3efe6',0,2,16,4);R('#d9412b',2,0,2,4);R('#1f9d61',5,0,2,4);R('#ffc531',8,0,3,4);R('#fff',12,1,3,3)}
+ if(t===BNK){R('#4f8f9a',0,6,16,10);R('#3c6f78',0,6,16,2);R('rgba(170,225,250,.8)',1,0,14,6);if(x===4){R('#1f9d61',4,9,8,4);R('#fff',5,10,6,1)}}
+ if(t===PIA){R('#222',1,4,14,8);R('#fff',2,7,12,4);for(let k=0;k<4;k++)R('#222',3+k*3,7,1,2)}
+ if(t===DRM){R('#d9412b',3,4,10,9);R('#f4f4f4',4,3,8,3);R('#e0b04a',11,1,5,2)}
+ if(t===RN){R('#8a5a3b',1,6,14,6);for(let k=0;k<7;k++)R(k%2?'#e0b04a':'#c9952e',2+k*2,4,1,8)}
+ if(t===STG){R('#9b3b3b',0,0,16,16);R('#b54a4a',0,0,16,2);R('#86302f',0,8,16,1)}
+ if(t===LF){R('#b9935a',2,4,12,10);R('#8a6a3a',2,4,12,2);R('#fff',5,7,6,4)}
+ if(t===PLT){R('#a0522d',5,10,6,5);R('#2f8a3a',3,2,10,8);R('#49b04a',5,3,4,3)}}
+function bake(M){const c=document.createElement('canvas');c.width=M.w*T;c.height=M.h*T;const o=c.getContext('2d');
+ for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)drawTile(M,o,x,y);
+ if(M===OUT){o.strokeStyle='#f4f4f4';o.lineWidth=1;const sr=(x,y,w,h)=>o.strokeRect(x+.5,y+.5,w-1,h-1);
+  sr(10*T+3,10*T+3,21*T-6,11*T-6);o.fillStyle='#f4f4f4';o.fillRect(20.5*T,10*T+3,1,11*T-6);
+  sr(10*T+3,12.5*T,2.5*T,6*T);sr(28.5*T-3,12.5*T,2.5*T,6*T);o.beginPath();o.arc(20.5*T+.5,15.5*T,1.6*T,0,7);o.stroke();
+  sr(31*T+2,10*T+2,3*T-4,4*T-2);sr(31*T+2,15*T,3*T-4,4*T-2);o.strokeStyle='#4f7f3d';o.lineWidth=2;o.strokeRect(10*T+1,10*T+1,21*T-2,11*T-2)}
+ M.off=c}
+[OUT,...Object.values(ROOMS)].forEach(bake);
+
+/* ---------- ตัวละคร ---------- */
+function ch(c,x,y,dir,fr,p,w){const F=(col,a,b,w,h)=>{c.fillStyle=col;c.fillRect(x+a,y+b,w,h)};
+ const b=fr?-1:0;F('rgba(0,0,0,.22)',3,14,10,2);
+ F('#222',4,13+(fr?0:1),3,2);F('#222',9,13+(fr?1:0),3,2);F(p.s,5,11,2,2+(fr?0:1));F(p.s,9,11,2,2+(fr?1:0));
+ if(p.g)F(p.p,3,9+b,10,4);else F(p.p,4,9+b,8,3);
+ F(p.sh,4,5+b,8,5);F('#cfd7e6',4,9+b,8,1);if(dir!==3)F(p.g?'#1d3a7a':'#cfd7e6',7,5+b,2,2);
+ F(p.s,3,6+b,1,3);F(p.s,12,6+b,1,3);F(p.s,4,0+b,8,6);F(p.h,4,-1+b,8,2);
+ if(dir===3)F(p.h,4,0+b,8,5);
+ else if(dir===0){F(p.h,4,1+b,1,2);F(p.h,11,1+b,1,2);F('#222',6,3+b,1,2);F('#222',9,3+b,1,2);F('#f49a8a',5,5+b,1,1);F('#f49a8a',10,5+b,1,1)}
+ else if(dir===1){F(p.h,9,1+b,3,3);F('#222',5,3+b,1,2)}else{F(p.h,4,1+b,3,3);F('#222',10,3+b,1,2)}
+ if(p.g){F(p.h,3,0+b,1,7);F(p.h,12,0+b,1,7);F('#d9412b',11,-1+b,2,2)}
+ if(w)wearDraw(F,dir,b,w)}
+function car(c,x,y,col){const F=(cc,a,b,w,h)=>{c.fillStyle=cc;c.fillRect(x+a,y+b,w,h)};
+ F('rgba(0,0,0,.25)',2,4,13,28);F(col,2,2,12,28);F(shade(col,.8),3,12,10,9);F('#9fd3f5',3,7,10,5);F('#9fd3f5',3,22,10,3);
+ F('#ffe066',3,2,2,1);F('#ffe066',11,2,2,1);F('#d9412b',3,29,2,1);F('#d9412b',11,29,2,1);F('#222',1,5,1,5);F('#222',14,5,1,5);F('#222',1,21,1,5);F('#222',14,21,1,5)}
+
+/* ---------- สถานะเกม ---------- */
+const st={fr:[],sec:0,catp:null,name:'',cls:'',ch:'boy',lv:3,auto:false,rc:'',quiz:false,mus:true,pre:null,post:null,qd:-1,race:null,best:0,bd:[],vis:[],fxq:[],done:[],ptAll:0,i:0,s:50,p:50,r:50,h:60,m:20,bot:0,pt:0,inv:{},a:{goal:0,play:0,trash:0,read:0,music:0,food:0,pray:0},tday:0,log:[],pts:0};
+const ME={boy:{s:'#f2c29b',h:'#1b1b1b',sh:'#fff',p:'#1d3a7a'},girl:{s:'#f2c29b',h:'#1b1b1b',sh:'#fff',p:'#1d3a7a',g:1}};
+let mode='title',dayT=0,kdir=-1,tdir=-1,M=OUT,pend='';
+const DX=[0,-1,1,0],DY=[1,0,0,-1],MS=150;
+const pl={x:1,y:7,fx:1,fy:7,dir:2,mv:false,t:0,fr:0,play:null};
+const wan=[[8,12,'stu'],[20,7,'stuG'],[15,17,'kid'],[35,15,'stu'],[42,22,'stuG'],[25,24,'tch'],[24,13,'kid'],[11,7,'stu']].map(([x,y,k])=>({x,y,fx:x,fy:y,dir:0,mv:false,t:0,fr:0,p:PAL[k],tm:Math.random()*1500}));
+const ball={x:20.5*T,y:15.5*T,vx:0,vy:0};
+let litter=[];
+const cur=()=>['walk','talk','menu','play','news'].includes(mode)?SC[st.i]:null;
+const here=sc=>sc&&(sc.mp||'out')===M.id;
+function occ(Mp,x,y,self){if(SOLID.has(g(Mp,x,y)))return true;const sc=cur();
+ if(sc&&(sc.mp||'out')===Mp.id){if(sc.n[0]===x&&sc.n[1]===y)return true;if(sc.ex&&sc.ex.some(e=>e[0]===x&&e[1]===y))return true}
+ if(Mp.npcs.some(n=>n.x===x&&n.y===y))return true;
+ if(Mp===OUT){if(self!==pl&&M===OUT&&pl.x===x&&pl.y===y)return true;if(wan.some(e=>e!==self&&e.x===x&&e.y===y))return true}
+ return false}
+function step(e,d,Mp){e.dir=d;const nx=e.x+DX[d],ny=e.y+DY[d];
+ if(e===pl){const sc=cur();if(mode==='walk'&&here(sc)&&sc.n[0]===nx&&sc.n[1]===ny){talk();return}
+  if(M===OUT&&DOORS[nx+','+ny]){enter(DOORS[nx+','+ny]);return}}
+ if(occ(Mp,nx,ny,e))return;e.fx=e.x;e.fy=e.y;e.x=nx;e.y=ny;e.mv=true;e.t=0}
+function adv(e,dt,ms){if(!e.mv)return;e.t+=dt;if(e.t>=ms){e.mv=false;e.fx=e.x;e.fy=e.y;e.fr^=1}}
+const pos=(e,ms)=>{const f=e.mv?Math.min(1,e.t/ms):1;return[(e.fx+(e.x-e.fx)*f)*T,(e.fy+(e.y-e.fy)*f)*T]};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const cl=v=>Math.max(0,Math.min(100,v));
+const addH=v=>{st.h=cl(st.h+v);hud()};
+
+function enter(id){const R=ROOMS[id];M=R;if(!st.vis.includes(id))st.vis.push(id);Object.assign(pl,{x:R.exit[0],y:R.exit[1]-1,fx:R.exit[0],fy:R.exit[1]-1,dir:3,mv:false});kdir=-1;hint();toast('เข้ามาใน'+R.name)}
+function leave(){const[dx,dy]=RDOOR[M.id];M=OUT;wan.forEach(e=>{if(e.x===dx&&e.y===dy+1){e.x=e.fx=dx+1;e.mv=false}});
+ Object.assign(pl,{x:dx,y:dy+1,fx:dx,fy:dy+1,dir:0,mv:false});kdir=-1;hint()}
+function arrive(){if(g(M,pl.x,pl.y)===EX){leave();return}{const sx=secretAt(M.id,pl.x,pl.y);if(sx)findSecret(sx)}
+ if(M===OUT){const k=litter.findIndex(l=>l.x===pl.x&&l.y===pl.y);if(k>=0){const l=litter.splice(k,1)[0];st.a.trash++;if(l.race&&st.race)st.race.n++;
+  let msg=l.k?'เก็บขวดพลาสติกได้ 1 ใบ เอาไปแลกแต้มที่ธนาคารความดีได้':'เก็บเศษกระดาษทิ้งถังขยะแล้ว';if(l.k)st.bot++;
+  if(st.tday<5){st.tday++;st.r=cl(st.r+1);msg+=' · พลเมืองดี +1'}toast(msg);hud();beep([880,1175],.06)}}}
+function spawnLitter(){litter=[];let n=0,tries=0;while(n<7&&tries<500){tries++;const x=1+Math.floor(Math.random()*46),y=1+Math.floor(Math.random()*28),t=g(OUT,x,y);
+ if(![G,FL,P,PZ,FD,CT].includes(t)||occ(OUT,x,y,null)||litter.some(l=>l.x===x&&l.y===y)||(x<3&&y<9))continue;litter.push({x,y,k:n%3!==2?1:0});n++}}
+function clearSpot(t){if(t&&(t.mp||'out')==='out')wan.forEach(e=>{if((e.x===t.n[0]&&e.y===t.n[1])||(t.ex||[]).some(q=>q[0]===e.x&&q[1]===e.y)){e.x=e.fx=8;e.y=e.fy=15;e.mv=false}})}
+function startDay(first){M=OUT;st.race=null;clearSpot(SC[st.i]);st.catp=CATS[Math.floor(Math.random()*CATS.length)];friendsUpdate();Object.assign(pl,{x:1,y:7,fx:1,fy:7,dir:2,mv:false,play:null});dayT=2400;st.tday=0;spawnLitter();Object.assign(ball,{x:20.5*T,y:15.5*T,vx:0,vy:0});
+ if(!first){st.m+=20;pend='ได้ค่าขนมวันนี้จากผู้ปกครอง 20 บาท'}else pend='เดินด้วยปุ่มลูกศร กด A เพื่อคุยหรือทำกิจกรรม'}
+
+/* ---------- เสียง 8 บิต ---------- */
+let AC=null;
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function tone(f,t0,d,type='square',v=.06){const a=ac();if(!a)return;const o=a.createOscillator(),gn=a.createGain(),n=a.currentTime+t0;o.type=type;o.frequency.value=f;
+ gn.gain.setValueAtTime(v,n);gn.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(gn).connect(a.destination);o.start(n);o.stop(n+d+.03)}
+function noise(t0,d,v=.15){const a=ac();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),q=b.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*(1-i/q.length);
+ const src=a.createBufferSource(),gn=a.createGain();gn.gain.value=v;src.buffer=b;src.connect(gn).connect(a.destination);src.start(a.currentTime+t0)}
+const NT_=n=>261.63*Math.pow(2,n/12);
+const beep=(fs,d=.08)=>fs.forEach((f,i)=>tone(f,i*d,d*1.2));
+const PENTA=[0,2,4,7,9,12,14,16];
+
+/* ---------- วาด ---------- */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');cv.width=VW*T*S;cv.height=VH*T*S;
+function draw(now){
+ const[ppx,ppy]=pos(pl,MS),mw=M.w*T,mh=M.h*T,vw=VW*T,vh=VH*T;
+ let cx=mw<=vw?-(vw-mw)/2:Math.max(0,Math.min(mw-vw,ppx+8-vw/2)),cy=mh<=vh?-(vh-mh)/2:Math.max(0,Math.min(mh-vh,ppy+8-vh/2));cx=Math.round(cx);cy=Math.round(cy);
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#1b1830';ctx.fillRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(S,0,0,S,-cx*S,-cy*S);ctx.drawImage(M.off,0,0);
+ const sc=cur(),list=[];
+ if(M===OUT){
+  const fx=4*T,fy=8*T;ctx.fillStyle='#d7dbe3';ctx.fillRect(fx+7,fy-34,2,46);ctx.fillStyle='#ffd34d';ctx.fillRect(fx+6,fy-36,4,2);
+  const wv=Math.round(Math.sin(now/300));[['#d9412b',2],['#fff',2],['#1d3a7a',4],['#fff',2],['#d9412b',2]].reduce((yy,[c,h])=>{for(let k=0;k<14;k++){ctx.fillStyle=c;ctx.fillRect(fx+9+k,fy-34+yy+(k>6?wv:0),1,h)}return yy+h},0);
+  // ประตูฟุตบอล
+  [[10*T-3,1],[31*T-3,-1]].forEach(([gx])=>{ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(gx,14*T,6,3*T);ctx.fillStyle='#fff';ctx.fillRect(gx,14*T-1,6,2);ctx.fillRect(gx,17*T-1,6,2);for(let k=0;k<3*T;k+=4)ctx.fillRect(gx+2,14*T+k,2,1)});
+  litter.forEach(l=>{const X=l.x*T,Y=l.y*T;if(l.k){ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(X+4,Y+12,9,2);ctx.fillStyle='#bfe6ff';ctx.fillRect(X+4,Y+8,8,4);ctx.fillStyle='#5cc2ff';ctx.fillRect(X+12,Y+9,2,2);ctx.fillStyle='#fff';ctx.fillRect(X+5,Y+9,3,1)}
+   else{ctx.fillStyle='#f4f4f4';ctx.fillRect(X+5,Y+9,6,4);ctx.fillStyle='#cfcfcf';ctx.fillRect(X+6,Y+10,2,2);ctx.fillRect(X+9,Y+9,1,2)}});
+  const ev=evToday();if(ev){const cols=ev==='งานกีฬาสี'?['#d9412b','#ffc531','#1d3a7a','#1f9d61']:ev==='งานวันเด็ก'?['#ff8fb1','#7fd1ff','#ffe066','#b38cff']:['#ffffff','#1d3a7a','#d9412b','#ffc531'];
+   [[10*T,10*T-1,21*T],[0,6*T-1,43*T]].forEach(([x0,y0,w])=>{ctx.fillStyle='#555';ctx.fillRect(x0,y0,w,1);for(let k=0;k*8<w;k++){ctx.fillStyle=cols[k%4];for(let j=0;j<5;j++)ctx.fillRect(x0+k*8+j,y0+1,6-2*j>0?6-2*j:1,1),ctx.fillRect(x0+k*8+1+j/2|0,y0+1+j,Math.max(1,5-j),1)}})}
+  list.push([4*T,()=>{car(ctx,25*T,4*T-2,'#4f7fc4');car(ctx,26*T,4*T-2,'#e8e8e8')}]);
+  list.push([ball.y-8,()=>{const X=Math.round(ball.x),Y=Math.round(ball.y);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(X-3,Y+2,7,2);ctx.fillStyle='#fff';ctx.fillRect(X-3,Y-4,6,6);ctx.fillRect(X-2,Y-5,4,8);ctx.fillStyle='#222';ctx.fillRect(X-1,Y-2,2,2);ctx.fillRect(X-3,Y-4,1,1);ctx.fillRect(X+2,Y,1,1)}]);
+  wan.forEach(e=>{const[a,b]=pos(e,260);list.push([b,()=>ch(ctx,Math.round(a),Math.round(b),e.dir,e.mv?e.fr:0,e.p)])});
+ }
+ M.npcs.forEach(n=>list.push([n.y*T,()=>ch(ctx,n.x*T,n.y*T,n.dir,0,PAL[n.p])]));
+ if(mode!=='title'){
+  if(pl.play){const p=pl.play,k=p.t/1000;let X=p.x*T,Y=p.y*T;
+   if(p.k==='swing'){Y+=Math.round(Math.sin(k*5)*5)-2;list.push([Y+20,()=>ch(ctx,X,Y,0,0,ME[st.ch],prof.wear)])}
+   else{const f=(k*1.3)%1;Y+=Math.round(-8+f*20);X+=4;list.push([Y+20,()=>ch(ctx,X,Y,0,0,ME[st.ch],prof.wear)])}}
+  else list.push([ppy,()=>ch(ctx,Math.round(ppx),Math.round(ppy),pl.dir,pl.mv?pl.fr:0,ME[st.ch],prof.wear)]);}
+ if(here(sc)){const[nx,ny]=sc.n;
+  if(sc.item){list.push([ny*T,()=>{const X=nx*T,Y=ny*T;if(sc.item==='wallet'){ctx.fillStyle='#5d3a24';ctx.fillRect(X+4,Y+8,9,6);ctx.fillStyle='#8a5a3b';ctx.fillRect(X+4,Y+8,9,3);ctx.fillStyle='#9be07a';ctx.fillRect(X+6,Y+6,5,2)}
+   else{ctx.fillStyle='#9aa3b2';ctx.fillRect(X+3,Y+4,10,3);ctx.fillRect(X+10,Y+7,3,2);ctx.fillStyle='#5cc2ff';const d=Math.floor(now/120)%4;ctx.fillRect(X+11,Y+9+d,1,2);ctx.fillRect(X+11,Y+13,3,1);ctx.fillStyle='#6f7889';ctx.fillRect(X+5,Y+11,8,4)}}])}
+  else list.push([ny*T,()=>ch(ctx,nx*T,ny*T,ny>pl.y?3:ny<pl.y?0:nx>pl.x?1:2,0,PAL[sc.np])]);
+  (sc.ex||[]).forEach(([a,b,k])=>list.push([b*T,()=>ch(ctx,a*T,b*T,1,0,PAL[k])]))}
+ drawSecrets(now);list.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());drawHearts(now);
+ // เป้าหมาย
+ let tg=null;if(sc&&mode==='walk'){const mp=sc.mp||'out';tg=M.id===mp?sc.n:M===OUT?RDOOR[mp]:M.exit}
+ if(tg){const bx=tg[0]*T+4,by=tg[1]*T-14+Math.round(Math.sin(now/180)*2);ctx.fillStyle='#14213d';ctx.fillRect(bx-1,by-1,10,12);ctx.fillStyle='#ffc531';ctx.fillRect(bx,by,8,10);ctx.fillStyle='#14213d';
+  if(here(sc)){ctx.fillRect(bx+3,by+2,2,4);ctx.fillRect(bx+3,by+7,2,2)}else{ctx.fillRect(bx+2,by+3,4,2);ctx.fillRect(bx+3,by+5,2,2)}}
+ // ป้าย
+ ctx.setTransform(1,0,0,1,0,0);ctx.font=`500 ${8*S}px Mitr, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+ M.labels.forEach(([lx,ly,t])=>{const X=(lx*T-cx)*S,Y=(ly*T-cy)*S;if(X<-200||X>cv.width+200||Y<-30||Y>cv.height+30)return;
+  const w=ctx.measureText(t).width+16;ctx.fillStyle='rgba(14,32,80,.85)';ctx.fillRect(X-w/2,Y-17,w,34);ctx.fillStyle='#fff';ctx.fillText(t,X,Y+1)});
+ if(sc&&M===OUT){ctx.fillStyle=TINT[sc.t];ctx.fillRect(0,0,cv.width,cv.height)}
+ if(tg){const tx=(tg[0]*T+8-cx)*S,ty=(tg[1]*T+8-cy)*S;
+  if(tx<0||ty<0||tx>cv.width||ty>cv.height){const ax=Math.max(30,Math.min(cv.width-30,tx)),ay=Math.max(30,Math.min(cv.height-30,ty)),an=Math.atan2(ty-cv.height/2,tx-cv.width/2);
+   ctx.save();ctx.translate(ax,ay);ctx.rotate(an);ctx.fillStyle='#14213d';ctx.beginPath();ctx.moveTo(22,0);ctx.lineTo(-12,-16);ctx.lineTo(-12,16);ctx.fill();ctx.fillStyle='#ffc531';ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-8,-11);ctx.lineTo(-8,11);ctx.fill();ctx.restore()}}
+ if(dayT>0&&SC[st.i]){const a=Math.min(1,dayT/400);ctx.fillStyle=`rgba(14,32,80,${.92*a})`;ctx.fillRect(0,0,cv.width,cv.height);ctx.globalAlpha=a;ctx.fillStyle='#ffc531';ctx.font=`600 ${16*S}px Mitr, sans-serif`;ctx.fillText(DAYS[SC[st.i].d],cv.width/2,cv.height/2-30);
+  ctx.fillStyle='#fff';ctx.font=`400 ${7*S}px Mitr, sans-serif`;ctx.fillText(`วันที่ ${SC[st.i].d+1} จาก 5 · ไขคดีไซเบอร์ ${SC.filter(s=>s.d===SC[st.i].d).length} คดี`,cv.width/2,cv.height/2+40);const ev=evToday();if(ev){ctx.fillStyle='#ffc531';ctx.fillText('วันพิเศษ: '+ev,cv.width/2,cv.height/2+90)}ctx.globalAlpha=1}
+}
+
+/* ---------- ลูกฟุตบอล ---------- */
+function kick(sp){ball.vx=DX[pl.dir]*sp+(Math.random()-.5)*.04;ball.vy=DY[pl.dir]*sp+(Math.random()-.5)*.04;noise(0,.06,.2)}
+function ballUpd(dt){
+ if(mode==='walk'){const[px,py]=pos(pl,MS),dx=ball.x-(px+8),dy=ball.y-(py+12);if(pl.mv&&dx*dx+dy*dy<110&&Math.hypot(ball.vx,ball.vy)<.12)kick(.24)}
+ ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;const f=Math.pow(.94,dt/16);ball.vx*=f;ball.vy*=f;
+ const L1=10*T+4,R1=31*T-4,T1=10*T+5,B1=21*T-5,inG=ball.y>14*T&&ball.y<17*T;
+ if(ball.x<L1){if(inG&&ball.x<10*T)return goal();if(!inG){ball.x=L1;ball.vx=-ball.vx*.6}}
+ if(ball.x>R1){if(inG&&ball.x>31*T)return goal();if(!inG){ball.x=R1;ball.vx=-ball.vx*.6}}
+ if(ball.y<T1){ball.y=T1;ball.vy=-ball.vy*.6}if(ball.y>B1){ball.y=B1;ball.vy=-ball.vy*.6}}
+function goal(){st.a.goal++;addH(5);toast(`ประตู! ยิงเข้าไปแล้ว (รวม ${st.a.goal} ประตู) · ความสุข +5`);[0,4,7,12].forEach((n,i)=>tone(NT_(n+12),i*.1,.15));Object.assign(ball,{x:20.5*T,y:15.5*T,vx:0,vy:0})}
+
+/* ---------- กิจกรรม ---------- */
+const BOARD=['วันนี้เรียนเรื่อง: การตั้งรหัสผ่านที่ปลอดภัย','กระดานเขียนว่า: คิดก่อนคลิก คิดก่อนแชร์','การบ้าน: ยกตัวอย่างข่าวปลอมที่เคยเห็น 3 เรื่อง','คำขวัญ: ข้อมูลส่วนตัว ไม่ใช่ของสาธารณะ'];
+const FACTS=['ฟิชชิง คือการหลอกให้กรอกข้อมูลผ่านอีเมลหรือเว็บปลอม','ไฟล์ .exe คือไฟล์โปรแกรม อย่าเปิดถ้าไม่รู้ที่มา','เว็บที่ปลอดภัยขึ้นต้นด้วย https และมีรูปแม่กุญแจ','ตรวจสอบข่าวปลอมได้ที่ศูนย์ต่อต้านข่าวปลอม','การยืนยันตัวตนสองขั้นตอนช่วยปกป้องบัญชีได้มาก'];
+const BOOKS=['หนังสือ พลเมืองดิจิทัลวัยใส','การ์ตูน นักสืบจับข่าวปลอม','คู่มือ ตั้งรหัสผ่านให้ปลอดภัย','หนังสือ คอมพิวเตอร์น่ารู้','นิทาน หนูน้อยไม่คุยกับคนแปลกหน้า'];
+const CHAT=['สวัสดีจ้า นักสืบ','วันนี้ไขคดีได้กี่คดีแล้ว','พักเที่ยงไปเตะบอลกันนะ','ได้ข้อความแปลก ๆ มา ช่วยดูหน่อยสิ','อย่าลืมออกจากระบบทุกครั้งนะ'];
+const FOOD=[['ข้าวมันไก่',20,6],['ก๋วยเตี๋ยว',20,6],['นมเย็น',10,3],['น้ำดื่มขวด',5,1,1],['ขนมไทย',5,2]];
+const COOPI=[['ดินสอ',5],['ยางลบ',3],['สมุด',15],['ปากกา',8],['ไม้บรรทัด',6]];
+const PRIZE=[['ยางลบลายการ์ตูน',3],['ดินสอสี 1 แท่ง',5],['สมุดปกสวย',10],['เกียรติบัตรคนดี',20]];
+function play(k,x,y){mode='play';pl.play={k,x,y,t:0};kdir=tdir=-1;toast(k==='swing'?'แกว่งชิงช้า วี้~':'ลื่นสไลเดอร์ ฟิ้ว~');beep(k==='swing'?[523,659,784]:[784,659,523,392],.12)}
+function endPlay(){pl.play=null;mode='walk';st.a.play++;addH(4);toast('สนุกจัง! ความสุข +4')}
+function music(k){st.a.music++;if(st.a.music%3===1)addH(2);
+ if(k==='piano'){for(let i=0;i<6;i++)tone(NT_(pick(PENTA)),i*.18,.22,'square');toast('เล่นคีย์บอร์ด โด เร มี ซอล ลา')}
+ if(k==='drum'){[0,.2,.3,.5,.6,.8].forEach((t,i)=>i%3===0?tone(90,t,.15,'sine',.25):noise(t,.08));toast('ตีกลอง ตูม แทก ตูม ตูม แทก')}
+ if(k==='ranad'){for(let i=0;i<10;i++)tone(NT_(PENTA[(i*3)%8]+12),i*.1,.12,'triangle',.08);toast('ตีระนาด ป๊ง ป๊ง ป๊ง')}
+ if(k==='sing'){[0,4,7,9,7,4,2,0].forEach((n,i)=>tone(NT_(n+12),i*.22,.25,'square',.05));toast('ร้องเพลงบนเวที ทุกคนปรบมือให้! ความสุข +2')}}
+const ACT={
+ [SW]:(x,y)=>play('swing',x,y),[SL]:(x,y)=>play('slide',x,y),
+ [BRD]:()=>toast(pick(BOARD)),[PC]:()=>{toast('ค้นข้อมูล: '+pick(FACTS))},[SH]:()=>{st.a.read++;toast('อ่าน '+pick(BOOKS)+' ได้ความรู้เพิ่ม')},
+ [STL]:()=>shop('food'),[COP]:()=>shop('coop'),[BNK]:()=>bank(),
+ [PIA]:()=>music('piano'),[DRM]:()=>music('drum'),[RN]:()=>music('ranad'),
+ [TDK]:()=>toast('โต๊ะครู ไม่หยิบของบนโต๊ะครูโดยไม่ขออนุญาตนะ'),[LF]:()=>toast('กล่องรับของหาย ถ้าเก็บของได้ให้นำมาส่งที่นี่'),
+ [DSK]:()=>toast('นั่งทบทวนบทเรียน ความรู้คือภูมิคุ้มกันภัยออนไลน์'),[TB]:()=>toast('โต๊ะกินข้าว กินแล้วเก็บจานให้เรียบร้อยนะ'),
+ [TK]:()=>toast('ถังเก็บน้ำของโรงเรียน ช่วยกันใช้น้ำอย่างประหยัด'),[FP]:()=>toast('เสาธงชาติ ทุกเช้าเราเคารพธงชาติร่วมกัน'),
+ [BN]:()=>{addH(1);toast('นั่งพักบนม้านั่ง สบายจัง')},[CR]:()=>toast('รถของคุณครูจอดอยู่ ไม่วิ่งเล่นใกล้รถนะ'),
+ [HG]:()=>toast('พุ่มไม้ของโรงเรียน ช่วยกันดูแล ไม่เด็ดเล่น'),[TR]:()=>toast('ต้นไม้ร่มรื่น ช่วยกันรดน้ำต้นไม้นะ'),[NT]:()=>toast('ตาข่ายสนามวอลเลย์บอล'),[PLT]:()=>toast('กระถางต้นไม้ เขียวสดชื่น')};
+const BACT={water:()=>{addH(1);toast('ดื่มน้ำสะอาดจากแท่นน้ำ สดชื่น!');tone(880,0,.1,'sine')},
+ shrine:()=>{st.a.pray++;addH(1);toast('ไหว้พระ ตั้งใจจะเป็นคนดี ซื่อสัตย์สุจริต')},sala:()=>{addH(1);toast('นั่งพักผ่อนที่ศาลา ลมเย็นสบาย')},
+ wc:()=>toast('ห้องน้ำ ใช้แล้วกดชักโครกและปิดก๊อกน้ำทุกครั้ง'),house:()=>toast('บ้านพักครู ไม่ส่งเสียงดังรบกวนนะ'),kinder:()=>toast('อาคารอนุบาล น้อง ๆ กำลังเรียนอยู่'),
+ pipe:()=>toast('ระบบประปาของโรงเรียน'),sport:()=>toast('ศูนย์กีฬา ไว้ออกกำลังกายหลังเลิกเรียน'),car:()=>toast('โรงรถ รถของคุณครูจอดอยู่')};
+function act(){if(mode!=='walk'||dayT>0)return;const sc=cur(),fx=pl.x+DX[pl.dir],fy=pl.y+DY[pl.dir];
+ if(here(sc)){if(sc.n[0]===fx&&sc.n[1]===fy)return talk();
+  if(Math.abs(sc.n[0]-pl.x)+Math.abs(sc.n[1]-pl.y)===1){pl.dir=sc.n[0]>pl.x?2:sc.n[0]<pl.x?1:sc.n[1]>pl.y?0:3;return talk()}}
+ {const sx=secretAt(M.id,fx,fy);if(sx)return findSecret(sx)}
+ const n=M.npcs.find(n=>n.x===fx&&n.y===fy);if(n&&n.g){mini(n.g);return}if(n){toast(n.nm+': '+pick(n.l));tone(660,0,.06);return}
+ if(M===OUT){const w=wan.find(e=>e.x===fx&&e.y===fy);if(w){toast('เพื่อน: '+pick(CHAT));return}
+  const bx=fx*T+8,by=fy*T+8;if(Math.hypot(ball.x-bx,ball.y-by)<14||Math.hypot(ball.x-pl.x*T-8,ball.y-pl.y*T-8)<12){kick(.36);return}
+  if(DOORS[fx+','+fy])return enter(DOORS[fx+','+fy])}
+ if(g(M,pl.x,pl.y)===STG||g(M,fx,fy)===STG){music('sing');addH(2);return}
+ const t=g(M,fx,fy),b=M.bid[fy*M.w+fx];
+ if(ACT[t])ACT[t](fx,fy);else if(b&&BACT[b])BACT[b]();else toast('ตรงนี้ไม่มีอะไร ลองเดินสำรวจที่อื่นดูนะ')}
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id),panel=$('panel');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mem={};try{mem=JSON.parse(localStorage.getItem('kd-cy')||'{}')}catch(e){}
+let tT=0;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2800)}
+function hud(){const b=(n,v,c)=>`<div class="st">${n}<b>${v}</b><div class="bar"><i style="width:${v}%;background:${c}"></i></div></div>`;
+ $('hud').innerHTML=b('ปลอดภัย',st.s,'#7fb0ff')+b('รู้เท่าทัน',st.p,'#4fd18b')+b('พลเมืองดี',st.r,'#ffc531')+b('ความสุข',st.h,'#ff8fb1');
+ $('cmon').textContent=`฿${st.m} · ขวด ${st.bot} · ${prof.pt} แต้ม`;if(mode!=='title'&&mode!=='teacher')badges();const sc=SC[st.i];if(mode!=='title'&&mode!=='end'&&sc)$('cday').textContent=`${DAYS[sc.d]} · ${sc.t}`}
+function hint(){if(mode==='title'||mode==='end')return;const sc=SC[st.i],mp=sc.mp||'out',n=`คดี ${st.i+1}/${SC.length}: `;
+ $('hint').textContent=M.id===mp?n+`ไปหาเครื่องหมาย ! ที่${sc.pl}`:M===OUT?n+`ไปที่${ROOMS[mp].name} ตามลูกศรสีเหลือง`:n+`ออกจาก${M.name}ทางพรมสีแดง แล้วไปที่${sc.pl}`}
+function controls(){
+ panel.innerHTML=`<div class="ctrl"><div class="dpad">
+  <span></span><button data-d="3" aria-label="ขึ้น">▲</button><span></span>
+  <button data-d="1" aria-label="ซ้าย">◀</button><span></span><button data-d="2" aria-label="ขวา">▶</button>
+  <span></span><button data-d="0" aria-label="ลง">▼</button><span></span></div>
+  <div class="mid"><div class="keys">คีย์บอร์ด: ลูกศร / W A S D<br>Space = A</div><div class="row" style="margin:0;gap:6px"><button class="go ghost sm" id="bag">กระเป๋า</button><button class="go ghost sm" id="mu">เพลง ${st.mus?'เปิด':'ปิด'}</button></div></div>
+  <button class="abtn" id="ab">A<br><small>คุย/ทำ</small></button></div>
+  <p class="tip">เดินชนประตูเพื่อเข้าอาคาร · เดินชนลูกบอลเพื่อเตะ · กด A ใส่สิ่งของเพื่อทำกิจกรรม</p>`;
+ panel.querySelectorAll('.dpad button').forEach(b=>{const d=+b.dataset.d;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();tdir=d;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{if(tdir===d)tdir=-1;b.classList.remove('on')}))});
+ $('ab').addEventListener('pointerdown',e=>{e.preventDefault();ac();act()});$('bag').onclick=bag;$('mu').onclick=()=>{st.mus=!st.mus;ac();$('mu').textContent='เพลง '+(st.mus?'เปิด':'ปิด');try{mem.mus=st.mus;localStorage.setItem('kd-cy',JSON.stringify(mem))}catch(e){}}}
+function menu(title,desc,btns){mode='menu';kdir=tdir=-1;
+ panel.innerHTML=`<h3 class="mh">${esc(title)}</h3><p class="txt" style="margin:4px 0 6px">${desc}</p><div class="mgrid">${btns.map((b,i)=>`<button class="btn" data-i="${i}" ${b.dis?'disabled':''}>${esc(b.t)}</button>`).join('')}</div>
+ <div style="text-align:right;margin-top:12px"><button class="go" id="mx">ปิด</button></div>`;
+ panel.querySelectorAll('.mgrid .btn').forEach(el=>el.onclick=()=>{btns[+el.dataset.i].f()});$('mx').onclick=closeMenu;$('mx').focus({preventScroll:true})}
+function closeMenu(){mode='walk';controls();hint()}
+function shop(k){const food=k==='food',items=food?FOOD:COOPI;
+ menu(food?'ร้านอาหารในโรงอาหาร':'สหกรณ์โรงเรียน',`เงินในกระเป๋า <b>฿${st.m}</b> · ซื้อแต่พอดีตามหลักความพอเพียง`,
+  items.map(it=>({t:`${it[0]} · ${it[1]} บาท`,dis:st.m<it[1],f:()=>{st.m-=it[1];st.inv[it[0]]=(st.inv[it[0]]||0)+1;if(food){st.a.food++;addH(it[2])}if(it[3])st.bot++;
+   tone(988,0,.07);tone(1319,.08,.1);hud();shop(k);toast(`ซื้อ${it[0]}แล้ว เหลือเงิน ${st.m} บาท`+(it[3]?' · ดื่มแล้วได้ขวดเปล่า 1 ใบ':''))}})))}
+function bank(){menu('ธนาคารความดี',`นำขวดพลาสติกมาแลกแต้มความดี ขวด 1 ใบ = 1 แต้ม<br>มีขวด <b>${st.bot} ใบ</b> · แต้มสะสม <b>${prof.pt} แต้ม</b>`,
+ [{t:`แลกขวดทั้งหมด (${st.bot} ใบ)`,dis:!st.bot,f:()=>{prof.pt+=st.bot;st.ptAll+=st.bot;toast(`แลกขวด ${st.bot} ใบ ได้ ${st.bot} แต้ม`);st.bot=0;beep([660,880,1100]);hud();bank()}},
+  {t:'ร้านแต่งตัว (ใช้แต้มความดี)',f:cosShop},...PRIZE.map(p=>({t:`แลก${p[0]} · ${p[1]} แต้ม`,dis:prof.pt<p[1],f:()=>{prof.pt-=p[1];st.inv[p[0]]=(st.inv[p[0]]||0)+1;addH(3);toast(`ได้รับ${p[0]}แล้ว`);beep([784,988,1319]);hud();bank()}}))])}
+function bag(){if(mode!=='walk')return;const inv=Object.entries(st.inv);
+ menu('กระเป๋าของฉัน',`${rankBar()}เงิน <b>฿${st.m}</b> · ขวดพลาสติก <b>${st.bot} ใบ</b> · แต้มความดี <b>${prof.pt}</b><br>ของในกระเป๋า: ${inv.length?inv.map(([k,v])=>esc(k)+' ×'+v).join(', '):'ยังไม่มี'}<br>
+ กิจกรรม: เตะเข้าประตู ${st.a.goal} · เล่นสนามเด็กเล่น ${st.a.play} · เก็บขยะ ${st.a.trash} · อ่านหนังสือ ${st.a.read} · เล่นดนตรี ${st.a.music}<br>ป้ายความดี: ${st.bd.length?st.bd.map(k=>BADGES.find(b=>b[0]===k)[1]).join(', '):'ยังไม่มี'} (${st.bd.length}/${BADGES.length})<br>ความลับที่ค้นพบ: ${prof.found.length}/${SECRETS.length} ${prof.found.length<SECRETS.length?'· ลองเดินสำรวจทุกมุมของโรงเรียนดูสิ':''}`,[{t:'เปิดตู้เสื้อผ้า',f:wardrobe}])}
+function talk(){mode='talk';kdir=tdir=-1;const sc=SC[st.i],e=sc.e,sel=new Set(),nc=e.L.filter(l=>l[1]).length;tone(660,0,.06);tone(880,.07,.08);st.cl=0;
+ panel.innerHTML=`<div class="who">คดีที่ ${st.i+1} · ${esc(sc.pl)} · ${esc(sc.who)}<button class="spk" id="sp" aria-label="ฟังโจทย์">ฟังโจทย์</button></div><p class="txt">${esc(sc.x)}</p>
+ <p class="tag">แตะข้อความที่ <b>ผิดสังเกต</b> บนหน้าจอ แล้วกดตรวจหลักฐาน</p>
+ <div class="phone k-${e.k}"><div class="ph">${esc(e.h)}</div>${e.L.map((l,i)=>`<button class="ev" data-i="${i}" aria-pressed="false">${esc(l[0])}</button>`).join('')}</div>
+ <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="go" id="chk">ตรวจหลักฐาน</button></div><div id="rev"></div>`;
+ panel.querySelectorAll('.ev').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute('aria-pressed',sel.has(i));tone(sel.has(i)?880:440,0,.05)});
+ const rd=()=>speak(sc.x+' หลักฐาน '+e.L.map(l=>l[0]).join(' '));$('sp').onclick=rd;if(st.auto)rd();$('hint').textContent='ตรวจหลักฐาน หาจุดผิดสังเกต';
+ $('chk').onclick=()=>{stopSpeak();let hit=0,wrong=0;e.L.forEach((l,i)=>{const b=panel.querySelector(`.ev[data-i="${i}"]`);b.disabled=true;const s=sel.has(i);
+   if(l[1]&&s)hit++;else if(s)wrong++;b.classList.add(l[1]&&s?'hit':l[1]?'miss':s?'wrong':'okx')});
+  const cs=Math.max(0,Math.min(2,Math.round((hit-wrong)/nc*2)));st.cl=cs;$('chk').parentNode.remove();cs===2?beep([659,880,1047]):beep([523,440],.1);
+  const order=[0,1,2].sort(()=>Math.random()-.5);
+  $('rev').innerHTML=`<div class="fb ${['bad','mid','good'][cs]}"><h3>พบจุดผิดสังเกต ${hit}/${nc} จุด${wrong?` · แตะผิด ${wrong} จุด`:''}</h3>${e.L.filter(l=>l[1]).map(l=>`<p class="clue"><b>${esc(l[0])}</b><br>${esc(l[1])}</p>`).join('')}</div>
+  <p class="txt" style="margin-top:12px"><b>นักสืบจะตัดสินใจอย่างไร</b></p><div id="chs">${order.map((k,n)=>`<button class="btn" data-k="${k}">${'กขค'[n]}. ${esc(sc.c[k].x)}</button>`).join('')}</div><div id="fb"></div>`;
+  panel.querySelectorAll('#chs .btn').forEach(b=>b.onclick=()=>choose(+b.dataset.k));$('hint').textContent='เลือกสิ่งที่นักสืบจะทำ';
+  if(st.auto)speak('นักสืบจะตัดสินใจอย่างไร '+order.map((k,n)=>'กขค'[n]+' '+sc.c[k].x).join(' '));$('rev').scrollIntoView({behavior:'smooth',block:'start'})}}
+function choose(k){const sc=SC[st.i],c=sc.c[k],ds=c.s||0,dp=c.p||0,dr=c.r||0;
+ st.s=cl(st.s+ds);st.p=cl(st.p+dp);st.r=cl(st.r+dr);st.m=Math.max(0,st.m+(c.m||0));st.pts+=c.q+(st.cl||0);st.log.push({sc:st.i,id:sc.id,k,q:c.q,cl:st.cl||0});if(c.fx)st.fxq.push(c.fx);stopSpeak();if(c.q===2){prof.pt+=2;st.ptAll+=2;saveProf();if(FRIENDS[sc.id]&&!st.fr.includes(sc.id))st.fr.push(sc.id)}
+ const cls=['bad','mid','good'][c.q],head=['ควรคิดใหม่นะ','ดีแล้ว แต่ยังดีกว่านี้ได้','ยอดเยี่ยม! นักสืบตัวจริง'][c.q];
+ c.q===2?beep([523,659,784,1047]):c.q===1?beep([523,659]):beep([392,330,262],.12);
+ const chip=(n,v)=>v?`<span style="color:${v>0?'var(--green)':'var(--red)'}">${n} ${v>0?'+':''}${v}</span>`:'';const nxt=SC[st.i+1];
+ $('chs').innerHTML=`<p class="tag">คุณเลือก: <b>${esc(c.x)}</b></p>`;
+ $('fb').innerHTML=`<div class="fb ${cls}" role="status"><h3>${head}</h3>
+  <div class="delta">${chip('ปลอดภัย',ds)}${chip('รู้เท่าทัน',dp)}${chip('พลเมืองดี',dr)}${c.m?`<span>เงิน ${c.m>0?'+':''}${c.m} บาท</span>`:''}${c.q===2?'<span style="color:#b07d1e">แต้มความดี +2</span>':''}</div>
+  ${c.q===2&&FRIENDS[sc.id]?`<p class="tag">${esc(FRIENDS[sc.id].nm)} จะจำความดีของคุณไว้ ลองไปหาพรุ่งนี้นะ</p>`:''}<div>${esc(c.f)}</div><p class="tag">ทักษะพลเมืองดิจิทัล: <b>${STRONG[sc.tag]}</b></p></div>
+  <div class="row" style="justify-content:space-between"><button class="go ghost sm" id="sp2">ฟังข้อคิด</button><button class="go" id="nx">${nxt?(nxt.d!==sc.d?'ไป'+DAYS[nxt.d]+' →':'ไปต่อ →'):'ดูผลสรุป →'}</button></div>`;
+ hud();const nx=$('nx');nx.focus({preventScroll:true});const rf=()=>speak(head+' '+c.f);$('sp2').onclick=rf;if(st.auto)rf();
+ nx.onclick=()=>{stopSpeak();st.i++;if(st.i>=SC.length){if(st.quiz)quiz(QUIZ,'แบบทดสอบหลังเล่น','ตอบคำถามชุดเดิมอีกครั้ง ดูว่าเข้าใจเพิ่มขึ้นแค่ไหน',ok=>{st.post=ok;end()});else end();return}const t=SC[st.i],nd=t.d!==sc.d;
+  if(nd)startDay(false);
+  if((t.mp||'out')==='out')wan.forEach(e=>{if((e.x===t.n[0]&&e.y===t.n[1])||(t.ex||[]).some(q=>q[0]===e.x&&q[1]===e.y)){e.x=e.fx=8;e.y=e.fy=15;e.mv=false}});
+  if(here(t)&&pl.x===t.n[0]&&pl.y===t.n[1]){pl.y+=1;pl.fy=pl.y}
+  mode='walk';hud();hint();save();if(nd&&st.fxq.length)news();else controls()}}
+function title(){mode='title';M=OUT;const sv=loadSave();st.quiz=false;if(mem.mus!=null)st.mus=mem.mus;stopSpeak();document.querySelector('.box').classList.remove('tv');if(mem.lv)st.lv=mem.lv;if(mem.auto!=null)st.auto=mem.auto;hud();$('cday').textContent='โรงเรียนบ้านแบง';$('hint').textContent='เกมนักสืบไซเบอร์ · สื่อการเรียนรู้วิชาคอมพิวเตอร์';
+ panel.innerHTML=`<div class="ttl"><h1>นักสืบไซเบอร์บ้านแบง</h1>
+ <p class="sub">รับคดีจากคนในโรงเรียน ตรวจหลักฐานบนหน้าจอ หาจุดผิดสังเกต และตัดสินใจอย่างนักสืบ เรียนรู้ความปลอดภัยออนไลน์ ข่าวปลอม รหัสผ่าน และการเป็นพลเมืองดิจิทัล<br>เล่นได้ทุกวัย ทั้งนักเรียน ครู ผู้ปกครอง และบุคคลทั่วไป</p></div>
+ ${sv?`<div class="resume"><p class="tag" style="margin:0 0 8px">มีเกมที่เล่นค้างไว้: <b>${esc(sv.st.name)}</b> · ${DAYS[sv.SC[sv.st.i].d]} คดี ${sv.st.i+1}/${sv.SC.length}</p><button class="go" id="rs" type="button">เล่นต่อจากที่ค้างไว้ ▶</button></div>`:''}
+ <form class="form" id="f">
+  <label>ชื่อผู้เล่น<input id="nm" maxlength="40" required value="${esc(mem.name||'')}" placeholder="ชื่อหรือชื่อเล่นก็ได้"></label>
+  <label>ชั้นเรียน / กลุ่ม <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="cl" maxlength="30" list="cls" value="${esc(mem.cls||'')}" placeholder="เช่น ป.4, ม.2/1, ครู, ผู้ปกครอง"></label>
+  <datalist id="cls">${['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6','ครู','ผู้ปกครอง','บุคคลทั่วไป'].map(c=>`<option value="${c}">`).join('')}</datalist>
+  <div><label>ระดับโจทย์</label><div class="seg" role="radiogroup">${[1,2,3].map(l=>`<button type="button" role="radio" data-l="${l}" aria-checked="${st.lv===l}">${LVN[l]}</button>`).join('')}</div>
+   <p class="tag" style="margin-top:4px">สุ่ม 15 คดีจากคลัง ${BANK.length} คดี เล่นใหม่ได้คดีไม่ซ้ำเดิม</p></div>
+  <label>รหัสห้องเรียน <span style="font-weight:400;color:var(--mut)">(ไม่บังคับ)</span><input id="rc" maxlength="30" value="${esc(mem.rc||'')}" placeholder="ครูกำหนด เช่น ม12-คอมพิวเตอร์"></label>
+  <p class="tag" style="margin-top:-6px">ใส่รหัสเดียวกันทั้งห้อง จะได้โจทย์ชุดเดียวกัน</p>
+  <label class="chk"><input type="checkbox" id="au" ${st.auto?'checked':''}> อ่านคดีและคำอธิบายออกเสียงอัตโนมัติ</label>
+  <div><label>เลือกตัวละคร</label><div class="pick">
+   <button type="button" data-c="boy" aria-pressed="${st.ch==='boy'}"><canvas width="16" height="18"></canvas><br>นักเรียนชาย</button>
+   <button type="button" data-c="girl" aria-pressed="${st.ch==='girl'}"><canvas width="16" height="18"></canvas><br>นักเรียนหญิง</button></div></div>
+  <div style="text-align:center;margin-top:4px"><button class="go" type="submit">เริ่มเกม ▶</button></div>
+ </form><p class="credit"><button class="lnk" id="tlink">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ panel.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.lv=+b.dataset.l;if(st.lv===1)$('au').checked=true;panel.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b))});
+ $('tlink').onclick=teacher;if(sv)$('rs').onclick=()=>{ac();resume()};
+ panel.querySelectorAll('.pick button').forEach(b=>{ch(b.querySelector('canvas').getContext('2d'),0,1,0,0,ME[b.dataset.c]);
+  b.onclick=()=>{st.ch=b.dataset.c;panel.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+ $('f').onsubmit=e=>{e.preventDefault();ac();st.name=$('nm').value.trim()||'นักเรียน';st.cls=$('cl').value.trim()||'บุคคลทั่วไป';st.auto=$('au').checked;st.quiz=false;st.rc=$('rc').value.trim();
+  try{localStorage.setItem('kd-cy',JSON.stringify(Object.assign(mem,{name:st.name,cls:st.cls,lv:st.lv,auto:st.auto,rc:st.rc,quiz:st.quiz,mus:st.mus})))}catch(_){}
+  Object.assign(st,{i:0,s:50,p:50,r:50,h:60,m:20,bot:0,pt:0,ptAll:0,bd:[],vis:[],fxq:[],done:[],inv:{},a:{goal:0,play:0,trash:0,read:0,music:0,food:0,pray:0},log:[],pts:0,pre:null,post:null,qd:-1,race:null,best:0,fr:[],sec:0});loadProf(st.name);SC=buildRun(st.lv,st.rc);clearSave();
+  const go=()=>{mode='walk';startDay(true);controls();hud();hint();save();window.scrollTo({top:0})};
+  window.scrollTo({top:0});if(st.quiz)quiz(QUIZ,'แบบทดสอบก่อนเล่น','ลองตอบดูก่อนว่ารู้เรื่องการต้านทุจริตแค่ไหน ไม่มีผลต่อคะแนนในเกม',ok=>{st.pre=ok;go()});else go()}}
+function end(){mode='end';dayT=0;st.race=null;clearSave();M=OUT;pl.play=null;stopSpeak();const late=st.fxq.splice(0);late.forEach(applyFx);badges();const score=Math.round(st.pts/(SC.length*4)*100);const r0=rankFor(prof.xp),gain=score+st.bd.length*5+(st.sec||0)*10;prof.xp+=gain;prof.runs++;saveProf();const r1=rankFor(prof.xp);
+ const code=enc({rk:RANKS[r1][1],xp:prof.xp,n:st.name,c:st.cls,l:st.lv,rc:st.rc,sc:score,s:st.s,p:st.p,r:st.r,h:st.h,pt:st.ptAll,b:st.bd,ch:st.log.map(l=>[l.id,l.q,l.k])});
+ const Rk=score>=85?['ยอดนักสืบไซเบอร์','#ffc531','คุณรู้ทันภัยออนไลน์แทบทุกคดี เป็นที่พึ่งของเพื่อนและครอบครัวได้เลย']:
+  score>=65?['นักสืบมือโปร','#cfd8e6','คุณเป็นนักสืบที่เก่งมาก ลองทบทวนคดีที่พลาด แล้วจะเป็นยอดนักสืบได้แน่นอน']:
+  score>=45?['นักสืบฝึกหัด','#e7a06a','คุณเริ่มจับจุดผิดสังเกตได้แล้ว ลองอ่านคำอธิบายหลักฐาน แล้วเล่นใหม่อีกครั้งนะ']:
+  ['ต้องฝึกอีกนิด','#b9c3d4','ลองอ่านคำอธิบายของแต่ละคดี แล้วเล่นใหม่ การรู้ทันภัยออนไลน์ฝึกได้ทุกวัน'];
+ const good=st.log.filter(l=>l.q===2).length,inv=Object.entries(st.inv);
+ $('cday').textContent='จบสัปดาห์แล้ว';$('hint').textContent='สรุปผลความดีตลอดสัปดาห์';hud();
+ panel.innerHTML=`<div class="ttl"><div class="who">${esc(st.name)} · ${esc(st.cls)}</div>
+  <div style="width:72px;height:72px;margin:8px auto;background:${Rk[1]};border:4px solid #14213d;box-shadow:4px 4px 0 #14213d;font:600 40px/64px Mitr;color:#14213d">★</div>
+  <h1 style="font-size:clamp(28px,7vw,38px)">${Rk[0]}</h1><div class="big">${score}<span style="font-size:22px">/100</span></div>
+  <p class="sub" style="margin:4px 0 0">เลือกทางดีที่สุด ${good} จาก ${SC.length} คดี · ความสุข ${st.h}</p><p>${Rk[2]}</p></div>
+  <p class="tag">เงินคงเหลือ <b>฿${st.m}</b> · แต้มความดี <b>${prof.pt}</b> · ขวดที่ยังไม่แลก <b>${st.bot}</b><br>
+  ของที่ได้: <b>${inv.length?inv.map(([k,v])=>esc(k)+' ×'+v).join(', '):'-'}</b><br>
+  กิจกรรม: เตะเข้าประตู ${st.a.goal} · เล่นสนามเด็กเล่น ${st.a.play} · เก็บขยะ ${st.a.trash} · อ่านหนังสือ ${st.a.read} · เล่นดนตรี ${st.a.music}</p>
+  ${st.pre!=null&&st.post!=null?`<div class="sum"><div><b>${st.pre}/10</b>ก่อนเล่น</div><div><b>${st.post}/10</b>หลังเล่น</div><div><b>${st.post-st.pre>=0?'+':''}${st.post-st.pre}</b>พัฒนาการ</div></div>`:''}
+  <div class="xp"><p class="tag" style="margin:0 0 6px">ได้รับ <b>+${gain} XP</b> (คะแนน ${score} + ป้าย ${st.bd.length}×5 + ความลับ ${st.sec||0}×10)</p>${r1>r0?`<p class="up">เลื่อนตำแหน่งเป็น ${RANKS[r1][1]}!</p>`:''}${rankBar()}</div>
+  <h3 style="font-size:19px;margin-top:12px">ป้ายความดี ${st.bd.length}/${BADGES.length}</h3><div class="bdg">${BADGES.map(([k,n,d])=>`<div class="${st.bd.includes(k)?'on':''}"><b>${n}</b><span>${d}</span></div>`).join('')}</div>
+  ${late.length?`<h3 style="font-size:19px;margin-top:12px">เรื่องที่ตามมา</h3>${late.map(k=>`<p class="tag">${esc(CONSEQ[k].t)}</p>`).join('')}`:''}
+  <h3 style="font-size:19px;margin-top:12px">บันทึกการเลือกตลอดสัปดาห์</h3><ul class="log">${st.log.map(l=>{const sc=SC[l.sc];return `<li><span class="dot" style="background:${['var(--red)','#e0a100','var(--green)'][l.q]}">${['✕','~','✓'][l.q]}</span><span><b>${DAYS[sc.d]} ${sc.t}</b> · ${esc(sc.c[l.k].x)}</span></li>`}).join('')}</ul>
+  <h3 style="font-size:19px;margin-top:16px">เกียรติบัตร</h3>${cert(Rk[0],score)}<p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>
+  <div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
+  <p class="note" id="msg">กดคัดลอกผล แล้ววางส่งครูในไลน์ได้เลย ข้อความมีรหัสผลให้ครูรวมคะแนนทั้งห้อง</p><p class="tag" style="text-align:center">รหัสผล: <code class="code">${code}</code></p>`;
+ $('again').onclick=title;
+ $('cp').onclick=async()=>{const t=`เกมนักสืบไซเบอร์บ้านแบง\nชื่อ: ${st.name} ชั้น/กลุ่ม: ${st.cls}\nตำแหน่ง: ${RANKS[r1][1]} (${prof.xp} XP)\nคะแนน: ${score}/100 (${Rk[0]})\nเลือกดีที่สุด ${good}/${SC.length}\nปลอดภัย ${st.s} | รู้เท่าทัน ${st.p} | พลเมืองดี ${st.r} | ความสุข ${st.h}\nแต้มความดี ${st.ptAll} | ป้าย ${st.bd.length} ป้าย${st.pre!=null?`\nแบบทดสอบ ก่อน ${st.pre}/10 หลัง ${st.post}/10`:''}${st.rc?`\nรหัสห้อง: ${st.rc}`:''}\nรหัสผล: ${code}`;
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='คัดลอกแล้ว นำไปวางส่งครูในไลน์ได้เลย'}catch(e){$('msg').textContent=t}};
+ window.scrollTo({top:0})}
+
+/* ---------- โปรไฟล์ถาวร: แต้ม ตำแหน่ง ตู้เสื้อผ้า ความลับ ---------- */
+const PDEF=()=>({pt:0,xp:0,own:[],wear:{},found:[],runs:0});
+let prof=PDEF();const PKEY='kd-cy-prof';
+function loadProf(n){try{const all=JSON.parse(localStorage.getItem(PKEY)||'{}');prof=Object.assign(PDEF(),all[(n||'').trim()]||{})}catch(e){prof=PDEF()}}
+function saveProf(){try{const all=JSON.parse(localStorage.getItem(PKEY)||'{}');all[st.name.trim()]=prof;localStorage.setItem(PKEY,JSON.stringify(all))}catch(e){}}
+const RANKS=[[0,'นักสืบฝึกหัด'],[80,'นักสืบผู้ช่วย'],[200,'นักสืบประจำโรงเรียน'],[400,'สารวัตรไซเบอร์'],[700,'หัวหน้าทีมนักสืบ'],[1100,'ผู้พิทักษ์โลกออนไลน์'],[1800,'ตำนานนักสืบไซเบอร์']];
+const rankFor=xp=>{let r=0;RANKS.forEach((x,i)=>{if(xp>=x[0])r=i});return r};
+function rankBar(){const i=rankFor(prof.xp),c=RANKS[i],nx=RANKS[i+1],pc=nx?Math.round((prof.xp-c[0])/(nx[0]-c[0])*100):100;
+ return `<div class="rk"><div><b>${c[1]}</b> · ${prof.xp} XP</div><div class="bar"><i style="width:${pc}%;background:#ffc531"></i></div><span>${nx?`อีก ${nx[0]-prof.xp} XP จะได้เป็น${nx[1]}`:'ได้ตำแหน่งสูงสุดแล้ว'}</span></div>`}
+const COS=[['cap','หมวกแก๊ปสีแดง','hat',4],['bow','โบว์สีชมพู','hat',4],['straw','หมวกสานกันแดด','hat',6],['crown','มงกุฎคนดี','hat',30],
+ ['glass','แว่นตาเท่','face',5],['scarf','ผ้าพันคอลูกเสือ','neck',6],['shoe','รองเท้าสีแดง','feet',3],['bag','กระเป๋าเป้สีเขียว','back',8],['cape','ผ้าคลุมฮีโร่','back',15]];
+function cosShop(){menu('ร้านแต่งตัว',`ใช้แต้มความดีแลกของแต่งตัว ของที่แลกแล้วเก็บไว้ใช้ได้ทุกรอบ<br>มีแต้ม <b>${prof.pt}</b>`,
+ COS.map(([k,n,sl,c])=>prof.own.includes(k)?{t:`${n} · มีแล้ว`,dis:true,f:()=>{}}:{t:`${n} · ${c} แต้ม`,dis:prof.pt<c,f:()=>{prof.pt-=c;prof.own.push(k);prof.wear[sl]=k;saveProf();hud();beep([784,988,1319]);toast(`ได้${n}แล้ว ใส่ให้เลย!`);cosShop()}}).concat([{t:'เปิดตู้เสื้อผ้า',f:wardrobe}]))}
+function wardrobe(){const own=COS.filter(c=>prof.own.includes(c[0]));
+ menu('ตู้เสื้อผ้า',own.length?'กดเพื่อใส่หรือถอด ใส่ได้ช่องละ 1 ชิ้น':'ยังไม่มีของแต่งตัว ไปแลกได้ที่ธนาคารความดี',
+  own.map(([k,n,sl])=>({t:`${prof.wear[sl]===k?'ถอด':'ใส่'}${n}`,f:()=>{prof.wear[sl]=prof.wear[sl]===k?null:k;saveProf();badges();wardrobe()}})))}
+function wearDraw(F,dir,b,w){const v=Object.values(w||{});if(!v.length)return;
+ if(v.includes('shoe')){F('#d9412b',4,13,3,2);F('#d9412b',9,13,3,2)}
+ if(v.includes('cape')){if(dir===3)F('#d9412b',3,5+b,10,8);else F('#d9412b',3,5+b,10,1)}
+ if(v.includes('bag')){if(dir===3){F('#1f9d61',4,5+b,8,5);F('#14763f',5,7+b,6,1)}else{F('#1f9d61',4,5+b,1,4);F('#1f9d61',11,5+b,1,4)}}
+ if(v.includes('scarf')&&dir!==3){F('#ffc531',4,5+b,8,1);F('#1f9d61',7,6+b,2,3)}
+ if(v.includes('glass')){if(dir===0){F('#222',5,3+b,3,2);F('#222',8,3+b,3,2);F('#9fd3f5',6,3+b,1,1);F('#9fd3f5',9,3+b,1,1)}else if(dir===1)F('#222',4,3+b,3,1);else if(dir===2)F('#222',9,3+b,3,1)}
+ if(v.includes('cap')){F('#d9412b',4,-2+b,8,3);if(dir===0)F('#a83020',4,1+b,8,1);if(dir===1)F('#a83020',2,0+b,3,1);if(dir===2)F('#a83020',11,0+b,3,1)}
+ if(v.includes('bow')){F('#ff8fb1',9,-2+b,5,3);F('#e05a85',11,-1+b,1,1)}
+ if(v.includes('straw')){F('#e8c46a',2,-1+b,12,2);F('#e8c46a',4,-3+b,8,2);F('#c9952e',4,-1+b,8,1)}
+ if(v.includes('crown')){F('#ffc531',4,-3+b,8,3);F('#ffc531',4,-5+b,2,2);F('#ffc531',7,-5+b,2,2);F('#ffc531',10,-5+b,2,2);F('#d9412b',7,-2+b,2,1)}}
+
+/* ---------- ความลับในโรงเรียน ---------- */
+const SECRETS=[{k:'chest',m:'out',x:22,y:9,n:'หีบสมบัติหลังศาลาแดง'},{k:'cat',m:'out',n:'แมวสามสีประจำโรงเรียน'},{k:'egg',m:'out',x:25,y:22,n:'ไข่ทองคำในสวนป่า'},
+ {k:'letter',m:'lib',x:1,y:3,n:'จดหมายลับในห้องสมุด'},{k:'flute',m:'mus',x:8,y:6,n:'ขลุ่ยวิเศษในอาคารดนตรี'},{k:'star',m:'dome',x:11,y:2,n:'ดาวนำโชคบนเวทีโดม'}];
+const CATS=[[9,21],[44,18],[2,22],[27,24],[36,9]];
+const sxy=s=>s.k==='cat'?(st.catp||CATS[0]):[s.x,s.y];
+const secretAt=(mid,x,y)=>SECRETS.find(s=>s.m===mid&&!prof.found.includes(s.k)&&sxy(s)[0]===x&&sxy(s)[1]===y);
+function findSecret(s){prof.found.push(s.k);st.sec=(st.sec||0)+1;prof.pt+=3;saveProf();hud();badges();
+ toast(`ค้นพบความลับ: ${s.n}! (${prof.found.length}/${SECRETS.length}) · แต้มความดี +3`);beep([523,659,784,1047,1319],.08)}
+function drawSecrets(now){SECRETS.forEach(s=>{if(s.m!==M.id||prof.found.includes(s.k))return;const[x,y]=sxy(s),X=x*T,Y=y*T,F=(c,a,b,w,h)=>{ctx.fillStyle=c;ctx.fillRect(X+a,Y+b,w,h)};
+ if(s.k==='chest'){F('rgba(0,0,0,.2)',3,13,11,2);F('#8a5a3b',3,7,10,7);F('#6b4228',3,7,10,2);F('#ffc531',7,9,2,3);F('#ffc531',3,10,10,1)}
+ else if(s.k==='cat'){const t=Math.floor(now/300)%2;F('rgba(0,0,0,.2)',4,13,9,2);F('#fff',4,9,8,4);F('#e07b39',5,9,3,2);F('#222',9,10,2,2);F('#fff',3,6,5,4);F('#e07b39',3,5,2,2);F('#222',6,5,2,2);F('#222',4,7,1,1);F('#222',6,7,1,1);F('#e07b39',12,8-t,1,4)}
+ else if(Math.floor(now/350)%6===0){F('#fff',7,3,2,8);F('#fff',4,6,8,2);F('#ffe066',7,6,2,2)}})}
+
+/* ---------- เพื่อนที่จำเราได้ ---------- */
+const FRIENDS={3:{nm:'น้อง ป.3',p:'kid',l:['ขอบคุณที่ช่วยหนูวันนั้นนะ ตอนนี้หนูไม่คุยกับคนแปลกหน้าแล้ว']},
+ 4:{nm:'เพื่อนที่ถูกแกล้งในกลุ่มแชท',p:'stu',l:['ขอบใจที่ช่วยห้ามเพื่อน ๆ นะ เรารู้สึกดีขึ้นเยอะเลย']},
+ 6:{nm:'เพื่อนในรูป',p:'stuG',l:['ขอบคุณที่ไม่ให้โพสต์รูปตอนเราหลับนะ']},8:{nm:'เพื่อนที่เช็คอินบ้าน',p:'stuG',l:['ลบโพสต์แล้ว ปิดการแชร์ตำแหน่งด้วย ขอบใจนะ']},
+ 9:{nm:'เพื่อนนักเล่นเกม',p:'stu',l:['เราไม่ให้ที่อยู่ใครในเกมอีกแล้ว ขอบใจที่เตือนนะ']},14:{nm:'เพื่อนที่เติมเกม',p:'stuG',l:['สารภาพกับแม่แล้ว แม่ไม่โกรธ แต่ให้ขออนุญาตทุกครั้ง']},
+ 13:{nm:'เพื่อนในคลิป',p:'big',l:['ขอบใจที่ไม่แชร์คลิปนั้นนะ เราอายมากเลย']},7:{nm:'เพื่อนที่นอนดึก',p:'stu',l:['ตอนนี้เราเล่นเกมแค่วันละชั่วโมงแล้ว ไม่หลับในห้องแล้วนะ']}};
+const FSP=[[12,7],[16,7],[23,7],[9,19],[33,17],[36,14],[27,7],[9,12]];
+function friendsUpdate(){const base=OUT.npcs.filter(n=>!n.fr),sc=SC[st.i];let k=0;
+ (st.fr||[]).forEach(id=>{const f=FRIENDS[id];if(!f)return;let p=null;while(k<FSP.length){const q=FSP[k++];if(!(sc&&(sc.mp||'out')==='out'&&sc.n[0]===q[0]&&sc.n[1]===q[1])){p=q;break}}
+  if(p){wan.forEach(e=>{if(e.x===p[0]&&e.y===p[1]){e.x=e.fx=8;e.y=e.fy=15;e.mv=false}});base.push(Object.assign(npc(p[0],p[1],f.p,f.nm,f.l),{fr:1}))}});OUT.npcs=base}
+function drawHearts(now){M.npcs.forEach(n=>{if(!n.fr)return;const X=n.x*T+5,Y=n.y*T-9+Math.round(Math.sin(now/250)*1.5);ctx.fillStyle='#ff5c8a';ctx.fillRect(X,Y,2,2);ctx.fillRect(X+4,Y,2,2);ctx.fillRect(X-1,Y+1,8,2);ctx.fillRect(X,Y+3,6,1);ctx.fillRect(X+1,Y+4,4,1);ctx.fillRect(X+2,Y+5,2,1)})}
+
+/* ---------- วนลูปและปุ่ม ---------- */
+let last=0;
+function loop(now){try{step2(now)}catch(e){console.error(e)}requestAnimationFrame(loop)}
+function step2(now){const dt=Math.min(50,now-last||16);last=now;
+ if(dayT>0){dayT-=dt;if(dayT<=0&&pend){toast(pend);pend=''}}
+ wan.forEach(e=>{adv(e,dt,260);if(!e.mv&&mode!=='talk'&&mode!=='menu'){e.tm-=dt;if(e.tm<=0){e.tm=700+Math.random()*1800;step(e,Math.floor(Math.random()*4),OUT)}}});
+ const was=pl.mv;adv(pl,dt,MS);if(was&&!pl.mv&&mode==='walk')arrive();
+ if(mode==='walk'&&dayT<=0&&!pl.mv){const d=kdir>=0?kdir:tdir;if(d>=0)step(pl,d,M)}
+ if(mode==='play'&&pl.play){pl.play.t+=dt;if(pl.play.t>2400)endPlay()}
+ ballUpd(dt);
+ if(mode==='title'){pl.x=pl.fx=20;pl.y=pl.fy=13}
+ raceTick(dt);draw(now)}
+const KM={ArrowDown:0,s:0,S:0,ArrowLeft:1,a:1,A:1,ArrowRight:2,d:2,D:2,ArrowUp:3,w:3,W:3};
+addEventListener('keydown',e=>{if(mode!=='walk'||/INPUT|SELECT/.test(e.target.tagName))return;
+ if(e.key in KM){kdir=KM[e.key];e.preventDefault()}else if(e.key===' '||e.key==='Enter'){if(e.target.tagName!=='BUTTON'||e.target.id==='ab'){ac();act();e.preventDefault()}}});
+addEventListener('keyup',e=>{if(KM[e.key]===kdir)kdir=-1});
+cv.addEventListener('pointerdown',()=>{if(dayT>400)dayT=400});
+window.__kd={get prof(){return prof},cosShop,wardrobe,secretAt,findSecret,bank:BANK,mini,resume,loadSave,get SCr(){return SC},teacher,dec,st,enter,leave,act,get M(){return M},pl,ball,SC,ROOMS,occ,g,SOLID,OUT,talk};
+if(location.hash==='#teacher')teacher();else title();addEventListener('hashchange',()=>{if(location.hash==='#teacher'&&mode!=='teacher')teacher()});requestAnimationFrame(loop);
+
+}
+</script>
+
+<!-- FULLSCREEN_TOGGLE -->
+<style>
+#kd-fs-btn{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:9999;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(15,23,42,.84);color:#fff;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.28);touch-action:manipulation}
+#kd-fs-btn:hover{background:rgba(15,23,42,.98)}
+body.kd-fs-on .wrap,body.kd-fs-on .shell,body.kd-fs-on main,:fullscreen .wrap,:fullscreen .shell,:fullscreen main{max-width:100%!important;width:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important}
+body.kd-fs-on .box,body.kd-fs-on .frame,:fullscreen .box,:fullscreen .frame{border-radius:0!important;min-height:100dvh!important;padding:8px 10px 14px!important;box-shadow:none!important}
+body.kd-fs-on .hud,:fullscreen .hud{padding-right:108px}
+@media(max-width:520px){#kd-fs-btn{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));min-height:32px;padding:0 10px;font-size:12px}body.kd-fs-on .hud,:fullscreen .hud{padding-right:96px}}
+</style>
+<button type="button" id="kd-fs-btn" aria-label="สลับโหมดเต็มจอ">⛶ เต็มจอ</button>
+<script>
+(()=>{
+ const b=document.getElementById('kd-fs-btn');if(!b)return;
+ const doc=document,el=doc.documentElement;
+ const nativeFs=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement||doc.msFullscreenElement);
+ const isFs=()=>nativeFs()||doc.body.classList.contains('kd-fs-on');
+ const sync=()=>{const on=isFs();b.textContent=on?'✕ ออกเต็มจอ':'⛶ เต็มจอ';b.setAttribute('aria-pressed',on)};
+ b.addEventListener('click',async()=>{
+  if(!isFs()){
+   doc.body.classList.add('kd-fs-on');sync();
+   try{
+    if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'}).catch(()=>el.requestFullscreen());
+    else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    else if(el.msRequestFullscreen)el.msRequestFullscreen();
+   }catch(_){}
+   try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(_){}
+   window.scrollTo(0,1);
+  }else{
+   doc.body.classList.remove('kd-fs-on');sync();
+   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_){}
+   try{
+    if(doc.fullscreenElement&&doc.exitFullscreen)await doc.exitFullscreen();
+    else if(doc.webkitFullscreenElement&&doc.webkitExitFullscreen)doc.webkitExitFullscreen();
+    else if(doc.msFullscreenElement&&doc.msExitFullscreen)doc.msExitFullscreen();
+   }catch(_){}
+  }
+  sync();
+ });
+ const onChg=()=>{if(!nativeFs())doc.body.classList.remove('kd-fs-on');sync()};
+ doc.addEventListener('fullscreenchange',onChg);
+ doc.addEventListener('webkitfullscreenchange',onChg);
+ doc.addEventListener('msfullscreenchange',onChg);
+ sync();
+})();
+</script>
+</body>
+</html>
