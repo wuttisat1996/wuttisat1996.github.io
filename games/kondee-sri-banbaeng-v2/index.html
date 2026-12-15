@@ -1795,10 +1795,9 @@ const PETS_3D = [
 ];
 let petMesh = null;
 const petPos = { x: initPX - 1.5, y: 0, z: initPZ + 1.2, rot: 0 };
-function rebuildPet() {
-  if (petMesh) { scene.remove(petMesh); petMesh = null; }
-  const spec = PETS_3D.find(p => p[0] === st.pet);
-  if (!spec) return;
+function buildPetMesh(petId) {
+  const spec = PETS_3D.find(p => p[0] === petId);
+  if (!spec) return null;
   const [id, nm, , c1, c2, flies] = spec;
   const g = new THREE.Group();
   const m1 = new THREE.MeshStandardMaterial({ color: c1, roughness: 0.35, metalness: flies ? 0.25 : 0.05 });
@@ -1836,10 +1835,17 @@ function rebuildPet() {
   const sp = makeRbxNameplate(nm.split(' ')[0] + ' ' + nm.split(' ')[1], 2.6);
   sp.position.y = 1.45; g.add(sp);
   g.userData.flies = flies;
+  return g;
+}
+function rebuildPet() {
+  if (petMesh) { scene.remove(petMesh); petMesh = null; }
+  const g = buildPetMesh(st.pet);
+  if (!g) return;
   if (typeof currentRoom !== 'undefined' && currentRoom !== 'out') g.scale.setScalar(IN_SC);
   g.position.set(petPos.x, 0, petPos.z);
   scene.add(g);
   petMesh = g;
+  if (window._mpPubState) window._mpPubState();
 }
 rebuildPet();
 
@@ -1850,6 +1856,7 @@ function rebuildPlayer() {
   playerMesh.position.set(player.x, 0, player.z);
   playerMesh.rotation.y = player.rot;
   rebuildPet();
+  if (window._mpPubState) window._mpPubState();
 }
 
 // จักรยาน & มอไซแว้นท่อดัง 3 มิติ (ใต้ถุนอาคาร 2 เป็นโรงจอดรถนักเรียน + หน้าโรงรถ — กด E ขี่ได้ทุกคัน!)
@@ -4026,6 +4033,7 @@ const MP = (() => {
     const p = peers.get(pid);
     if (!p) return;
     if (p.mesh) scene.remove(p.mesh);
+    if (p.petMesh) scene.remove(p.petMesh);
     if (p.bubble) scene.remove(p.bubble);
     peers.delete(pid);
     updateCount();
@@ -4045,12 +4053,13 @@ const MP = (() => {
     lastPub = now;
     const em = (player.emote && Date.now() < player.emoteUntil) ? player.emote : '';
     const payload = JSON.stringify({
-      id, n: st.name, cls: st.cls, ch: st.ch, wear: st.wear || {}, look: st.look || DEFAULT_LOOK,
+      id, n: st.name, cls: st.cls, ch: st.ch, wear: st.wear || {}, look: st.look || DEFAULT_LOOK, pet: st.pet || '',
       x: +player.x.toFixed(2), z: +player.z.toFixed(2), rot: +player.rot.toFixed(2),
       rm: currentRoom, mv: !!player.moving, em, pt: st.pt || 0, xp: st.xp || 0
     });
     try { client.publish(`kd-banbaeng-v2/${room}/state/${id}`, payload, { qos: 0 }); } catch {}
   };
+  window._mpPubState = () => pubState(true);
 
   const sendChat = msg => {
     const txt = (msg || '').trim().slice(0, 80);
@@ -4174,17 +4183,22 @@ const MP = (() => {
 
       if (d.leave) { removePeer(d.id); return; }
       let p = peers.get(d.id);
-      const wearKey = JSON.stringify(d.wear || {}) + JSON.stringify(d.look || {});
+      const petId = d.pet || '';
+      const wearKey = JSON.stringify(d.wear || {}) + JSON.stringify(d.look || {}) + '|' + petId;
       if (!p) {
         const mesh = makeChar({ shirt: '#ffffff', pants: '#1d3a7a', girl: d.ch === 'girl', label: d.n || 'เพื่อน', labelBg: 'rgba(14,116,144,.9)', wear: d.wear, look: d.look }, scene);
         mesh.position.set(d.x || 0, 0, d.z || 0);
         mesh.rotation.y = d.rot || 0;
+        const petM = petId ? buildPetMesh(petId) : null;
+        const px0 = (d.x || 0) - 1.3, pz0 = (d.z || 0) + 1.1;
+        if (petM) { petM.position.set(px0, 0, pz0); scene.add(petM); }
         p = {
-          id: d.id, n: d.n, cls: d.cls, ch: d.ch, wearKey,
+          id: d.id, n: d.n, cls: d.cls, ch: d.ch, petId, wearKey,
           x: d.x || 0, z: d.z || 0, tx: d.x || 0, tz: d.z || 0,
+          petX: px0, petZ: pz0,
           rot: d.rot || 0, trot: d.rot || 0, rm: d.rm || 'out', mv: !!d.mv, em: d.em || '',
           pt: d.pt || 0, xp: d.xp || 0, walkT: 0, lastSeen: Date.now(),
-          mesh, bubble: null, bubbleUntil: 0
+          mesh, petMesh: petM, bubble: null, bubbleUntil: 0
         };
         peers.set(d.id, p);
         updateCount();
@@ -4193,6 +4207,14 @@ const MP = (() => {
         if (p.ch !== d.ch || p.wearKey !== wearKey || p.n !== d.n) {
           scene.remove(p.mesh);
           p.mesh = makeChar({ shirt: '#ffffff', pants: '#1d3a7a', girl: d.ch === 'girl', label: d.n || 'เพื่อน', labelBg: 'rgba(14,116,144,.9)', wear: d.wear, look: d.look }, scene);
+          if (p.petId !== petId) {
+            if (p.petMesh) { scene.remove(p.petMesh); p.petMesh = null; }
+            if (petId) {
+              p.petMesh = buildPetMesh(petId);
+              if (p.petMesh) { p.petMesh.position.set(p.petX || p.x, 0, p.petZ || p.z); scene.add(p.petMesh); }
+            }
+            p.petId = petId;
+          }
           p.ch = d.ch; p.wearKey = wearKey; p.n = d.n;
         }
         p.tx = d.x ?? p.tx; p.tz = d.z ?? p.tz; p.trot = d.rot ?? p.trot;
@@ -4209,7 +4231,9 @@ const MP = (() => {
     for (const [pid, p] of peers.entries()) {
       if (now - p.lastSeen > 12000) { removePeer(pid); continue; }
       const vis = (p.rm === currentRoom) && (mode === 'walk');
+      const sc = currentRoom === 'out' ? 1 : IN_SC;
       p.mesh.visible = vis;
+      p.mesh.scale.setScalar(sc);
       p.x += (p.tx - p.x) * Math.min(1, dt * 10);
       p.z += (p.tz - p.z) * Math.min(1, dt * 10);
       let dr = p.trot - p.rot;
@@ -4222,6 +4246,18 @@ const MP = (() => {
       const moving = p.mv || dist > 0.15;
       if (moving) p.walkT += dt * 11;
       applyCharPose(p.mesh, moving, p.walkT, p.em, nowSec, 0);
+      if (p.petMesh) {
+        p.petMesh.visible = vis;
+        p.petMesh.scale.setScalar(sc);
+        const ptx = p.x - Math.sin(p.rot) * 1.3 * sc - Math.cos(p.rot) * 0.85 * sc;
+        const ptz = p.z - Math.cos(p.rot) * 1.3 * sc + Math.sin(p.rot) * 0.85 * sc;
+        p.petX = (p.petX ?? ptx) + (ptx - (p.petX ?? ptx)) * Math.min(1, dt * 5);
+        p.petZ = (p.petZ ?? ptz) + (ptz - (p.petZ ?? ptz)) * Math.min(1, dt * 5);
+        const pDist = Math.hypot(ptx - p.petX, ptz - p.petZ);
+        const py = p.petMesh.userData.flies ? (0.85 + Math.sin(nowSec * 5 + p.petX) * 0.2) * sc : (pDist > 0.15 ? Math.abs(Math.sin(nowSec * 12)) * 0.16 * sc : 0);
+        p.petMesh.position.set(p.petX, py, p.petZ);
+        p.petMesh.rotation.y = p.rot;
+      }
       if (p.bubble) {
         if (now > p.bubbleUntil) { scene.remove(p.bubble); p.bubble = null; }
         else { p.bubble.position.set(p.x, 3.3, p.z); p.bubble.visible = vis; }
@@ -5316,12 +5352,7 @@ function updateSize() {
   camera.updateProjectionMatrix();
   renderer.setSize(vs.w, vs.h);
 }
-window.addEventListener('resize', () => {
-  if (document.body.classList.contains('kd-fs-on')) {
-    document.body.classList.toggle('kd-rot', window.innerHeight > window.innerWidth);
-  }
-  updateSize();
-});
+window.addEventListener('resize', updateSize);
 
 // ปุ่มเต็มจอ + แนวนอนอัตโนมัติบนมือถือ (Android Orientation Lock + iOS CSS Landscape Fallback)
 (() => {
@@ -5330,27 +5361,26 @@ window.addEventListener('resize', () => {
   const isFs = () => nativeFs() || doc.body.classList.contains('kd-fs-on');
   const sync = () => {
     const on = isFs();
-    b.textContent = on ? '✕ ออกเต็มจอ' : '⛶ เต็มจอแนวนอน';
+    b.textContent = on ? '✕ ออกเต็มจอ' : '⛶ เต็มจอ';
     b.setAttribute('aria-pressed', on);
   };
+  if (window.innerWidth <= 760 && $('rbx-lb')) $('rbx-lb').classList.add('collapsed');
   const applyLand = () => {
-    const on = isFs();
-    doc.body.classList.toggle('kd-rot', on && window.innerHeight > window.innerWidth);
     updateSize();
   };
   b.onclick = async () => {
     if (!isFs()) {
-      doc.body.classList.add('kd-fs-on');
-      sync(); applyLand();
+      let okFs = false;
       try {
-        if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' }).catch(() => el.requestFullscreen());
-        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        if (el.requestFullscreen) { await el.requestFullscreen({ navigationUI: 'hide' }); okFs = true; }
+        else if (el.webkitRequestFullscreen) { el.webkitRequestFullscreen(); okFs = true; }
       } catch {}
       try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch {}
+      doc.body.classList.add('kd-fs-on');
       window.scrollTo(0, 1);
+      if (!okFs && window.innerHeight > window.innerWidth) toast('โหมดเต็มจอ: หมุนเครื่องเป็นแนวนอนเพื่อภาพกว้างเต็มตา!');
     } else {
       doc.body.classList.remove('kd-fs-on', 'kd-rot');
-      sync(); applyLand();
       try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch {}
       try {
         if (doc.fullscreenElement && doc.exitFullscreen) await doc.exitFullscreen();
