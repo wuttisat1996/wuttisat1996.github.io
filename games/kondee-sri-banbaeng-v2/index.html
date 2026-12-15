@@ -2460,7 +2460,7 @@ addEventListener('keydown', e => {
   if (mode === 'walk' && (k === 'r' || c === 'KeyR')) { ac(); triggerMotoRev(); }
   if (mode === 'walk' && (e.key === ' ' || c === 'Space')) {
     e.preventDefault(); ac();
-    if (player.vy === 0 && !wasInAir) { player.vy = st.jumpCoil ? 13.8 : 9.6; playJumpSfx(); }
+    if (player.vy === 0 && !wasInAir) { player.vy = st.jumpCoil ? 13.8 : 9.6; playJumpSfx(); if (window._mpPubState) window._mpPubState(); }
   }
   if (mode === 'walk' && (e.key === 'Enter' || c === 'Enter' || k === 'e' || c === 'KeyE')) { e.preventDefault(); ac(); interact(); }
   else if (['bball3d', 'play3d', 'volley3d', 'takraw3d', 'stage3d', 'mini3d', 'petanque3d', 'futsal3d'].includes(mode) && (e.key === ' ' || c === 'Space')) {
@@ -3985,14 +3985,14 @@ const MP = (() => {
   const pubState = (force = false) => {
     if (!client || !connected || !st.name) return;
     const now = performance.now();
-    if (!force && now - lastPub < (player.moving ? 130 : 1800)) return;
+    if (!force && now - lastPub < (player.moving || player.y > 0.05 ? 100 : 1800)) return;
     lastPub = now;
     const em = (player.emote && Date.now() < player.emoteUntil) ? player.emote : '';
     const payload = JSON.stringify({
       id, n: st.name, cls: st.cls, ch: st.ch, wear: st.wear || {}, look: st.look || DEFAULT_LOOK,
       bike: onBike && activeVehicle ? activeVehicle.kind : '',
       bcol: onBike && activeVehicle ? (activeVehicle.color || '#dc2626') : '',
-      x: +player.x.toFixed(2), z: +player.z.toFixed(2), rot: +player.rot.toFixed(2),
+      x: +player.x.toFixed(2), y: +player.y.toFixed(2), z: +player.z.toFixed(2), rot: +player.rot.toFixed(2),
       rm: currentRoom, mv: !!player.moving, em, pt: st.pt || 0, xp: st.xp || 0
     });
     try { client.publish(`kd-banbaeng-v2/${room}/state/${id}`, payload, { qos: 0 }); } catch {}
@@ -4131,7 +4131,7 @@ const MP = (() => {
         if (bikeM) { bikeM.position.set(d.x || 0, 0, d.z || 0); bikeM.rotation.y = d.rot || 0; scene.add(bikeM); }
         p = {
           id: d.id, n: d.n, cls: d.cls, ch: d.ch, bike: bikeKind, bcol: bikeCol, wearKey,
-          x: d.x || 0, z: d.z || 0, tx: d.x || 0, tz: d.z || 0,
+          x: d.x || 0, y: d.y || 0, z: d.z || 0, tx: d.x || 0, ty: d.y || 0, tz: d.z || 0,
           rot: d.rot || 0, trot: d.rot || 0, rm: d.rm || 'out', mv: !!d.mv, em: d.em || '',
           pt: d.pt || 0, xp: d.xp || 0, walkT: 0, lastSeen: Date.now(),
           mesh, bikeMesh: bikeM, bubble: null, bubbleUntil: 0
@@ -4153,7 +4153,7 @@ const MP = (() => {
           }
           p.bike = bikeKind; p.bcol = bikeCol;
         }
-        p.tx = d.x ?? p.tx; p.tz = d.z ?? p.tz; p.trot = d.rot ?? p.trot;
+        p.tx = d.x ?? p.tx; p.ty = d.y ?? 0; p.tz = d.z ?? p.tz; p.trot = d.rot ?? p.trot;
         p.rm = d.rm || 'out'; p.mv = !!d.mv; p.em = d.em || ''; p.pt = d.pt || 0; p.xp = d.xp || 0;
         p.cls = d.cls || ''; p.lastSeen = Date.now();
       }
@@ -4171,6 +4171,7 @@ const MP = (() => {
       p.mesh.visible = vis;
       p.mesh.scale.setScalar(sc);
       p.x += (p.tx - p.x) * Math.min(1, dt * 10);
+      p.y = (p.y || 0) + ((p.ty || 0) - (p.y || 0)) * Math.min(1, dt * 16);
       p.z += (p.tz - p.z) * Math.min(1, dt * 10);
       let dr = p.trot - p.rot;
       while (dr > Math.PI) dr -= Math.PI * 2;
@@ -4182,11 +4183,12 @@ const MP = (() => {
       const moving = p.mv || dist > 0.15;
       if (moving) p.walkT += dt * 11;
       const pBaseY = p.bike ? (p.bike === 'moto' ? 0.44 : 0.36) : 0;
-      applyCharPose(p.mesh, moving && !p.bike, p.walkT, p.bike ? '' : p.em, nowSec, pBaseY, false);
+      const pAir = (p.y || 0) > 0.15 && !p.bike;
+      applyCharPose(p.mesh, moving && !p.bike, p.walkT, p.bike ? '' : p.em, nowSec, pBaseY + (p.y || 0), pAir);
       if (p.bikeMesh) {
         p.bikeMesh.visible = vis;
         p.bikeMesh.scale.setScalar(1.22 * sc);
-        p.bikeMesh.position.set(p.x, 0, p.z);
+        p.bikeMesh.position.set(p.x, p.y || 0, p.z);
         p.bikeMesh.rotation.y = p.rot;
       }
       if (p.bubble) {
@@ -4716,15 +4718,9 @@ function animate() {
     const activeEmote = (!player.moving && !onBike && player.emote && Date.now() < player.emoteUntil) ? player.emote : '';
     applyCharPose(playerMesh, player.moving, player.walkT, activeEmote, Date.now() * 0.001, baseY + player.y, wasInAir && !onBike);
 
-    // เดินชนประตูเข้า/ออกห้อง (คลิกที่ประตูก็เข้าได้!)
-    if (doorCooldown <= 0) {
-      if (currentRoom === 'out') {
-        for (const d of doorPads3D) {
-          if (d.id && Math.hypot(player.x - d.wx, player.z - d.wz) < 1.2) { enterRoom(d.id, d); break; }
-        }
-      } else {
-        if (Math.hypot(player.x - indoorExitPos.x, player.z - indoorExitPos.z) < 1.15 * IN_SC) leaveRoom();
-      }
+    // ออกห้องเมื่อเดินถึงพรมทางออก (ส่วนการเข้าอาคารต้องกด Enter / E / ปุ่มคุย / คลิกประตู เพื่อไม่ให้เผลอเดินผ่านแล้วเข้า)
+    if (doorCooldown <= 0 && currentRoom !== 'out') {
+      if (Math.hypot(player.x - indoorExitPos.x, player.z - indoorExitPos.z) < 1.15 * IN_SC) leaveRoom();
     }
 
     if (currentRoom === 'out') {
