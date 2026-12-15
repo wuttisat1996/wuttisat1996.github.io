@@ -321,6 +321,16 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
 @media(max-width:600px){.facts{grid-template-columns:1fr}}
 @media(max-width:760px){.wrap{padding:0 18px}.banner .wrap,.cols,footer .wrap{grid-template-columns:1fr}.banner .wrap{gap:28px;text-align:center}.photo{width:min(64%,240px);margin:0 auto}.facts{text-align:start}.menu{justify-content:flex-start}.menu a{font-size:13.5px;padding:6px 9px}.thbtn span{display:none}.thbtn{padding:0 9px}section{padding:44px 0}.panel{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){.nt{animation:none}html{scroll-behavior:auto}}
+.vstats{background:var(--alt);border-top:1px solid var(--line);padding:18px 0}
+.vstats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vst{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 3px 10px rgba(0,0,0,.04)}
+.vst-ico{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px;flex:none}
+.vst b{display:block;font:600 20px/1.15 Mitr,sans-serif;color:var(--ink)}
+.vst span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.vst.live .vst-ico{background:var(--okbg)}
+.vdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:5px;animation:vpulse 1.6s infinite}
+@keyframes vpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.25)}}
+@media(max-width:720px){.vstats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -475,6 +485,17 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
   </div>
  </div>
 </div></section>
+
+<section class="vstats" aria-label="สถิติผู้เข้าชมเว็บไซต์">
+ <div class="wrap">
+  <div class="vstats-grid">
+   <div class="vst live"><div class="vst-ico">🟢</div><div><b id="vs-now">1</b><span><i class="vdot"></i>กำลังเข้าชมตอนนี้</span></div></div>
+   <div class="vst"><div class="vst-ico">📅</div><div><b id="vs-day">-</b><span>เข้าชมวันนี้</span></div></div>
+   <div class="vst"><div class="vst-ico">📆</div><div><b id="vs-week">-</b><span>เข้าชมสัปดาห์นี้</span></div></div>
+   <div class="vst"><div class="vst-ico">📊</div><div><b id="vs-month">-</b><span>เข้าชมเดือนนี้</span></div></div>
+  </div>
+ </div>
+</section>
 
 <footer><div class="wrap">
  <div><b>คลังสื่อครูโดฟเดฟ</b>ครูวุฒิศาสตร์ เทพอินแดง<br>ครูชำนาญการ โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</div>
@@ -1262,6 +1283,68 @@ addEventListener("hashchange",show);show();
  tb.addEventListener("click",()=>{const next=isDark()?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("theme",next)}catch(_){}syncTheme()});
 }
 document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.v);b.textContent="คัดลอกแล้ว ✓"}catch(e){b.textContent="กดค้างที่อีเมลเพื่อคัดลอก"}setTimeout(()=>b.textContent="คัดลอก",2000)}));
+{
+ // สถิติผู้เข้าชมเว็บไซต์ (วันนี้ / สัปดาห์นี้ / เดือนนี้ + ผู้เข้าชมตอนนี้แบบเรียลไทม์)
+ const thDate=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const [y,m,d]=thDate.split("-").map(Number);
+ const dt=new Date(Date.UTC(y,m-1,d));
+ const dayNum=dt.getUTCDay()||7;
+ dt.setUTCDate(dt.getUTCDate()+4-dayNum);
+ const yrStart=new Date(Date.UTC(dt.getUTCFullYear(),0,1));
+ const wkNo=Math.ceil((((dt-yrStart)/86400000)+1)/7);
+ const dayKey="d-"+thDate;
+ const weekKey="w-"+dt.getUTCFullYear()+"-W"+String(wkNo).padStart(2,"0");
+ const monthKey="m-"+y+"-"+String(m).padStart(2,"0");
+ const ns="wuttisat1996-krudovedave";
+ let isNewVisit=true;
+ try{
+  if(sessionStorage.getItem("kd_vis_day")===dayKey)isNewVisit=false;
+  else sessionStorage.setItem("kd_vis_day",dayKey);
+ }catch(_){}
+ const act=isNewVisit?"hit":"get";
+ const fmt=n=>typeof n==="number"?n.toLocaleString("th-TH"):"-";
+ const upd=(id,key)=>{
+  fetch(`https://abacus.jasoncameron.dev/${act}/${ns}/${key}`)
+   .then(r=>r.ok?r.json():null)
+   .then(j=>{if(j&&typeof j.value==="number")$q(id).textContent=fmt(j.value);})
+   .catch(()=>{});
+ };
+ upd("vs-day",dayKey);upd("vs-week",weekKey);upd("vs-month",monthKey);
+
+ // นับผู้เข้าชมออนไลน์ตอนนี้ผ่าน MQTT WebSocket (ฟรี ไม่ต้องใช้เซิร์ฟเวอร์)
+ const s=document.createElement("script");
+ s.src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js";
+ s.async=true;
+ s.onload=()=>{
+  if(typeof mqtt==="undefined")return;
+  const sid="v"+Math.random().toString(36).slice(2,10);
+  const topic="krudovedave/site/online/"+sid;
+  const peers=new Map();
+  const refreshNow=()=>{
+   const now=Date.now();
+   for(const [k,t] of peers)if(now-t>45000)peers.delete(k);
+   $q("vs-now").textContent=Math.max(1,peers.size).toLocaleString("th-TH");
+  };
+  try{
+   const cli=mqtt.connect("wss://broker.emqx.io:8084/mqtt",{
+    clientId:"kd_site_"+sid,clean:true,keepalive:25,
+    will:{topic,payload:"",qos:0,retain:true}
+   });
+   const ping=()=>{if(cli.connected){peers.set(sid,Date.now());cli.publish(topic,JSON.stringify({t:Date.now()}),{retain:true});refreshNow();}};
+   cli.on("connect",()=>{cli.subscribe("krudovedave/site/online/+");ping();});
+   cli.on("message",(tp,buf)=>{
+    const id=tp.split("/").pop();
+    const txt=buf.toString();
+    if(!txt){peers.delete(id);refreshNow();return;}
+    try{const d=JSON.parse(txt);if(d&&d.t&&Date.now()-d.t<=45000)peers.set(id,d.t);}catch(_){}
+    refreshNow();
+   });
+   setInterval(ping,15000);
+   addEventListener("beforeunload",()=>{try{cli.publish(topic,"",{retain:true});cli.end(true);}catch(_){}});
+  }catch(_){}
+ };
+ document.body.appendChild(s);
+}
 }
 </script>
 </body>
