@@ -1786,76 +1786,12 @@ playerMesh.position.set(player.x, 0, player.z);
   outdoorGroup.add(spawnPad);
 }
 
-// 3D สัตว์เลี้ยงคู่ใจสไตล์ 3D (เดิน/บินตามผู้เล่นตลอด!)
-const PETS_3D = [
-  ['dog', '🐶 น้องหมาบ้านแบง', 0, '#d97706', '#fef3c7', false],
-  ['cat', '🐱 น้องแมวส้ม', 15, '#fb923c', '#fff7ed', false],
-  ['rabbit', '🐰 น้องกระต่ายขาว', 20, '#f8fafc', '#fbcfe8', false],
-  ['dragon', '🐉 ลูกมังกรทอง (บินได้!)', 30, '#f59e0b', '#ef4444', true]
-];
-let petMesh = null;
-const petPos = { x: initPX - 1.5, y: 0, z: initPZ + 1.2, rot: 0 };
-function buildPetMesh(petId) {
-  const spec = PETS_3D.find(p => p[0] === petId);
-  if (!spec) return null;
-  const [id, nm, , c1, c2, flies] = spec;
-  const g = new THREE.Group();
-  const m1 = new THREE.MeshStandardMaterial({ color: c1, roughness: 0.35, metalness: flies ? 0.25 : 0.05 });
-  const m2 = new THREE.MeshStandardMaterial({ color: c2, roughness: 0.4 });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.38, 0.72), m1);
-  body.position.y = 0.36; body.castShadow = true; g.add(body);
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.40, 0.46), m1);
-  head.position.set(0, 0.62, 0.36); g.add(head);
-  const snout = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.16), m2);
-  snout.position.set(0, 0.54, 0.62); g.add(snout);
-  const eyeM = getMat('#111827');
-  [-0.12, 0.12].forEach(ex => {
-    const e = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.09, 0.04), eyeM);
-    e.position.set(ex, 0.68, 0.60); g.add(e);
-  });
-  // หู / ปีก ตามชนิดสัตว์
-  const earH = id === 'rabbit' ? 0.36 : 0.18;
-  [-0.16, 0.16].forEach(ex => {
-    const ear = new THREE.Mesh(new THREE.BoxGeometry(0.11, earH, 0.11), id === 'rabbit' ? m2 : m1);
-    ear.position.set(ex, 0.82 + earH / 2, 0.34); g.add(ear);
-  });
-  if (flies) {
-    [-0.46, 0.46].forEach((wx, i) => {
-      const wing = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.08, 0.34), m2);
-      wing.position.set(wx, 0.56, 0.02); wing.rotation.z = i === 0 ? 0.35 : -0.35; g.add(wing);
-    });
-  } else {
-    [[-0.18, -0.22], [0.18, -0.22], [-0.18, 0.22], [0.18, 0.22]].forEach(([lx, lz]) => {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 0.14), m2);
-      leg.position.set(lx, 0.11, lz); g.add(leg);
-    });
-  }
-  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.32), m2);
-  tail.position.set(0, 0.48, -0.44); tail.rotation.x = 0.4; g.add(tail);
-  const sp = makeRbxNameplate(nm.split(' ')[0] + ' ' + nm.split(' ')[1], 2.6);
-  sp.position.y = 1.45; g.add(sp);
-  g.userData.flies = flies;
-  return g;
-}
-function rebuildPet() {
-  if (petMesh) { scene.remove(petMesh); petMesh = null; }
-  const g = buildPetMesh(st.pet);
-  if (!g) return;
-  if (typeof currentRoom !== 'undefined' && currentRoom !== 'out') g.scale.setScalar(IN_SC);
-  g.position.set(petPos.x, 0, petPos.z);
-  scene.add(g);
-  petMesh = g;
-  if (window._mpPubState) window._mpPubState();
-}
-rebuildPet();
-
 function rebuildPlayer() {
   scene.remove(playerMesh);
   playerMesh = makeChar({ shirt: '#ffffff', pants: '#1d3a7a', girl: st.ch === 'girl', label: st.name || 'ฉัน', labelBg: 'rgba(29,58,122,.92)', wear: st.wear, look: st.look }, scene);
   if (typeof currentRoom !== 'undefined' && currentRoom !== 'out') playerMesh.scale.setScalar(IN_SC);
   playerMesh.position.set(player.x, 0, player.z);
   playerMesh.rotation.y = player.rot;
-  rebuildPet();
   if (window._mpPubState) window._mpPubState();
 }
 
@@ -1926,13 +1862,12 @@ function playMotoRev(loud = true) {
   noise(0.02, 0.18, loud ? 0.11 : 0.05);
 }
 
-function addVehicle(kind, color, mx, my, rot = 0, label = '') {
+function createVehicleMesh(kind, color) {
   const grp = new THREE.Group();
   const dark = getMat('#1e293b');
   const body = new THREE.MeshLambertMaterial({ color });
   const chrome = new THREE.MeshStandardMaterial({ color: '#e2e8f0', metalness: 0.75, roughness: 0.2 });
   if (kind === 'moto') {
-    // มอไซแว้นท่อแต่ง: ล้อโต ท่อโครเมียมปลายรุ้ง ไฟหน้า LED เบาะปาด
     const wB = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.12, 8, 18), dark);
     wB.rotation.y = Math.PI / 2; wB.position.set(0, 0.42, -0.72); grp.add(wB);
     const wF = wB.clone(); wF.position.z = 0.72; grp.add(wF);
@@ -1949,7 +1884,6 @@ function addVehicle(kind, color, mx, my, rot = 0, label = '') {
     bar.position.set(0, 1.15, 0.56); grp.add(bar);
     const light = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.12), new THREE.MeshBasicMaterial({ color: '#fef08a' }));
     light.position.set(0, 0.98, 0.76); grp.add(light);
-    // ท่อไอเสียแต่งปลายรุ้ง
     const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.95, 10), chrome);
     pipe.rotation.x = Math.PI / 2 - 0.22; pipe.position.set(0.22, 0.52, -0.58); grp.add(pipe);
     const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.14, 10), getMat('#a855f7'));
@@ -1967,15 +1901,19 @@ function addVehicle(kind, color, mx, my, rot = 0, label = '') {
     const seat = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.1, 0.34), dark);
     seat.position.set(0, 0.9, -0.24); grp.add(seat);
   }
+  grp.scale.setScalar(1.22);
+  return grp;
+}
+function addVehicle(kind, color, mx, my, rot = 0, label = '') {
+  const grp = createVehicleMesh(kind, color);
   const sTxt = label || (kind === 'moto' ? '🏍️ มอไซแว้นท่อดัง (กด E ขี่!)' : '🚲 จักรยาน 3D (กด E ปั่น!)');
   const sBg = kind === 'moto' ? 'rgba(147,51,234,.92)' : 'rgba(220,38,38,.9)';
   const bSign = makeSign(sTxt, sBg, '#fff', 4.9); bSign.position.y = 1.95; grp.add(bSign);
   grp.userData.sign = bSign;
-  grp.scale.setScalar(1.22);
   const [vx, vz] = toW(mx, my);
   grp.position.set(vx, 0, vz); grp.rotation.y = rot;
   outdoorGroup.add(grp);
-  vehicles.push({ kind, mesh: grp, homeX: vx, homeZ: vz, label: kind === 'moto' ? 'มอไซแว้นท่อดัง' : 'จักรยาน' });
+  vehicles.push({ kind, color, mesh: grp, homeX: vx, homeZ: vz, label: kind === 'moto' ? 'มอไซแว้นท่อดัง' : 'จักรยาน' });
 }
 
 // จักรยานหน้าโรงรถ + โรงจอดรถนักเรียนใต้ถุนอาคาร 2 (จักรยาน + มอไซแว้นท่อดัง!)
@@ -2265,6 +2203,7 @@ function dismountBike() {
   v.mesh.position.set(player.x + 1.4, 0, player.z);
   v.mesh.userData.sign.visible = true;
   playerMesh.position.y = 0;
+  if (window._mpPubState) window._mpPubState();
   toast(v.kind === 'moto' ? 'จอดมอไซแว้นเรียบร้อยแล้ว' : 'จอดจักรยานเรียบร้อยแล้ว');
 }
 $('btn-bike').onclick = dismountBike;
@@ -2281,7 +2220,6 @@ function enterRoom(id, pad = null) {
   questGroup.visible = false;
   player.x = 0; player.z = indoorExitPos.z - 1.4 * IN_SC; player.rot = Math.PI; walkTarget = null;
   playerMesh.scale.setScalar(IN_SC);
-  if (petMesh) { petMesh.scale.setScalar(IN_SC); petPos.x = player.x - 1.5; petPos.z = player.z + 1.5; petMesh.position.set(petPos.x, 0, petPos.z); }
   playerMesh.position.set(player.x, 0, player.z);
   camYaw = 0; camDist = targetCamDist = id === 'sport' ? 38 : 30;
   scene.background.set('#1e293b'); scene.fog.color.set('#1e293b');
@@ -2299,7 +2237,6 @@ function leaveRoom() {
   indoorGroup.visible = false;
   indoorGroup.scale.setScalar(1);
   playerMesh.scale.setScalar(1);
-  if (petMesh) { petMesh.scale.setScalar(1); petPos.x = player.x - 1.5; petPos.z = player.z + 1.5; petMesh.position.set(petPos.x, 0, petPos.z); }
   outdoorGroup.visible = true;
   $('btn-exit').style.display = 'none';
   if (d) { player.x = d.ex != null ? d.ex : d.wx; player.z = d.ez != null ? d.ez : d.wz + 2.2; }
@@ -2823,6 +2760,7 @@ function interact() {
     if (v.kind === 'moto') { startMotoEngine(); triggerMotoRev(); toast('🏍️ สตาร์ตมอไซแว้นท่อดังแล้ว! กด 🔥 เร่งท่อแว้น หรือปุ่ม R ได้เลย!'); }
     else { beep([1319, 1568], .06); toast('🚲 ขึ้นปั่นจักรยาน 3D แล้ว! กริ๊ง ๆ~ ปั่นเร็วสุด ๆ'); }
     hud(); saveGame();
+    if (window._mpPubState) window._mpPubState();
   }
   else if (near.type === 'door') {
     if (near.d.id) enterRoom(near.d.id, near.d);
@@ -3812,13 +3750,11 @@ $('btn-bag').onclick = () => {
       <button class="btn" id="b-scoil" style="margin:0;background:${st.speedCoil ? '#fef08a' : '#f1f5f9'}">⚡ สปริงวิ่งไว ${st.speedCoil ? '(เปิดอยู่)' : '(ปิด)'}</button>
       <button class="btn" id="b-jcoil" style="margin:0;background:${st.jumpCoil ? '#bae6fd' : '#f1f5f9'}">🦘 สปริงกระโดดสูง ${st.jumpCoil ? '(เปิดอยู่)' : '(ปิด)'}</button>
     </div>
-    <button class="btn" id="b-pets">🐾 สัตว์เลี้ยงคู่ใจ 3 มิติ (หมา · แมว · กระต่าย · มังกร)</button>
     <button class="btn" id="b-ward">👕 เปิดตู้เสื้อผ้า 3 มิติ (ใส่หมวก/แว่น/ผ้าคลุม/มงกุฎ)</button>
     <button class="btn" id="b-sum">📜 ดูผลสรุป / คัดลอกรหัสส่งครูตอนนี้</button>
     <div class="row" style="justify-content:flex-end"><button class="go" id="mx">ปิด</button></div>`);
   $('b-scoil').onclick = () => { st.speedCoil = !st.speedCoil; beep([523, 784], .05); toast(st.speedCoil ? '⚡ ใส่สปริงวิ่งไวแล้ว! ซิ่งเลย!' : 'ถอดสปริงวิ่งไว'); saveGame(); $('btn-bag').click(); };
   $('b-jcoil').onclick = () => { st.jumpCoil = !st.jumpCoil; beep([440, 880], .05); toast(st.jumpCoil ? '🦘 ใส่สปริงกระโดดสูงแล้ว! กระโดดลอยฟ้าได้เลย!' : 'ถอดสปริงกระโดดสูง'); saveGame(); $('btn-bag').click(); };
-  $('b-pets').onclick = openPetShop;
   $('b-ward').onclick = openWardrobe;
   $('b-sum').onclick = () => { if (!st.log.length) { toast('ลองทำภารกิจความดีอย่างน้อย 1 ข้อก่อนนะ'); return; } showEnd(true); };
   $('mx').onclick = closeModal;
@@ -4033,7 +3969,7 @@ const MP = (() => {
     const p = peers.get(pid);
     if (!p) return;
     if (p.mesh) scene.remove(p.mesh);
-    if (p.petMesh) scene.remove(p.petMesh);
+    if (p.bikeMesh) scene.remove(p.bikeMesh);
     if (p.bubble) scene.remove(p.bubble);
     peers.delete(pid);
     updateCount();
@@ -4053,7 +3989,9 @@ const MP = (() => {
     lastPub = now;
     const em = (player.emote && Date.now() < player.emoteUntil) ? player.emote : '';
     const payload = JSON.stringify({
-      id, n: st.name, cls: st.cls, ch: st.ch, wear: st.wear || {}, look: st.look || DEFAULT_LOOK, pet: st.pet || '',
+      id, n: st.name, cls: st.cls, ch: st.ch, wear: st.wear || {}, look: st.look || DEFAULT_LOOK,
+      bike: onBike && activeVehicle ? activeVehicle.kind : '',
+      bcol: onBike && activeVehicle ? (activeVehicle.color || '#dc2626') : '',
       x: +player.x.toFixed(2), z: +player.z.toFixed(2), rot: +player.rot.toFixed(2),
       rm: currentRoom, mv: !!player.moving, em, pt: st.pt || 0, xp: st.xp || 0
     });
@@ -4183,22 +4121,20 @@ const MP = (() => {
 
       if (d.leave) { removePeer(d.id); return; }
       let p = peers.get(d.id);
-      const petId = d.pet || '';
-      const wearKey = JSON.stringify(d.wear || {}) + JSON.stringify(d.look || {}) + '|' + petId;
+      const bikeKind = d.bike || '', bikeCol = d.bcol || '#dc2626';
+      const wearKey = JSON.stringify(d.wear || {}) + JSON.stringify(d.look || {});
       if (!p) {
         const mesh = makeChar({ shirt: '#ffffff', pants: '#1d3a7a', girl: d.ch === 'girl', label: d.n || 'เพื่อน', labelBg: 'rgba(14,116,144,.9)', wear: d.wear, look: d.look }, scene);
         mesh.position.set(d.x || 0, 0, d.z || 0);
         mesh.rotation.y = d.rot || 0;
-        const petM = petId ? buildPetMesh(petId) : null;
-        const px0 = (d.x || 0) - 1.3, pz0 = (d.z || 0) + 1.1;
-        if (petM) { petM.position.set(px0, 0, pz0); scene.add(petM); }
+        const bikeM = bikeKind ? createVehicleMesh(bikeKind, bikeCol) : null;
+        if (bikeM) { bikeM.position.set(d.x || 0, 0, d.z || 0); bikeM.rotation.y = d.rot || 0; scene.add(bikeM); }
         p = {
-          id: d.id, n: d.n, cls: d.cls, ch: d.ch, petId, wearKey,
+          id: d.id, n: d.n, cls: d.cls, ch: d.ch, bike: bikeKind, bcol: bikeCol, wearKey,
           x: d.x || 0, z: d.z || 0, tx: d.x || 0, tz: d.z || 0,
-          petX: px0, petZ: pz0,
           rot: d.rot || 0, trot: d.rot || 0, rm: d.rm || 'out', mv: !!d.mv, em: d.em || '',
           pt: d.pt || 0, xp: d.xp || 0, walkT: 0, lastSeen: Date.now(),
-          mesh, petMesh: petM, bubble: null, bubbleUntil: 0
+          mesh, bikeMesh: bikeM, bubble: null, bubbleUntil: 0
         };
         peers.set(d.id, p);
         updateCount();
@@ -4207,15 +4143,15 @@ const MP = (() => {
         if (p.ch !== d.ch || p.wearKey !== wearKey || p.n !== d.n) {
           scene.remove(p.mesh);
           p.mesh = makeChar({ shirt: '#ffffff', pants: '#1d3a7a', girl: d.ch === 'girl', label: d.n || 'เพื่อน', labelBg: 'rgba(14,116,144,.9)', wear: d.wear, look: d.look }, scene);
-          if (p.petId !== petId) {
-            if (p.petMesh) { scene.remove(p.petMesh); p.petMesh = null; }
-            if (petId) {
-              p.petMesh = buildPetMesh(petId);
-              if (p.petMesh) { p.petMesh.position.set(p.petX || p.x, 0, p.petZ || p.z); scene.add(p.petMesh); }
-            }
-            p.petId = petId;
-          }
           p.ch = d.ch; p.wearKey = wearKey; p.n = d.n;
+        }
+        if (p.bike !== bikeKind || p.bcol !== bikeCol) {
+          if (p.bikeMesh) { scene.remove(p.bikeMesh); p.bikeMesh = null; }
+          if (bikeKind) {
+            p.bikeMesh = createVehicleMesh(bikeKind, bikeCol);
+            if (p.bikeMesh) { p.bikeMesh.position.set(p.x, 0, p.z); p.bikeMesh.rotation.y = p.rot; scene.add(p.bikeMesh); }
+          }
+          p.bike = bikeKind; p.bcol = bikeCol;
         }
         p.tx = d.x ?? p.tx; p.tz = d.z ?? p.tz; p.trot = d.rot ?? p.trot;
         p.rm = d.rm || 'out'; p.mv = !!d.mv; p.em = d.em || ''; p.pt = d.pt || 0; p.xp = d.xp || 0;
@@ -4245,18 +4181,13 @@ const MP = (() => {
       const dist = Math.hypot(p.tx - p.x, p.tz - p.z);
       const moving = p.mv || dist > 0.15;
       if (moving) p.walkT += dt * 11;
-      applyCharPose(p.mesh, moving, p.walkT, p.em, nowSec, 0);
-      if (p.petMesh) {
-        p.petMesh.visible = vis;
-        p.petMesh.scale.setScalar(sc);
-        const ptx = p.x - Math.sin(p.rot) * 1.3 * sc - Math.cos(p.rot) * 0.85 * sc;
-        const ptz = p.z - Math.cos(p.rot) * 1.3 * sc + Math.sin(p.rot) * 0.85 * sc;
-        p.petX = (p.petX ?? ptx) + (ptx - (p.petX ?? ptx)) * Math.min(1, dt * 5);
-        p.petZ = (p.petZ ?? ptz) + (ptz - (p.petZ ?? ptz)) * Math.min(1, dt * 5);
-        const pDist = Math.hypot(ptx - p.petX, ptz - p.petZ);
-        const py = p.petMesh.userData.flies ? (0.85 + Math.sin(nowSec * 5 + p.petX) * 0.2) * sc : (pDist > 0.15 ? Math.abs(Math.sin(nowSec * 12)) * 0.16 * sc : 0);
-        p.petMesh.position.set(p.petX, py, p.petZ);
-        p.petMesh.rotation.y = p.rot;
+      const pBaseY = p.bike ? (p.bike === 'moto' ? 0.44 : 0.36) : 0;
+      applyCharPose(p.mesh, moving && !p.bike, p.walkT, p.bike ? '' : p.em, nowSec, pBaseY, false);
+      if (p.bikeMesh) {
+        p.bikeMesh.visible = vis;
+        p.bikeMesh.scale.setScalar(1.22 * sc);
+        p.bikeMesh.position.set(p.x, 0, p.z);
+        p.bikeMesh.rotation.y = p.rot;
       }
       if (p.bubble) {
         if (now > p.bubbleUntil) { scene.remove(p.bubble); p.bubble = null; }
@@ -4794,24 +4725,6 @@ function animate() {
       } else {
         if (Math.hypot(player.x - indoorExitPos.x, player.z - indoorExitPos.z) < 1.15 * IN_SC) leaveRoom();
       }
-    }
-
-    // 3D สัตว์เลี้ยงเดิน/บินตามผู้เล่น
-    if (petMesh) {
-      petMesh.visible = mode === 'walk';
-      const scP = currentRoom === 'out' ? 1 : IN_SC;
-      const tpx = player.x - Math.sin(player.rot) * 1.45 * scP - Math.cos(player.rot) * 0.7 * scP;
-      const tpz = player.z - Math.cos(player.rot) * 1.45 * scP + Math.sin(player.rot) * 0.7 * scP;
-      const pdx = tpx - petPos.x, pdz = tpz - petPos.z, pdist = Math.hypot(pdx, pdz);
-      if (pdist > 18 * scP) { petPos.x = tpx; petPos.z = tpz; }
-      else if (pdist > 0.25) {
-        petPos.x += pdx * Math.min(1, dt * 4.5);
-        petPos.z += pdz * Math.min(1, dt * 4.5);
-        petPos.rot = Math.atan2(pdx, pdz);
-      }
-      const hop = petMesh.userData.flies ? (0.85 + Math.sin(now * 5) * 0.22) : (pdist > 0.35 ? Math.abs(Math.sin(now * 12)) * 0.28 : 0);
-      petMesh.position.set(petPos.x, player.y + hop * scP, petPos.z);
-      petMesh.rotation.y = petPos.rot;
     }
 
     if (currentRoom === 'out') {
