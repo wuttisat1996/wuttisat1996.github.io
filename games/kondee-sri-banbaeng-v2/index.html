@@ -160,7 +160,7 @@ const rankOf = sc => sc >= 85 ? 'คนดีศรีบ้านแบง' : s
 /* ======================== สถานะเกม ======================== */
 const st = {
   name: '', cls: '', ch: 'boy', lv: 3, week: 1, i: 0,
-  s: 50, p: 50, r: 50, h: 60, full: 85, en: 100, m: 20, bot: 0, pt: 0,
+  s: 50, p: 50, r: 50, h: 60, full: 85, en: 100, pee: 15, poop: 10, dirtyHands: false, wcCleanAt: 0, m: 20, bot: 0, pt: 0,
   strk: 0, maxStrk: 0, log: [], pts: 0, run: false, mus: true, mgd: {}, goals: 0, trash: 0,
   own: [], wear: {}, look: { ...DEFAULT_LOOK }, xp: 0, bd: [], rodeBike: false, didLab: false, didMus: false,
   pets: ['dog'], pet: 'dog', speedCoil: false, jumpCoil: false
@@ -1158,7 +1158,7 @@ addStiltedWoodBuilding(9.1, 1.1, 6, 3.8, { old: true, roofColor: '#6b5b4f', labe
 addBuilding(18, 2, 6, 4, '#3d8291', 'ธนาคารความดี', 1, 'bank');
 addOpenPavilion(23.8, 1.8, 4.4, 3.6, '#64748b', 'โรงรถ', 3.8);
 addBuilding(28, 2, 6, 4, '#5a944a', 'อาคาร 5', 2, 'com');
-addBuilding(33.9, 2.4, 2.0, 2.6, '#3d8291', 'ห้องน้ำ', 1, null, 'ห้องน้ำโรงเรียน — ใช้แล้วช่วยกันกดชักโครกและปิดก๊อกน้ำทุกครั้งนะ');
+addBuilding(33.9, 2.4, 2.0, 2.6, '#3d8291', 'ห้องน้ำ', 1, 'wc1');
 addBuilding(36.2, 2, 8, 4, '#5a944a', 'อาคาร 4', 2, 'c4');
 addShrine(1, 8, 2, 2);
 addSala(10, 8, 2, 2, '#7da86b', 'ศาลา');
@@ -1187,7 +1187,7 @@ addOpenPavilion(1.6, 15.3, 6.2, 7.8, '#a86a4c', 'โรงอาหาร · ส
 addWaterTower(37, 8, 3, 2);
 addBuilding(37, 11, 3, 6.5, '#5a944a', 'อาคาร 3', 2, 'c3');
 addBuilding(41, 11, 4, 4, '#d9822b', 'อาคารดนตรี', 1, 'mus');
-addBuilding(40.1, 15.8, 2.4, 1.5, '#3d8291', 'ห้องน้ำ 2', 1, null, 'ห้องน้ำโรงเรียน — ใช้แล้วช่วยกันกดชักโครกและปิดก๊อกน้ำทุกครั้งนะ');
+addBuilding(40.1, 15.8, 2.4, 1.5, '#3d8291', 'ห้องน้ำ 2', 1, 'wc2');
 // ประปา: อาคารปั๊มน้ำ + แท่นน้ำสูง 3 มิติ
 {
   const [wx, wz] = toW(3.5, 26.9);
@@ -2047,6 +2047,12 @@ const ROOM_SPECS = {
       { ox: 2.2, oz: -2.2, nm: 'ครูสหกรณ์', g: 'coop_menu', girl: true, shirt: '#f59e0b', line: 'มาซื้อของหรือเล่นมินิเกมทอนเงินให้เป๊ะกับครูสหกรณ์ได้เลย!' }
     ]}
   ]},
+  wc1: { name: 'ห้องน้ำโรงเรียน', floor: '#e2e8f0', wall: '#cffafe', subs: [
+    { lbl: 'ห้องน้ำชาย · หญิง (เข้าห้องน้ำ · ล้างมือ · ทำความสะอาด)', kind: 'wc' }
+  ]},
+  wc2: { name: 'ห้องน้ำ 2', floor: '#e2e8f0', wall: '#e0f2fe', subs: [
+    { lbl: 'ห้องน้ำ 2 (เข้าห้องน้ำ · ล้างมือ · ทำความสะอาด)', kind: 'wc' }
+  ]},
   dome: { name: 'โดมอเนกประสงค์', floor: '#d4a373', wall: '#fef3c7', subs: [
     { lbl: 'เวทีโดมอเนกประสงค์', kind: 'dome', ts: [
       { ox: -2.4, oz: 0.2, nm: 'ประธานนักเรียน (เวทีโดม)', g: 'dome_menu', girl: true, shirt: '#ffffff', pants: '#1d3a7a', line: 'สวัสดีเพื่อน ๆ ยินดีต้อนรับสู่เวทีโดม! มาฝึกพูดในที่ชุมชนหรือร้องคาราโอเกะ 3D กัน!' }
@@ -2169,6 +2175,35 @@ function buildInterior(id) {
       addInBox(cx, 0, -1.5, 2.4, 0.85, 1.0, '#7c4a2d', true);
       addInBox(cx - 2.6, 0, -1.2, 1.5, 0.82, 0.85, '#8a5a3b', true);
       addInBox(cx + 2.6, 0, -0.6, 1.5, 0.82, 0.85, '#8a5a3b', true);
+    } else if (sub.kind === 'wc') {
+      // ห้องสุขา 2 ห้อง (ชักโครกขาว + ถังพักน้ำ + ผนังกั้น)
+      [-2.8, -0.4].forEach((tx, ti) => {
+        addInBox(cx + tx - 1.1, 0, -2.5, 0.16, 2.2, 3.2, '#93c5fd', true);
+        addInBox(cx + tx + 1.1, 0, -2.5, 0.16, 2.2, 3.2, '#93c5fd', true);
+        addInBox(cx + tx, 0, -3.5, 0.72, 0.52, 0.85, '#ffffff', true);
+        addInBox(cx + tx, 0.52, -3.82, 0.68, 0.55, 0.28, '#f8fafc', false);
+        const tLbl = makeSign(ti === 0 ? '💩 ชักโครก 1' : '💩 ชักโครก 2', 'rgba(30,58,138,.88)', '#fff', 3.0);
+        tLbl.position.set(cx + tx, 1.85, -3.2); indoorGroup.add(tLbl);
+        inSpots.push({ type: 'wc_poop', wx: (cx + tx) * IN_SC, wz: -2.1 * IN_SC, r: 2.3 * IN_SC, label: '💩 เข้าห้องน้ำ (ถ่ายหนัก/เบา)' });
+      });
+      // โถปัสสาวะ
+      addInBox(cx + 2.2, 0.35, -3.9, 0.6, 0.9, 0.45, '#ffffff', true);
+      const uLbl = makeSign('💧 โถปัสสาวะ', 'rgba(2,132,199,.9)', '#fff', 2.8);
+      uLbl.position.set(cx + 2.2, 1.85, -3.6); indoorGroup.add(uLbl);
+      inSpots.push({ type: 'wc_pee', wx: (cx + 2.2) * IN_SC, wz: -2.8 * IN_SC, r: 2.2 * IN_SC, label: '💧 ปัสสาวะ & กดน้ำ' });
+      // อ่างล้างมือ + กระจก + สบู่
+      addInBox(cx + 2.8, 0, 0.4, 1.8, 0.85, 0.85, '#f8fafc', true);
+      addInBox(cx + 2.8, 0.85, 0.25, 0.55, 0.14, 0.45, '#e2e8f0', false);
+      addInBox(cx + 3.25, 0.85, 0.25, 0.16, 0.22, 0.16, '#22c55e', false);
+      const wLbl = makeSign('🧼 อ่างล้างมือ', 'rgba(13,148,136,.92)', '#fff', 3.0);
+      wLbl.position.set(cx + 2.8, 1.8, 0.4); indoorGroup.add(wLbl);
+      inSpots.push({ type: 'wc_wash', wx: (cx + 1.8) * IN_SC, wz: 0.4 * IN_SC, r: 2.5 * IN_SC, label: '🧼 ล้างมือฟอกสบู่' });
+      // จุดทำความสะอาดห้องน้ำ (ถังน้ำ + ไม้ถูพื้น)
+      addInBox(cx - 2.9, 0, 1.1, 0.65, 0.52, 0.65, '#f59e0b', true);
+      addInBox(cx - 2.5, 0, 1.1, 0.12, 1.6, 0.12, '#92400e', false);
+      const cLbl = makeSign('🧹 ทำความสะอาด', 'rgba(217,119,6,.92)', '#fff', 3.2);
+      cLbl.position.set(cx - 2.7, 1.85, 1.1); indoorGroup.add(cLbl);
+      inSpots.push({ type: 'wc_clean', wx: (cx - 1.9) * IN_SC, wz: 1.1 * IN_SC, r: 2.5 * IN_SC, label: '🧹 ทำความสะอาดห้องน้ำ' });
     } else if (sub.kind === 'bball') {
       // แป้นบาสเกตบอล 3 มิติ (เสา + แป้นใส + กรอบแดง + ห่วงส้ม + ตาข่ายขาว!)
       addInBox(cx, 0, -6.8, 0.35, 3.8, 0.35, '#334155', true);
@@ -2648,8 +2683,11 @@ function closeModal() { $('modal').classList.remove('on'); mode = 'walk'; update
 function hud() {
   const b = (n, v, c) => `<div class="st">${n}<b>${Math.round(v)}</b><div class="bar"><i style="width:${Math.max(0, Math.min(100, v))}%;background:${c}"></i></div></div>`;
   const full = st.full != null ? st.full : 85, en = st.en != null ? st.en : 100;
-  $('hud').innerHTML = b('ซื่อสัตย์', st.s, '#60a5fa') + b('จิตสาธารณะ', st.p, '#34d399') + b('รับผิดชอบ', st.r, '#fbbf24') + b('ความสุข', st.h, '#f472b6') + b('ความอิ่ม', full, '#fb923c') + b('พลังงาน', en, '#38bdf8');
-  $('cmon').textContent = `฿${st.m} · ขวด ${st.bot} · ${st.pt} แต้ม`;
+  const pee = st.pee != null ? st.pee : 15, poop = st.poop != null ? st.poop : 10;
+  const pCol = pee >= 85 ? '#ef4444' : pee >= 70 ? '#facc15' : '#38bdf8';
+  const oCol = poop >= 85 ? '#ef4444' : poop >= 70 ? '#facc15' : '#d97706';
+  $('hud').innerHTML = b('ซื่อสัตย์', st.s, '#60a5fa') + b('จิตสาธารณะ', st.p, '#34d399') + b('รับผิดชอบ', st.r, '#fbbf24') + b('ความสุข', st.h, '#f472b6') + b('ความอิ่ม', full, '#fb923c') + b('พลังงาน', en, '#22d3ee') + b('ปวดฉี่', pee, pCol) + b('ปวดอึ', poop, oCol);
+  $('cmon').textContent = `฿${st.m} · ขวด ${st.bot} · ${st.pt} แต้ม${st.dirtyHands ? ' · 🧼 ล้างมือ!' : ''}`;
   const sc = SC[st.i];
   const evTag = sc && sc.d === 2 ? ' · 🎉 งานกีฬาสี' : sc && sc.d === 3 ? ' · 🌧️ ฝนตก' : '';
   if (sc && mode !== 'title') $('cday').textContent = currentRoom === 'out' ? `สัปดาห์ ${st.week} · ${DAYS[sc.d]} · ${sc.t}${evTag}` : `🏠 ${ROOM_SPECS[currentRoom].name}`;
@@ -2749,6 +2787,59 @@ function interact() {
   else if (near.type === 'inspot') {
     if (near.sp.type === 'inst3d') startInst3D(near.sp.inst);
     else if (near.sp.type === 'lab3d') startLab3D(near.sp.cx, currentRoom === 'c3' ? 'sci7' : 'sci4');
+    else if (near.sp.type === 'wc_poop') {
+      mode = 'menu';
+      openModal(`<h2 class="mh">🚽 ห้องสุขาโรงเรียนบ้านแบง</h2>
+        <p class="tag">ปวดฉี่ <b>${Math.round(st.pee ?? 15)}%</b> · ปวดอึ <b>${Math.round(st.poop ?? 10)}%</b></p>
+        <button class="btn" id="wc-do-poop">💩 ถ่ายหนัก + กดชักโครกให้สะอาด</button>
+        <button class="btn" id="wc-do-pee">💧 ปัสสาวะ + กดชักโครกให้สะอาด</button>
+        <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="go ghost" id="mx">ปิด</button></div>`);
+      $('wc-do-poop').onclick = () => {
+        st.poop = 0; st.pee = Math.max(0, (st.pee ?? 0) - 40); st.dirtyHands = true;
+        st.r = cl(st.r + 1); st.h = cl(st.h + 3);
+        noise(0, .28, .22); beep([440, 587], .06);
+        burst3D(player.x, player.z, '#38bdf8', 14);
+        hud(); saveGame(); closeModal();
+        toast('🚽 ปลดทุกข์และกดชักโครกเรียบร้อย! อย่าลืมไปล้างมือที่อ่างด้วยนะ 🧼');
+      };
+      $('wc-do-pee').onclick = () => {
+        st.pee = 0; st.dirtyHands = true;
+        st.r = cl(st.r + 1); st.h = cl(st.h + 2);
+        noise(0, .22, .18); beep([523, 659], .06);
+        burst3D(player.x, player.z, '#38bdf8', 12);
+        hud(); saveGame(); closeModal();
+        toast('💧 ปัสสาวะและกดน้ำเรียบร้อย! แวะล้างมือที่อ่างด้วยนะ 🧼');
+      };
+      $('mx').onclick = closeModal;
+    } else if (near.sp.type === 'wc_pee') {
+      st.pee = 0; st.dirtyHands = true;
+      st.r = cl(st.r + 1); st.h = cl(st.h + 2);
+      noise(0, .22, .18); beep([523, 659], .06);
+      burst3D(player.x, player.z, '#38bdf8', 12);
+      hud(); saveGame();
+      toast('💧 ปัสสาวะและกดน้ำเรียบร้อย! อย่าลืมแวะล้างมือที่อ่างด้วยนะ 🧼');
+    } else if (near.sp.type === 'wc_wash') {
+      const wasDirty = !!st.dirtyHands;
+      st.dirtyHands = false;
+      if (wasDirty) { st.p = cl(st.p + 2); st.h = cl(st.h + 2); st.pt += 2; st.xp = (st.xp || 0) + 5; }
+      beep([659, 784, 988], .06);
+      burst3D(player.x, player.z, '#bae6fd', 18);
+      hud(); saveGame();
+      toast(wasDirty ? '🧼 ล้างมือฟอกสบู่สะอาดเอี่ยมแล้ว! (+2 แต้ม · จิตสาธารณะ +2)' : '🧼 ล้างมือสะอาดสดชื่นแล้ว!');
+    } else if (near.sp.type === 'wc_clean') {
+      const nowMs = Date.now();
+      if (st.wcCleanAt && nowMs - st.wcCleanAt < 45000) {
+        const left = Math.ceil((45000 - (nowMs - st.wcCleanAt)) / 1000);
+        toast(`🧹 ห้องน้ำยังสะอาดเอี่ยมอยู่เลย! (ทำความสะอาดได้อีกใน ${left} วินาที)`);
+        return;
+      }
+      st.wcCleanAt = nowMs;
+      st.p = cl(st.p + 3); st.r = cl(st.r + 2); st.h = cl(st.h + 2); st.pt += 5; st.m += 5; st.xp = (st.xp || 0) + 10;
+      beep([523, 659, 784, 1047], .07);
+      burst3D(player.x, player.z, '#fde047', 20);
+      hud(); saveGame();
+      toast('🧹 ช่วยทำความสะอาดห้องน้ำโรงเรียนเรียบร้อย! +฿5 · +5 แต้ม · จิตสาธารณะ +3');
+    }
   }
   else if (near.type === 'bike') {
     const v = near.v || vehicles[0];
@@ -2807,6 +2898,7 @@ function interact() {
     if (sp.type === 'pond') { if (typeof ARCADE !== 'undefined') ARCADE.startFishing3D(); return; }
     st.h = cl(st.h + (sp.type === 'water' ? 1 : 2));
     st.en = cl((st.en != null ? st.en : 100) + (sp.type === 'water' ? 20 : 30));
+    if (sp.type === 'water') st.pee = Math.min(100, (st.pee ?? 15) + 18);
     hud();
     burst3D(player.x, player.z, sp.type === 'shrine' ? '#fbbf24' : '#38bdf8', 14);
     beep([523, 659, 784], .07);
@@ -3597,7 +3689,9 @@ function openCoop() {
   $('panel').querySelectorAll('.c-buy').forEach(b => b.onclick = () => {
     const it = CANTEEN_MENU.find(x => x.id === b.dataset.id); if (!it || st.m < it.price) return;
     st.m -= it.price; st.h = cl(st.h + it.h); st.full = cl((st.full ?? 85) + it.full); st.en = cl((st.en ?? 100) + it.en);
-    if (it.bot) st.bot += it.bot;
+    if (it.bot) { st.bot += it.bot; st.pee = Math.min(100, (st.pee ?? 15) + 15); }
+    else st.poop = Math.min(100, (st.poop ?? 10) + 14);
+    if (st.dirtyHands) toast('🧼 มือยังไม่ได้ล้างเลย! อย่าลืมแวะล้างมือที่ห้องน้ำนะ');
     hud(); saveGame(); beep([660, 880], .06);
     toast(`${it.ico} ซื้อ${it.nm}แล้ว! ${it.desc}`);
     openCoop();
@@ -4610,13 +4704,18 @@ function animate() {
       if (!hitsBuilding(player.x, nz)) player.z = nz;
       if (!shiftLock) player.targetRot = Math.atan2(vx, vz);
       player.walkT += dt * (fast ? 15 : 10.5);
-      // ค่อย ๆ ลดความอิ่มและพลังงานระหว่างเดิน/วิ่ง
+      // ค่อย ๆ ลดความอิ่มและพลังงาน + เพิ่มความปวดฉี่/ปวดอึระหว่างเดิน
       const prevF = Math.round(st.full ?? 85), prevE = Math.round(st.en ?? 100);
+      const prevPee = Math.round(st.pee ?? 15), prevPoop = Math.round(st.poop ?? 10);
       st.full = Math.max(0, (st.full ?? 85) - dt * 0.28);
       if (!onBike) st.en = Math.max(0, (st.en ?? 100) - dt * (fast ? 1.4 : 0.25));
-      if (Math.round(st.full) !== prevF || Math.round(st.en) !== prevE) {
+      st.pee = Math.min(100, (st.pee ?? 15) + dt * 0.22);
+      st.poop = Math.min(100, (st.poop ?? 10) + dt * 0.14);
+      if (Math.round(st.full) !== prevF || Math.round(st.en) !== prevE || Math.round(st.pee) !== prevPee || Math.round(st.poop) !== prevPoop) {
         if (prevF > 0 && Math.round(st.full) === 0) toast('🍽️ ท้องร้องแล้ว! แวะซื้ออาหารที่โรงอาหารเพื่อเพิ่มความอิ่มและพลังงาน');
         if (prevE > 5 && Math.round(st.en) <= 5) toast('⚡ พลังงานเหลือน้อย! แวะดื่มน้ำที่แท่นน้ำ/ประปา หรือกินข้าวเพื่อเติมพลัง');
+        if (prevPee < 85 && Math.round(st.pee) >= 85) toast('💧 ปวดฉี่มากแล้ว! รีบไปเข้าห้องน้ำโรงเรียนเร็ว!');
+        if (prevPoop < 85 && Math.round(st.poop) >= 85) toast('💩 ปวดท้องมากแล้ว! รีบไปเข้าห้องน้ำโรงเรียนเร็ว!');
         hud();
       }
     } else {
