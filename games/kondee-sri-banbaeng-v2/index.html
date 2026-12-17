@@ -43,7 +43,6 @@
     </div>
     <div class="gear-drawer" id="gear-drawer">
       <button class="qbtn" id="btn-save">💾 เซฟ</button>
-      <button class="qbtn" id="btn-slock">🔒 Shift-Lock</button>
       <button class="qbtn" id="btn-cam">🎥 ปกติ</button>
       <button class="qbtn" id="btn-run">🏃 วิ่ง</button>
       <button class="qbtn" id="btn-camL">↺ หมุน</button>
@@ -2401,12 +2400,6 @@ function showSelfBubble(txt) {
   scene.add(selfBubble);
   selfBubbleUntil = Date.now() + 4500;
 }
-function toggleShiftLock() {
-  shiftLock = !shiftLock;
-  $('rbx-crosshair')?.classList.toggle('on', shiftLock);
-  $('btn-slock')?.classList.toggle('on', shiftLock);
-  toast(shiftLock ? '🔒 เปิด Shift-Lock (ตัวละครหันตามมุมกล้อง)' : '🔓 ปิด Shift-Lock');
-}
 function resetCharacter() {
   closeModal();
   if (onBike) dismountBike();
@@ -2444,10 +2437,7 @@ function openRbxMenu() {
         <span>🔊 ความดังเสียง (<b id="vol-val">${Math.round(sfxVol * 100)}%</b>)</span>
         <input id="rbx-vol" type="range" min="0" max="1" step="0.05" value="${sfxVol}" style="width:150px;margin:0">
       </label>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <button type="button" class="btn" id="rm-slock" style="margin:0">${shiftLock ? '🔓 ปิด Shift-Lock' : '🔒 เปิด Shift-Lock'}</button>
-        <button type="button" class="btn" id="rm-gfx" style="margin:0">${gfxLow ? '📱 กราฟิก: ประหยัด' : '✨ กราฟิก: ปกติ'}</button>
-      </div>
+      <button type="button" class="btn" id="rm-gfx">${gfxLow ? '📱 กราฟิก: ประหยัด' : '✨ กราฟิก: ปกติ'}</button>
       <button type="button" class="btn" id="rm-reset" style="background:#fee2e2;border-color:#ef4444;color:#991b1b;font-weight:700">💀 รีเซ็ตตัวละคร (Reset Character)</button>
       <button type="button" class="btn" id="rm-obby">🧗 วาร์ปไปเล่นด่านกระโดดลอยฟ้า 3D</button>
     </div>
@@ -2455,7 +2445,6 @@ function openRbxMenu() {
   </div>`);
   $('rbx-sens').oninput = e => { camSens = +e.target.value; $('sens-val').textContent = camSens.toFixed(1) + 'x'; };
   $('rbx-vol').oninput = e => { sfxVol = +e.target.value; st.mus = sfxVol > 0; $('vol-val').textContent = Math.round(sfxVol * 100) + '%'; $('btn-mus').textContent = st.mus ? '🔊 เสียง' : '🔇 ปิดเสียง'; };
-  $('rm-slock').onclick = () => { toggleShiftLock(); openRbxMenu(); };
   $('rm-gfx').onclick = () => {
     gfxLow = !gfxLow;
     renderer.setPixelRatio(gfxLow ? 0.85 : Math.min(window.devicePixelRatio || 1, 1.5));
@@ -2483,7 +2472,7 @@ addEventListener('keydown', e => {
     setTimeout(() => $('mp-chat-in')?.focus(), 10);
     return;
   }
-  if (e.key === 'Shift' || c === 'ShiftLeft' || c === 'ShiftRight') { st.shift = true; if (!e.repeat && mode === 'walk') toggleShiftLock(); }
+  if (e.key === 'Shift' || c === 'ShiftLeft' || c === 'ShiftRight') st.shift = true;
   if (e.key === 'Tab' || c === 'Tab') { e.preventDefault(); $('rbx-lb')?.classList.toggle('collapsed'); }
   if (mode === 'walk' && (k === '1' || c === 'Digit1')) $('btn-map')?.click();
   if (mode === 'walk' && (k === '2' || c === 'Digit2')) $('btn-bag')?.click();
@@ -2662,7 +2651,6 @@ const endCanvasPtr = e => {
 canvas.addEventListener('pointerup', endCanvasPtr);
 canvas.addEventListener('pointercancel', endCanvasPtr);
 canvas.addEventListener('wheel', e => { targetCamDist = Math.max(1.2, Math.min(44, targetCamDist + e.deltaY * 0.02)); }, { passive: true });
-$('btn-slock').onclick = toggleShiftLock;
 $('btn-camL').onclick = () => { camYaw += 0.45; };
 $('btn-camR').onclick = () => { camYaw -= 0.45; };
 $('btn-zin').onclick = () => { targetCamDist = Math.max(1.2, targetCamDist - 4); };
