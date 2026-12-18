@@ -70,6 +70,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
     <button class="btn-top" id="btn-spd" type="button">⏩ 1x</button>
     <button class="btn-top" id="btn-cam" type="button">🎥 มุมกล้อง</button>
     <button class="btn-top" id="btn-snd" type="button">🔊 เสียง</button>
+    <button class="btn-top" id="btn-fs" type="button">⛶ เต็มจอ</button>
   </div>
 </div>
 
@@ -526,6 +527,19 @@ function animate(now) {
   renderer.render(scene, camera);
 }
 
+const btnFs=$('btn-fs');
+btnFs.onclick=()=>{
+  if(!document.fullscreenElement){
+    (document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});
+  }else{
+    document.exitFullscreen?.().catch(()=>{});
+  }
+};
+document.addEventListener('fullscreenchange',()=>{
+  const on=!!document.fullscreenElement;
+  btnFs.textContent=on?'✕ ออกเต็มจอ':'⛶ เต็มจอ';
+  btnFs.classList.toggle('on',on);
+});
 buildPads();
 showStart();
 requestAnimationFrame(animate);
