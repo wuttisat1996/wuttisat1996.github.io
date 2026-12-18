@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>แฮปปี้ฟาร์ม มาสเตอร์ | คลังสื่อครูโดฟเดฟ</title>
+<title>แฮปปี้ฟาร์ม | คลังสื่อครูโดฟเดฟ</title>
 <meta name="description" content="เกมวิชาการงานอาชีพ RPG ทำฟาร์มและฝึกทำบัญชีรายรับ–รายจ่าย — คลังสื่อครูโดฟเดฟ">
 <link rel="canonical" href="https://wuttisat1996.github.io/games/farm-sukjai/">
-<meta property="og:title" content="แฮปปี้ฟาร์ม มาสเตอร์ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:title" content="แฮปปี้ฟาร์ม | คลังสื่อครูโดฟเดฟ">
 <meta property="og:description" content="เกมวิชาการงานอาชีพ RPG ทำฟาร์มและฝึกทำบัญชีรายรับ–รายจ่าย — คลังสื่อครูโดฟเดฟ">
 <meta property="og:image" content="https://wuttisat1996.github.io/img/games/farm-sukjai.jpg">
 <meta property="og:url" content="https://wuttisat1996.github.io/games/farm-sukjai/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* แฮปปี้ฟาร์ม มาสเตอร์ — ใช้ระบบเดียวกับเกมแฮปปี้ฟาร์ม โทนเขียวไร่นา
+/* แฮปปี้ฟาร์ม — ใช้ระบบเดียวกับเกมแฮปปี้ฟาร์ม โทนเขียวไร่นา
    VOICE: เกม RPG พิกเซลยุค 16 บิต สดใส อบอุ่น ข้อคิดชัด
    IDEA: เครื่องเกมพกพา — จอพิกเซลด้านบน ปุ่มกดด้านล่าง
    PICTURE: แผนที่อาณาจักรฟาร์มสุขใจแบบมองจากด้านบน เดินได้ทั่ว มีอาคาร เสาธง โรงอาหาร สนาม
@@ -125,8 +125,8 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{bo
 <body>
 <div class="wrap"><div class="box">
  <div class="hud" id="hud"></div>
- <div class="view"><canvas id="cv" aria-label="แผนที่แฮปปี้ฟาร์ม มาสเตอร์"></canvas><span class="chip" id="cday">แฮปปี้ฟาร์ม มาสเตอร์</span><span class="chip money" id="cmon">฿20</span><div class="toast" id="toast" role="status"></div></div>
- <div class="hint" id="hint">ยินดีต้อนรับสู่แฮปปี้ฟาร์ม มาสเตอร์</div>
+ <div class="view"><canvas id="cv" aria-label="แผนที่แฮปปี้ฟาร์ม"></canvas><span class="chip" id="cday">แฮปปี้ฟาร์ม</span><span class="chip money" id="cmon">฿20</span><div class="toast" id="toast" role="status"></div></div>
+ <div class="hint" id="hint">ยินดีต้อนรับสู่แฮปปี้ฟาร์ม</div>
  <div class="panel" id="panel"></div>
 </div></div>
 
@@ -188,7 +188,7 @@ const PAL={far:{s:'#c8946c',h:'#e8e8e8',sh:'#6c8fd6',p:'#5b3a2a'},vend:{s:'#c98a
 const ME={boy:{s:'#f2c29b',h:'#1b1b1b',sh:'#7fb0ff',p:'#5b3a2a'},girl:{s:'#f2c29b',h:'#1b1b1b',sh:'#ff9fb8',p:'#5b3a2a',g:1}};
 const npc=(x,y,p,nm,l,dir=0)=>({x,y,p,nm,l,dir});
 const PLOTS=[];
-const OUT=mk('out','แฮปปี้ฟาร์ม มาสเตอร์',40,28);
+const OUT=mk('out','แฮปปี้ฟาร์ม',40,28);
 {const M=OUT,set=(x,y,t)=>s(M,x,y,t),rect=(x,y,w,h,t)=>rr(M,x,y,w,h,t),get=(x,y)=>g(M,x,y),W=M.w,H=M.h;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(hs(x,y)%13===0)set(x,y,FL);
  rect(0,0,W,1,FN);rect(0,H-1,W,1,FN);rect(0,0,1,H,FN);rect(W-1,0,1,H,FN);
@@ -539,8 +539,8 @@ function seedRnd(){RND=st.rc?mulberry(hashStr(st.rc.trim().toLowerCase()+'|'+st.
 /* ---------- หน้าเริ่ม ---------- */
 function title(){mode='title';M=OUT;stopSpeak();document.querySelector('.box').classList.remove('tv');const sv=loadSave();
  if(mem.lv)st.lv=mem.lv;if(mem.auto!=null)st.auto=mem.auto;if(mem.mus!=null)st.mus=mem.mus;
- $('hud').innerHTML='';$('cday').textContent='แฮปปี้ฟาร์ม มาสเตอร์';$('cmon').textContent='การงานอาชีพ';$('hint').textContent='เกมจำลองอาชีพเกษตร · สื่อการเรียนรู้วิชาการงานอาชีพ';
- panel.innerHTML=`<div class="ttl"><h1>แฮปปี้ฟาร์ม มาสเตอร์</h1>
+ $('hud').innerHTML='';$('cday').textContent='แฮปปี้ฟาร์ม';$('cmon').textContent='การงานอาชีพ';$('hint').textContent='เกมจำลองอาชีพเกษตร · สื่อการเรียนรู้วิชาการงานอาชีพ';
+ panel.innerHTML=`<div class="ttl"><h1>แฮปปี้ฟาร์ม</h1>
  <p class="sub">ใช้ชีวิตเป็นเกษตรกรน้อย 5 วัน ปลูกผัก เลี้ยงไก่ ทำปุ๋ยหมัก ทำอาหาร จักสาน ขายของที่ตลาดนัด และจดบัญชีรายรับรายจ่าย<br>เป้าหมาย: เก็บเงินให้ได้ ${GOAL} บาท · เล่นได้ทุกวัย</p></div>
  ${sv?`<div class="resume"><p class="tag" style="margin:0 0 8px">มีเกมที่เล่นค้างไว้: <b>${esc(sv.st.name)}</b> · วันที่ ${sv.st.day+1}/${DAYS} · เงิน ฿${sv.st.m}</p><button class="go" id="rs" type="button">เล่นต่อจากที่ค้างไว้ ▶</button></div>`:''}
  <form class="form" id="f">
@@ -580,12 +580,12 @@ function end(){mode='end';dayT=0;stopSpeak();clearSave();badges();const score=sc
   <h3 style="font-size:19px;margin-top:12px">สมุดบัญชีตลอด 5 วัน</h3>${ledTable(st.led)}
   <h3 style="font-size:19px;margin-top:12px">คำถามความรู้ที่ตอบ</h3><ul class="log">${st.log.map(l=>{const q=KQ[l.id];return `<li><span class="dot" style="background:${['var(--red)','#e0a100','var(--green)'][l.q]}">${['✕','~','✓'][l.q]}</span><span><b>${TASKS[q.k]}</b> · ${esc(q.q)}<br><small>ตอบ: ${esc(q.c[l.k][0])}</small></span></li>`}).join('')}</ul>
   <h3 style="font-size:19px;margin-top:16px">เกียรติบัตร</h3><div class="cert"><div class="ci"><p class="cs">อาณาจักรฟาร์มสุขใจ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
-  <p class="cn">${esc(st.name)}</p><p>${esc(st.cls)}</p><p>ผ่านการเรียนรู้วิชาการงานอาชีพด้วยเกม "แฮปปี้ฟาร์ม มาสเตอร์"<br>ได้คะแนน ${score} คะแนน ระดับ <b>${rk}</b></p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
+  <p class="cn">${esc(st.name)}</p><p>${esc(st.cls)}</p><p>ผ่านการเรียนรู้วิชาการงานอาชีพด้วยเกม "แฮปปี้ฟาร์ม"<br>ได้คะแนน ${score} คะแนน ระดับ <b>${rk}</b></p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
   <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div><p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>
   <div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
   <p class="note" id="msg">กดคัดลอกผล แล้ววางส่งครูในไลน์ได้เลย</p><p class="tag" style="text-align:center">รหัสผล: <code class="code">${code}</code></p>`;
  $('again').onclick=title;
- $('cp').onclick=async()=>{const t=`เกมแฮปปี้ฟาร์ม มาสเตอร์\nชื่อ: ${st.name} ชั้น/กลุ่ม: ${st.cls}\nคะแนน: ${score}/100 (${rk})\nความรู้ ${knowPct()}% | บัญชี ${acctPct()}% | ทำงานครบ ${covPct()}%\nเงิน ${st.m} บาท | อาชีพที่เหมาะ: ${C[0]}${st.rc?`\nรหัสห้อง: ${st.rc}`:''}\nรหัสผล: ${code}`;
+ $('cp').onclick=async()=>{const t=`เกมแฮปปี้ฟาร์ม\nชื่อ: ${st.name} ชั้น/กลุ่ม: ${st.cls}\nคะแนน: ${score}/100 (${rk})\nความรู้ ${knowPct()}% | บัญชี ${acctPct()}% | ทำงานครบ ${covPct()}%\nเงิน ${st.m} บาท | อาชีพที่เหมาะ: ${C[0]}${st.rc?`\nรหัสห้อง: ${st.rc}`:''}\nรหัสผล: ${code}`;
   try{await navigator.clipboard.writeText(t);$('msg').textContent='คัดลอกแล้ว นำไปวางส่งครูในไลน์ได้เลย'}catch(e){$('msg').textContent=t}};
  window.scrollTo({top:0})}
 

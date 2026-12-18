@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ซูเปอร์แบนด์ ชาเลนจ์ | คลังสื่อครูโดฟเดฟ</title>
+<title>ซูเปอร์แบนด์ชาเลนจ์ | คลังสื่อครูโดฟเดฟ</title>
 <meta name="description" content="เกมวิชาดนตรี RPG เดินตามหาสมาชิกให้ครบวงดนตรี — คลังสื่อครูโดฟเดฟ">
 <link rel="canonical" href="https://wuttisat1996.github.io/games/band-banbaeng/">
-<meta property="og:title" content="ซูเปอร์แบนด์ ชาเลนจ์ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:title" content="ซูเปอร์แบนด์ชาเลนจ์ | คลังสื่อครูโดฟเดฟ">
 <meta property="og:description" content="เกมวิชาดนตรี RPG เดินตามหาสมาชิกให้ครบวงดนตรี — คลังสื่อครูโดฟเดฟ">
 <meta property="og:image" content="https://wuttisat1996.github.io/img/games/band-banbaeng.jpg">
 <meta property="og:url" content="https://wuttisat1996.github.io/games/band-banbaeng/">
@@ -290,7 +290,7 @@ function raceTick(dt){if(!st.race||mode!=='walk')return;st.race.t-=dt;
 /* ---------- เกียรติบัตร ---------- */
 function cert(rank,score){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
  return `<div class="cert"><div class="ci"><p class="cs">เมืองดนตรี ซูเปอร์แบนด์ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
- <p class="cn">${esc(st.name)}</p><p>${esc(st.cls)}</p><p>ผ่านการเรียนรู้วิชาดนตรีด้วยเกม "ซูเปอร์แบนด์ ชาเลนจ์" ได้คะแนน ${score} คะแนน<br>ระดับ <b>${esc(rank)}</b> · ป้ายความดี ${st.bd.length} ป้าย</p>
+ <p class="cn">${esc(st.name)}</p><p>${esc(st.cls)}</p><p>ผ่านการเรียนรู้วิชาดนตรีด้วยเกม "ซูเปอร์แบนด์ชาเลนจ์" ได้คะแนน ${score} คะแนน<br>ระดับ <b>${esc(rank)}</b> · ป้ายความดี ${st.bd.length} ป้าย</p>
  <p class="cs">ขอให้มีความสุขกับเสียงดนตรีตลอดไป · ให้ไว้ ณ วันที่ ${d}</p>
  <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div>`}
 /* ---------- ไทล์และแผนที่ ---------- */
@@ -744,7 +744,7 @@ function choose(k){const sc=SC[st.i],c=sc.c[k],ds=c.s||0,dp=c.p||0,dr=c.r||0;
   if(here(t)&&pl.x===t.n[0]&&pl.y===t.n[1]){pl.y+=1;pl.fy=pl.y}
   mode='walk';hud();hint();save();if(nd&&st.fxq.length)news();else controls()}}
 function title(){mode='title';M=OUT;const sv=loadSave();st.quiz=false;if(mem.mus!=null)st.mus=mem.mus;stopSpeak();document.querySelector('.box').classList.remove('tv');if(mem.lv)st.lv=mem.lv;if(mem.auto!=null)st.auto=mem.auto;hud();$('cday').textContent='เมืองดนตรี ซูเปอร์แบนด์';$('hint').textContent='เกมรวมวงดนตรี · สื่อการเรียนรู้วิชาดนตรี';
- panel.innerHTML=`<div class="ttl"><h1>ซูเปอร์แบนด์ ชาเลนจ์</h1>
+ panel.innerHTML=`<div class="ttl"><h1>ซูเปอร์แบนด์ชาเลนจ์</h1>
  <p class="sub">เดินทั่วโรงเรียน ตามหาสมาชิกวงดนตรี ฟังเสียงทายเครื่องดนตรี ตบจังหวะ เล่นทำนองตาม อ่านโน้ต และเรียนรู้ดนตรีไทย ดนตรีพื้นบ้านอีสาน และดนตรีสากล แล้วฟังคอนเสิร์ตของวงตอนจบ<br>เล่นได้ทุกวัย · ควรเปิดเสียงหรือใส่หูฟัง</p></div>
  ${sv?`<div class="resume"><p class="tag" style="margin:0 0 8px">มีเกมที่เล่นค้างไว้: <b>${esc(sv.st.name)}</b> · ${DAYS[sv.SC[sv.st.i].d]} ภารกิจ ${sv.st.i+1}/${sv.SC.length}</p><button class="go" id="rs" type="button">เล่นต่อจากที่ค้างไว้ ▶</button></div>`:''}
  <form class="form" id="f">
@@ -787,7 +787,7 @@ function end(){mode='end';dayT=0;st.race=null;clearSave();M=OUT;pl.play=null;sto
   กิจกรรม: เตะเข้าประตู ${st.a.goal} · เล่นสนามเด็กเล่น ${st.a.play} · เก็บขยะ ${st.a.trash} · อ่านหนังสือ ${st.a.read} · เล่นดนตรี ${st.a.music}</p>
   ${st.pre!=null&&st.post!=null?`<div class="sum"><div><b>${st.pre}/10</b>ก่อนเล่น</div><div><b>${st.post}/10</b>หลังเล่น</div><div><b>${st.post-st.pre>=0?'+':''}${st.post-st.pre}</b>พัฒนาการ</div></div>`:''}
   <div class="xp"><p class="tag" style="margin:0 0 6px">ได้รับ <b>+${gain} XP</b> (คะแนน ${score} + ป้าย ${st.bd.length}×5 + ความลับ ${st.sec||0}×10)</p>${r1>r0?`<p class="up">เลื่อนตำแหน่งเป็น ${RANKS[r1][1]}!</p>`:''}${rankBar()}</div>
-  <div class="bandbox"><h3>ซูเปอร์แบนด์ ชาเลนจ์ของคุณ · ${st.band.length} คน</h3><div class="bl">${st.band.map(b=>`<span><b>${esc(b.i)}</b>${esc(b.n)}</span>`).join('')||'<p>ยังไม่มีสมาชิก ลองเล่นใหม่อีกครั้งนะ</p>'}</div>${st.band.length?'<button class="go" id="cc">ฟังคอนเสิร์ตของวง ▶</button>':''}</div>
+  <div class="bandbox"><h3>ซูเปอร์แบนด์ชาเลนจ์ของคุณ · ${st.band.length} คน</h3><div class="bl">${st.band.map(b=>`<span><b>${esc(b.i)}</b>${esc(b.n)}</span>`).join('')||'<p>ยังไม่มีสมาชิก ลองเล่นใหม่อีกครั้งนะ</p>'}</div>${st.band.length?'<button class="go" id="cc">ฟังคอนเสิร์ตของวง ▶</button>':''}</div>
   <h3 style="font-size:19px;margin-top:12px">ป้ายความดี ${st.bd.length}/${BADGES.length}</h3><div class="bdg">${BADGES.map(([k,n,d])=>`<div class="${st.bd.includes(k)?'on':''}"><b>${n}</b><span>${d}</span></div>`).join('')}</div>
   ${late.length?`<h3 style="font-size:19px;margin-top:12px">เรื่องที่ตามมา</h3>${late.map(k=>`<p class="tag">${esc(CONSEQ[k].t)}</p>`).join('')}`:''}
   <h3 style="font-size:19px;margin-top:12px">บันทึกการเลือกตลอดสัปดาห์</h3><ul class="log">${st.log.map(l=>{const sc=SC[l.sc];return `<li><span class="dot" style="background:${['var(--red)','#e0a100','var(--green)'][l.q]}">${['✕','~','✓'][l.q]}</span><span><b>${DAYS[sc.d]} ${sc.t}</b> · ${esc(sc.c[l.k].x)}</span></li>`}).join('')}</ul>
@@ -795,7 +795,7 @@ function end(){mode='end';dayT=0;st.race=null;clearSave();M=OUT;pl.play=null;sto
   <div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
   <p class="note" id="msg">กดคัดลอกผล แล้ววางส่งครูในไลน์ได้เลย ข้อความมีรหัสผลให้ครูรวมคะแนนทั้งห้อง</p><p class="tag" style="text-align:center">รหัสผล: <code class="code">${code}</code></p>`;
  $('again').onclick=title;if($('cc'))$('cc').onclick=concert;
- $('cp').onclick=async()=>{const t=`เกมซูเปอร์แบนด์ ชาเลนจ์\nชื่อ: ${st.name} ชั้น/กลุ่ม: ${st.cls}\nตำแหน่ง: ${RANKS[r1][1]} (${prof.xp} XP)\nคะแนน: ${score}/100 (${Rk[0]})\nเลือกดีที่สุด ${good}/${SC.length}\nการฟัง ${st.s} | จังหวะ ${st.p} | ความรู้ ${st.r} | สมาชิกวง ${st.band.length} คน | ความสุข ${st.h}\nแต้มความดี ${st.ptAll} | ป้าย ${st.bd.length} ป้าย${st.pre!=null?`\nแบบทดสอบ ก่อน ${st.pre}/10 หลัง ${st.post}/10`:''}${st.rc?`\nรหัสห้อง: ${st.rc}`:''}\nรหัสผล: ${code}`;
+ $('cp').onclick=async()=>{const t=`เกมซูเปอร์แบนด์ชาเลนจ์\nชื่อ: ${st.name} ชั้น/กลุ่ม: ${st.cls}\nตำแหน่ง: ${RANKS[r1][1]} (${prof.xp} XP)\nคะแนน: ${score}/100 (${Rk[0]})\nเลือกดีที่สุด ${good}/${SC.length}\nการฟัง ${st.s} | จังหวะ ${st.p} | ความรู้ ${st.r} | สมาชิกวง ${st.band.length} คน | ความสุข ${st.h}\nแต้มความดี ${st.ptAll} | ป้าย ${st.bd.length} ป้าย${st.pre!=null?`\nแบบทดสอบ ก่อน ${st.pre}/10 หลัง ${st.post}/10`:''}${st.rc?`\nรหัสห้อง: ${st.rc}`:''}\nรหัสผล: ${code}`;
   try{await navigator.clipboard.writeText(t);$('msg').textContent='คัดลอกแล้ว นำไปวางส่งครูในไลน์ได้เลย'}catch(e){$('msg').textContent=t}};
  window.scrollTo({top:0})}
 
