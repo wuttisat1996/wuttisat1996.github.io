@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ไซเบอร์การ์ด บ้านแบง 3D (Cyber Guard 3D) | คลังสื่อครูโดฟเดฟ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+  }
+}
+</script>
+<style>
+:root{--bg:#040814;--panel:#0b132b;--cyan:#38bdf8;--gold:#facc15;--ink:#f8fafc;--mut:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 Sarabun,"Noto Sans Thai",sans-serif;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+
+.hud{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;pointer-events:none;z-index:20}
+.hud-l,.hud-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill,.btn-top{pointer-events:auto;background:rgba(11,19,43,.84);backdrop-filter:blur(10px);border:1.5px solid rgba(56,189,248,.45);border-radius:999px;padding:4px 11px;font:600 12.5px Mitr,sans-serif;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.pill.hp{border-color:#ef4444;color:#fca5a5}.pill.coin{border-color:#facc15;color:#fde047}.pill.wave{border-color:#38bdf8;color:#7dd3fc}
+.btn-top{cursor:pointer;text-decoration:none;border-radius:10px;background:rgba(30,58,138,.86)}
+.btn-top:hover{background:#2563eb}.btn-top.on{background:#f59e0b;color:#0f172a;border-color:#fef08a}
+
+.bar-wrap{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:calc(100vw - 16px);width:100%;pointer-events:none}
+.hint{background:rgba(11,19,43,.82);backdrop-filter:blur(8px);color:#bae6fd;border:1.5px solid rgba(56,189,248,.35);border-radius:999px;padding:3px 14px;font:500 12px Mitr,sans-serif;text-align:center}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;background:rgba(11,19,43,.86);backdrop-filter:blur(12px);border:1.5px solid rgba(56,189,248,.35);border-radius:16px;padding:7px 10px;pointer-events:auto;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.tcard{display:flex;align-items:center;gap:7px;background:rgba(30,41,59,.9);border:2px solid #334155;border-radius:11px;padding:5px 10px;cursor:pointer;color:#fff;font:600 12.5px Mitr,sans-serif;transition:transform .1s,border-color .15s}
+.tcard:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.tcard.on{border-color:var(--gold);background:#172554;box-shadow:0 0 12px rgba(250,204,21,.4)}
+.tcard small{display:block;font:500 10.5px Sarabun,sans-serif;color:var(--mut)}
+.tcard b{color:var(--gold)}
+.skill-btn{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border:2px solid #fbcfe8;border-radius:11px;padding:7px 13px;font:600 13px Mitr,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(236,72,153,.4)}
+.skill-btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+
+.toast{position:fixed;top:62px;left:50%;transform:translateX(-50%) translateY(-8px);z-index:40;background:rgba(11,19,43,.94);color:#fde047;border:2px solid var(--cyan);border-radius:999px;padding:6px 16px;font:600 13px Mitr,sans-serif;opacity:0;pointer-events:none;transition:.2s;text-align:center;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.74);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
+.modal-bg.on{display:flex}
+.panel{background:#0b132b;border:2.5px solid var(--cyan);border-radius:18px;padding:20px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.mh{font:600 21px Mitr,sans-serif;color:var(--gold);margin-bottom:6px}
+.tag{font-size:14px;color:#cbd5e1;margin-bottom:10px}
+.qbtn{display:block;width:100%;text-align:left;background:#1e293b;color:#fff;border:2px solid #334155;border-radius:10px;padding:10px 13px;margin-top:8px;font:600 15px Sarabun,sans-serif;cursor:pointer}
+.qbtn:hover{border-color:var(--cyan);background:#172554}
+.go{background:var(--gold);color:#0f172a;border:0;border-radius:10px;padding:9px 18px;font:600 15px Mitr,sans-serif;cursor:pointer}
+@media(max-width:640px){
+  .pill,.btn-top{font-size:11px;padding:3px 8px}
+  .tcard{padding:4px 7px;font-size:11px}.tcard small{font-size:9.5px}
+  .skill-btn{padding:6px 10px;font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div class="hud">
+  <div class="hud-l">
+    <a class="btn-top" href="../../#games">← คลังสื่อ</a>
+    <span class="pill hp" id="p-hp">🖥️ เซิร์ฟเวอร์: 10/10</span>
+    <span class="pill coin" id="p-coin">💾 120</span>
+    <span class="pill wave" id="p-wave">🌊 เวฟ 1/5</span>
+  </div>
+  <div class="hud-r">
+    <span class="pill" id="p-score">⭐ 0</span>
+    <button class="btn-top" id="btn-spd" type="button">⏩ 1x</button>
+    <button class="btn-top" id="btn-cam" type="button">🎥 มุมกล้อง</button>
+    <button class="btn-top" id="btn-snd" type="button">🔊 เสียง</button>
+  </div>
+</div>
+
+<div class="bar-wrap">
+  <div class="hint">แตะฐานวงกลมเรืองแสงบนแผงวงจร 3 มิติเพื่อวาง/อัปเกรดป้อม · ลากเพื่อหมุนมุมกล้อง</div>
+  <div class="bar">
+    <button class="tcard on" data-t="fw">🛡️ <div>ไฟร์วอลล์ <small><b>💾 40</b> · ยิงไว</small></div></button>
+    <button class="tcard" data-t="av">🔍 <div>แอนติไวรัส <small><b>💾 65</b> · แรง+สโลว์</small></div></button>
+    <button class="tcard" data-t="enc">🔐 <div>เข้ารหัส <small><b>💾 85</b> · คลื่นช็อก</small></div></button>
+    <button class="skill-btn" id="btn-emp" type="button">⚡ ตอบคำถามปล่อย EMP (+💾40)</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-bg on" id="modal"><div class="panel" id="panel"></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const $ = id => document.getElementById(id);
+
+const QUIZ = [
+  { q: 'เลขฐานสอง "0101" มีค่าเท่ากับเลขฐานสิบใด?', c: ['3', '5', '9'], a: 1, exp: '0101₂ = (0×8) + (1×4) + (0×2) + (1×1) = 5' },
+  { q: 'อุปกรณ์ใดทำหน้าที่กรองข้อมูลเข้า-ออกเครือข่ายเพื่อป้องกันผู้บุกรุก?', c: ['Firewall (ไฟร์วอลล์)', 'Printer (เครื่องพิมพ์)', 'Speaker (ลำโพง)'], a: 0, exp: 'Firewall ช่วยตรวจสอบและบล็อกข้อมูลที่ไม่ปลอดภัย' },
+  { q: 'หากได้ลิงก์แปลกๆ บอกว่า "คุณถูกรางวัล กดรับเลย" ควรทำอย่างไร?', c: ['รีบกรอกรหัสผ่านทันที', 'ไม่กดลิงก์และลบทิ้ง (Phishing)', 'ส่งต่อให้เพื่อนทุกคน'], a: 1, exp: 'นี่คือการหลอกลวงแบบ Phishing เพื่อขโมยข้อมูล' },
+  { q: 'คำสั่งใดในโปรแกรมใช้สำหรับการ "ทำซ้ำ" (Loop)?', c: ['if - else', 'for / while', 'print'], a: 1, exp: 'for และ while เป็นคำสั่งวนซ้ำ (Loop) ช่วยลดการเขียนโค้ดซ้ำ' },
+  { q: 'รหัสผ่านแบบใดปลอดภัยที่สุด?', c: ['123456', 'วันเกิดตัวเอง', 'ผสมตัวอักษรใหญ่-เล็ก ตัวเลข และสัญลักษณ์ (เช่น Kb@92!xQ)'], a: 2, exp: 'รหัสผ่านที่ซับซ้อนและยาวจะคาดเดาได้ยาก' },
+  { q: 'สัญลักษณ์ "สี่เหลี่ยมข้าวหลามตัด" (◇) ในผังงาน (Flowchart) หมายถึงอะไร?', c: ['จุดเริ่มต้น/สิ้นสุด', 'การตัดสินใจ / เงื่อนไข', 'การแสดงผลหน้าจอ'], a: 1, exp: 'รูปข้าวหลามตัดใช้แทนการตรวจสอบเงื่อนไข จริง/เท็จ' },
+  { q: '1 Byte (ไบต์) มีขนาดเท่ากับกี่ Bit (บิต)?', c: ['4 Bit', '8 Bit', '16 Bit'], a: 1, exp: '1 Byte ประกอบด้วย 8 Bit (เช่น 01000001)' },
+  { q: 'อุปกรณ์ใดจัดเป็น "หน่วยรับข้อมูล" (Input Unit) ทั้งหมด?', c: ['เมาส์, คีย์บอร์ด, ไมโครโฟน', 'จอภาพ, เครื่องพิมพ์, ลำโพง', 'CPU, RAM, ฮาร์ดดิสก์'], a: 0, exp: 'เมาส์ คีย์บอร์ด และไมโครโฟน ใช้รับคำสั่งเข้าสู่คอมพิวเตอร์' },
+  { q: 'โปรแกรมประเภทใดเรียกค่าไถ่ข้อมูลด้วยการล็อกไฟล์ในเครื่อง?', c: ['Ransomware (แรนซัมแวร์)', 'Spreadsheet', 'Web Browser'], a: 0, exp: 'Ransomware จะเข้ารหัสไฟล์แล้วเรียกเงินค่าไถ่ จึงต้องสำรองข้อมูลสม่ำเสมอ' },
+  { q: 'การแบ่งปัญหาใหญ่ให้เป็นปัญหาย่อยๆ ในแนวคิดเชิงคำนวณเรียกว่าอะไร?', c: ['Decomposition (การแยกส่วนประกอบ)', 'Debugging', 'Looping'], a: 0, exp: 'Decomposition คือการแตกปัญหาใหญ่เป็นส่วนเล็กๆ เพื่อแก้ให้ง่ายขึ้น' }
+];
+
+const TOWERS = {
+  fw:  { nm: 'Firewall', cost: 40, range: 6.2, rate: 0.55, dmg: 19, col: '#38bdf8', ico: '🛡️', slow: 0, aoe: false },
+  av:  { nm: 'Antivirus', cost: 65, range: 7.4, rate: 0.85, dmg: 34, col: '#22c55e', ico: '🔍', slow: 0.45, aoe: false },
+  enc: { nm: 'Encryption', cost: 85, range: 5.5, rate: 1.25, dmg: 28, col: '#c084fc', ico: '🔐', slow: 0.25, aoe: true }
+};
+
+let AC = null, soundOn = true;
+function beep(f, d = 0.07, t = 'triangle', v = 0.05) {
+  if (!soundOn) return;
+  try {
+    AC = AC || new (AudioContext || webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = t; o.frequency.value = f;
+    g.gain.setValueAtTime(v, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + d);
+    o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + d + 0.02);
+  } catch {}
+}
+
+// Three.js Setup
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#040814');
+scene.fog = new THREE.FogExp2('#040814', 0.018);
+
+const camera = new THREE.PerspectiveCamera(44, innerWidth / innerHeight, 0.2, 160);
+let camAngle = 0, camPitch = 0.72, camDist = 24;
+function updateCam() {
+  camera.position.set(Math.sin(camAngle) * Math.cos(camPitch) * camDist, Math.sin(camPitch) * camDist, Math.cos(camAngle) * Math.cos(camPitch) * camDist);
+  camera.lookAt(0, 0.4, 0);
+}
+updateCam();
+
+scene.add(new THREE.HemisphereLight('#7dd3fc', '#0f172a', 0.95));
+const dirL = new THREE.DirectionalLight('#ffffff', 1.25);
+dirL.position.set(12, 24, 14); scene.add(dirL);
+const rimL = new THREE.PointLight('#38bdf8', 2.2, 35);
+rimL.position.set(-10, 6, -8); scene.add(rimL);
+
+// Cyber Circuit Board Base & Floating Stars
+const board = new THREE.Mesh(
+  new THREE.BoxGeometry(28, 0.8, 18),
+  new THREE.MeshStandardMaterial({ color: '#0b132b', roughness: 0.45, metalness: 0.55 })
+);
+board.position.y = -0.45; scene.add(board);
+const grid = new THREE.GridHelper(28, 28, '#38bdf8', '#1e3a8a');
+grid.position.y = -0.04; scene.add(grid);
+
+// Ambient Cyber Particles
+const starGeo = new THREE.BufferGeometry();
+const starPos = new Float32Array(180 * 3);
+for (let i = 0; i < 180; i++) {
+  starPos[i * 3] = (Math.random() - 0.5) * 44;
+  starPos[i * 3 + 1] = 1 + Math.random() * 14;
+  starPos[i * 3 + 2] = (Math.random() - 0.5) * 34;
+}
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: '#38bdf8', size: 0.14, transparent: true, opacity: 0.65 }));
+scene.add(stars);
+
+// 3D Network Path Waypoints (world coords)
+const WAYS = [
+  [-12, -5], [-6, -5], [-6, 5], [0, 5], [0, -5], [6, -5], [6, 4], [11.5, 4]
+];
+const pathMat = new THREE.MeshStandardMaterial({ color: '#0ea5e9', emissive: '#0284c7', emissiveIntensity: 0.65, roughness: 0.25 });
+for (let i = 0; i < WAYS.length - 1; i++) {
+  const [x1, z1] = WAYS[i], [x2, z2] = WAYS[i + 1];
+  const len = Math.hypot(x2 - x1, z2 - z1);
+  const seg = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x2 - x1) > 0.1 ? len + 1.1 : 1.1, 0.12, Math.abs(z2 - z1) > 0.1 ? len + 1.1 : 1.1), pathMat);
+  seg.position.set((x1 + x2) / 2, 0.02, (z1 + z2) / 2);
+  scene.add(seg);
+}
+
+// 3D Server Core at End
+const serverGrp = new THREE.Group();
+serverGrp.position.set(11.5, 0, 4);
+const srvBox = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.2, 1.5), new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.7, roughness: 0.2 }));
+srvBox.position.y = 1.1; serverGrp.add(srvBox);
+const srvCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.6, 0), new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#38bdf8', emissiveIntensity: 0.9 }));
+srvCore.position.y = 2.8; serverGrp.add(srvCore);
+const srvRing = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.06, 8, 24), new THREE.MeshBasicMaterial({ color: '#38bdf8' }));
+srvRing.rotation.x = Math.PI / 2; srvRing.position.y = 0.2; serverGrp.add(srvRing);
+scene.add(serverGrp);
+
+// Tower Pad Coordinates
+const PADS = [
+  [-9, -2], [-9, 2.5], [-3, -2], [-3, 2.5],
+  [3, -2], [3, 2.5], [9, -1.2], [9, 6.2]
+];
+
+let hp = 10, coin = 120, wave = 1, maxWave = 5, score = 0, spd = 1, selTool = 'fw';
+let playing = false, paused = false, empCd = 0, spawnLeft = 0, spawnTimer = 0, waveDelay = 0;
+let nodes = [], enemies = [], shots = [], sparks = [];
+const padMeshes = [], dynGroup = new THREE.Group();
+scene.add(dynGroup);
+
+function buildPads() {
+  padMeshes.forEach(m => scene.remove(m));
+  padMeshes.length = 0;
+  nodes = PADS.map(([x, z], idx) => {
+    const pad = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.85, 0.95, 0.2, 20),
+      new THREE.MeshStandardMaterial({ color: '#1e3a8a', emissive: '#0284c7', emissiveIntensity: 0.35, roughness: 0.3 })
+    );
+    pad.position.set(x, 0.1, z);
+    pad.userData.idx = idx;
+    scene.add(pad);
+    padMeshes.push(pad);
+    return { x, z, pad, tower: null, towerMesh: null, lv: 1, cd: 0 };
+  });
+}
+
+function makeTowerMesh(kind, lv) {
+  const sp = TOWERS[kind], g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.78, 0.55 + lv * 0.18, 12), new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.6, roughness: 0.3 }));
+  base.position.y = (0.55 + lv * 0.18) / 2; g.add(base);
+  const colM = new THREE.MeshStandardMaterial({ color: sp.col, emissive: sp.col, emissiveIntensity: 0.7, roughness: 0.2 });
+  if (kind === 'fw') {
+    const head = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.12, 8, 6), colM);
+    head.position.y = 1.15 + lv * 0.18; g.userData.spin = head; g.add(head);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), new THREE.MeshBasicMaterial({ color: '#fff' }));
+    core.position.y = head.position.y; g.add(core);
+  } else if (kind === 'av') {
+    const spire = new THREE.Mesh(new THREE.ConeGeometry(0.38, 1.1, 8), colM);
+    spire.position.y = 1.2 + lv * 0.18; g.userData.spin = spire; g.add(spire);
+  } else {
+    const crys = new THREE.Mesh(new THREE.OctahedronGeometry(0.44, 0), colM);
+    crys.position.y = 1.35 + lv * 0.18; g.userData.spin = crys; g.add(crys);
+  }
+  if (lv >= 2) {
+    const r = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.05, 8, 20), new THREE.MeshBasicMaterial({ color: lv === 3 ? '#facc15' : '#fff' }));
+    r.rotation.x = Math.PI / 2; r.position.y = 0.28; g.add(r);
+  }
+  return g;
+}
+
+function makeEnemyMesh(kind) {
+  const g = new THREE.Group();
+  if (kind === 'worm') {
+    const m = new THREE.MeshStandardMaterial({ color: '#facc15', emissive: '#ca8a04', emissiveIntensity: 0.5 });
+    for (let i = 0; i < 3; i++) {
+      const s = new THREE.Mesh(new THREE.SphereGeometry(0.34 - i * 0.05, 12, 10), m);
+      s.position.set(0, 0.4, -i * 0.42); g.add(s);
+    }
+  } else if (kind === 'ransom') {
+    const m = new THREE.MeshStandardMaterial({ color: '#ec4899', emissive: '#be185d', emissiveIntensity: 0.65, metalness: 0.4 });
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.95, 0.95), m);
+    b.position.y = 0.6; g.add(b);
+  } else {
+    const m = new THREE.MeshStandardMaterial({ color: '#ef4444', emissive: '#b91c1c', emissiveIntensity: 0.6 });
+    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.48, 0), m);
+    b.position.y = 0.55; g.add(b);
+  }
+  const hpBg = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.1, 0.08), new THREE.MeshBasicMaterial({ color: '#0f172a' }));
+  hpBg.position.y = 1.35; g.add(hpBg);
+  const hpBar = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.08, 0.1), new THREE.MeshBasicMaterial({ color: '#22c55e' }));
+  hpBar.position.y = 1.35; g.add(hpBar);
+  g.userData.hpBar = hpBar;
+  return g;
+}
+
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2300);
+}
+function syncHUD() {
+  $('p-hp').textContent = `🖥️ เซิร์ฟเวอร์: ${hp}/10`;
+  $('p-coin').textContent = `💾 ${coin}`;
+  $('p-wave').textContent = `🌊 เวฟ ${Math.min(wave, maxWave)}/${maxWave}`;
+  $('p-score').textContent = `⭐ ${score}`;
+  $('btn-emp').disabled = !playing || paused || empCd > 0;
+  $('btn-emp').textContent = empCd > 0 ? `⏳ รอ EMP (${Math.ceil(empCd)}วิ)` : '⚡ ตอบคำถามปล่อย EMP (+💾40)';
+}
+
+function resetGame() {
+  hp = 10; coin = 120; wave = 1; score = 0; empCd = 0;
+  while (dynGroup.children.length) dynGroup.remove(dynGroup.children[0]);
+  buildPads();
+  enemies = []; shots = []; sparks = [];
+  startWave(1);
+  playing = true; paused = false;
+  $('modal').classList.remove('on');
+  syncHUD();
+}
+
+function startWave(w) {
+  wave = w; spawnLeft = 6 + w * 4; spawnTimer = 0.6; waveDelay = 0;
+  toast(`🌊 เวฟ ${w}/${maxWave} มาแล้ว! แตะฐานวงกลมเพื่อวางป้อม 3 มิติ!`);
+  syncHUD();
+}
+
+function spawnEnemy() {
+  const r = Math.random();
+  let kind = 'virus', eHp = 45 + wave * 18, eSpd = 2.0 + wave * 0.22, rew = 12, col = '#ef4444';
+  if (wave >= 2 && r > 0.65) { kind = 'worm'; eHp = 32 + wave * 12; eSpd = 3.1 + wave * 0.25; rew = 14; col = '#facc15'; }
+  if (wave >= 3 && r > 0.82) { kind = 'ransom'; eHp = 120 + wave * 36; eSpd = 1.45; rew = 28; col = '#ec4899'; }
+  const mesh = makeEnemyMesh(kind);
+  mesh.position.set(WAYS[0][0], 0, WAYS[0][1]);
+  dynGroup.add(mesh);
+  enemies.push({ x: WAYS[0][0], z: WAYS[0][1], wp: 1, hp: eHp, maxHp: eHp, spd: eSpd, slowT: 0, rew, col, kind, mesh });
+}
+
+function addBurst(x, y, z, col, count = 8) {
+  for (let i = 0; i < count; i++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.18), new THREE.MeshBasicMaterial({ color: col }));
+    m.position.set(x, y, z); dynGroup.add(m);
+    sparks.push({ m, vx: (Math.random() - 0.5) * 6, vy: 2 + Math.random() * 4, vz: (Math.random() - 0.5) * 6, life: 0.5 });
+  }
+}
+
+function showStart() {
+  paused = true;
+  $('panel').innerHTML = `<h2 class="mh">🛡️ ไซเบอร์การ์ด บ้านแบง 3D</h2>
+    <p class="tag">เกมวิชาคอมพิวเตอร์ & วิทยาการคำนวณ 3 มิติ: ป้องกันเซิร์ฟเวอร์โรงเรียนจากไวรัส หนอนคอมฯ และแรนซัมแวร์!</p>
+    <div style="background:#1e293b;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#e2e8f0;margin-bottom:12px">
+      <div>1️⃣ เลือกป้อมด้านล่างแล้ว <b>แตะฐานวงกลมเรืองแสง 3 มิติ</b> เพื่อติดตั้ง (แตะซ้ำเพื่ออัปเกรด!)</div>
+      <div>2️⃣ กดปุ่ม <b>⚡ ตอบคำถามปล่อย EMP</b> เพื่อปล่อยคลื่น 3D ทำลายไวรัสทั้งกระดาน (+💾 40)</div>
+      <div>3️⃣ ลากนิ้ว/เมาส์เพื่อหมุนมุมกล้อง 360° ได้อิสระ!</div>
+    </div>
+    <button class="go" id="g-start" style="width:100%">▶ เริ่มภารกิจ 3 มิติ!</button>`;
+  $('modal').classList.add('on');
+  $('g-start').onclick = () => { beep(660, 0.08); resetGame(); };
+}
+
+function openEmpQuiz() {
+  if (!playing || paused || empCd > 0) return;
+  paused = true;
+  const item = QUIZ[Math.floor(Math.random() * QUIZ.length)];
+  $('panel').innerHTML = `<h2 class="mh">⚡ ถอดรหัสปล่อยคลื่น EMP 3D!</h2>
+    <p class="tag" style="font-size:16px;color:#fff">${item.q}</p>
+    ${item.c.map((tx, idx) => `<button class="qbtn" data-i="${idx}">${idx + 1}. ${tx}</button>`).join('')}`;
+  $('modal').classList.add('on');
+  $('panel').querySelectorAll('.qbtn').forEach(b => b.onclick = () => {
+    const ok = +b.dataset.i === item.a; empCd = 14;
+    if (ok) {
+      beep(880, 0.12); setTimeout(() => beep(1175, 0.14), 70);
+      coin += 40; score += 30;
+      enemies.forEach(e => { e.hp -= 90; });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 1.2, 32), new THREE.MeshBasicMaterial({ color: '#38bdf8', side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
+      ring.rotation.x = -Math.PI / 2; ring.position.y = 0.25; dynGroup.add(ring);
+      sparks.push({ m: ring, vx: 0, vy: 0, vz: 0, life: 0.7, empRing: true });
+      toast(`⚡ EMP 3D สำเร็จ! +💾 40 · ${item.exp}`);
+    } else {
+      beep(220, 0.18, 'sawtooth');
+      toast(`❌ ยังไม่ถูก! (${item.exp})`);
+    }
+    paused = false; $('modal').classList.remove('on'); syncHUD();
+  });
+}
+
+function showEnd(win) {
+  playing = false; paused = true;
+  const stars = hp >= 8 ? 3 : hp >= 4 ? 2 : 1;
+  $('panel').innerHTML = `<h2 class="mh">${win ? '🏆 ปกป้องเซิร์ฟเวอร์สำเร็จ!' : '💥 เซิร์ฟเวอร์ถูกไวรัสโจมตี!'}</h2>
+    <p class="tag">${win ? `สุดยอด! ได้ ${'⭐'.repeat(stars)} · คะแนนรวม ${score}` : `มาถึงเวฟ ${wave}/${maxWave} · คะแนนรวม ${score}`}</p>
+    <button class="go" id="g-retry" style="width:100%">🔄 เล่นใหม่อีกครั้ง</button>`;
+  $('modal').classList.add('on');
+  $('g-retry').onclick = resetGame;
+}
+
+// Controls & Raycasting
+document.querySelectorAll('.tcard').forEach(b => b.onclick = () => {
+  selTool = b.dataset.t;
+  document.querySelectorAll('.tcard').forEach(x => x.classList.toggle('on', x === b));
+});
+$('btn-emp').onclick = openEmpQuiz;
+$('btn-spd').onclick = () => { spd = spd === 1 ? 2 : 1; $('btn-spd').textContent = spd === 2 ? '⏩ 2x' : '⏩ 1x'; $('btn-spd').classList.toggle('on', spd === 2); };
+$('btn-cam').onclick = () => { camAngle += Math.PI / 4; updateCam(); };
+$('btn-snd').onclick = () => { soundOn = !soundOn; $('btn-snd').textContent = soundOn ? '🔊 เสียง' : '🔇 ปิด'; };
+
+const raycaster = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let drag = false, dx0 = 0, dy0 = 0, moved = false;
+canvas.addEventListener('pointerdown', e => { drag = true; dx0 = e.clientX; dy0 = e.clientY; moved = false; });
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - dx0, dy = e.clientY - dy0;
+  if (Math.hypot(dx, dy) > 6) moved = true;
+  camAngle -= dx * 0.007; camPitch = Math.max(0.35, Math.min(1.25, camPitch + dy * 0.005));
+  dx0 = e.clientX; dy0 = e.clientY; updateCam();
+});
+canvas.addEventListener('pointerup', e => {
+  drag = false;
+  if (moved || !playing || paused) return;
+  ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = -(e.clientY / innerHeight) * 2 + 1;
+  raycaster.setFromCamera(ptr, camera);
+  const hits = raycaster.intersectObjects(padMeshes);
+  if (!hits.length) return;
+  const n = nodes[hits[0].object.userData.idx];
+  if (!n.tower) {
+    const sp = TOWERS[selTool];
+    if (coin < sp.cost) { toast(`💾 ข้อมูลไม่พอ! ต้องการ 💾 ${sp.cost}`); beep(220, 0.08); return; }
+    coin -= sp.cost; n.tower = selTool; n.lv = 1; n.cd = 0;
+    n.towerMesh = makeTowerMesh(selTool, 1); n.towerMesh.position.set(n.x, 0.2, n.z); dynGroup.add(n.towerMesh);
+    beep(740, 0.08); toast(`${sp.ico} ติดตั้ง ${sp.nm} แล้ว!`);
+  } else if (n.lv < 3) {
+    const upCost = TOWERS[n.tower].cost + n.lv * 25;
+    if (coin < upCost) { toast(`อัปเกรด Lv.${n.lv + 1} ใช้ 💾 ${upCost}`); return; }
+    coin -= upCost; n.lv++;
+    dynGroup.remove(n.towerMesh);
+    n.towerMesh = makeTowerMesh(n.tower, n.lv); n.towerMesh.position.set(n.x, 0.2, n.z); dynGroup.add(n.towerMesh);
+    beep(988, 0.1); toast(`⬆️ อัปเกรด ${TOWERS[n.tower].nm} เป็น Lv.${n.lv}!`);
+  } else toast('⭐ ป้อมนี้เลเวลสูงสุด (Lv.3) แล้ว!');
+  syncHUD();
+});
+canvas.addEventListener('wheel', e => { camDist = Math.max(14, Math.min(36, camDist + e.deltaY * 0.015)); updateCam(); }, { passive: true });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+let lastT = performance.now();
+function animate(now) {
+  requestAnimationFrame(animate);
+  const rawDt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+
+  srvCore.rotation.y += rawDt * 1.8;
+  srvCore.position.y = 2.8 + Math.sin(now * 0.003) * 0.15;
+  stars.rotation.y += rawDt * 0.04;
+
+  if (playing && !paused) {
+    const dt = rawDt * spd;
+    if (empCd > 0) { empCd = Math.max(0, empCd - dt); syncHUD(); }
+
+    if (spawnLeft > 0) {
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) { spawnEnemy(); spawnLeft--; spawnTimer = Math.max(0.55, 1.35 - wave * 0.12); }
+    } else if (enemies.length === 0) {
+      if (wave >= maxWave) showEnd(true);
+      else { waveDelay += dt; if (waveDelay > 2.0) startWave(wave + 1); }
+    }
+
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const e = enemies[i];
+      if (e.hp <= 0) {
+        coin += e.rew; score += e.rew;
+        addBurst(e.x, 0.6, e.z, e.col, 10);
+        dynGroup.remove(e.mesh); enemies.splice(i, 1); syncHUD(); continue;
+      }
+      if (e.slowT > 0) e.slowT -= dt;
+      const [tx, tz] = WAYS[e.wp];
+      const dx = tx - e.x, dz = tz - e.z, d = Math.hypot(dx, dz);
+      const step = e.spd * (e.slowT > 0 ? 0.55 : 1) * dt;
+      if (d <= step) {
+        e.x = tx; e.z = tz; e.wp++;
+        if (e.wp >= WAYS.length) {
+          dynGroup.remove(e.mesh); enemies.splice(i, 1); hp = Math.max(0, hp - 1);
+          beep(180, 0.16, 'sawtooth'); syncHUD();
+          if (hp <= 0) showEnd(false);
+          continue;
+        }
+      } else { e.x += (dx / d) * step; e.z += (dz / d) * step; }
+      e.mesh.position.set(e.x, 0, e.z);
+      e.mesh.rotation.y = Math.atan2(dx, dz);
+      const pct = Math.max(0.01, e.hp / e.maxHp);
+      e.mesh.userData.hpBar.scale.x = pct;
+    }
+
+    for (const n of nodes) {
+      if (!n.tower) continue;
+      if (n.towerMesh.userData.spin) n.towerMesh.userData.spin.rotation.y += dt * 2.4;
+      const sp = TOWERS[n.tower];
+      n.cd -= dt; if (n.cd > 0) continue;
+      const rng = sp.range * (1 + (n.lv - 1) * 0.15);
+      const dmg = sp.dmg * (1 + (n.lv - 1) * 0.55);
+      if (sp.aoe) {
+        const hitAny = enemies.filter(e => Math.hypot(e.x - n.x, e.z - n.z) <= rng);
+        if (hitAny.length) {
+          n.cd = sp.rate;
+          hitAny.forEach(e => { e.hp -= dmg; e.slowT = Math.max(e.slowT, 1.5); });
+          const ring = new THREE.Mesh(new THREE.RingGeometry(0.4, 0.7, 24), new THREE.MeshBasicMaterial({ color: sp.col, side: THREE.DoubleSide, transparent: true, opacity: 0.8 }));
+          ring.rotation.x = -Math.PI / 2; ring.position.set(n.x, 0.25, n.z); dynGroup.add(ring);
+          sparks.push({ m: ring, vx: 0, vy: 0, vz: 0, life: 0.35, maxRng: rng });
+          beep(540, 0.05, 'sine', 0.03);
+        }
+      } else {
+        let best = null, bestD = rng;
+        for (const e of enemies) {
+          const d = Math.hypot(e.x - n.x, e.z - n.z);
+          if (d < bestD) { bestD = d; best = e; }
+        }
+        if (best) {
+          n.cd = sp.rate;
+          const sm = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), new THREE.MeshBasicMaterial({ color: sp.col }));
+          sm.position.set(n.x, 1.3, n.z); dynGroup.add(sm);
+          shots.push({ m: sm, x: n.x, y: 1.3, z: n.z, target: best, dmg, slow: sp.slow });
+          beep(820, 0.04, 'triangle', 0.02);
+        }
+      }
+    }
+
+    for (let i = shots.length - 1; i >= 0; i--) {
+      const s = shots[i];
+      if (!enemies.includes(s.target)) { dynGroup.remove(s.m); shots.splice(i, 1); continue; }
+      const dx = s.target.x - s.x, dy = 0.6 - s.y, dz = s.target.z - s.z, d = Math.hypot(dx, dy, dz);
+      const step = 18 * dt;
+      if (d <= step) {
+        s.target.hp -= s.dmg;
+        if (s.slow) s.target.slowT = Math.max(s.target.slowT, 2.0);
+        dynGroup.remove(s.m); shots.splice(i, 1);
+      } else {
+        s.x += (dx / d) * step; s.y += (dy / d) * step; s.z += (dz / d) * step;
+        s.m.position.set(s.x, s.y, s.z);
+      }
+    }
+
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i]; p.life -= dt;
+      if (p.empRing) p.m.scale.setScalar((1 - p.life / 0.7) * 18);
+      else if (p.maxRng) p.m.scale.setScalar((1 - p.life / 0.35) * p.maxRng * 1.4);
+      else { p.m.position.x += p.vx * dt; p.m.position.y += p.vy * dt; p.m.position.z += p.vz * dt; p.vy -= 12 * dt; }
+      if (p.life <= 0) { dynGroup.remove(p.m); sparks.splice(i, 1); }
+    }
+  }
+
+  renderer.render(scene, camera);
+}
+
+buildPads();
+showStart();
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
