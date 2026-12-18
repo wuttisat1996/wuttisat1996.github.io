@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* จังหวะฮีโร่ — ชุดเกมการเรียนรู้โรงเรียนบ้านแบง โดยครูวุฒิศาสตร์ เทพอินแดง */
+/* จังหวะฮีโร่ — ชุดเกมการเรียนรู้คลังสื่อครูโดฟเดฟ โดยครูวุฒิศาสตร์ เทพอินแดง */
 :root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1424);--card:light-dark(#fff,#161f36);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--line:light-dark(#d3dbe9,#2a3658);--acc:#1d3a7a;--sun:#ffc531;--red:#d9412b;--green:#1f9d61}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -114,7 +114,7 @@ function formFields(mem,extra=''){return `
 function bindSeg(root,cb){root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{root.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));cb&&cb(+b.dataset.l)})}
 const segVal=root=>+(root.querySelector('.seg button[aria-checked=true]')||{dataset:{l:3}}).dataset.l;
 function certHTML(game,subj,name,cls,line){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
- return `<div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+ return `<div class="cert"><div class="ci"><p class="cs">คลังสื่อครูโดฟเดฟ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
  <p class="cn">${esc(name)}</p><p>${esc(cls)}</p><p>ผ่านการเรียนรู้วิชา${subj}ด้วยเกม "${game}"<br>${line}</p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
  <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div><p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>`}
 function copyBlock(text,code){return `<div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
@@ -153,7 +153,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 const CODEC=mkCodec('KG1-'),MK='kd-dr';let mem=memGet(MK);
 const LANES=[{k:'L',n:'ตูม',key:['f','d','ArrowLeft'],c:'#e8453c'},{k:'T',n:'ตะ',key:['j','k','ArrowRight'],c:'#2f8fe8'},{k:'C',n:'ฉิ่ง',key:[' ','ArrowDown','s'],c:'#f2b705'}];
 const SONGS=[
- {n:'เดินแห่บ้านแบง',bpm:84,mel:[0,2,4,2,0,-1,7,-1,4,2,0,2,4,-1,-1,-1],bars:['L...T...','L...T...','L...L...','T...T...','L...T...','L...T...','L.L.T...','L...T...'],
+ {n:'เดินแห่รื่นเริง',bpm:84,mel:[0,2,4,2,0,-1,7,-1,4,2,0,2,4,-1,-1,-1],bars:['L...T...','L...T...','L...L...','T...T...','L...T...','L...T...','L.L.T...','L...T...'],
   les:'จังหวะ (Beat) คือชีพจรของเพลง เดินสม่ำเสมอเท่ากันตลอด กลองยาวมีเสียง "ตูม" (ตีกลางหน้ากลอง เสียงทุ้ม) และ "ตะ" (ตีขอบหน้ากลอง เสียงแหลม) ตีให้ตรงจังหวะพร้อมเพลง'},
  {n:'ฟ้อนรำบุญบั้งไฟ',bpm:92,mel:[4,-1,7,9,7,4,2,-1,0,2,4,7,4,2,0,-1],bars:['L...T.C.','L.C.T...','L...T.C.','L.L.T...','L...T.C.','LL..T...','L.C.T.T.','L.......'],
   les:'จังหวะพัก คือช่วงเงียบที่มีความยาวแน่นอน ต้องนับในใจ ส่วน "ฉิ่ง" เป็นเครื่องตีขนาดเล็ก ทำหน้าที่คุมจังหวะให้ทั้งวงเล่นพร้อมกัน'},
@@ -182,7 +182,7 @@ function khaen(f,n,d){const a=ac();if(!a)return;[f,f*1.5,f*2].forEach((ff,i)=>{c
 function title(){cancelAnimationFrame(raf);S=null;stopSpeak();mem=memGet(MK);drawIdle();$('hint').textContent='เกมจังหวะ · สื่อการเรียนรู้วิชาดนตรี';
  panel().innerHTML=`<div class="ttl"><h1>จังหวะฮีโร่</h1><p class="sub">ร่วมขบวนแห่กลองยาว! โน้ตจะไหลลงมา แตะปุ่ม "ตูม" "ตะ" และ "ฉิ่ง" ให้ตรงเส้นพอดี เล่น 3 เพลง เรียนรู้จังหวะ จังหวะพัก โน้ตเขบ็ต และดนตรีพื้นบ้านอีสาน<br>เล่นได้ทุกวัย · <b>ต้องเปิดเสียงหรือใส่หูฟัง</b></p></div>
  <form class="form" id="f">${formFields(mem,'<p class="tag">ป.1–3 ใช้ 2 ปุ่ม (ตูม ตะ) จังหวะช้า · ป.4–6 เพิ่มฉิ่ง · ม.1 ขึ้นไป เพลงเร็วขึ้น<br>คีย์บอร์ด: F = ตูม · J = ตะ · Space = ฉิ่ง</p>')}<div style="text-align:center"><button class="go" type="submit">เข้าขบวนแห่ ▶</button></div></form>
- <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">เพลงทั้งหมดแต่งขึ้นใหม่สำหรับเกมนี้ · สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">เพลงทั้งหมดแต่งขึ้นใหม่สำหรับเกมนี้ · สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · คลังสื่อครูโดฟเดฟ สพป.หนองคาย เขต 2</p>`;
  const f=$('f');bindSeg(f);$('tl').onclick=teacher;
  f.onsubmit=e=>{e.preventDefault();ac();const lv=segVal(f),name=$('nm').value.trim()||'ผู้เล่น',cls=$('cl').value.trim()||'บุคคลทั่วไป',rc=$('rc').value.trim();memSet(MK,mem={name,cls,lv,rc});
   const rnd=rc?mulberry(hashStr(rc.toLowerCase()+'|'+lv)):Math.random;

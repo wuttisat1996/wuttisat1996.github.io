@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ช่างน้อยบ้านแบง | คลังสื่อครูโดฟเดฟ</title>
+<title>ช่างน้อยโปร | คลังสื่อครูโดฟเดฟ</title>
 <meta name="description" content="เกมวิชาการงานอาชีพ ซ่อมแซมของใช้ เลือกเครื่องมืออย่างปลอดภัย — คลังสื่อครูโดฟเดฟ">
 <link rel="canonical" href="https://wuttisat1996.github.io/games/fix-banbaeng/">
-<meta property="og:title" content="ช่างน้อยบ้านแบง | คลังสื่อครูโดฟเดฟ">
+<meta property="og:title" content="ช่างน้อยโปร | คลังสื่อครูโดฟเดฟ">
 <meta property="og:description" content="เกมวิชาการงานอาชีพ ซ่อมแซมของใช้ เลือกเครื่องมืออย่างปลอดภัย — คลังสื่อครูโดฟเดฟ">
 <meta property="og:image" content="https://wuttisat1996.github.io/img/games/fix-banbaeng.jpg">
 <meta property="og:url" content="https://wuttisat1996.github.io/games/fix-banbaeng/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* ช่างน้อยบ้านแบง — ชุดเกมการเรียนรู้โรงเรียนบ้านแบง โดยครูวุฒิศาสตร์ เทพอินแดง */
+/* ช่างน้อยโปร — ชุดเกมการเรียนรู้คลังสื่อครูโดฟเดฟ โดยครูวุฒิศาสตร์ เทพอินแดง */
 :root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1424);--card:light-dark(#fff,#161f36);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--line:light-dark(#d3dbe9,#2a3658);--acc:#b5541a;--sun:#ffc531;--red:#d9412b;--green:#1f9d61}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -119,7 +119,7 @@ function formFields(mem,extra=''){return `
 function bindSeg(root,cb){root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{root.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));cb&&cb(+b.dataset.l)})}
 const segVal=root=>+(root.querySelector('.seg button[aria-checked=true]')||{dataset:{l:3}}).dataset.l;
 function certHTML(game,subj,name,cls,line){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
- return `<div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+ return `<div class="cert"><div class="ci"><p class="cs">คลังสื่อครูโดฟเดฟ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
  <p class="cn">${esc(name)}</p><p>${esc(cls)}</p><p>ผ่านการเรียนรู้วิชา${subj}ด้วยเกม "${game}"<br>${line}</p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
  <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div><p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>`}
 function copyBlock(text,code){return `<div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
@@ -152,7 +152,7 @@ function teacherView(cfg){stopSpeak();document.body.classList.add('tv');let save
  $('back').onclick=()=>{document.body.classList.remove('tv');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}cfg.back()};if(saved)run(saved)}
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 
-/* ---------- ช่างน้อยบ้านแบง ---------- */
+/* ---------- ช่างน้อยโปร ---------- */
 const CODEC=mkCodec('KF1-'),MK='kd-fx';let mem=memGet(MK);
 const TOOLS={
  needle:{n:'เข็มกับด้าย',ic:'<svg viewBox="0 0 40 40"><line x1="8" y1="32" x2="32" y2="8" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="10" r="2" fill="#fff"/><path d="M30 10 C38 14 28 28 16 32" fill="none" stroke="#e8453c" stroke-width="2.5"/></svg>'},
@@ -240,24 +240,24 @@ function itemArt(icon,fixed){
 let S=null;
 function benchSVG(job,fixed=false){
  const done=S?S.i+(fixed?1:0):0,tot=S?S.list.length:0,saved=S?S.saved:0;
- return `<svg viewBox="0 0 600 130" role="img" aria-label="โต๊ะช่างน้อยบ้านแบง">
+ return `<svg viewBox="0 0 600 130" role="img" aria-label="โต๊ะช่างน้อยโปร">
   <rect width="600" height="130" fill="#4f2e18"/>
   <rect y="94" width="600" height="36" fill="#9c6b3f"/><rect y="94" width="600" height="5" fill="#c79563"/>
   <rect x="16" y="16" width="180" height="62" rx="10" fill="#2d190c" stroke="#ffc531" stroke-width="2.5"/>
-  <text x="106" y="40" text-anchor="middle" font-family="Mitr" font-size="14" fill="#ffd98c">ศูนย์ซ่อมพอเพียงบ้านแบง</text>
+  <text x="106" y="40" text-anchor="middle" font-family="Mitr" font-size="14" fill="#ffd98c">ศูนย์ซ่อม Fix It Pro</text>
   <text x="106" y="64" text-anchor="middle" font-family="Mitr" font-size="18" fill="#fff">${S?`งานที่ ${Math.min(S.i+1,tot)} / ${tot}`:'ซ่อมใช้ใหม่ ใส่ใจปลอดภัย'}</text>
-  <g transform="translate(185 6)">${job?itemArt(job.icon,fixed):`<text x="180" y="62" text-anchor="middle" font-family="Mitr" font-size="24" fill="#ffe6c7">🛠️ ช่างน้อยบ้านแบง</text>`}</g>
+  <g transform="translate(185 6)">${job?itemArt(job.icon,fixed):`<text x="180" y="62" text-anchor="middle" font-family="Mitr" font-size="24" fill="#ffe6c7">🛠️ ช่างน้อยโปร</text>`}</g>
   <text x="582" y="118" text-anchor="end" font-family="Mitr" font-size="15" fill="#fff">ประหยัดแล้ว ฿${saved}</text>
   <text x="18" y="118" font-family="Mitr" font-size="15" fill="#fff">${job?(fixed?'สถานะ: ซ่อมเรียบร้อย!':'สถานะ: ชำรุดรอซ่อม'):'การงานอาชีพ'}</text>
  </svg>`}
 
 function title(){S=null;stopSpeak();mem=memGet(MK);$('bench').innerHTML=benchSVG(null);$('hint').textContent='เกมซ่อมแซมและงานช่างพอเพียง · สื่อการเรียนรู้การงานอาชีพ';
- panel().innerHTML=`<div class="ttl"><h1>ช่างน้อยบ้านแบง</h1><p class="sub">ซ่อมแซมของใช้ในบ้านและโรงเรียนแทนการซื้อใหม่! แต่ละงานต้องผ่าน 3 ขั้น: <b>1) เช็กความปลอดภัย</b> · <b>2) หยิบเครื่องมือให้ตรงงาน</b> · <b>3) บำรุงรักษาอย่างพอเพียง</b><br>ฝึกทักษะงานบ้าน งานช่าง งานประดิษฐ์ และรู้ขอบเขตงานที่ต้องเรียกผู้ใหญ่</p></div>
+ panel().innerHTML=`<div class="ttl"><h1>ช่างน้อยโปร</h1><p class="sub">ซ่อมแซมของใช้ในบ้านและโรงเรียนแทนการซื้อใหม่! แต่ละงานต้องผ่าน 3 ขั้น: <b>1) เช็กความปลอดภัย</b> · <b>2) หยิบเครื่องมือให้ตรงงาน</b> · <b>3) บำรุงรักษาอย่างพอเพียง</b><br>ฝึกทักษะงานบ้าน งานช่าง งานประดิษฐ์ และรู้ขอบเขตงานที่ต้องเรียกผู้ใหญ่</p></div>
  <form class="form" id="f">${formFields(mem,`
   <p class="tag">ป.1–3 ซ่อม 5 งาน · ป.4–6 ซ่อม 7 งาน · ม.1 ขึ้นไป ซ่อม 9 งาน</p>
   <label class="chk"><input type="checkbox" id="au" ${mem.auto?'checked':''}> อ่านคำถามออกเสียงอัตโนมัติ</label>`)}
   <div style="text-align:center"><button class="go" type="submit">เปิดกล่องเครื่องมือ ▶</button></div></form>
- <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · คลังสื่อครูโดฟเดฟ สพป.หนองคาย เขต 2</p>`;
  const f=$('f');bindSeg(f);$('tl').onclick=teacher;
  f.onsubmit=e=>{e.preventDefault();ac();const lv=segVal(f),name=$('nm').value.trim()||'ผู้เล่น',cls=$('cl').value.trim()||'บุคคลทั่วไป',rc=$('rc').value.trim();
   memSet(MK,mem={name,cls,lv,rc,auto:$('au').checked});
@@ -325,16 +325,16 @@ const scoreOf=()=>S.maxPts?Math.round(S.pts/S.maxPts*100):0;
 const rankOf=sc=>sc>=85?'ยอดช่างพอเพียง':sc>=65?'ช่างน้อยฝีมือดี':sc>=45?'ช่างฝึกหัด':'ต้องฝึกอีกนิด';
 function end(){stopSpeak();const sc=scoreOf(),rk=rankOf(sc),perf=S.log.filter(l=>l[1]===2).length;
  const code=CODEC.enc({n:S.name,c:S.cls,l:S.lv,rc:S.rc,sc,fx:S.fixed,tot:S.list.length,sv:S.saved,ch:S.log});
- const text=`เกมช่างน้อยบ้านแบง\nชื่อ: ${S.name} ชั้น/กลุ่ม: ${S.cls}\nคะแนน: ${sc}/100 (${rk}) · ซ่อมครบ ${S.fixed}/${S.list.length} ชิ้น · ประหยัดเงิน ${S.saved} บาท${S.rc?`\nรหัสห้อง: ${S.rc}`:''}\nรหัสผล: ${code}`;
+ const text=`เกมช่างน้อยโปร\nชื่อ: ${S.name} ชั้น/กลุ่ม: ${S.cls}\nคะแนน: ${sc}/100 (${rk}) · ซ่อมครบ ${S.fixed}/${S.list.length} ชิ้น · ประหยัดเงิน ${S.saved} บาท${S.rc?`\nรหัสห้อง: ${S.rc}`:''}\nรหัสผล: ${code}`;
  $('bench').innerHTML=benchSVG(null);$('hint').textContent='ซ่อมครบทุกชิ้นแล้ว!';beep([523,659,784,1047,1319],.12);
  panel().innerHTML=`<div class="ttl"><div class="who">${esc(S.name)} · ${esc(S.cls)}</div><h1 style="font-size:clamp(26px,7vw,36px)">${rk}</h1><div class="big">${sc}<span style="font-size:22px">/100</span></div></div>
   <div class="sum"><div><b>${S.fixed}</b>ชิ้นที่ซ่อมสำเร็จ</div><div><b>${perf}/${S.list.length}</b>ทำได้ดีเยี่ยม</div><div><b>฿${S.saved}</b>เงินที่ประหยัดได้</div><div><b>${S.fixed}</b>ขยะที่ลดลง</div></div>
   <p class="tag">อาชีพที่เกี่ยวข้อง: ช่างซ่อมบำรุง ช่างไม้ ช่างไฟฟ้า นักออกแบบผลิตภัณฑ์รีไซเคิล นักคหกรรมศาสตร์</p>
   <ul class="lg">${S.log.map(([id,q])=>{const j=JOBS.find(x=>x.id===id);return`<li><span class="dot" style="background:${['var(--red)','#e0a100','var(--green)'][q]}">${['✕','~','✓'][q]}</span><div><b>${esc(j.n)}</b> (${esc(j.cat)})<br><small style="color:var(--mut)">เครื่องมือ: ${esc(TOOLS[j.tool].n)} · ประหยัด ${j.save} บาท</small></div></li>`}).join('')}</ul>
-  ${certHTML('ช่างน้อยบ้านแบง','การงานอาชีพ',S.name,S.cls,`ได้คะแนน ${sc} คะแนน ระดับ <b>${rk}</b>`)}${copyBlock(text,code)}`;
+  ${certHTML('ช่างน้อยโปร','การงานอาชีพ',S.name,S.cls,`ได้คะแนน ${sc} คะแนน ระดับ <b>${rk}</b>`)}${copyBlock(text,code)}`;
  bindCopy(text,title);window.scrollTo({top:0})}
 
-function teacher(){teacherView({codec:CODEC,store:'kd-fx-t',title:'ช่างน้อยบ้านแบง',rank:rankOf,back:title,
+function teacher(){teacherView({codec:CODEC,store:'kd-fx-t',title:'ช่างน้อยโปร',rank:rankOf,back:title,
  cols:[['ซ่อมสำเร็จ',r=>`${r.fx}/${r.tot}`,1],['ประหยัด(฿)',r=>r.sv,1],['ผล',r=>rankOf(r.sc)]],
  qtext:id=>{const j=JOBS.find(x=>x.id===+id);return j?[j.n,j.cat]:null}})}
 window.__fx={get S(){return S},JOBS,TOOLS,CODEC};

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* บันไดคนดี — ชุดเกมการเรียนรู้โรงเรียนบ้านแบง โดยครูวุฒิศาสตร์ เทพอินแดง */
+/* บันไดคนดี — ชุดเกมการเรียนรู้คลังสื่อครูโดฟเดฟ โดยครูวุฒิศาสตร์ เทพอินแดง */
 :root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1424);--card:light-dark(#fff,#161f36);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--line:light-dark(#d3dbe9,#2a3658);--acc:#1d3a7a;--sun:#ffc531;--red:#d9412b;--green:#1f9d61}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -114,7 +114,7 @@ function formFields(mem,extra=''){return `
 function bindSeg(root,cb){root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{root.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));cb&&cb(+b.dataset.l)})}
 const segVal=root=>+(root.querySelector('.seg button[aria-checked=true]')||{dataset:{l:3}}).dataset.l;
 function certHTML(game,subj,name,cls,line){const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
- return `<div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+ return `<div class="cert"><div class="ci"><p class="cs">คลังสื่อครูโดฟเดฟ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
  <p class="cn">${esc(name)}</p><p>${esc(cls)}</p><p>ผ่านการเรียนรู้วิชา${subj}ด้วยเกม "${game}"<br>${line}</p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
  <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div><p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>`}
 function copyBlock(text,code){return `<div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
@@ -177,7 +177,7 @@ function title(){G=null;stopSpeak();draw();mem=memGet(MK);$('hint').textContent=
   <div id="tn"></div>
   <label class="chk"><input type="checkbox" id="au" ${mem.auto?'checked':''}> อ่านสถานการณ์ออกเสียงอัตโนมัติ</label>`)}
   <div style="text-align:center"><button class="go" type="submit">เริ่มเกม ▶</button></div></form>
- <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ <p class="credit"><button class="lnk" id="tl">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · คลังสื่อครูโดฟเดฟ สพป.หนองคาย เขต 2</p>`;
  const f=$('f');f.querySelectorAll('.seg:not(.mode) button').forEach(b=>b.onclick=()=>{f.querySelectorAll('.seg:not(.mode) button').forEach(x=>x.setAttribute('aria-checked',x===b))});
  const tn=()=>{const m=+(f.querySelector('.mode [aria-checked=true]').dataset.m);$('tn').innerHTML=m>1?`<label>ชื่อทีม (ทีมแรกใช้ชื่อผู้เล่นด้านบน)</label>${COLORS.slice(1,m).map((c,i)=>`<input class="tm" maxlength="30" value="${esc((mem.teams||[])[i]||c[0])}">`).join('')}`:'<p class="tag">จะมีบอท 2 ตัวมาแข่งด้วย</p>'};
  f.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{f.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-checked',x===b));tn()});tn();
@@ -213,7 +213,7 @@ function card(p){const sc=G.deck[G.di++%G.deck.length],ord=shuffle([0,1,2]);
  else panel().querySelectorAll('#chs .btn').forEach(b=>b.onclick=()=>pickK(+b.dataset.k))}
 function next(){G.turn=(G.turn+1)%G.ps.length;turnUI()}
 const scoreOf=p=>p.log.length?Math.round(p.log.reduce((a,l)=>a+l[1],0)/(p.log.length*2)*100):0;
-const rankOf=sc=>sc>=85?'คนดีศรีบ้านแบง':sc>=65?'คนดีต้นแบบ':sc>=45?'คนดีกำลังพัฒนา':'ต้องฝึกอีกนิด';
+const rankOf=sc=>sc>=85?'สุดยอดคนดี':sc>=65?'คนดีต้นแบบ':sc>=45?'คนดีกำลังพัฒนา':'ต้องฝึกอีกนิด';
 function finish(w){G.over=true;draw();beep([523,659,784,1047,1319],.12);stopSpeak();const order=G.ps.slice().sort((a,b)=>b.pos-a.pos),hum=G.ps.filter(p=>!p.bot);
  const res=hum.map(p=>{const sc=scoreOf(p);return{p,sc,code:CODEC.enc({n:p.name,c:G.cls,l:G.lv,rc:G.rc,sc,win:p===w?1:0,nc:p.log.length,ch:p.log})}});
  const text=`เกมบันไดคนดี\n${res.map(r=>`${r.p.name} (${G.cls}) คะแนนความดี ${r.sc}/100 · ${rankOf(r.sc)}${r.p===w?' · ชนะเกม':''}\nรหัสผล: ${r.code}`).join('\n')}`;

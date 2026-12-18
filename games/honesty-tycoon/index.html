@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>เศรษฐีสุจริต 3D (Let's Get Rich Style) | คลังสื่อครูโดฟเดฟ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+  }
+}
+</script>
+<style>
+:root{--navy:#172554;--gold:#facc15;--ink:#0f172a;--green:#16a34a;--red:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#38bdf8;font:15px/1.45 Sarabun,"Noto Sans Thai",sans-serif;color:var(--ink);user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+
+.hud{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:20;flex-wrap:wrap}
+.pcard{pointer-events:auto;background:linear-gradient(180deg,#ffffff,#f1f5f9);border:3px solid #1e3a8a;border-radius:16px;padding:6px 12px;box-shadow:0 6px 18px rgba(15,23,42,.28);display:flex;gap:9px;align-items:center;transition:transform .15s}
+.pcard.turn{border-color:#f59e0b;background:linear-gradient(180deg,#fefce8,#fef08a);transform:scale(1.04);box-shadow:0 0 0 3px rgba(250,204,21,.55),0 8px 20px rgba(0,0,0,.3)}
+.pav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;border:2.5px solid #0f172a;flex:none}
+.pinfo b{display:block;font:600 13.5px Mitr,sans-serif;line-height:1.15;color:#0f172a}
+.pinfo small{display:block;font:700 12px Sarabun,sans-serif;color:#15803d}
+.hud-r{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap}
+.tbtn{background:rgba(15,23,42,.86);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:5px 12px;font:600 12.5px Mitr,sans-serif;cursor:pointer;text-decoration:none;backdrop-filter:blur(6px)}
+.tbtn:hover{background:#2563eb;border-color:#fde047}
+
+.banner{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:30;background:linear-gradient(135deg,#dc2626,#f59e0b);color:#fff;border:3px solid #fff;border-radius:999px;padding:6px 22px;font:700 17px Mitr,sans-serif;text-shadow:0 2px 4px rgba(0,0,0,.4);box-shadow:0 10px 26px rgba(0,0,0,.4);display:none;white-space:nowrap}
+.banner.on{display:block;animation:bpop .25s ease-out}
+@keyframes bpop{from{transform:translateX(-50%) scale(.75);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+
+.bot{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:22;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:94vw}
+.status-pill{background:rgba(15,23,42,.88);backdrop-filter:blur(8px);color:#fde047;border:2px solid #facc15;border-radius:999px;padding:5px 16px;font:600 13.5px Mitr,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.dice-btn{background:linear-gradient(180deg,#fde047,#f59e0b);color:#1e293b;border:3.5px solid #fff;outline:3px solid #1e293b;border-radius:999px;padding:11px 30px;font:700 18px Mitr,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.42);transition:transform .1s}
+.dice-btn:active:not(:disabled){transform:scale(.95)}
+.dice-btn:disabled{opacity:.55;cursor:not-allowed}
+
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.62);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:14px}
+.modal-bg.on{display:flex}
+.panel{background:linear-gradient(180deg,#ffffff,#f8fafc);border:4px solid #1e3a8a;border-radius:24px;padding:20px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;text-align:center;box-shadow:0 24px 60px rgba(15,23,42,.5);animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.93);opacity:0}to{transform:scale(1);opacity:1}}
+.mh{font:600 22px Mitr,sans-serif;color:#1e3a8a;margin-bottom:6px}
+.tag{font-size:14.5px;color:#475569;margin-bottom:12px}
+.btn{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;padding:10px 14px;margin-top:8px;font:600 15px Sarabun,sans-serif;color:var(--ink);cursor:pointer}
+.btn:hover{border-color:#1e3a8a;background:#eff6ff}
+.go{background:linear-gradient(180deg,#fde047,#f59e0b);color:#0f172a;border:2.5px solid #0f172a;border-radius:12px;padding:10px 20px;font:600 15.5px Mitr,sans-serif;cursor:pointer;box-shadow:0 4px 0 #0f172a}
+.go.ghost{background:#fff}
+@media(max-width:600px){
+  .pcard{padding:4px 8px}.pav{width:28px;height:28px;font-size:14px}.pinfo b{font-size:11.5px}.pinfo small{font-size:10.5px}
+  .tbtn{font-size:11px;padding:4px 9px}.dice-btn{padding:9px 22px;font-size:15.5px}
+}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div class="hud">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div class="pcard turn" id="pc0"><div class="pav" style="background:#fee2e2">👦</div><div class="pinfo"><b id="pn0">ผู้เล่น 1</b><small id="ps0">฿200 · ⭐ 0</small></div></div>
+    <div class="pcard" id="pc1"><div class="pav" style="background:#dbeafe">🤖</div><div class="pinfo"><b id="pn1">น้องต้นกล้า (AI)</b><small id="ps1">฿200 · ⭐ 0</small></div></div>
+  </div>
+  <div class="hud-r">
+    <a class="tbtn" href="../../#games">← คลังสื่อ</a>
+    <button class="tbtn" id="btn-cam" type="button">🎥 มุมกล้อง</button>
+    <button class="tbtn" id="btn-fs" type="button">⛶ เต็มจอ</button>
+    <button class="tbtn" id="btn-snd" type="button">🔊 เสียง</button>
+  </div>
+</div>
+
+<div class="banner" id="banner">🔥 DOUBLE! ทอยได้เบิ้ล!</div>
+
+<div class="bot">
+  <div class="status-pill" id="st-pill">ตาของ ผู้เล่น 1 — กดทอยลูกเต๋าคู่ได้เลย!</div>
+  <button class="dice-btn" id="btn-roll" type="button">🎲 ทอยลูกเต๋า!</button>
+</div>
+
+<div class="modal-bg on" id="modal"><div class="panel" id="panel"></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const $ = id => document.getElementById(id);
+
+const BOARD = [
+  { nm: 'START', sub: '+฿60', type: 'start', col: '#f59e0b', corner: true },
+  { nm: 'ห้องสมุด', sub: '฿40', type: 'prop', col: '#ec4899', cost: 40, star: 15 },
+  { nm: 'การ์ดดวง', sub: 'สุ่ม!', type: 'card', col: '#a855f7' },
+  { nm: 'โรงอาหาร', sub: '฿50', type: 'prop', col: '#ec4899', cost: 50, star: 18 },
+  { nm: 'แปลงผัก', sub: '฿55', type: 'prop', col: '#22c55e', cost: 55, star: 20 },
+  { nm: 'ตรวจระเบียบ', sub: 'พัก 1 ตา', type: 'check', col: '#ef4444', corner: true },
+  { nm: 'สนามบอล', sub: '฿60', type: 'prop', col: '#22c55e', cost: 60, star: 22 },
+  { nm: 'การ์ดดวง', sub: 'สุ่ม!', type: 'card', col: '#a855f7' },
+  { nm: 'ห้องคอมฯ', sub: '฿70', type: 'prop', col: '#0ea5e9', cost: 70, star: 25 },
+  { nm: 'ห้องดนตรี', sub: '฿75', type: 'prop', col: '#0ea5e9', cost: 75, star: 28 },
+  { nm: 'เดินทางด่วน', sub: 'เลือกช่อง!', type: 'fly', col: '#06b6d4', corner: true },
+  { nm: 'เล้าไก่', sub: '฿80', type: 'prop', col: '#f97316', cost: 80, star: 30 },
+  { nm: 'การ์ดดวง', sub: 'สุ่ม!', type: 'card', col: '#a855f7' },
+  { nm: 'ห้องวิทย์', sub: '฿85', type: 'prop', col: '#f97316', cost: 85, star: 32 },
+  { nm: 'สวนยาง', sub: '฿90', type: 'prop', col: '#f97316', cost: 90, star: 35 },
+  { nm: 'โบนัสสหกรณ์', sub: '+฿50', type: 'bonus', col: '#eab308', amt: 50, corner: true },
+  { nm: 'ธนาคารฯ', sub: '฿100', type: 'prop', col: '#6366f1', cost: 100, star: 40 },
+  { nm: 'การ์ดดวง', sub: 'สุ่ม!', type: 'card', col: '#a855f7' },
+  { nm: 'หอประชุม', sub: '฿110', type: 'prop', col: '#6366f1', cost: 110, star: 45 },
+  { nm: 'หอพระ', sub: '฿120', type: 'prop', col: '#eab308', cost: 120, star: 50 }
+];
+
+const CARDS = [
+  { q: 'เจอเงิน 100 บาทตกอยู่หน้าห้องน้ำ ไม่มีใครเห็น ควรทำอย่างไร?', c: ['เก็บส่งคุณครูเพื่อประกาศหาเจ้าของ', 'แอบเอาไปซื้อขนมที่สหกรณ์'], a: 0, msg: 'ซื่อสัตย์สุจริต! +฿45 · +20 ⭐' },
+  { q: 'เพื่อนสนิทขอให้ช่วยแก้คะแนนในสมุดพกของคุณครูแทนหน่อย', c: ['ปฏิเสธอย่างสุภาพ เพราะเป็นการทุจริต', 'แอบแก้ให้เพื่อนเพราะรักเพื่อน'], a: 0, msg: 'ไม่คดโกงและกล้าปฏิเสธ! +฿35 · +25 ⭐' },
+  { q: 'แม่ค้าโรงอาหารทอนเงินเกินมาให้ 20 บาท', c: ['รีบเดินหนีไม่บอกใคร', 'นำเงินที่เกินไปคืนแม่ค้าทันที'], a: 1, msg: 'ซื่อสัตย์ต่อตนเองและผู้อื่น! +฿40 · +20 ⭐' },
+  { q: 'ได้เป็นตัวแทนถือเงินค่าอุปกรณ์ห้องเรียน', c: ['จดบัญชีรายรับ-รายจ่ายและเก็บใบเสร็จครบ', 'ไม่ต้องจด จำเอาเองก็ได้'], a: 0, msg: 'โปร่งใส ตรวจสอบได้! +฿50 · +25 ⭐' },
+  { q: 'เห็นก๊อกน้ำและพัดลมในห้องเปิดทิ้งไว้หลังเลิกเรียน', c: ['ช่วยปิดก๊อกน้ำและปิดสวิตช์', 'รีบกลับบ้าน ไม่ใช่หน้าที่เรา'], a: 0, msg: 'มีจิตสาธารณะ! +฿35 · +20 ⭐' }
+];
+
+let AC = null, soundOn = true;
+function beep(f, d = 0.08, t = 'triangle', v = 0.06) {
+  if (!soundOn) return;
+  try {
+    AC = AC || new (AudioContext || webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = t; o.frequency.value = f;
+    g.gain.setValueAtTime(v, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + d);
+    o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + d + 0.02);
+  } catch {}
+}
+
+function showBanner(txt) {
+  const b = $('banner'); b.textContent = txt; b.classList.add('on');
+  clearTimeout(showBanner._t); showBanner._t = setTimeout(() => b.classList.remove('on'), 2100);
+}
+
+// Three.js Glossy 3D Floating Island Board
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+const scene = new THREE.Scene();
+const skyUni = { top: { value: new THREE.Color('#0284c7') }, bot: { value: new THREE.Color('#bae6fd') } };
+scene.add(new THREE.Mesh(
+  new THREE.SphereGeometry(140, 24, 16),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, uniforms: skyUni,
+    vertexShader: 'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 bot; varying vec3 vP; void main(){ float h=clamp(normalize(vP).y*1.3,0.0,1.0); gl_FragColor=vec4(mix(bot,top,pow(h,0.7)),1.0); }'
+  })
+));
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.2, 220);
+let camYaw = 0.55, camPitch = 0.72, camDist = 27;
+function updateCam() {
+  camera.position.set(Math.sin(camYaw) * Math.cos(camPitch) * camDist, Math.sin(camPitch) * camDist, Math.cos(camYaw) * Math.cos(camPitch) * camDist);
+  camera.lookAt(0, 0.5, 0);
+}
+updateCam();
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#6ee7b7', 1.25));
+const sun = new THREE.DirectionalLight('#fffbeb', 1.25);
+sun.position.set(16, 28, 18); scene.add(sun);
+
+// Fluffy Clouds
+const clouds = [];
+const clM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9 });
+for (let i = 0; i < 10; i++) {
+  const cg = new THREE.Group();
+  [[0, 0, 0, 2.8, 1.4, 1.8], [-1.8, -0.2, 0, 1.8, 1.0, 1.3], [1.8, -0.2, 0, 1.9, 1.1, 1.4]].forEach(([x, y, z, sx, sy, sz]) => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), clM);
+    m.position.set(x, y, z); m.scale.set(sx, sy, sz); cg.add(m);
+  });
+  cg.position.set((i - 4.5) * 14, 10 + (i % 3) * 3, -32 - (i % 2) * 18);
+  scene.add(cg); clouds.push(cg);
+}
+
+// Floating Resort Island Base
+const island = new THREE.Mesh(new THREE.CylinderGeometry(16.5, 11.5, 3.2, 8), new THREE.MeshLambertMaterial({ color: '#8b5a3c' }));
+island.position.y = -1.9; scene.add(island);
+const boardDeck = new THREE.Mesh(new THREE.BoxGeometry(19.6, 0.55, 19.6), new THREE.MeshStandardMaterial({ color: '#fef3c7', roughness: 0.4 }));
+boardDeck.position.y = -0.25; scene.add(boardDeck);
+const innerLawn = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.58, 12.2), new THREE.MeshLambertMaterial({ color: '#4ade80' }));
+innerLawn.position.y = -0.22; scene.add(innerLawn);
+
+// Center School Landmark Plaza
+const sch = new THREE.Group();
+const schBase = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 4.1, 0.35, 24), new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.3 }));
+schBase.position.y = 0.22; sch.add(schBase);
+const schWall = new THREE.Mesh(new THREE.BoxGeometry(4.8, 2.1, 2.8), new THREE.MeshLambertMaterial({ color: '#fffaf0' }));
+schWall.position.y = 1.4; sch.add(schWall);
+const schRoof = new THREE.Mesh(new THREE.ConeGeometry(3.7, 1.7, 4), new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.4 }));
+schRoof.rotation.y = Math.PI / 4; schRoof.position.y = 3.25; sch.add(schRoof);
+const starTop = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), new THREE.MeshStandardMaterial({ color: '#facc15', emissive: '#eab308', emissiveIntensity: 0.5 }));
+starTop.position.y = 4.6; sch.add(starTop);
+scene.add(sch);
+
+function makeTileTex(b) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const o = c.getContext('2d');
+  o.fillStyle = '#fffdf7'; o.fillRect(0, 0, 256, 256);
+  o.fillStyle = b.col; o.fillRect(0, 0, 256, 74);
+  o.strokeStyle = '#1e293b'; o.lineWidth = 10; o.strokeRect(5, 5, 246, 246);
+  o.fillStyle = '#fff'; o.font = '700 32px Mitr,sans-serif'; o.textAlign = 'center'; o.textBaseline = 'middle';
+  o.fillText(b.sub || '', 128, 38);
+  o.fillStyle = '#0f172a'; o.font = '700 34px Mitr,sans-serif';
+  o.fillText(b.nm, 128, 162);
+  return new THREE.CanvasTexture(c);
+}
+
+const TILE_POS = [];
+const STEP = 3.1, HALF = 7.75;
+for (let i = 0; i < 5; i++) TILE_POS.push([HALF - i * STEP, HALF]);
+for (let i = 0; i < 5; i++) TILE_POS.push([-HALF, HALF - i * STEP]);
+for (let i = 0; i < 5; i++) TILE_POS.push([-HALF + i * STEP, -HALF]);
+for (let i = 0; i < 5; i++) TILE_POS.push([HALF, -HALF + i * STEP]);
+
+const tileMeshes = [], houseGroup = new THREE.Group();
+scene.add(houseGroup);
+BOARD.forEach((b, i) => {
+  const [tx, tz] = TILE_POS[i];
+  const sz = b.corner ? 3.02 : 2.84;
+  const tex = makeTileTex(b);
+  const sideM = new THREE.MeshStandardMaterial({ color: b.corner ? '#fde047' : '#cbd5e1', roughness: 0.4 });
+  const m = new THREE.Mesh(
+    new THREE.BoxGeometry(sz, 0.36, sz),
+    [sideM, sideM, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 }), sideM, sideM, sideM]
+  );
+  m.position.set(tx, 0.12, tz);
+  m.userData.idx = i;
+  scene.add(m); tileMeshes.push(m);
+  b.owner = -1; b.lv = 0; b.house = null;
+});
+
+function makeToken(col, offset) {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.18, 16), new THREE.MeshStandardMaterial({ color: '#facc15', metalness: 0.4 }));
+  base.position.y = 0.09; g.add(base);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.38, 0.7, 14), new THREE.MeshStandardMaterial({ color: col, roughness: 0.3 }));
+  body.position.y = 0.5; g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 12), new THREE.MeshLambertMaterial({ color: '#fde2c8' }));
+  head.position.y = 1.08; g.add(head);
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.32, 6), new THREE.MeshStandardMaterial({ color: '#facc15' }));
+  crown.position.y = 1.44; g.add(crown);
+  g.userData.off = offset;
+  scene.add(g);
+  return g;
+}
+
+// Twin 3D Dice (LINE Let's Get Rich!)
+const makeDie = x => {
+  const d = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.05, 1.05), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.2 }));
+  d.position.set(x, 2.2, 2.8); d.visible = false; scene.add(d); return d;
+};
+const dice = [makeDie(-0.85), makeDie(0.85)];
+const tokens = [makeToken('#ef4444', -0.45), makeToken('#3b82f6', 0.45)];
+let players = [], turn = 0, rolling = false, roundCount = 1, flyMode = false;
+const sparks = [];
+
+function burst(x, y, z, col) {
+  for (let i = 0; i < 12; i++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.15, 6, 6), new THREE.MeshBasicMaterial({ color: col }));
+    m.position.set(x, y, z); scene.add(m);
+    sparks.push({ m, vx: (Math.random() - 0.5) * 7, vy: 3 + Math.random() * 4.5, vz: (Math.random() - 0.5) * 7, life: 0.65 });
+  }
+}
+
+function placeToken(pi) {
+  const p = players[pi], [tx, tz] = TILE_POS[p.pos];
+  tokens[pi].position.set(tx + tokens[pi].userData.off, 0.32, tz + tokens[pi].userData.off * 0.45);
+}
+
+function syncHUD() {
+  players.forEach((p, i) => {
+    $('pn' + i).textContent = p.name + (p.skip ? ' (พัก 1 ตา)' : '');
+    $('ps' + i).textContent = `฿${p.money} · ⭐ ${p.stars} แต้ม`;
+    $('pc' + i).classList.toggle('turn', i === turn);
+  });
+  if (!flyMode) $('st-pill').textContent = `รอบที่ ${roundCount}/10 · ตาของ ${players[turn].name}`;
+  $('btn-roll').disabled = rolling || players[turn].ai || flyMode;
+}
+
+function startNew(aiMode) {
+  BOARD.forEach(b => { b.owner = -1; b.lv = 0; if (b.house) { houseGroup.remove(b.house); b.house = null; } });
+  players = [
+    { name: 'ผู้เล่น 1', money: 200, stars: 0, pos: 0, ai: false, skip: false, col: '#ef4444' },
+    { name: aiMode ? 'น้องต้นกล้า (AI)' : 'ผู้เล่น 2', money: 200, stars: 0, pos: 0, ai: aiMode, skip: false, col: '#3b82f6' }
+  ];
+  turn = 0; roundCount = 1; rolling = false; flyMode = false;
+  placeToken(0); placeToken(1);
+  $('modal').classList.remove('on');
+  syncHUD();
+}
+
+function showTitle() {
+  $('panel').innerHTML = `<h2 class="mh">🎲 เศรษฐีสุจริต 3D</h2>
+    <p class="tag">สไตล์ LINE Let's Get Rich: ทอยลูกเต๋าคู่ 3 มิติ ลุ้นดับเบิ้ล! สร้างแลนด์มาร์คความดีรอบโรงเรียนสุจริต!</p>
+    <button class="go" id="m-1p" style="width:100%;margin-bottom:8px">🤖 เล่น 1 คน (แข่งกับน้องต้นกล้า AI)</button>
+    <button class="go ghost" id="m-2p" style="width:100%">👥 เล่น 2 คน (ผลัดกันทอยกับเพื่อน)</button>`;
+  $('modal').classList.add('on');
+  $('m-1p').onclick = () => { beep(660, 0.08); startNew(true); };
+  $('m-2p').onclick = () => { beep(660, 0.08); startNew(false); };
+}
+
+function buildHouse(tileIdx, pi) {
+  const b = BOARD[tileIdx], [tx, tz] = TILE_POS[tileIdx];
+  if (b.house) houseGroup.remove(b.house);
+  b.owner = pi; b.lv = Math.min(2, (b.lv || 0) + 1);
+  const hg = new THREE.Group();
+  if (b.lv === 1) {
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.65, 0.9), new THREE.MeshLambertMaterial({ color: players[pi].col }));
+    wall.position.y = 0.65; hg.add(wall);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.75, 0.5, 4), new THREE.MeshLambertMaterial({ color: '#facc15' }));
+    roof.rotation.y = Math.PI / 4; roof.position.y = 1.22; hg.add(roof);
+  } else {
+    // Landmark 3D ทองคำ!
+    const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.72, 1.5, 8), new THREE.MeshStandardMaterial({ color: '#facc15', metalness: 0.45, roughness: 0.25 }));
+    tower.position.y = 1.05; hg.add(tower);
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), new THREE.MeshStandardMaterial({ color: players[pi].col, emissive: players[pi].col, emissiveIntensity: 0.6 }));
+    gem.position.y = 2.15; hg.add(gem);
+    showBanner(`🏰 สร้างแลนด์มาร์ค ${b.nm}!`);
+  }
+  hg.position.set(tx, 0, tz);
+  houseGroup.add(hg); b.house = hg;
+}
+
+function nextTurn(wasDouble = false) {
+  if (wasDouble && !players[turn].skip) {
+    rolling = false; syncHUD();
+    if (players[turn].ai) setTimeout(rollDice, 900);
+    return;
+  }
+  if (turn === 1) roundCount++;
+  if (roundCount > 10) {
+    const sc0 = players[0].stars + Math.floor(players[0].money / 10);
+    const sc1 = players[1].stars + Math.floor(players[1].money / 10);
+    const win = sc0 > sc1 ? players[0].name : sc1 > sc0 ? players[1].name : 'เสมอกัน!';
+    $('panel').innerHTML = `<h2 class="mh">🏆 จบเกมเศรษฐีคนดี!</h2>
+      <p class="tag">ผู้ชนะคือ <b>${win}</b></p>
+      <div style="background:#f8fafc;border-radius:12px;padding:12px;margin-bottom:12px;font-size:14.5px">
+        <div>🔴 ${players[0].name}: ⭐ ${players[0].stars} แต้ม · ฿${players[0].money}</div>
+        <div>🔵 ${players[1].name}: ⭐ ${players[1].stars} แต้ม · ฿${players[1].money}</div>
+      </div>
+      <button class="go" id="m-re" style="width:100%">🔄 เล่นใหม่อีกครั้ง</button>`;
+    $('modal').classList.add('on');
+    $('m-re').onclick = showTitle;
+    return;
+  }
+  turn = (turn + 1) % 2;
+  rolling = false; syncHUD();
+  if (players[turn].skip) {
+    players[turn].skip = false;
+    $('st-pill').textContent = `${players[turn].name} พักตรวจระเบียบ 1 ตา!`;
+    setTimeout(() => nextTurn(false), 1100);
+    return;
+  }
+  if (players[turn].ai) setTimeout(rollDice, 850);
+}
+
+function handleTile(pi, wasDouble) {
+  const p = players[pi], b = BOARD[p.pos], [tx, tz] = TILE_POS[p.pos];
+  if (b.type === 'start') {
+    p.money += 40; p.stars += 10; burst(tx, 1, tz, '#facc15');
+    $('st-pill').textContent = `${p.name} ถึงจุด START +฿40 · +10 ⭐`;
+    setTimeout(() => nextTurn(wasDouble), 950);
+  } else if (b.type === 'bonus') {
+    p.money += b.amt; p.stars += 15; beep(880, 0.1); burst(tx, 1, tz, '#facc15');
+    $('st-pill').textContent = `${p.name} รับโบนัส +฿${b.amt} · +15 ⭐`;
+    setTimeout(() => nextTurn(wasDouble), 1000);
+  } else if (b.type === 'check') {
+    p.skip = true; beep(240, 0.14, 'sawtooth');
+    $('st-pill').textContent = `🚨 ${p.name} ตรวจระเบียบวินัย พัก 1 ตา`;
+    setTimeout(() => nextTurn(false), 1100);
+  } else if (b.type === 'fly') {
+    if (p.ai) {
+      const target = Math.floor(Math.random() * BOARD.length);
+      p.pos = target; placeToken(pi); burst(TILE_POS[target][0], 1, TILE_POS[target][1], '#38bdf8');
+      setTimeout(() => handleTile(pi, false), 700);
+    } else {
+      flyMode = true; syncHUD();
+      showBanner('✈️ แตะช่องใดก็ได้บนกระดานเพื่อบินไป!');
+      $('st-pill').textContent = '✈️ โหมดเดินทางด่วน: แตะช่องบนกระดาน 3D ที่ต้องการไป!';
+    }
+  } else if (b.type === 'card') {
+    const cd = CARDS[Math.floor(Math.random() * CARDS.length)];
+    if (p.ai) {
+      p.money += 35; p.stars += 20; burst(tx, 1, tz, '#c084fc');
+      $('st-pill').textContent = `${p.name} ตอบการ์ดความดีถูกต้อง! +20 ⭐`;
+      setTimeout(() => nextTurn(wasDouble), 1100);
+    } else {
+      $('panel').innerHTML = `<h2 class="mh">❓ การ์ดสถานการณ์ความดี</h2>
+        <p class="tag" style="font-size:16px;color:#0f172a">${cd.q}</p>
+        ${cd.c.map((t, idx) => `<button class="btn cb" data-i="${idx}">${idx + 1}. ${t}</button>`).join('')}`;
+      $('modal').classList.add('on');
+      $('panel').querySelectorAll('.cb').forEach(btn => btn.onclick = () => {
+        const ok = +btn.dataset.i === cd.a;
+        if (ok) { p.money += 40; p.stars += 20; beep(988, 0.12); burst(tx, 1, tz, '#22c55e'); $('st-pill').textContent = cd.msg; }
+        else { p.money = Math.max(0, p.money - 20); beep(200, 0.15, 'sawtooth'); $('st-pill').textContent = '❌ ยังไม่ซื่อสัตย์นะ! เสียค่าปรับ -฿20'; }
+        $('modal').classList.remove('on'); syncHUD(); setTimeout(() => nextTurn(wasDouble), 850);
+      });
+    }
+  } else if (b.type === 'prop') {
+    if (b.owner === -1 || (b.owner === pi && b.lv < 2)) {
+      const cost = b.owner === -1 ? b.cost : Math.round(b.cost * 0.8);
+      const actTxt = b.owner === -1 ? `พัฒนา ${b.nm}` : `อัปเกรดแลนด์มาร์ค ${b.nm}`;
+      if (p.money >= cost) {
+        if (p.ai) {
+          p.money -= cost; p.stars += b.star; buildHouse(p.pos, pi); burst(tx, 1, tz, '#38bdf8');
+          $('st-pill').textContent = `${p.name} ${actTxt}! +${b.star} ⭐`;
+          setTimeout(() => nextTurn(wasDouble), 1000);
+        } else {
+          $('panel').innerHTML = `<h2 class="mh">${b.nm}</h2>
+            <p class="tag">ต้องการ <b>${actTxt}</b> ด้วยงบ <b>฿${cost}</b> เพื่อรับ <b>+${b.star} ⭐ แต้มความดี</b> ไหม?</p>
+            <div style="display:flex;gap:10px;justify-content:center">
+              <button class="go" id="p-buy">✅ ${b.owner === -1 ? 'สร้างเลย' : 'สร้างแลนด์มาร์ค'} (-฿${cost})</button>
+              <button class="go ghost" id="p-no">ข้าม</button>
+            </div>`;
+          $('modal').classList.add('on');
+          $('p-buy').onclick = () => {
+            p.money -= cost; p.stars += b.star; buildHouse(p.pos, pi);
+            beep(880, 0.1); burst(tx, 1, tz, '#22c55e');
+            $('modal').classList.remove('on'); syncHUD(); setTimeout(() => nextTurn(wasDouble), 700);
+          };
+          $('p-no').onclick = () => { $('modal').classList.remove('on'); nextTurn(wasDouble); };
+        }
+      } else {
+        $('st-pill').textContent = `${p.name} เงินไม่พอ${actTxt}`;
+        setTimeout(() => nextTurn(wasDouble), 900);
+      }
+    } else if (b.owner !== pi) {
+      const fee = b.lv >= 2 ? 45 : 22;
+      const pay = Math.min(p.money, fee);
+      p.money -= pay; players[b.owner].money += pay;
+      beep(340, 0.08);
+      showBanner(`💸 จ่ายค่าเยี่ยมชม ฿${pay}!`);
+      $('st-pill').textContent = `${p.name} แวะเยี่ยม ${b.nm} สนับสนุน ฿${pay}`;
+      setTimeout(() => nextTurn(wasDouble), 1000);
+    } else {
+      p.stars += 8;
+      $('st-pill').textContent = `${p.name} ดูแลแลนด์มาร์ค ${b.nm} +8 ⭐`;
+      setTimeout(() => nextTurn(wasDouble), 900);
+    }
+  }
+}
+
+function rollDice() {
+  if (rolling) return;
+  rolling = true; syncHUD();
+  const pi = turn, p = players[pi];
+  const d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6);
+  const steps = d1 + d2, isDbl = d1 === d2;
+  dice.forEach(d => d.visible = true);
+  let t = 0; beep(520, 0.06);
+  const spin = setInterval(() => {
+    t++;
+    dice.forEach((d, i) => {
+      d.rotation.x += 0.48 + i * 0.1; d.rotation.y += 0.56;
+      d.position.y = 2.0 + Math.abs(Math.sin(t * 0.42 + i)) * 1.5;
+    });
+    if (t >= 16) {
+      clearInterval(spin);
+      dice.forEach(d => d.visible = false);
+      if (isDbl) { showBanner(`🔥 DOUBLE ${d1}+${d2}! ทอยได้เบิ้ล!`); beep(1175, 0.12); }
+      $('st-pill').textContent = `${p.name} ทอยได้ ${d1} + ${d2} = ${steps} แต้ม!`;
+      let left = steps;
+      const hop = setInterval(() => {
+        p.pos = (p.pos + 1) % BOARD.length;
+        if (p.pos === 0) { p.money += 60; beep(1047, 0.08); }
+        placeToken(pi); beep(660 + left * 25, 0.04);
+        left--;
+        if (left <= 0) { clearInterval(hop); syncHUD(); handleTile(pi, isDbl); }
+      }, 170);
+    }
+  }, 38);
+}
+
+$('btn-roll').onclick = rollDice;
+$('btn-cam').onclick = () => { camYaw += Math.PI / 4; updateCam(); };
+$('btn-snd').onclick = () => { soundOn = !soundOn; $('btn-snd').textContent = soundOn ? '🔊 เสียง' : '🔇 ปิด'; };
+$('btn-fs').onclick = async () => {
+  const doc = document, el = doc.documentElement;
+  if (!doc.fullscreenElement) {
+    try { await el.requestFullscreen({ navigationUI: 'hide' }); } catch {}
+    try { if (screen.orientation?.lock) await screen.orientation.lock('landscape'); } catch {}
+  } else {
+    try { await doc.exitFullscreen(); } catch {}
+  }
+};
+document.addEventListener('fullscreenchange', () => {
+  $('btn-fs').textContent = document.fullscreenElement ? '✕ ออกเต็มจอ' : '⛶ เต็มจอ';
+});
+
+const raycaster = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let drag = false, dx0 = 0, dy0 = 0, moved = false;
+canvas.addEventListener('pointerdown', e => { drag = true; dx0 = e.clientX; dy0 = e.clientY; moved = false; });
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - dx0, dy = e.clientY - dy0;
+  if (Math.hypot(dx, dy) > 6) moved = true;
+  camYaw -= dx * 0.007; camPitch = Math.max(0.35, Math.min(1.25, camPitch + dy * 0.005));
+  dx0 = e.clientX; dy0 = e.clientY; updateCam();
+});
+canvas.addEventListener('pointerup', e => {
+  drag = false;
+  if (moved || !flyMode) return;
+  ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = -(e.clientY / innerHeight) * 2 + 1;
+  raycaster.setFromCamera(ptr, camera);
+  const hits = raycaster.intersectObjects(tileMeshes);
+  if (!hits.length) return;
+  const idx = hits[0].object.userData.idx;
+  flyMode = false;
+  players[turn].pos = idx;
+  placeToken(turn);
+  burst(TILE_POS[idx][0], 1, TILE_POS[idx][1], '#38bdf8');
+  beep(988, 0.1);
+  handleTile(turn, false);
+});
+canvas.addEventListener('wheel', e => { camDist = Math.max(15, Math.min(38, camDist + e.deltaY * 0.015)); updateCam(); }, { passive: true });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+let lastT = performance.now();
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  starTop.rotation.y += dt * 1.5;
+  clouds.forEach(c => { c.position.x += dt * 0.8; if (c.position.x > 65) c.position.x = -65; });
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i]; s.life -= dt;
+    s.m.position.x += s.vx * dt; s.m.position.y += s.vy * dt; s.m.position.z += s.vz * dt; s.vy -= 12 * dt;
+    if (s.life <= 0) { scene.remove(s.m); sparks.splice(i, 1); }
+  }
+  renderer.render(scene, camera);
+}
+
+showTitle();
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

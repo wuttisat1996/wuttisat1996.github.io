@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ฟาร์มสุขใจบ้านแบง | คลังสื่อครูโดฟเดฟ</title>
+<title>แฮปปี้ฟาร์ม มาสเตอร์ | คลังสื่อครูโดฟเดฟ</title>
 <meta name="description" content="เกมวิชาการงานอาชีพ RPG ทำฟาร์มและฝึกทำบัญชีรายรับ–รายจ่าย — คลังสื่อครูโดฟเดฟ">
 <link rel="canonical" href="https://wuttisat1996.github.io/games/farm-sukjai/">
-<meta property="og:title" content="ฟาร์มสุขใจบ้านแบง | คลังสื่อครูโดฟเดฟ">
+<meta property="og:title" content="แฮปปี้ฟาร์ม มาสเตอร์ | คลังสื่อครูโดฟเดฟ">
 <meta property="og:description" content="เกมวิชาการงานอาชีพ RPG ทำฟาร์มและฝึกทำบัญชีรายรับ–รายจ่าย — คลังสื่อครูโดฟเดฟ">
 <meta property="og:image" content="https://wuttisat1996.github.io/img/games/farm-sukjai.jpg">
 <meta property="og:url" content="https://wuttisat1996.github.io/games/farm-sukjai/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* ฟาร์มสุขใจบ้านแบง — ใช้ระบบเดียวกับเกมคนดีศรีบ้านแบง โทนเขียวไร่นา
+/* แฮปปี้ฟาร์ม มาสเตอร์ — ใช้ระบบเดียวกับเกมแฮปปี้ฟาร์ม โทนเขียวไร่นา
    VOICE: เกม RPG พิกเซลยุค 16 บิต สดใส อบอุ่น ข้อคิดชัด
    IDEA: เครื่องเกมพกพา — จอพิกเซลด้านบน ปุ่มกดด้านล่าง
-   PICTURE: แผนที่โรงเรียนบ้านแบงแบบมองจากด้านบน เดินได้ทั่ว มีอาคาร เสาธง โรงอาหาร สนาม
+   PICTURE: แผนที่อาณาจักรฟาร์มสุขใจแบบมองจากด้านบน เดินได้ทั่ว มีอาคาร เสาธง โรงอาหาร สนาม
    COLOUR and TYPE: กรมท่าชุดนักเรียน + เหลืองแดด + แดงหลังคา / Mitr หัวเรื่อง, Sarabun เนื้อหา
    LAYOUT: กรอบเครื่องเกม จอบน แผงควบคุมหรือกล่องสนทนาล่าง */
 :root{color-scheme:light dark;--bg:light-dark(#dfe7f5,#0b1222);--card:light-dark(#fff,#151f38);--ink:light-dark(#14213d,#e8edf7);--mut:light-dark(#566079,#a3aec6);--navy:#1d3a7a;--sun:#ffc531;--red:#d9412b;--green:#1f9d61;--line:light-dark(#cfd8e8,#2a3658)}
@@ -125,8 +125,8 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{bo
 <body>
 <div class="wrap"><div class="box">
  <div class="hud" id="hud"></div>
- <div class="view"><canvas id="cv" aria-label="แผนที่ฟาร์มสุขใจบ้านแบง"></canvas><span class="chip" id="cday">ฟาร์มสุขใจบ้านแบง</span><span class="chip money" id="cmon">฿20</span><div class="toast" id="toast" role="status"></div></div>
- <div class="hint" id="hint">ยินดีต้อนรับสู่ฟาร์มสุขใจบ้านแบง</div>
+ <div class="view"><canvas id="cv" aria-label="แผนที่แฮปปี้ฟาร์ม มาสเตอร์"></canvas><span class="chip" id="cday">แฮปปี้ฟาร์ม มาสเตอร์</span><span class="chip money" id="cmon">฿20</span><div class="toast" id="toast" role="status"></div></div>
+ <div class="hint" id="hint">ยินดีต้อนรับสู่แฮปปี้ฟาร์ม มาสเตอร์</div>
  <div class="panel" id="panel"></div>
 </div></div>
 
@@ -188,7 +188,7 @@ const PAL={far:{s:'#c8946c',h:'#e8e8e8',sh:'#6c8fd6',p:'#5b3a2a'},vend:{s:'#c98a
 const ME={boy:{s:'#f2c29b',h:'#1b1b1b',sh:'#7fb0ff',p:'#5b3a2a'},girl:{s:'#f2c29b',h:'#1b1b1b',sh:'#ff9fb8',p:'#5b3a2a',g:1}};
 const npc=(x,y,p,nm,l,dir=0)=>({x,y,p,nm,l,dir});
 const PLOTS=[];
-const OUT=mk('out','ฟาร์มสุขใจบ้านแบง',40,28);
+const OUT=mk('out','แฮปปี้ฟาร์ม มาสเตอร์',40,28);
 {const M=OUT,set=(x,y,t)=>s(M,x,y,t),rect=(x,y,w,h,t)=>rr(M,x,y,w,h,t),get=(x,y)=>g(M,x,y),W=M.w,H=M.h;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(hs(x,y)%13===0)set(x,y,FL);
  rect(0,0,W,1,FN);rect(0,H-1,W,1,FN);rect(0,0,1,H,FN);rect(W-1,0,1,H,FN);
@@ -206,7 +206,7 @@ const OUT=mk('out','ฟาร์มสุขใจบ้านแบง',40,28);
  rect(23,17,15,7,PZ);rect(24,19,4,1,STL);rect(30,19,4,1,MYS);rect(35,19,2,1,STL);
  for(let i=24;i<28;i++)M.bid[19*W+i]='seed';for(let i=35;i<37;i++)M.bid[19*W+i]='deco';
  [[2,8],[12,3],[15,4],[16,6],[1,15],[9,15],[14,16],[16,23],[22,11],[31,11],[36,10],[38,15],[22,25],[30,26],[37,25],[12,26],[2,26],[38,6]].forEach(([x,y])=>{const t=get(x,y);if(t===G||t===FL)set(x,y,TR)});
- M.labels=[[6,1.4,'บ้านของฉัน'],[11,7.6,'แปลงผัก'],[16,8.6,'บ่อน้ำ'],[3,8.6,'ปุ๋ยหมัก'],[26.5,0.6,'เล้าไก่'],[35.5,1.4,'กอไผ่'],[5.5,16.4,'โรงช่าง'],[12.5,17.3,'สระน้ำ'],[26,17.6,'ร้านเกษตร'],[32,17.6,'แผงของฉัน'],[30.5,22.6,'ตลาดนัดบ้านแบง']];
+ M.labels=[[6,1.4,'บ้านของฉัน'],[11,7.6,'แปลงผัก'],[16,8.6,'บ่อน้ำ'],[3,8.6,'ปุ๋ยหมัก'],[26.5,0.6,'เล้าไก่'],[35.5,1.4,'กอไผ่'],[5.5,16.4,'โรงช่าง'],[12.5,17.3,'สระน้ำ'],[26,17.6,'ร้านเกษตร'],[32,17.6,'แผงของฉัน'],[30.5,22.6,'ตลาดนัดคลังสื่อครูโดฟเดฟ']];
  M.npcs=[npc(17,9,'far','ลุงเกษตร',['ปลูกผักต้องหมั่นรดน้ำทุกวันนะหลาน','ผักบุ้งโตเร็วสุด 2 วันก็เก็บได้','เศษผักกับใบไม้อย่าทิ้ง เอาไปทำปุ๋ยหมัก','ใส่ปุ๋ยหมักแล้วผักจะงามขึ้น เก็บได้มากขึ้น'],1),
   npc(25,18,'vend','ป้าแม่ค้าร้านเกษตร',['ซื้อเมล็ดผักกับอาหารไก่ได้ที่นี่จ้ะ']),npc(36,18,'vilG','แม่ค้าผลไม้',['ขายของต้องซื่อสัตย์ ลูกค้าถึงจะกลับมาซื้อ','ตลาดนัดคึกคักทุกวันจ้ะ'])];}
 function room(id,name,w,h,floor,wall){const M=mk(id,name,w,h);rr(M,0,0,w,h,IW);rr(M,1,1,w-2,1,IF);rr(M,1,2,w-2,h-3,floor);
@@ -524,7 +524,7 @@ const career=()=>{const e=Object.entries(st.cnt).sort((a,b)=>b[1]-a[1]);return e
 /* ---------- รหัสผล ---------- */
 const enc=o=>'KA1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=c=>{try{let b=c.slice(4).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}};
-const rankOf=sc=>sc>=85?'ยอดเกษตรกรบ้านแบง':sc>=65?'เกษตรกรมือโปร':sc>=45?'เกษตรกรฝึกหัด':'ต้องฝึกอีกนิด';
+const rankOf=sc=>sc>=85?'ยอดเกษตรกรคลังสื่อครูโดฟเดฟ':sc>=65?'เกษตรกรมือโปร':sc>=45?'เกษตรกรฝึกหัด':'ต้องฝึกอีกนิด';
 
 /* ---------- บันทึก ---------- */
 const SAVE='kd-ka-save';
@@ -539,8 +539,8 @@ function seedRnd(){RND=st.rc?mulberry(hashStr(st.rc.trim().toLowerCase()+'|'+st.
 /* ---------- หน้าเริ่ม ---------- */
 function title(){mode='title';M=OUT;stopSpeak();document.querySelector('.box').classList.remove('tv');const sv=loadSave();
  if(mem.lv)st.lv=mem.lv;if(mem.auto!=null)st.auto=mem.auto;if(mem.mus!=null)st.mus=mem.mus;
- $('hud').innerHTML='';$('cday').textContent='ฟาร์มสุขใจบ้านแบง';$('cmon').textContent='การงานอาชีพ';$('hint').textContent='เกมจำลองอาชีพเกษตร · สื่อการเรียนรู้วิชาการงานอาชีพ';
- panel.innerHTML=`<div class="ttl"><h1>ฟาร์มสุขใจบ้านแบง</h1>
+ $('hud').innerHTML='';$('cday').textContent='แฮปปี้ฟาร์ม มาสเตอร์';$('cmon').textContent='การงานอาชีพ';$('hint').textContent='เกมจำลองอาชีพเกษตร · สื่อการเรียนรู้วิชาการงานอาชีพ';
+ panel.innerHTML=`<div class="ttl"><h1>แฮปปี้ฟาร์ม มาสเตอร์</h1>
  <p class="sub">ใช้ชีวิตเป็นเกษตรกรน้อย 5 วัน ปลูกผัก เลี้ยงไก่ ทำปุ๋ยหมัก ทำอาหาร จักสาน ขายของที่ตลาดนัด และจดบัญชีรายรับรายจ่าย<br>เป้าหมาย: เก็บเงินให้ได้ ${GOAL} บาท · เล่นได้ทุกวัย</p></div>
  ${sv?`<div class="resume"><p class="tag" style="margin:0 0 8px">มีเกมที่เล่นค้างไว้: <b>${esc(sv.st.name)}</b> · วันที่ ${sv.st.day+1}/${DAYS} · เงิน ฿${sv.st.m}</p><button class="go" id="rs" type="button">เล่นต่อจากที่ค้างไว้ ▶</button></div>`:''}
  <form class="form" id="f">
@@ -555,7 +555,7 @@ function title(){mode='title';M=OUT;stopSpeak();document.querySelector('.box').c
    <button type="button" data-c="boy" aria-pressed="${st.ch==='boy'}"><canvas width="16" height="20"></canvas><br>เกษตรกรชาย</button>
    <button type="button" data-c="girl" aria-pressed="${st.ch==='girl'}"><canvas width="16" height="20"></canvas><br>เกษตรกรหญิง</button></div></div>
   <div style="text-align:center;margin-top:4px"><button class="go" type="submit">เริ่มเกม ▶</button></div>
- </form><p class="credit"><button class="lnk" id="tlink">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · โรงเรียนบ้านแบง สพป.หนองคาย เขต 2</p>`;
+ </form><p class="credit"><button class="lnk" id="tlink">สำหรับครู: สรุปผลทั้งห้อง</button></p><p class="credit">สร้างโดย ครูวุฒิศาสตร์ เทพอินแดง · อาณาจักรฟาร์มสุขใจ สพป.หนองคาย เขต 2</p>`;
  panel.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.lv=+b.dataset.l;if(st.lv===1)$('au').checked=true;panel.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b))});
  $('tlink').onclick=teacher;if(sv)$('rs').onclick=()=>{ac();resume()};
  panel.querySelectorAll('.pick button').forEach(b=>{ch(b.querySelector('canvas').getContext('2d'),0,4,0,0,ME[b.dataset.c]);
@@ -579,13 +579,13 @@ function end(){mode='end';dayT=0;stopSpeak();clearSave();badges();const score=sc
   <h3 style="font-size:19px;margin-top:12px">ป้ายที่ได้ ${st.bd.length}/${BADGES.length}</h3><div class="bdg">${BADGES.map(([k,n,dd])=>`<div class="${st.bd.includes(k)?'on':''}"><b>${n}</b><span>${dd}</span></div>`).join('')}</div>
   <h3 style="font-size:19px;margin-top:12px">สมุดบัญชีตลอด 5 วัน</h3>${ledTable(st.led)}
   <h3 style="font-size:19px;margin-top:12px">คำถามความรู้ที่ตอบ</h3><ul class="log">${st.log.map(l=>{const q=KQ[l.id];return `<li><span class="dot" style="background:${['var(--red)','#e0a100','var(--green)'][l.q]}">${['✕','~','✓'][l.q]}</span><span><b>${TASKS[q.k]}</b> · ${esc(q.q)}<br><small>ตอบ: ${esc(q.c[l.k][0])}</small></span></li>`}).join('')}</ul>
-  <h3 style="font-size:19px;margin-top:16px">เกียรติบัตร</h3><div class="cert"><div class="ci"><p class="cs">โรงเรียนบ้านแบง สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
-  <p class="cn">${esc(st.name)}</p><p>${esc(st.cls)}</p><p>ผ่านการเรียนรู้วิชาการงานอาชีพด้วยเกม "ฟาร์มสุขใจบ้านแบง"<br>ได้คะแนน ${score} คะแนน ระดับ <b>${rk}</b></p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
+  <h3 style="font-size:19px;margin-top:16px">เกียรติบัตร</h3><div class="cert"><div class="ci"><p class="cs">อาณาจักรฟาร์มสุขใจ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาหนองคาย เขต 2</p><h2>เกียรติบัตร</h2><p>ขอมอบให้ไว้เพื่อแสดงว่า</p>
+  <p class="cn">${esc(st.name)}</p><p>${esc(st.cls)}</p><p>ผ่านการเรียนรู้วิชาการงานอาชีพด้วยเกม "แฮปปี้ฟาร์ม มาสเตอร์"<br>ได้คะแนน ${score} คะแนน ระดับ <b>${rk}</b></p><p class="cs">ให้ไว้ ณ วันที่ ${d}</p>
   <div class="sig"><span></span>(ครูวุฒิศาสตร์ เทพอินแดง)<br>ครูผู้สอน</div></div></div><p class="note">แคปหน้าจอเก็บเกียรติบัตรไว้ได้เลย</p>
   <div class="row"><button class="go" id="cp">คัดลอกผลส่งครู</button><button class="go ghost" id="again">เล่นอีกครั้ง</button></div>
   <p class="note" id="msg">กดคัดลอกผล แล้ววางส่งครูในไลน์ได้เลย</p><p class="tag" style="text-align:center">รหัสผล: <code class="code">${code}</code></p>`;
  $('again').onclick=title;
- $('cp').onclick=async()=>{const t=`เกมฟาร์มสุขใจบ้านแบง\nชื่อ: ${st.name} ชั้น/กลุ่ม: ${st.cls}\nคะแนน: ${score}/100 (${rk})\nความรู้ ${knowPct()}% | บัญชี ${acctPct()}% | ทำงานครบ ${covPct()}%\nเงิน ${st.m} บาท | อาชีพที่เหมาะ: ${C[0]}${st.rc?`\nรหัสห้อง: ${st.rc}`:''}\nรหัสผล: ${code}`;
+ $('cp').onclick=async()=>{const t=`เกมแฮปปี้ฟาร์ม มาสเตอร์\nชื่อ: ${st.name} ชั้น/กลุ่ม: ${st.cls}\nคะแนน: ${score}/100 (${rk})\nความรู้ ${knowPct()}% | บัญชี ${acctPct()}% | ทำงานครบ ${covPct()}%\nเงิน ${st.m} บาท | อาชีพที่เหมาะ: ${C[0]}${st.rc?`\nรหัสห้อง: ${st.rc}`:''}\nรหัสผล: ${code}`;
   try{await navigator.clipboard.writeText(t);$('msg').textContent='คัดลอกแล้ว นำไปวางส่งครูในไลน์ได้เลย'}catch(e){$('msg').textContent=t}};
  window.scrollTo({top:0})}
 
