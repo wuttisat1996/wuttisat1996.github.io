@@ -509,7 +509,7 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
 const GAME_GROUPS=[
  {id:"anti",t:"วิชาต้านทุจริตศึกษา",c:"#e2492d",ic:"★",items:[
   {no:1,slug:"kondee-sri-banbaeng-v2",t:"คนดีศรีบ้านแบง ออนไลน์ 3D",tag:"3D ออนไลน์ ★",d:"สำรวจโรงเรียนบ้านแบง 3 มิติ ออนไลน์เล่นกับเพื่อน + มินิเกมครูครบ 21 ท่าน"},
-  {no:2,slug:"honesty-tycoon",t:"เกมเศรษฐีสุจริต",tag:"3D เกมเศรษฐี ★",d:"ทอยลูกเต๋าคู่ 3 มิติ สร้างแลนด์มาร์คความดี สไตล์ Let's Get Rich"},
+  {no:2,slug:"honesty-tycoon",t:"เกมเศรษฐีสุจริต",tag:"3D เกมเศรษฐี ★",d:"ทอยลูกเต๋าคู่ 3 มิติ สร้างแลนด์มาร์คความดี แข่งขันสะสมแต้มสุจริต"},
   {no:3,slug:"ladder-kondee",t:"บันไดคนดี",tag:"เกมกระดาน",d:"เกมบันไดงู เล่นเดี่ยวหรือแข่งทีม"}
  ]},
  {id:"career",t:"วิชาการงานอาชีพ",c:"#d98a1c",ic:"✿",items:[
@@ -540,7 +540,7 @@ const GAME_GROUPS=[
   gl.innerHTML=shown.map(g=>`<div class="ggrp" style="--c:${g.c}">
    <div class="ggrph"><i>${g.ic}</i><h3>${escg(g.t)}</h3><span>${g.items.length} เกม</span></div>
    <div class="ggrid">${g.items.map(x=>`<article class="gcard">
-    <a class="gthumb" href="games/${x.slug}/index.html" target="_blank" rel="noopener"><img src="img/games/${x.slug}.jpg?v=3" alt="ภาพตัวอย่างเกม ${escg(x.t)}" loading="lazy"></a>
+    <a class="gthumb" href="games/${x.slug}/index.html" target="_blank" rel="noopener"><img src="img/games/${x.slug}.jpg?v=4" alt="ภาพตัวอย่างเกม ${escg(x.t)}" loading="lazy"></a>
     <div class="gbody">
      <div class="gtop"><span class="gnum">เกมที่ ${x.no}</span><span class="gtag">${escg(x.tag)}</span></div>
      <h4>${escg(x.t)}</h4>
