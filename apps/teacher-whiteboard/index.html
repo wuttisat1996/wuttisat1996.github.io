@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>กระดานไวท์บอร์ดหน้าห้องเรียน | คลังสื่อครูโดฟเดฟ</title>
 <meta name="description" content="เครื่องมือช่วยครู: กระดานไวท์บอร์ดออนไลน์สำหรับวาดรูป เขียนอธิบายบนทีวี/โปรเจกเตอร์ พร้อมยางลบ เลือกสี และบันทึกเป็น PNG — คลังสื่อครูโดฟเดฟ">
 <link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-whiteboard/">
@@ -21,7 +21,8 @@ html,body{height:100%;overflow:hidden;background:#f4f7fc;color:#0f172a;font:14px
 .tbtn.on{background:#fff;color:#1e3a8a}
 .dot{width:28px;height:28px;border-radius:50%;border:2.5px solid #fff;cursor:pointer}
 .dot.on{transform:scale(1.18);box-shadow:0 0 0 2px #facc15}
-canvas{position:fixed;top:54px;left:0;width:100vw;height:calc(100vh - 54px);background:#fff;cursor:crosshair;touch-action:none}
+canvas{position:fixed;top:var(--barh,54px);left:0;width:100vw;height:calc(100dvh - var(--barh,54px));background:#fff;cursor:crosshair;touch-action:none}
+@media(max-width:680px){.bar{padding:6px 8px;gap:6px}.grp{gap:5px;overflow-x:auto;flex-wrap:nowrap;width:100%;scrollbar-width:none}.grp::-webkit-scrollbar{display:none}.back,.tbtn{padding:5px 10px;font-size:12px;flex:none;white-space:nowrap}.dot{width:24px;height:24px;flex:none}}
 </style>
 <meta name="theme-color" content="#1e3a8a">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
@@ -50,8 +51,11 @@ canvas{position:fixed;top:54px;left:0;width:100vw;height:calc(100vh - 54px);back
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 let col='#0f172a', era=false, drawing=false, lx=0, ly=0;
 function resize(){
+  const bar=document.querySelector('.bar');
+  const bh=bar?Math.ceil(bar.getBoundingClientRect().height):54;
+  document.documentElement.style.setProperty('--barh',bh+'px');
   const img=cv.width&&cv.height?ctx.getImageData(0,0,cv.width,cv.height):null;
-  cv.width=innerWidth; cv.height=Math.max(100,innerHeight-54);
+  cv.width=innerWidth; cv.height=Math.max(100,innerHeight-bh);
   ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
   if(img) ctx.putImageData(img,0,0);
 }

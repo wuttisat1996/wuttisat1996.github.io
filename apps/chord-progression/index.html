@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>แอพสร้างทางเดินคอร์ด (Chord Progression) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เลือกคีย์เพลงและแพตเทิร์นคอร์ดยอดฮิต I–V–vi–IV, ii–V–I, I–vi–IV–V, Blues 12-Bar กดฟังเสียงคอร์ดวนซ้ำและปรับความเร็ว BPM ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/chord-progression/">
+<meta property="og:title" content="แอพสร้างทางเดินคอร์ด (Chord Progression) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เลือกคีย์และทางเดินคอร์ดยอดฮิต กดเล่นวนซ้ำพร้อมปรับ BPM และเสียงเครื่องดนตรีได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/chord-progression/">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#f4f7fc 0%,#eaf0fa 100%) fixed;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1e3a8a;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(30,58,138,.1)}
+.lbl{font:600 13.5px Mitr,sans-serif;color:#475569;margin-bottom:7px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{padding:7px 13px;border-radius:999px;border:2px solid #cbd5e1;background:#f8fafc;color:#1e3a8a;font:600 13.5px Mitr,sans-serif;cursor:pointer;transition:.12s}
+.chip:hover{border-color:#2563eb}
+.chip.on{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
+.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-bottom:16px}
+.pbtn{padding:11px 13px;border-radius:14px;border:2px solid #cbd5e1;background:#f8fafc;color:#0f172a;text-align:left;cursor:pointer;transition:.12s}
+.pbtn:hover{border-color:#2563eb}
+.pbtn.on{background:#e8f0fe;border-color:#1e3a8a;box-shadow:0 4px 12px rgba(30,58,138,.12)}
+.pbtn b{display:block;font:600 15px Mitr,sans-serif;color:#1e3a8a}
+.pbtn span{font-size:12.5px;color:#475569}
+.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center;padding:12px;border-radius:16px;background:#f4f7fc;border:2px solid #dbeafe;margin-bottom:16px}
+.ctrl-box{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#fff;border:1.5px solid #cbd5e1;font:600 13px Mitr,sans-serif;color:#1e3a8a}
+.ctrl-box input[type=range]{width:105px;accent-color:#1e3a8a}
+.btn{padding:9px 18px;border-radius:999px;border:2px solid #1e3a8a;background:#2563eb;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn.stop{background:#475569;border-color:#1e293b}
+.btn.alt{background:#fff;color:#1e3a8a}
+.chords{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.ccard{border:2px solid #cbd5e1;border-radius:18px;padding:16px 10px;text-align:center;background:#fff;cursor:pointer;transition:.12s}
+.ccard:hover{border-color:#2563eb;transform:translateY(-2px)}
+.ccard.act{background:#1e3a8a;border-color:#1e3a8a;color:#fff;transform:scale(1.04);box-shadow:0 10px 22px rgba(30,58,138,.28)}
+.ccard .roman{font:600 13px Mitr,sans-serif;color:#64748b;margin-bottom:4px}
+.ccard.act .roman{color:#bfdbfe}
+.ccard .cname{font:600 28px/1.15 Mitr,sans-serif;color:#1e3a8a}
+.ccard.act .cname{color:#fff}
+.ccard .notes{font-size:12.5px;color:#475569;margin-top:6px}
+.ccard.act .notes{color:#e2e8f0}
+.beat{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.bdot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
+.ccard.act .bdot.on{background:#ffd23f;transform:scale(1.25)}
+.hint{text-align:center;font-size:13px;color:#64748b;margin-top:14px}
+@media(max-width:600px){body{padding:12px 12px 76px}h1{font-size:18px}.card{padding:14px;border-radius:18px}.chords{grid-template-columns:repeat(2,minmax(0,1fr))}.ccard .cname{font-size:24px}.keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.keys::-webkit-scrollbar{display:none}.keys .chip{flex:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🎼 แอพสร้างทางเดินคอร์ด (Chord Progression)</h1>
+  </div>
+  <div class="card">
+    <span class="lbl">1. เลือกคีย์เพลง (Key)</span>
+    <div class="keys" id="keys"></div>
+
+    <span class="lbl">2. เลือกแพตเทิร์นทางเดินคอร์ด</span>
+    <div class="progs" id="progs"></div>
+
+    <div class="controls">
+      <button class="btn" id="b-play" type="button">▶ เล่นวนซ้ำ</button>
+      <button class="btn stop" id="b-stop" type="button">■ หยุด</button>
+      <span class="ctrl-box">ความเร็ว <input id="bpm" type="range" min="60" max="160" step="2" value="96"> <span id="bpm-lbl">96 BPM</span></span>
+      <span class="ctrl-box">เสียง
+        <select id="voice" style="border:0;background:transparent;font:600 13px Mitr,sans-serif;color:#1e3a8a;cursor:pointer">
+          <option value="piano">🎹 Piano</option>
+          <option value="pad">🌊 Soft Pad</option>
+          <option value="guitar">🎸 Warm Pluck</option>
+        </select>
+      </span>
+    </div>
+
+    <div class="chords" id="chords"></div>
+    <div class="hint">💡 แตะที่การ์ดคอร์ดใบไหนก็ได้เพื่อฟังเสียงคอร์ดนั้นทันที หรือกด <b>▶ เล่นวนซ้ำ</b> เพื่อใช้ฝึกเล่นตามหรือประกอบการร้องในห้องเรียน</div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const NOTES=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const KEYS=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const KEY_SEMI={C:0,Db:1,D:2,Eb:3,E:4,F:5,'F#':6,G:7,Ab:8,A:9,Bb:10,B:11};
+
+const CHORD_TYPES={
+  maj:{suf:'',iv:[0,4,7]},
+  min:{suf:'m',iv:[0,3,7]},
+  dom7:{suf:'7',iv:[0,4,7,10]},
+  maj7:{suf:'maj7',iv:[0,4,7,11]},
+  min7:{suf:'m7',iv:[0,3,7,10]},
+  dim:{suf:'dim',iv:[0,3,6]}
+};
+
+const PROGS=[
+  {id:'pop',name:'Pop ฮิตตลอดกาล',roman:'I – V – vi – IV',steps:[[0,'maj','I'],[7,'maj','V'],[9,'min','vi'],[5,'maj','IV']]},
+  {id:'fifties',name:'50s Ballad / เพลงช้า',roman:'I – vi – IV – V',steps:[[0,'maj','I'],[9,'min','vi'],[5,'maj','IV'],[7,'maj','V']]},
+  {id:'jazz',name:'Jazz Cadence',roman:'ii7 – V7 – Imaj7 – vi7',steps:[[2,'min7','ii7'],[7,'dom7','V7'],[0,'maj7','Imaj7'],[9,'min7','vi7']]},
+  {id:'emotional',name:'ซึ้ง / เศร้า',roman:'vi – IV – I – V',steps:[[9,'min','vi'],[5,'maj','IV'],[0,'maj','I'],[7,'maj','V']]},
+  {id:'canon',name:'Canon Progression',roman:'I – V – vi – iii – IV – I – IV – V',steps:[[0,'maj','I'],[7,'maj','V'],[9,'min','vi'],[4,'min','iii'],[5,'maj','IV'],[0,'maj','I'],[5,'maj','IV'],[7,'maj','V']]},
+  {id:'blues',name:'Blues 8-Bar',roman:'I7 – IV7 – I7 – V7',steps:[[0,'dom7','I7'],[5,'dom7','IV7'],[0,'dom7','I7'],[7,'dom7','V7']]}
+];
+
+let AC=null, curKey='C', curProg=PROGS[0], bpm=96, timer=null, stepIdx=-1, beatIdx=0;
+
+function chordInfo(step){
+  const [semi,type,roman]=step;
+  const root=(KEY_SEMI[curKey]+semi)%12;
+  const ct=CHORD_TYPES[type];
+  const midiRoot=48+root;
+  const midis=ct.iv.map(i=>midiRoot+i);
+  const noteNames=ct.iv.map(i=>NOTES[(root+i)%12]);
+  return {name:NOTES[root]+ct.suf, roman, midis, noteNames};
+}
+
+function playChord(midis, dur=1.2){
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const v=$('voice').value;
+    const t=AC.currentTime;
+    midis.forEach((m,idx)=>{
+      const f=440*Math.pow(2,(m-69)/12);
+      const o=AC.createOscillator(), g=AC.createGain();
+      const offset=v==='guitar'?idx*0.045:0;
+      if(v==='pad'){
+        o.type='sine';
+        g.gain.setValueAtTime(0.001,t+offset);
+        g.gain.linearRampToValueAtTime(0.09,t+offset+0.18);
+        g.gain.exponentialRampToValueAtTime(0.001,t+offset+dur+0.4);
+      }else if(v==='guitar'){
+        o.type='sawtooth';
+        const flt=AC.createBiquadFilter();flt.type='lowpass';flt.frequency.value=1100;
+        o.frequency.setValueAtTime(f,t+offset);
+        o.connect(flt).connect(g).connect(AC.destination);
+        g.gain.setValueAtTime(0.001,t+offset);
+        g.gain.exponentialRampToValueAtTime(0.08,t+offset+0.02);
+        g.gain.exponentialRampToValueAtTime(0.001,t+offset+dur*0.9);
+        o.start(t+offset);o.stop(t+offset+dur+0.1);
+        return;
+      }else{
+        o.type='triangle';
+        g.gain.setValueAtTime(0.001,t+offset);
+        g.gain.exponentialRampToValueAtTime(0.11,t+offset+0.015);
+        g.gain.exponentialRampToValueAtTime(0.001,t+offset+dur);
+      }
+      o.frequency.setValueAtTime(f,t+offset);
+      o.connect(g).connect(AC.destination);
+      o.start(t+offset);o.stop(t+offset+dur+0.5);
+    });
+  }catch(e){}
+}
+
+function renderKeys(){
+  $('keys').innerHTML=KEYS.map(k=>`<button type="button" class="chip${k===curKey?' on':''}" data-k="${k}">${k}</button>`).join('');
+}
+function renderProgs(){
+  $('progs').innerHTML=PROGS.map(p=>`<button type="button" class="pbtn${p.id===curProg.id?' on':''}" data-p="${p.id}"><b>${p.roman}</b><span>${p.name}</span></button>`).join('');
+}
+function renderChords(){
+  $('chords').innerHTML=curProg.steps.map((s,i)=>{
+    const c=chordInfo(s);
+    const active=i===stepIdx;
+    const dots=[0,1,2,3].map(b=>`<span class="bdot${active&&b===beatIdx?' on':''}"></span>`).join('');
+    return `<button type="button" class="ccard${active?' act':''}" data-i="${i}"><div class="roman">${c.roman}</div><div class="cname">${c.name}</div><div class="notes">${c.noteNames.join(' · ')}</div><div class="beat">${dots}</div></button>`;
+  }).join('');
+}
+
+function stop(){
+  if(timer){clearInterval(timer);timer=null;}
+  stepIdx=-1;beatIdx=0;
+  renderChords();
+}
+function start(){
+  stop();
+  let tickCount=0;
+  const beatMs=Math.round(60000/bpm);
+  const tick=()=>{
+    const sIdx=Math.floor(tickCount/4)%curProg.steps.length;
+    const bIdx=tickCount%4;
+    stepIdx=sIdx;beatIdx=bIdx;
+    renderChords();
+    if(bIdx===0){
+      const c=chordInfo(curProg.steps[sIdx]);
+      playChord(c.midis, Math.max(0.8,(beatMs*4)/1000*0.95));
+    }
+    tickCount++;
+  };
+  tick();
+  timer=setInterval(tick,beatMs);
+}
+
+$('keys').onclick=e=>{
+  const b=e.target.closest('[data-k]');if(!b)return;
+  curKey=b.dataset.k;renderKeys();renderChords();
+};
+$('progs').onclick=e=>{
+  const b=e.target.closest('[data-p]');if(!b)return;
+  curProg=PROGS.find(p=>p.id===b.dataset.p)||PROGS[0];
+  renderProgs();
+  if(timer)start();else renderChords();
+};
+$('chords').onclick=e=>{
+  const b=e.target.closest('[data-i]');if(!b)return;
+  const idx=+b.dataset.i;
+  const c=chordInfo(curProg.steps[idx]);
+  stepIdx=idx;beatIdx=0;renderChords();
+  playChord(c.midis,1.1);
+  if(!timer)setTimeout(()=>{if(!timer){stepIdx=-1;renderChords();}},650);
+};
+$('bpm').oninput=e=>{
+  bpm=+e.target.value;$('bpm-lbl').textContent=bpm+' BPM';
+  if(timer)start();
+};
+$('b-play').onclick=start;
+$('b-stop').onclick=stop;
+
+renderKeys();renderProgs();renderChords();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(30,58,138,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
