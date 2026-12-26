@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพสร้าง QR Code | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: สร้าง QR Code จากลิงก์หรือข้อความ ปรับขนาดและสี ดาวน์โหลดเป็นไฟล์ PNG ฟรี — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-qr/">
+<meta property="og:title" content="แอพสร้าง QR Code | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เครื่องมือช่วยครู: สร้าง QR Code จากลิงก์หรือข้อความ ปรับขนาดและสี ดาวน์โหลดเป็นไฟล์ PNG ฟรี — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-qr/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:740px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+input[type=text],select{width:100%;padding:10px 12px;border:2px solid #cbd5e1;border-radius:12px;font:15px Sarabun,sans-serif;margin:6px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px;text-align:left}
+.opts label{font:600 13.5px Mitr,sans-serif;display:block}
+.opts input[type=color]{width:100%;height:38px;border:2px solid #cbd5e1;border-radius:8px;cursor:pointer;margin-top:4px}
+.preview{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:16px;padding:18px;margin:12px auto;display:inline-block}
+.preview img{display:block;max-width:100%;height:auto;border-radius:8px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.btn{padding:10px 20px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 14.5px Mitr,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:#1e3a8a;color:#fff}
+@media print{.no-print{display:none!important}body{background:#fff}.card{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>📱 แอพสร้าง QR Code</h1>
+  </div>
+  <div class="card">
+    <div class="no-print" style="text-align:left">
+      <label style="font:600 14px Mitr,sans-serif">วางลิงก์หรือข้อความที่ต้องการสร้าง QR Code</label>
+      <input type="text" id="txt" value="https://wuttisat1996.github.io/" placeholder="https://... หรือข้อความ">
+      <div class="opts">
+        <label>ขนาดภาพ
+          <select id="sz"><option value="250">250 × 250</option><option value="400" selected>400 × 400</option><option value="600">600 × 600</option><option value="800">800 × 800</option></select>
+        </label>
+        <label>สี QR Code <input type="color" id="fg" value="#14213d"></label>
+        <label>สีพื้นหลัง <input type="color" id="bg" value="#ffffff"></label>
+      </div>
+    </div>
+    <div class="preview"><img id="qr" alt="QR Code"></div>
+    <div id="cap" style="font:600 14px Mitr,sans-serif;color:#475569;word-break:break-all;margin-bottom:8px"></div>
+    <div class="row no-print">
+      <button class="btn" id="btn-gen" type="button">✨ สร้าง QR Code</button>
+      <button class="btn alt" id="btn-dl" type="button">📥 ดาวน์โหลด PNG</button>
+      <button class="btn" style="background:#f8fafc" onclick="window.print()" type="button">🖨️ พิมพ์</button>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function qrUrl(){
+  const d=$('txt').value.trim()||'https://wuttisat1996.github.io/';
+  const s=$('sz').value;
+  const fg=$('fg').value.replace('#','');
+  const bg=$('bg').value.replace('#','');
+  return `https://api.qrserver.com/v1/create-qr-code/?size=${s}x${s}&color=${fg}&bgcolor=${bg}&data=${encodeURIComponent(d)}`;
+}
+function render(){
+  $('qr').src=qrUrl();
+  $('cap').textContent=$('txt').value.trim()||'https://wuttisat1996.github.io/';
+}
+$('btn-gen').onclick=render;
+$('txt').oninput=render;$('sz').onchange=render;$('fg').oninput=render;$('bg').oninput=render;
+$('btn-dl').onclick=async()=>{
+  try{
+    const res=await fetch(qrUrl());
+    const blob=await res.blob();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='qrcode.png';a.click();
+  }catch(e){window.open(qrUrl(),'_blank');}
+};
+render();
+</script>
+</body>
+</html>

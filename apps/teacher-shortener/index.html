@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพย่อลิงก์ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: ย่อลิงก์ยาวๆ ให้สั้นจำง่าย พร้อมเก็บประวัติและคัดลอกส่ง LINE ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-shortener/">
+<meta property="og:title" content="แอพย่อลิงก์ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เครื่องมือช่วยครู: ย่อลิงก์ยาวๆ ให้สั้นจำง่าย พร้อมเก็บประวัติและคัดลอกส่ง LINE ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-shortener/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #ffd23f;margin-bottom:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=url]{flex:1;min-width:220px;padding:10px 14px;border:2px solid #cbd5e1;border-radius:12px;font:15px Sarabun,sans-serif}
+.btn{padding:10px 18px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 14.5px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#1e3a8a;color:#fff}
+.res{margin-top:14px;padding:12px 14px;border-radius:14px;background:#eff6ff;border:2px solid #1e3a8a;display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.res a{font:600 17px Mitr,sans-serif;color:#1d4ed8;word-break:break-all}
+.hitem{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed #cbd5e1;font-size:14px}
+.hitem small{display:block;color:#64748b;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🔗 แอพย่อลิงก์</h1>
+  </div>
+  <div class="card">
+    <p style="color:#475569;margin-bottom:10px">วางลิงก์ยาวๆ เช่น Google Form, Google Drive, YouTube เพื่อย่อให้สั้นลงฟรี (TinyURL)</p>
+    <div class="row">
+      <input type="url" id="url" placeholder="https://docs.google.com/forms/...">
+      <button class="btn" id="btn-go" type="button">✂️ ย่อลิงก์เลย</button>
+    </div>
+    <div id="msg" style="margin-top:8px;font:600 14px Mitr,sans-serif;color:#64748b"></div>
+    <div class="res" id="res">
+      <a id="out" target="_blank" rel="noopener"></a>
+      <button class="btn alt" id="btn-cp" type="button">📋 คัดลอก</button>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 style="font:600 17px Mitr,sans-serif">🕘 ประวัติลิงก์ที่ย่อแล้ว</h2>
+      <button class="btn" id="btn-clr" type="button" style="padding:4px 12px;font-size:12.5px;background:#f8fafc">ล้างประวัติ</button>
+    </div>
+    <div id="hist"></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let hist=JSON.parse(localStorage.getItem('kd-sh-hist')||'[]');
+function render(){
+  $('hist').innerHTML=hist.length?hist.map((h,i)=>`<div class="hitem"><div><a href="${h.s}" target="_blank" rel="noopener" style="font:600 15px Mitr,sans-serif;color:#1d4ed8">${h.s}</a><small>${h.o}</small></div><button class="btn alt" type="button" style="padding:5px 12px;font-size:12.5px" data-cp="${h.s}">คัดลอก</button></div>`).join(''):'<div style="color:#94a3b8;text-align:center;padding:10px">ยังไม่มีประวัติการย่อลิงก์</div>';
+}
+$('hist').onclick=e=>{
+  const b=e.target.closest('[data-cp]');if(!b)return;
+  navigator.clipboard?.writeText(b.dataset.cp).then(()=>{b.textContent='✅';setTimeout(()=>b.textContent='คัดลอก',1200);});
+};
+$('btn-go').onclick=async()=>{
+  const raw=$('url').value.trim();
+  if(!/^https?:\/\//i.test(raw)){$('msg').textContent='⚠️ กรุณาขึ้นต้นด้วย http:// หรือ https:// ครับ';return;}
+  $('msg').textContent='กำลังย่อลิงก์...'; $('res').style.display='none';
+  try{
+    const r=await fetch('https://tinyurl.com/api-create.php?url='+encodeURIComponent(raw));
+    if(!r.ok) throw new Error();
+    const short=(await r.text()).trim();
+    if(!short.startsWith('http')) throw new Error();
+    $('out').href=short;$('out').textContent=short;$('res').style.display='flex';
+    $('msg').textContent='✅ ย่อลิงก์สำเร็จ!';
+    hist.unshift({o:raw,s:short}); hist=hist.slice(0,30);
+    localStorage.setItem('kd-sh-hist',JSON.stringify(hist)); render();
+  }catch(e){
+    $('msg').textContent='⚠️ ไม่สามารถติดต่อบริการย่อลิงก์ได้ในขณะนี้ ลองเปิดในเว็บ tinyurl.com ได้ครับ';
+  }
+};
+$('btn-cp').onclick=()=>navigator.clipboard?.writeText($('out').textContent).then(()=>{$('btn-cp').textContent='✅ คัดลอกแล้ว';setTimeout(()=>$('btn-cp').textContent='📋 คัดลอก',1400);});
+$('btn-clr').onclick=()=>{hist=[];localStorage.removeItem('kd-sh-hist');render();};
+render();
+</script>
+</body>
+</html>

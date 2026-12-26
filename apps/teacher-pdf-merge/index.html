@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพรวมไฟล์ PDF | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: รวมไฟล์ PDF หลายไฟล์เป็นไฟล์เดียว จัดลำดับได้ ทำงานในเครื่อง 100% ปลอดภัย — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-pdf-merge/">
+<meta property="og:title" content="แอพรวมไฟล์ PDF | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เครื่องมือช่วยครู: รวมไฟล์ PDF หลายไฟล์เป็นไฟล์เดียว จัดลำดับได้ ทำงานในเครื่อง 100% ปลอดภัย — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-pdf-merge/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:780px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.drop{display:block;border:3px dashed #1e3a8a;border-radius:16px;padding:28px 16px;background:#eff6ff;cursor:pointer;margin-bottom:14px;font:600 16px Mitr,sans-serif;color:#1e3a8a}
+.btn{padding:11px 22px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 15px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #1d1b2e}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.list{display:grid;gap:8px;margin-top:14px;text-align:left}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fafc;border:2px solid #e2e8f0;border-radius:12px;padding:9px 12px}
+.item button{border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;padding:3px 9px;cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>📑 แอพรวมไฟล์ PDF</h1>
+  </div>
+  <div class="card">
+    <label class="drop">📂 คลิกเพื่อเลือกไฟล์ PDF (เลือกได้หลายไฟล์พร้อมกัน)<input type="file" id="files" accept="application/pdf" multiple hidden></label>
+    <button class="btn" id="btn-mk" type="button" disabled>🔗 รวมไฟล์ & ดาวน์โหลด PDF</button>
+    <div id="st" style="font:600 14px Mitr,sans-serif;color:#475569;margin-top:10px"></div>
+    <div class="list" id="list"></div>
+    <p style="font-size:12.5px;color:#64748b;margin-top:14px">🔒 ทำงานในเบราว์เซอร์ของคุณ 100% ไม่มีการอัปโหลดเอกสารขึ้นเซิร์ฟเวอร์</p>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let files=[];
+function render(){
+  $('btn-mk').disabled=files.length<2;
+  $('st').textContent=files.length?`เลือกไว้ ${files.length} ไฟล์ (ต้องมีอย่างน้อย 2 ไฟล์เพื่อรวม)`:'';
+  $('list').innerHTML=files.map((f,i)=>`<div class="item"><span><b>${i+1}.</b> ${f.name} <small style="color:#64748b">(${Math.round(f.size/1024)} KB)</small></span><span style="display:flex;gap:4px"><button type="button" data-up="${i}">↑</button><button type="button" data-dn="${i}">↓</button><button type="button" data-del="${i}" style="background:#fee2e2;color:#b91c1c">×</button></span></div>`).join('');
+}
+$('files').onchange=e=>{for(const f of e.target.files)files.push(f);e.target.value='';render();};
+$('list').onclick=e=>{
+  const u=e.target.closest('[data-up]'),d=e.target.closest('[data-dn]'),x=e.target.closest('[data-del]');
+  if(u){const i=+u.dataset.up;if(i>0)[files[i-1],files[i]]=[files[i],files[i-1]];render();}
+  if(d){const i=+d.dataset.dn;if(i<files.length-1)[files[i+1],files[i]]=[files[i],files[i+1]];render();}
+  if(x){files.splice(+x.dataset.del,1);render();}
+};
+$('btn-mk').onclick=async()=>{
+  if(files.length<2||!window.PDFLib)return;
+  $('st').textContent='กำลังรวมไฟล์ PDF...';
+  try{
+    const merged=await window.PDFLib.PDFDocument.create();
+    for(const f of files){
+      const bytes=await f.arrayBuffer();
+      const doc=await window.PDFLib.PDFDocument.load(bytes);
+      const pages=await merged.copyPages(doc,doc.getPageIndices());
+      pages.forEach(p=>merged.addPage(p));
+    }
+    const out=await merged.save();
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([out],{type:'application/pdf'}));
+    a.download='merged.pdf'; a.click();
+    $('st').textContent='✅ รวมไฟล์ PDF เรียบร้อย!';
+  }catch(e){ $('st').textContent='⚠️ เกิดข้อผิดพลาด (ไฟล์อาจมีรหัสผ่านล็อกไว้)'; }
+};
+</script>
+</body>
+</html>

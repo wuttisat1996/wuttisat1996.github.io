@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพแปลงรูปภาพเป็น PDF | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: รวมรูปภาพ JPG/PNG หลายรูปเป็นไฟล์ PDF เดียวในเบราว์เซอร์ ปลอดภัยไม่อัปโหลดไฟล์ขึ้นเซิร์ฟเวอร์ — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-img2pdf/">
+<meta property="og:title" content="แอพแปลงรูปภาพเป็น PDF | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เครื่องมือช่วยครู: รวมรูปภาพ JPG/PNG หลายรูปเป็นไฟล์ PDF เดียวในเบราว์เซอร์ ปลอดภัยไม่อัปโหลดไฟล์ขึ้นเซิร์ฟเวอร์ — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-img2pdf/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:820px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.drop{display:block;border:3px dashed #1e3a8a;border-radius:16px;padding:28px 16px;background:#eff6ff;cursor:pointer;margin-bottom:14px;font:600 16px Mitr,sans-serif;color:#1e3a8a}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+select{padding:8px 12px;border:2px solid #cbd5e1;border-radius:10px;font:600 14px Sarabun,sans-serif}
+.btn{padding:11px 22px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 15px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #1d1b2e}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px}
+.th{position:relative;border:2px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#f8fafc;padding:4px}
+.th img{width:100%;height:110px;object-fit:cover;display:block;border-radius:6px}
+.th button{position:absolute;top:6px;right:6px;border:0;background:#ef4444;color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🖼️ แอพแปลงรูปภาพเป็น PDF</h1>
+  </div>
+  <div class="card">
+    <label class="drop">📂 คลิกเพื่อเลือกรูปภาพ (JPG / PNG เลือกได้หลายรูปพร้อมกัน)<input type="file" id="files" accept="image/*" multiple hidden></label>
+    <div class="row">
+      <label style="font:600 14px Mitr,sans-serif">แนวหน้ากระดาษ:
+        <select id="ori"><option value="portrait">แนวตั้ง (A4)</option><option value="landscape">แนวนอน (A4)</option></select>
+      </label>
+      <button class="btn" id="btn-mk" type="button" disabled>📄 สร้าง & ดาวน์โหลด PDF</button>
+    </div>
+    <div id="st" style="font:600 14px Mitr,sans-serif;color:#475569"></div>
+    <div class="thumbs" id="thumbs"></div>
+    <p style="font-size:12.5px;color:#64748b;margin-top:14px">🔒 ทำงานในเบราว์เซอร์ของคุณ 100% ไม่มีการอัปโหลดรูปขึ้นเซิร์ฟเวอร์</p>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let items=[];
+function render(){
+  $('btn-mk').disabled=!items.length;
+  $('st').textContent=items.length?`เลือกไว้ทั้งหมด ${items.length} รูป`:'';
+  $('thumbs').innerHTML=items.map((x,i)=>`<div class="th"><img src="${x.url}" alt=""><button type="button" data-i="${i}">×</button></div>`).join('');
+}
+$('files').onchange=async e=>{
+  for(const f of e.target.files){
+    const url=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f);});
+    items.push({name:f.name,url,type:f.type.includes('png')?'PNG':'JPEG'});
+  }
+  e.target.value=''; render();
+};
+$('thumbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;items.splice(+b.dataset.i,1);render();};
+$('btn-mk').onclick=async()=>{
+  if(!items.length||!window.jspdf)return;
+  $('st').textContent='กำลังสร้างไฟล์ PDF...';
+  const ori=$('ori').value;
+  const doc=new window.jspdf.jsPDF({orientation:ori,unit:'mm',format:'a4'});
+  const pw=doc.internal.pageSize.getWidth(), ph=doc.internal.pageSize.getHeight();
+  for(let i=0;i<items.length;i++){
+    if(i>0) doc.addPage();
+    const img=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.src=items[i].url;});
+    const ratio=Math.min((pw-16)/img.width,(ph-16)/img.height);
+    const w=img.width*ratio, h=img.height*ratio;
+    doc.addImage(items[i].url, items[i].type, (pw-w)/2, (ph-h)/2, w, h);
+  }
+  doc.save('images-to-pdf.pdf');
+  $('st').textContent='✅ สร้างและดาวน์โหลดไฟล์ PDF เรียบร้อย!';
+};
+</script>
+</body>
+</html>
