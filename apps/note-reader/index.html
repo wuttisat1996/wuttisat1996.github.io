@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพฝึกอ่านโน้ตบรรทัด 5 เส้น | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="ฝึกอ่านโน้ตสากลกุญแจซอลบนบรรทัด 5 เส้น พร้อมเสียงโน้ตจริงและนับคะแนนต่อเนื่อง — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/note-reader/">
+<meta property="og:title" content="แอพฝึกอ่านโน้ตบรรทัด 5 เส้น | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ฝึกอ่านโน้ตสากลกุญแจซอลบนบรรทัด 5 เส้น พร้อมเสียงโน้ตจริงและนับคะแนนต่อเนื่อง — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/note-reader/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:720px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.pill{padding:5px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#eff6ff;font:600 14px Mitr,sans-serif}
+.staff-box{background:#fffdf7;border:2px solid #cbd5e1;border-radius:16px;padding:10px;margin:0 auto 12px;max-width:440px}
+.fb{font:600 18px Mitr,sans-serif;min-height:30px;margin-bottom:12px}
+.fb.ok{color:#16a34a}.fb.bad{color:#dc2626}
+.ans-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+@media(max-width:560px){.ans-grid{grid-template-columns:repeat(4,1fr)}}
+.abtn{padding:14px 4px;border-radius:14px;border:2.5px solid #1d1b2e;background:#f8fafc;font:600 15px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #cbd5e1}
+.abtn:hover{background:#eff6ff;border-color:#1e3a8a}
+.abtn small{display:block;font:500 12px Sarabun,sans-serif;color:#64748b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🎼 แอพฝึกอ่านโน้ตบรรทัด 5 เส้น</h1>
+  </div>
+  <div class="card">
+    <div class="stats">
+      <span class="pill" id="st-ok">✅ ถูก: 0</span>
+      <span class="pill" id="st-tot">📊 ทั้งหมด: 0</span>
+      <span class="pill" id="st-str">🔥 ต่อเนื่อง: 0</span>
+    </div>
+    <div class="staff-box" id="staff"></div>
+    <div class="fb" id="fb">ดูตำแหน่งโน้ตบนบรรทัด 5 เส้น แล้วกดเลือกชื่อโน้ตครับ</div>
+    <div class="ans-grid" id="grid"></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+// y coordinates: top line F5=50, D5=70, B4=90, G4=110, E4=130, C4=150
+const BANK=[
+  {id:'C',th:'โด',y:150,f:261.63,ledger:true},
+  {id:'D',th:'เร',y:140,f:293.66},
+  {id:'E',th:'มี',y:130,f:329.63},
+  {id:'F',th:'ฟา',y:120,f:349.23},
+  {id:'G',th:'ซอล',y:110,f:392.00},
+  {id:'A',th:'ลา',y:100,f:440.00},
+  {id:'B',th:'ที',y:90,f:493.88},
+  {id:'C',th:'โด',y:80,f:523.25},
+  {id:'D',th:'เร',y:70,f:587.33},
+  {id:'E',th:'มี',y:60,f:659.25},
+  {id:'F',th:'ฟา',y:50,f:698.46}
+];
+const BTNS=[
+  {id:'C',th:'โด'},{id:'D',th:'เร'},{id:'E',th:'มี'},{id:'F',th:'ฟา'},
+  {id:'G',th:'ซอล'},{id:'A',th:'ลา'},{id:'B',th:'ที'}
+];
+let cur=null, ok=0, tot=0, str=0, AC=null;
+function playFreq(f){
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain();
+    o.type='triangle'; o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0.001,t); g.gain.exponentialRampToValueAtTime(0.24,t+0.02); g.gain.exponentialRampToValueAtTime(0.001,t+0.7);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t+0.75);
+  }catch(e){}
+}
+function drawStaff(n){
+  let lines='';
+  for(const y of [50,70,90,110,130]) lines+=`<line x1="25" y1="${y}" x2="355" y2="${y}" stroke="#1d1b2e" stroke-width="2.4"/>`;
+  const ledger=n.ledger?`<line x1="185" y1="150" x2="235" y2="150" stroke="#1d1b2e" stroke-width="2.4"/>`:'';
+  const stem=n.y<=90?`<line x1="196" y1="${n.y}" x2="196" y2="${n.y+52}" stroke="#1e3a8a" stroke-width="3.5"/>`:`<line x1="224" y1="${n.y}" x2="224" y2="${n.y-52}" stroke="#1e3a8a" stroke-width="3.5"/>`;
+  $('staff').innerHTML=`<svg viewBox="0 0 380 180" style="width:100%;height:auto;display:block">${lines}${ledger}<text x="38" y="132" font-size="112" font-family="serif" fill="#1d1b2e">𝄞</text><ellipse cx="210" cy="${n.y}" rx="15" ry="11" transform="rotate(-14 210 ${n.y})" fill="#1e3a8a"/>${stem}</svg>`;
+}
+function nextQ(){
+  cur=BANK[Math.floor(Math.random()*BANK.length)];
+  drawStaff(cur);
+}
+$('grid').innerHTML=BTNS.map(b=>`<button class="abtn" type="button" data-a="${b.id}">${b.th}<small>${b.id}</small></button>`).join('');
+$('grid').onclick=e=>{
+  const b=e.target.closest('[data-a]');if(!b||!cur)return;
+  tot++; playFreq(cur.f);
+  if(b.dataset.a===cur.id){ok++;str++;$('fb').textContent=`✅ ถูกต้อง! คือโน้ต ${cur.th} (${cur.id})`;$('fb').className='fb ok';}
+  else{str=0;$('fb').textContent=`❌ ยังไม่ถูก คำตอบคือ ${cur.th} (${cur.id})`;$('fb').className='fb bad';}
+  $('st-ok').textContent=`✅ ถูก: ${ok}`;$('st-tot').textContent=`📊 ทั้งหมด: ${tot}`;$('st-str').textContent=`🔥 ต่อเนื่อง: ${str}`;
+  setTimeout(nextQ,800);
+};
+nextQ();
+</script>
+</body>
+</html>

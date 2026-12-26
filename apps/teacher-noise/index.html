@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพวัดระดับเสียงห้องเรียน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: วัดระดับเสียงในห้องเรียนแบบเรียลไทม์ด้วยไมโครโฟน ฉายขึ้นจอทีวี/โปรเจกเตอร์เพื่อช่วยคุมชั้นเรียน — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-noise/">
+<meta property="og:title" content="แอพวัดระดับเสียงห้องเรียน | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เครื่องมือช่วยครู: วัดระดับเสียงในห้องเรียนแบบเรียลไทม์ด้วยไมโครโฟน ฉายขึ้นจอทีวี/โปรเจกเตอร์เพื่อช่วยคุมชั้นเรียน — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-noise/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px;transition:background .25s}
+body.loud{background:#fee2e2}
+.wrap{max-width:700px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:24px 20px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.face{font-size:108px;line-height:1.1;margin:6px 0}
+.lbl{font:600 26px Mitr,sans-serif;color:#16a34a;margin-bottom:14px}
+.lbl.mid{color:#d97706}.lbl.bad{color:#dc2626}
+.bar-bg{height:34px;background:#f1f5f9;border:3px solid #1d1b2e;border-radius:999px;overflow:hidden;margin:0 auto 14px;max-width:480px}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);transition:width .08s linear}
+.btn{padding:12px 26px;border-radius:999px;border:2.5px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 16px Mitr,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1d1b2e}
+.btn.on{background:#22c55e;color:#fff}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap;font:600 14px Mitr,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🤫 แอพวัดระดับเสียงห้องเรียน</h1>
+  </div>
+  <div class="card">
+    <div class="face" id="face">😊</div>
+    <div class="lbl" id="lbl">พร้อมวัดระดับเสียงครับ</div>
+    <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+    <div style="font:600 15px Mitr,sans-serif;color:#64748b;margin-bottom:16px">ระดับเสียง: <b id="pct">0</b>%</div>
+    <button class="btn" id="btn-mic" type="button">🎤 เปิดไมโครโฟนเริ่มวัดเสียง</button>
+    <div class="ctrl">
+      <label>เกณฑ์เสียงดัง: <b id="th-v">65</b>% <input id="th" type="range" min="25" max="95" value="65"></label>
+      <label style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="chk-bell" checked> แจ้งเตือนด้วยเสียงกระดิ่ง</label>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let AC=null, stream=null, analyser=null, running=false, raf=0, lastBell=0;
+$('th').oninput=e=>$('th-v').textContent=e.target.value;
+
+function bell(){
+  const now=Date.now(); if(!$('chk-bell').checked || now-lastBell<3500) return;
+  lastBell=now;
+  try{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(0.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+0.45);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+0.5);}catch(e){}
+}
+function loop(){
+  if(!running)return;
+  const data=new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteFrequencyData(data);
+  let sum=0; for(let i=0;i<data.length;i++) sum+=data[i];
+  const pct=Math.min(100,Math.round((sum/data.length)/120*100));
+  const th=+$('th').value;
+  $('bar').style.width=pct+'%'; $('pct').textContent=pct;
+  if(pct>=th){
+    $('face').textContent='🤫'; $('lbl').textContent='เสียงดังเกินไปแล้ว! เบาเสียงหน่อยครับ'; $('lbl').className='lbl bad';
+    document.body.classList.add('loud'); bell();
+  }else if(pct>=th*0.65){
+    $('face').textContent='😐'; $('lbl').textContent='เริ่มมีเสียงดังแล้วนะ'; $('lbl').className='lbl mid';
+    document.body.classList.remove('loud');
+  }else{
+    $('face').textContent='😊'; $('lbl').textContent='เงียบเรียบร้อย ดีมากครับ!'; $('lbl').className='lbl';
+    document.body.classList.remove('loud');
+  }
+  raf=requestAnimationFrame(loop);
+}
+$('btn-mic').onclick=async()=>{
+  if(running){
+    running=false; cancelAnimationFrame(raf); stream?.getTracks().forEach(t=>t.stop());
+    document.body.classList.remove('loud');
+    $('btn-mic').textContent='🎤 เปิดไมโครโฟนเริ่มวัดเสียง'; $('btn-mic').classList.remove('on'); return;
+  }
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended') await AC.resume();
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const src=AC.createMediaStreamSource(stream);
+    analyser=AC.createAnalyser(); analyser.fftSize=512;
+    src.connect(analyser);
+    running=true; $('btn-mic').textContent='⏹️ หยุดวัดเสียง'; $('btn-mic').classList.add('on');
+    loop();
+  }catch(e){ $('lbl').textContent='ไม่สามารถเข้าถึงไมโครโฟนได้'; }
+};
+</script>
+</body>
+</html>
