@@ -86,15 +86,53 @@ function showHome(){
   $('b-join').onclick=showJoin;
 }
 
+function getCustomQs(){try{return JSON.parse(localStorage.getItem('kd-lq-custom')||'null')||[{q:'2 + 3 เท่ากับเท่าไร?',c:['4','5','6','7'],a:1},{q:'สีของธงชาติไทยมีกี่สี?',c:['2 สี','3 สี','4 สี','5 สี'],a:1}];}catch{return[];}}
+function showCustomEditor(){
+  let qs=getCustomQs();
+  const draw=()=>{
+    $('view').innerHTML=`<h2 style="font:600 22px Mitr,sans-serif;color:#0c4d35;margin-bottom:10px">✏️ สร้างชุดคำถามเอง</h2>
+      <div style="text-align:left;max-height:360px;overflow-y:auto;margin-bottom:12px">
+        ${qs.map((x,i)=>`<div style="border:2px solid #c7e2d3;border-radius:12px;padding:10px;margin-bottom:8px;background:#f4fbf7">
+          <div style="display:flex;gap:6px;margin-bottom:6px"><b style="padding-top:6px">${i+1}.</b><input style="flex:1;text-align:left" value="${x.q.replace(/"/g,'&quot;')}" data-i="${i}" data-k="q"><button type="button" data-del="${i}" style="border:0;background:none;cursor:pointer;font-size:16px">🗑️</button></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${x.c.map((tx,ci)=>`<label style="display:flex;gap:4px;align-items:center;font-size:13.5px"><input type="radio" name="ra${i}" ${x.a===ci?'checked':''} data-i="${i}" data-a="${ci}"><input style="flex:1;text-align:left;padding:6px 8px;font-size:13.5px" value="${tx.replace(/"/g,'&quot;')}" data-i="${i}" data-c="${ci}"></label>`).join('')}</div>
+        </div>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn ghost" id="ce-add" type="button">➕ เพิ่มข้อ</button>
+        <button class="btn" id="ce-save" type="button">💾 บันทึก & กลับไปเปิดห้อง</button>
+      </div>`;
+    $('view').querySelectorAll('input').forEach(inp=>{
+      inp.oninput=()=>{const i=inp.dataset.i;if(i==null)return;if(inp.dataset.k==='q')qs[+i].q=inp.value;if(inp.dataset.c!=null)qs[+i].c[+inp.dataset.c]=inp.value;};
+      inp.onchange=()=>{if(inp.dataset.a!=null)qs[+inp.dataset.i].a=+inp.dataset.a;};
+    });
+    $('view').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{qs.splice(+b.dataset.del,1);draw();});
+    $('ce-add').onclick=()=>{qs.push({q:'คำถามใหม่',c:['ก','ข','ค','ง'],a:0});draw();};
+    $('ce-save').onclick=()=>{localStorage.setItem('kd-lq-custom',JSON.stringify(qs));showHostSetup();};
+  };
+  draw();
+}
 function showHostSetup(){
+  const cq=getCustomQs();
   $('view').innerHTML=`<h2 style="font:600 22px Mitr,sans-serif;margin-bottom:10px">เลือกชุดคำถามสำหรับห้องเรียน</h2>
-    <div style="margin-bottom:16px">
-      <select id="b-sel"><option value="music">🎵 วิชาดนตรี (4 ข้อ)</option><option value="comp">💻 วิทยาการคำนวณ (4 ข้อ)</option><option value="anti">★ ต้านทุจริตศึกษา (4 ข้อ)</option></select>
+    <div style="margin-bottom:12px">
+      <select id="b-sel">
+        <option value="music">🎵 วิชาดนตรี (4 ข้อ)</option>
+        <option value="comp">💻 วิทยาการคำนวณ (4 ข้อ)</option>
+        <option value="anti">★ ต้านทุจริตศึกษา (4 ข้อ)</option>
+        <option value="custom">✏️ ชุดคำถามที่ครูสร้างเอง (${cq.length} ข้อ)</option>
+      </select>
     </div>
-    <button class="btn" id="b-create" type="button">▶ เปิดห้องแข่งขันเลย</button>`;
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn ghost" id="b-edit" type="button">✏️ สร้าง/แก้ไขคำถามเอง</button>
+      <button class="btn" id="b-create" type="button">▶ เปิดห้องแข่งขันเลย</button>
+    </div>`;
+  $('b-edit').onclick=showCustomEditor;
   $('b-create').onclick=()=>{
     role='host'; room=String(1000+Math.floor(Math.random()*9000));
-    qList=BANKS[$('b-sel').value]; qIdx=0; players.clear();
+    const pick=$('b-sel').value;
+    qList=pick==='custom'?getCustomQs():BANKS[pick];
+    if(!qList.length){alert('ยังไม่มีคำถามในชุดนี้ครับ');return;}
+    qIdx=0; players.clear();
     $('view').innerHTML='<p>กำลังเปิดห้อง...</p>';
     connect(()=>{
       cli.subscribe('krudovedave/lq/'+room);
