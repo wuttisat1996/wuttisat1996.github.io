@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>นักสืบสุจริต 3D | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมต้านทุจริตศึกษา 3 มิติ แยกแยะสถานการณ์ซื่อสัตย์ vs ทุจริต เก็บโล่ความดีและสะสมคอมโบ — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/games/honesty-detective/">
+<meta property="og:title" content="นักสืบสุจริต 3D | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมต้านทุจริตศึกษา 3 มิติ แยกแยะสถานการณ์ซื่อสัตย์ vs ทุจริต เก็บโล่ความดีและสะสมคอมโบ — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/img/games/honesty-detective.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/games/honesty-detective/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#0f172a;font:15px/1.45 Sarabun,"Noto Sans Thai",sans-serif;color:#0f172a;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:20;flex-wrap:wrap}
+.hud-l,.hud-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill,.btn-top{pointer-events:auto;background:rgba(15,23,42,.82);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.32);border-radius:999px;padding:4px 12px;font:600 13px Mitr,sans-serif;color:#fff}
+.pill.gold{border-color:#facc15;color:#fef08a}.pill.hp{border-color:#fb7185;color:#fecdd3}
+.btn-top{cursor:pointer;text-decoration:none;background:rgba(30,58,138,.88)}.btn-top.on{background:#facc15;color:#0f172a}
+.case-box{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:25;width:min(580px,calc(100vw - 20px));background:rgba(255,255,255,.96);border:3px solid #1e3a8a;border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.35);display:none}
+.case-box.on{display:block}
+.case-q{font:600 16.5px/1.4 Mitr,sans-serif;color:#0f172a;margin-bottom:10px;text-align:center}
+.case-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cbtn{border:2.5px solid #14213d;border-radius:14px;padding:11px;font:600 15.5px Mitr,sans-serif;cursor:pointer;color:#fff;box-shadow:0 4px 0 #14213d}
+.cbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #14213d}
+.cbtn.ok{background:linear-gradient(135deg,#22c55e,#15803d)}
+.cbtn.bad{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(15,23,42,.94);color:#fef08a;border:2px solid #facc15;border-radius:999px;padding:6px 16px;font:600 14px Mitr,sans-serif;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.62);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
+.modal-bg.on{display:flex}
+.panel{background:#fff;border:3px solid #1e3a8a;border-radius:22px;padding:22px;max-width:480px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.mh{font:600 22px Mitr,sans-serif;color:#1e3a8a;margin-bottom:6px;text-align:center}
+.tag{font-size:14.5px;color:#475569;margin-bottom:12px;text-align:center}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#facc15,#f59e0b);color:#14213d;border:2.5px solid #14213d;border-radius:14px;padding:10px 18px;font:600 15.5px Mitr,sans-serif;cursor:pointer;box-shadow:0 4px 0 #14213d}
+.go.ghost{background:#f1f5f9;color:#1e293b}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="hud">
+  <div class="hud-l">
+    <a class="btn-top" href="../../#games">← คลังสื่อ</a>
+    <span class="pill gold" id="p-score">⭐ 0</span>
+    <span class="pill" id="p-idx">🔍 คดี 1/10</span>
+    <span class="pill hp" id="p-hp">❤️❤️❤️</span>
+  </div>
+  <div class="hud-r">
+    <button class="btn-top" id="btn-snd" type="button">🔊 เสียง</button>
+    <button class="btn-top" id="btn-fs" type="button">⛶ เต็มจอ</button>
+  </div>
+</div>
+<div class="case-box" id="case-box">
+  <div class="case-q" id="case-q"></div>
+  <div class="case-btns">
+    <button class="cbtn ok" id="btn-ok" type="button">✅ ซื่อสัตย์ / โปร่งใส</button>
+    <button class="cbtn bad" id="btn-bad" type="button">❌ ทุจริต / ไม่เหมาะสม</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-bg on" id="modal"><div class="panel" id="panel"></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+const $ = id => document.getElementById(id);
+let soundOn = true, AC = null;
+function beep(f, d = 0.14, t = 'triangle') {
+  if (!soundOn) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime;
+    o.type = t; o.frequency.value = f; g.gain.setValueAtTime(0.08, n); g.gain.exponentialRampToValueAtTime(0.001, n + d);
+    o.connect(g).connect(AC.destination); o.start(n); o.stop(n + d + 0.02);
+  } catch (e) {}
+}
+const CASES = [
+  { q: 'เก็บกระเป๋าสตางค์ได้ในโรงอาหาร จึงนำไปส่งครูเวรเพื่อประกาศหาเจ้าของ', ok: true, exp: 'ซื่อสัตย์ไม่หยิบของคนอื่น' },
+  { q: 'แอบแซงคิวซื้อน้ำดื่มในโรงเรียนเพราะคิดว่าเพื่อนไม่กล้าว่า', ok: false, exp: 'เอาเปรียบส่วนรวม ขาดวินัย' },
+  { q: 'เป็นเหรัญญิกห้อง จดบันทึกรายรับ-รายจ่ายเปิดเผยให้เพื่อนทุกคนตรวจได้', ok: true, exp: 'โปร่งใส ตรวจสอบได้' },
+  { q: 'นำเงินกองกลางของห้องไปซื้อขนมกินเองก่อน แล้วค่อยบอกว่าจะคืนทีหลัง', ok: false, exp: 'ใช้เงินส่วนรวมเพื่อประโยชน์ส่วนตัว' },
+  { q: 'ไม่ลอกการบ้านเพื่อน แม้จะทำไม่ทัน และยอมบอกครูตรงๆ', ok: true, exp: 'ซื่อสัตย์ต่อตนเองและการเรียน' },
+  { q: 'เลือกเพื่อนสนิทเป็นหัวหน้ากลุ่มแม้มีคนอื่นทำงานเก่งกว่าและยุติธรรมกว่า', ok: false, exp: 'เล่นพรรคเล่นพวก ไม่เป็นธรรม' },
+  { q: 'ช่วยกันดูแลทรัพย์สินของโรงเรียน ปิดไฟและพัดลมทุกครั้งหลังเลิกเรียน', ok: true, exp: 'รับผิดชอบต่อสมบัติส่วนรวม' },
+  { q: 'ให้ขนมเพื่อนที่เป็นเวรตรวจระเบียบเพื่อให้ไม่จดชื่อตอนมาสาย', ok: false, exp: 'เป็นการติดสินบนเพื่อให้ได้สิทธิพิเศษ' },
+  { q: 'ใช้กระดาษรีไซเคิลและแยกขยะลงถังถูกประเภททุกวัน', ok: true, exp: 'พอเพียงและรักสิ่งแวดล้อม' },
+  { q: 'โกงคะแนนเกมกีฬาเพื่อหวังให้ห้องตัวเองได้ถ้วยรางวัล', ok: false, exp: 'ไม่ยุติธรรมและขาดน้ำใจนักกีฬา' },
+  { q: 'รายงานตามจริงเมื่อทำอุปกรณ์วิทยาศาสตร์ในห้องแล็บแตก', ok: true, exp: 'กล้าหาญและซื่อสัตย์' },
+  { q: 'เอาของรางวัลส่วนกลางไปแจกเฉพาะเพื่อนในกลุ่มตัวเอง', ok: false, exp: 'แบ่งปันไม่เป็นธรรม' }
+];
+let toastT = 0;
+function toast(tx) { const el = $('toast'); el.textContent = tx; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2200); }
+
+// Three.js Scene: Detective Courtroom / Plaza 3D
+const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#38bdf8');
+const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 120);
+camera.position.set(0, 6.2, 12.2); camera.lookAt(0, 1.5, 0);
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#60a5fa', 1.0));
+const dl = new THREE.DirectionalLight('#fffbeb', 1.1); dl.position.set(8, 14, 9); scene.add(dl);
+
+const floor = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 9.2, 1.2, 32), new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.4 }));
+floor.position.y = -0.6; scene.add(floor);
+const carpet = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, 0.08, 32), new THREE.MeshStandardMaterial({ color: '#1e3a8a', roughness: 0.5 }));
+carpet.position.y = 0.04; scene.add(carpet);
+
+// Left Green Truth Pedestal & Right Red Trap Pedestal
+const mkPed = (x, col) => {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.65, 1.1, 20), new THREE.MeshStandardMaterial({ color: col, roughness: 0.3 }));
+  base.position.y = 0.55; g.add(base);
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.75, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: col, emissiveIntensity: 0.55 }));
+  gem.position.y = 2.05; g.add(gem);
+  g.position.set(x, 0, -1.2); scene.add(g); return gem;
+};
+const gemL = mkPed(-4.2, '#22c55e');
+const gemR = mkPed(4.2, '#ef4444');
+
+// Cute 3D Detective Student
+const det = new THREE.Group();
+const coat = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.62, 1.35, 16), new THREE.MeshStandardMaterial({ color: '#f59e0b', roughness: 0.35 }));
+coat.position.y = 0.72; det.add(coat);
+const hd = new THREE.Mesh(new THREE.SphereGeometry(0.56, 20, 14), new THREE.MeshLambertMaterial({ color: '#fde2c8' }));
+hd.position.y = 1.85; det.add(hd);
+const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.09, 20), new THREE.MeshStandardMaterial({ color: '#78350f' }));
+hatBrim.position.y = 2.3; det.add(hatBrim);
+const hatTop = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.45, 16), new THREE.MeshStandardMaterial({ color: '#92400e' }));
+hatTop.position.y = 2.55; det.add(hatTop);
+const glass = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.05, 8, 20), new THREE.MeshStandardMaterial({ color: '#facc15', metalness: 0.6 }));
+glass.position.set(0.78, 1.35, 0.52); det.add(glass);
+for (const sx of [-0.18, 0.18]) {
+  const e = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), new THREE.MeshBasicMaterial({ color: '#0f172a' }));
+  e.position.set(sx, 1.88, 0.5); det.add(e);
+}
+det.position.set(0, 0.08, 0.6); scene.add(det);
+
+// Golden floating shields in background
+const floats = [];
+for (let i = 0; i < 8; i++) {
+  const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.35, 0), new THREE.MeshStandardMaterial({ color: '#facc15', emissive: '#f59e0b', emissiveIntensity: 0.4 }));
+  const a = (i / 8) * Math.PI * 2;
+  m.position.set(Math.cos(a) * 6.5, 2.2 + (i % 2) * 1.2, Math.sin(a) * 4 - 2);
+  scene.add(m); floats.push(m);
+}
+
+let playerName = localStorage.getItem('kd-hd-name') || 'ยอดนักสืบ';
+let deck = [], idx = 0, score = 0, hp = 3, playing = false, detTargetX = 0, busy = false;
+const sparks = [];
+function burst(x, y, z, col) {
+  for (let i = 0; i < 12; i++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 6), new THREE.MeshBasicMaterial({ color: col }));
+    m.position.set(x, y, z); scene.add(m);
+    sparks.push({ m, vx: (Math.random() - 0.5) * 7, vy: 3 + Math.random() * 4, vz: (Math.random() - 0.5) * 5, life: 0.55 });
+  }
+}
+function saveResult(sc, win) {
+  try {
+    const arr = JSON.parse(localStorage.getItem('kd-hd-t') || '[]');
+    arr.unshift({ name: playerName, sc, win, ts: Date.now() });
+    localStorage.setItem('kd-hd-t', JSON.stringify(arr.slice(0, 80)));
+  } catch (e) {}
+}
+function showTeacher() {
+  $('case-box').classList.remove('on');
+  let rows = []; try { rows = JSON.parse(localStorage.getItem('kd-hd-t') || '[]'); } catch (e) {}
+  const avg = rows.length ? Math.round(rows.reduce((a, r) => a + (r.sc || 0), 0) / rows.length) : 0;
+  $('panel').innerHTML = `<h2 class="mh">👩‍🏫 สำหรับครู: สรุปผลนักสืบสุจริต 3D</h2>
+    <p class="tag">สรุปคะแนนผู้เล่นในเครื่องนี้ (${rows.length} รอบ · เฉลี่ย ${avg})</p>
+    <div style="max-height:220px;overflow-y:auto;background:#f8fafc;border-radius:12px;padding:8px 10px;margin-bottom:12px;font-size:13.5px">
+      ${rows.length ? rows.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #cbd5e1"><span>${i + 1}. <b>${r.name}</b> ${r.win ? '🏆' : ''}</span><b>${r.sc} คะแนน</b></div>`).join('') : '<div style="color:#64748b;text-align:center;padding:14px">ยังไม่มีประวัติการเล่น</div>'}
+    </div>
+    <div style="display:flex;gap:8px"><button class="go" id="t-back" style="flex:1">← กลับหน้าเกม</button><button class="go ghost" id="t-clr">🗑️ ล้างประวัติ</button></div>`;
+  $('modal').classList.add('on');
+  $('t-back').onclick = () => { if (location.hash === '#teacher') history.replaceState(null, '', location.pathname); showStart(); };
+  $('t-clr').onclick = () => { localStorage.removeItem('kd-hd-t'); showTeacher(); };
+}
+function showStart() {
+  $('case-box').classList.remove('on');
+  $('panel').innerHTML = `<h2 class="mh">🔍 นักสืบสุจริต 3D</h2>
+    <p class="tag">วิเคราะห์สถานการณ์ 10 คดี แล้วเลือกให้ถูกว่า <b>ซื่อสัตย์/โปร่งใส</b> หรือ <b>ทุจริต/ไม่เหมาะสม</b>!</p>
+    <input id="hd-inp" maxlength="32" value="${playerName === 'ยอดนักสืบ' ? '' : playerName.replace(/"/g,'&quot;')}" placeholder="ชื่อผู้เล่น (เช่น ด.ช.ภูมิ ป.5)" style="width:100%;padding:9px 12px;border:2px solid #cbd5e1;border-radius:10px;font:600 15px Sarabun,sans-serif;margin-bottom:10px">
+    <button class="go" id="m-go" style="width:100%;margin-bottom:8px">▶ เริ่มไขคดี!</button>
+    <div style="text-align:center"><button id="m-teach" type="button" style="background:none;border:0;color:#1d4ed8;text-decoration:underline;font:600 13.5px Mitr,sans-serif;cursor:pointer;padding:4px">👩‍🏫 สำหรับครู: สรุปผลทั้งห้อง</button></div>`;
+  $('modal').classList.add('on');
+  $('m-go').onclick = () => {
+    const inp = $('hd-inp'); if (inp && inp.value.trim()) { playerName = inp.value.trim(); localStorage.setItem('kd-hd-name', playerName); }
+    startGame();
+  };
+  $('m-teach').onclick = showTeacher;
+}
+function startGame() {
+  deck = [...CASES].sort(() => Math.random() - 0.5).slice(0, 10);
+  idx = 0; score = 0; hp = 3; playing = true; busy = false; detTargetX = 0;
+  $('modal').classList.remove('on'); $('case-box').classList.add('on');
+  syncCase();
+}
+function syncCase() {
+  $('p-score').textContent = `⭐ ${score}`;
+  $('p-idx').textContent = `🔍 คดี ${Math.min(idx + 1, 10)}/10`;
+  $('p-hp').textContent = '❤️'.repeat(Math.max(0, hp)) || '💔';
+  if (idx < deck.length) $('case-q').textContent = `คดีที่ ${idx + 1}: ${deck[idx].q}`;
+}
+function answer(choice) {
+  if (!playing || busy) return;
+  busy = true;
+  const c = deck[idx], right = choice === c.ok;
+  detTargetX = choice ? -2.4 : 2.4;
+  if (right) { score += 10; beep(784, 0.14); burst(detTargetX, 1.8, 0, '#22c55e'); toast(`✅ ถูกต้อง! ${c.exp}`); }
+  else { hp--; beep(200, 0.22, 'sawtooth'); burst(detTargetX, 1.8, 0, '#ef4444'); toast(`❌ ไม่ใช่! (${c.exp})`); }
+  syncCase();
+  setTimeout(() => {
+    detTargetX = 0; idx++; busy = false;
+    if (hp <= 0 || idx >= deck.length) showEnd(hp > 0 && score >= 60);
+    else syncCase();
+  }, 900);
+}
+function showEnd(win) {
+  playing = false; $('case-box').classList.remove('on');
+  saveResult(score, win);
+  const rk = score >= 90 ? 'สุดยอดนักสืบสุจริต' : score >= 70 ? 'นักสืบมือโปร' : 'นักสืบฝึกหัด';
+  $('panel').innerHTML = `<h2 class="mh">${win ? '🏆 ปิดคดีสำเร็จครบทุกข้อ!' : '📋 สรุปผลการสืบสวน'}</h2>
+    <div style="border:4px double #c9952e;background:#fffaf0;border-radius:12px;padding:12px;margin:8px 0 12px;text-align:center">
+      <div style="font:600 12px Sarabun,sans-serif;color:#64748b">เกียรติบัตรออนไลน์ · คลังสื่อครูโดฟเดฟ</div>
+      <div style="font:600 20px Mitr,sans-serif;color:#1e3a8a;margin:3px 0">${playerName}</div>
+      <div style="font-size:13.5px">ผ่านภารกิจ <b>นักสืบสุจริต 3D</b> · ${score}/100 คะแนน (<b>${rk}</b>)</div>
+    </div>
+    <div style="display:flex;gap:8px"><button class="go" id="m-re" style="flex:1">🔄 เล่นใหม่</button><button class="go ghost" id="m-prt">🖨️ พิมพ์เกียรติบัตร</button></div>`;
+  $('modal').classList.add('on');
+  $('m-re').onclick = startGame; $('m-prt').onclick = () => window.print();
+}
+
+$('btn-ok').onclick = () => answer(true);
+$('btn-bad').onclick = () => answer(false);
+$('btn-snd').onclick = () => { soundOn = !soundOn; $('btn-snd').textContent = soundOn ? '🔊 เสียง' : '🔇 ปิด'; };
+$('btn-fs').onclick = () => { if (!document.fullscreenElement) (document.documentElement.requestFullscreen?.() || Promise.resolve()).catch(() => {}); else document.exitFullscreen?.().catch(() => {}); };
+document.addEventListener('fullscreenchange', () => { const on = !!document.fullscreenElement; $('btn-fs').textContent = on ? '✕ ออกเต็มจอ' : '⛶ เต็มจอ'; $('btn-fs').classList.toggle('on', on); });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+let lt = performance.now(), ta = 0;
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - lt) / 1000); lt = now; ta += dt;
+  gemL.rotation.y += dt * 1.4; gemR.rotation.y -= dt * 1.4;
+  gemL.position.y = 2.05 + Math.sin(ta * 2.5) * 0.16;
+  gemR.position.y = 2.05 + Math.cos(ta * 2.5) * 0.16;
+  det.position.x += (detTargetX - det.position.x) * Math.min(1, dt * 8);
+  det.position.y = 0.08 + Math.abs(Math.sin(ta * 2.2)) * 0.1;
+  floats.forEach((f, i) => { f.rotation.y += dt * 1.5; f.position.y = 2.2 + (i % 2) * 1.2 + Math.sin(ta * 2 + i) * 0.25; });
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i]; s.life -= dt; s.m.position.x += s.vx * dt; s.m.position.y += s.vy * dt; s.m.position.z += s.vz * dt; s.vy -= 12 * dt;
+    if (s.life <= 0) { scene.remove(s.m); sparks.splice(i, 1); }
+  }
+  renderer.render(scene, camera);
+}
+if (location.hash === '#teacher') showTeacher(); else showStart();
+addEventListener('hashchange', () => { if (location.hash === '#teacher') showTeacher(); });
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

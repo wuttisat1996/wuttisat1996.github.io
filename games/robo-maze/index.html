@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>โรโบ้เมซ 3D | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมวิชาวิทยาการคำนวณ 3 มิติ เขียนคำสั่งบังคับหุ่นยนต์เดินเก็บชิปข้อมูลไปสู่เส้นชัย — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/games/robo-maze/">
+<meta property="og:title" content="โรโบ้เมซ 3D | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมวิชาวิทยาการคำนวณ 3 มิติ เขียนคำสั่งบังคับหุ่นยนต์เดินเก็บชิปข้อมูลไปสู่เส้นชัย — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/img/games/robo-maze.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/games/robo-maze/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#0f172a;font:15px/1.45 Sarabun,"Noto Sans Thai",sans-serif;color:#f8fafc;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:20;flex-wrap:wrap}
+.hud-l,.hud-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill,.btn-top{pointer-events:auto;background:rgba(15,23,42,.84);backdrop-filter:blur(8px);border:2px solid rgba(56,189,248,.45);border-radius:999px;padding:4px 12px;font:600 13px Mitr,sans-serif;color:#fff}
+.pill.gold{border-color:#facc15;color:#fef08a}
+.btn-top{cursor:pointer;text-decoration:none;background:rgba(30,58,138,.88)}.btn-top.on{background:#facc15;color:#0f172a}
+.ctrl-bar{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:25;width:min(620px,calc(100vw - 16px));background:rgba(15,23,42,.9);border:2px solid #38bdf8;border-radius:18px;padding:10px;display:none}
+.ctrl-bar.on{display:block}
+.qline{min-height:28px;background:#1e293b;border-radius:10px;padding:4px 8px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:4px;font:600 13px Mitr,sans-serif}
+.qline span{background:#0ea5e9;padding:2px 7px;border-radius:6px;color:#fff}
+.cbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.cbtn{border:2px solid #38bdf8;background:#1e293b;color:#fff;border-radius:10px;padding:8px 12px;font:600 14px Mitr,sans-serif;cursor:pointer}
+.cbtn.run{background:#22c55e;border-color:#bbf7d0;color:#052e16}
+.cbtn.clr{background:#ef4444;border-color:#fecaca}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(15,23,42,.94);color:#fef08a;border:2px solid #38bdf8;border-radius:999px;padding:6px 16px;font:600 14px Mitr,sans-serif;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1}
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
+.modal-bg.on{display:flex}
+.panel{background:#0b132b;border:2.5px solid #38bdf8;border-radius:22px;padding:22px;max-width:480px;width:100%;max-height:92vh;overflow-y:auto;color:#f8fafc;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.mh{font:600 22px Mitr,sans-serif;color:#facc15;margin-bottom:6px;text-align:center}
+.tag{font-size:14.5px;color:#cbd5e1;margin-bottom:12px;text-align:center}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#facc15,#f59e0b);color:#0f172a;border:0;border-radius:12px;padding:10px 18px;font:600 15.5px Mitr,sans-serif;cursor:pointer}
+.go.ghost{background:#334155;color:#fff}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="hud">
+  <div class="hud-l">
+    <a class="btn-top" href="../../#games">← คลังสื่อ</a>
+    <span class="pill gold" id="p-score">⭐ 0</span>
+    <span class="pill" id="p-lv">🧩 ด่าน 1/5</span>
+  </div>
+  <div class="hud-r">
+    <button class="btn-top" id="btn-snd" type="button">🔊 เสียง</button>
+    <button class="btn-top" id="btn-fs" type="button">⛶ เต็มจอ</button>
+  </div>
+</div>
+<div class="ctrl-bar" id="ctrl-bar">
+  <div class="qline" id="qline"><small style="color:#94a3b8">เพิ่มคำสั่งโค้ดแล้วกด ▶ รัน!</small></div>
+  <div class="cbtns">
+    <button class="cbtn" data-c="F">⬆️ เดินหน้า</button>
+    <button class="cbtn" data-c="L">↩️ เลี้ยวซ้าย</button>
+    <button class="cbtn" data-c="R">↪️ เลี้ยวขวา</button>
+    <button class="cbtn clr" id="btn-clr">🗑️ ล้าง</button>
+    <button class="cbtn run" id="btn-run">▶ รันโค้ด</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-bg on" id="modal"><div class="panel" id="panel"></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+const $ = id => document.getElementById(id);
+let soundOn = true, AC = null;
+function beep(f, d = 0.12, t = 'triangle') {
+  if (!soundOn) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime;
+    o.type = t; o.frequency.value = f; g.gain.setValueAtTime(0.08, n); g.gain.exponentialRampToValueAtTime(0.001, n + d);
+    o.connect(g).connect(AC.destination); o.start(n); o.stop(n + d + 0.02);
+  } catch (e) {}
+}
+let toastT = 0;
+function toast(tx) { const el = $('toast'); el.textContent = tx; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1900); }
+
+// 0=floor, 1=wall, 2=goal
+const LEVELS = [
+  { s: [0, 0, 1], g: [3, 0], walls: [[1, 1], [2, 1]] },
+  { s: [0, 0, 1], g: [3, 2], walls: [[1, 0], [1, 1], [3, 0]] },
+  { s: [0, 3, 0], g: [3, 0], walls: [[0, 1], [2, 2], [2, 1]] },
+  { s: [0, 0, 1], g: [0, 3], walls: [[0, 1], [1, 1], [2, 1], [2, 3]] },
+  { s: [0, 3, 1], g: [3, 3], walls: [[1, 3], [1, 2], [2, 0], [2, 2]] }
+];
+const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]]; // N, E, S, W
+
+const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0f172a');
+const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 8.2, 8.5); camera.lookAt(0, 0, 0);
+
+scene.add(new THREE.HemisphereLight('#bae6fd', '#0f172a', 1.0));
+const dl = new THREE.DirectionalLight('#ffffff', 1.1); dl.position.set(6, 14, 8); scene.add(dl);
+
+const boardGrp = new THREE.Group(); scene.add(boardGrp);
+const toW = (gx, gz) => [(gx - 1.5) * 1.9, (gz - 1.5) * 1.9];
+
+// Cute 3D Robot
+const robot = new THREE.Group();
+const rb = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.85, 0.95), new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.25, metalness: 0.3 }));
+rb.position.y = 0.65; robot.add(rb);
+const rh = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.62, 0.76), new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.2 }));
+rh.position.y = 1.42; robot.add(rh);
+for (const sx of [-0.18, 0.18]) {
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: '#0ea5e9' }));
+  eye.position.set(sx, 1.44, -0.39); robot.add(eye);
+}
+const ant = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), new THREE.MeshStandardMaterial({ color: '#facc15', emissive: '#facc15', emissiveIntensity: 0.7 }));
+ant.position.y = 1.92; robot.add(ant);
+scene.add(robot);
+
+let playerName = localStorage.getItem('kd-rm-name') || 'โปรแกรมเมอร์น้อย';
+let lvIdx = 0, score = 0, queue = [], rx = 0, rz = 0, rd = 1, running = false, portal = null;
+
+function buildLevel() {
+  while (boardGrp.children.length) boardGrp.remove(boardGrp.children[0]);
+  const lv = LEVELS[lvIdx];
+  for (let z = 0; z < 4; z++) for (let x = 0; x < 4; x++) {
+    const [wx, wz] = toW(x, z);
+    const tile = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.32, 1.76), new THREE.MeshStandardMaterial({ color: (x + z) % 2 ? '#1e293b' : '#334155', roughness: 0.4 }));
+    tile.position.set(wx, -0.16, wz); boardGrp.add(tile);
+  }
+  lv.walls.forEach(([x, z]) => {
+    const [wx, wz] = toW(x, z);
+    const w = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.2, 1.5), new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.3 }));
+    w.position.set(wx, 0.6, wz); boardGrp.add(w);
+  });
+  const [gx, gz] = toW(lv.g[0], lv.g[1]);
+  portal = new THREE.Mesh(new THREE.OctahedronGeometry(0.58, 0), new THREE.MeshStandardMaterial({ color: '#22c55e', emissive: '#22c55e', emissiveIntensity: 0.8 }));
+  portal.position.set(gx, 0.9, gz); boardGrp.add(portal);
+  rx = lv.s[0]; rz = lv.s[1]; rd = lv.s[2];
+  syncRobot(); queue = []; renderQ();
+  $('p-score').textContent = `⭐ ${score}`;
+  $('p-lv').textContent = `🧩 ด่าน ${lvIdx + 1}/5`;
+}
+function syncRobot() {
+  const [wx, wz] = toW(rx, rz);
+  robot.position.set(wx, 0, wz);
+  robot.rotation.y = [0, -Math.PI / 2, Math.PI, Math.PI / 2][rd];
+}
+function renderQ() {
+  const lb = { F: '⬆️', L: '↩️', R: '↪️' };
+  $('qline').innerHTML = queue.length ? queue.map(c => `<span>${lb[c]}</span>`).join('') : '<small style="color:#94a3b8">เพิ่มคำสั่งโค้ดแล้วกด ▶ รัน!</small>';
+}
+function saveResult(sc, win) {
+  try {
+    const arr = JSON.parse(localStorage.getItem('kd-rm-t') || '[]');
+    arr.unshift({ name: playerName, sc, win, ts: Date.now() });
+    localStorage.setItem('kd-rm-t', JSON.stringify(arr.slice(0, 80)));
+  } catch (e) {}
+}
+function showTeacher() {
+  $('ctrl-bar').classList.remove('on');
+  let rows = []; try { rows = JSON.parse(localStorage.getItem('kd-rm-t') || '[]'); } catch (e) {}
+  const avg = rows.length ? Math.round(rows.reduce((a, r) => a + (r.sc || 0), 0) / rows.length) : 0;
+  $('panel').innerHTML = `<h2 class="mh">👩‍🏫 สำหรับครู: สรุปผลโรโบ้เมซ 3D</h2>
+    <p class="tag">สรุปคะแนนผู้เล่นในเครื่องนี้ (${rows.length} รอบ · เฉลี่ย ${avg})</p>
+    <div style="max-height:220px;overflow-y:auto;background:#1e293b;border-radius:12px;padding:8px 10px;margin-bottom:12px;font-size:13.5px">
+      ${rows.length ? rows.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #334155"><span>${i + 1}. <b>${r.name}</b> ${r.win ? '🏆' : ''}</span><b>${r.sc} คะแนน</b></div>`).join('') : '<div style="color:#94a3b8;text-align:center;padding:14px">ยังไม่มีประวัติการเล่น</div>'}
+    </div>
+    <div style="display:flex;gap:8px"><button class="go" id="t-back" style="flex:1">← กลับหน้าเกม</button><button class="go ghost" id="t-clr">🗑️ ล้างประวัติ</button></div>`;
+  $('modal').classList.add('on');
+  $('t-back').onclick = () => { if (location.hash === '#teacher') history.replaceState(null, '', location.pathname); showStart(); };
+  $('t-clr').onclick = () => { localStorage.removeItem('kd-rm-t'); showTeacher(); };
+}
+function showStart() {
+  $('ctrl-bar').classList.remove('on');
+  $('panel').innerHTML = `<h2 class="mh">🤖 โรโบ้เมซ 3D</h2>
+    <p class="tag">เขียนโปรแกรมบล็อกสั่งหุ่นยนต์ 3 มิติเดินหลบกำแพงสีแดงไปหาคริสตัลสีเขียวครบ 5 ด่าน!</p>
+    <input id="rm-inp" maxlength="32" value="${playerName === 'โปรแกรมเมอร์น้อย' ? '' : playerName.replace(/"/g,'&quot;')}" placeholder="ชื่อผู้เล่น (เช่น ด.ช.วิน ป.5)" style="width:100%;padding:9px 12px;border:2px solid #334155;background:#1e293b;color:#fff;border-radius:10px;font:600 15px Sarabun,sans-serif;margin-bottom:10px">
+    <button class="go" id="m-go" style="width:100%;margin-bottom:8px">▶ เริ่มเขียนโค้ด!</button>
+    <div style="text-align:center"><button id="m-teach" type="button" style="background:none;border:0;color:#7dd3fc;text-decoration:underline;font:600 13.5px Mitr,sans-serif;cursor:pointer;padding:4px">👩‍🏫 สำหรับครู: สรุปผลทั้งห้อง</button></div>`;
+  $('modal').classList.add('on');
+  $('m-go').onclick = () => { const inp = $('rm-inp'); if (inp && inp.value.trim()) { playerName = inp.value.trim(); localStorage.setItem('kd-rm-name', playerName); } lvIdx = 0; score = 0; $('modal').classList.remove('on'); $('ctrl-bar').classList.add('on'); buildLevel(); };
+  $('m-teach').onclick = showTeacher;
+}
+function runQueue() {
+  if (running || !queue.length) return;
+  running = true;
+  const lv = LEVELS[lvIdx], cmds = [...queue]; let i = 0;
+  const step = () => {
+    if (i >= cmds.length) {
+      running = false;
+      if (rx === lv.g[0] && rz === lv.g[1]) {
+        score += 30; beep(880, 0.18); toast('🎉 ผ่านด่าน! +30 คะแนน');
+        setTimeout(() => { lvIdx++; if (lvIdx >= LEVELS.length) showEnd(); else buildLevel(); }, 700);
+      } else { beep(220, 0.18, 'sawtooth'); toast('❌ ยังไม่ถึงเส้นชัย ลองดีบักโค้ดใหม่!'); rx = lv.s[0]; rz = lv.s[1]; rd = lv.s[2]; syncRobot(); }
+      return;
+    }
+    const c = cmds[i++];
+    if (c === 'L') { rd = (rd + 3) % 4; beep(440, 0.08); }
+    else if (c === 'R') { rd = (rd + 1) % 4; beep(520, 0.08); }
+    else {
+      const nx = rx + DIRS[rd][0], nz = rz + DIRS[rd][1];
+      const hitWall = lv.walls.some(w => w[0] === nx && w[1] === nz);
+      if (nx < 0 || nx > 3 || nz < 0 || nz > 3 || hitWall) {
+        beep(180, 0.22, 'sawtooth'); toast('💥 ชนสิ่งกีดขวาง! ลองใหม่นะ'); running = false; rx = lv.s[0]; rz = lv.s[1]; rd = lv.s[2]; syncRobot(); return;
+      }
+      rx = nx; rz = nz; beep(640, 0.09);
+    }
+    syncRobot();
+    setTimeout(step, 360);
+  };
+  step();
+}
+function showEnd() {
+  $('ctrl-bar').classList.remove('on');
+  saveResult(score, true);
+  $('panel').innerHTML = `<h2 class="mh">🏆 พิชิตครบทั้ง 5 ด่านแล้ว!</h2>
+    <div style="border:3px double #facc15;background:#1e293b;border-radius:12px;padding:12px;margin:8px 0 12px;text-align:center">
+      <div style="font-size:12px;color:#94a3b8">เกียรติบัตรออนไลน์ · คลังสื่อครูโดฟเดฟ</div>
+      <div style="font:600 20px Mitr,sans-serif;color:#facc15;margin:3px 0">${playerName}</div>
+      <div style="font-size:13.5px">ผ่านภารกิจ <b>โรโบ้เมซ 3D</b> · ${score} คะแนน</div>
+    </div>
+    <div style="display:flex;gap:8px"><button class="go" id="m-re" style="flex:1">🔄 เล่นใหม่</button><button class="go ghost" id="m-prt">🖨️ พิมพ์เกียรติบัตร</button></div>`;
+  $('modal').classList.add('on');
+  $('m-re').onclick = () => { lvIdx = 0; score = 0; $('modal').classList.remove('on'); $('ctrl-bar').classList.add('on'); buildLevel(); };
+  $('m-prt').onclick = () => window.print();
+}
+
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if (!running && queue.length < 18) { queue.push(b.dataset.c); renderQ(); beep(480, 0.06); } });
+$('btn-clr').onclick = () => { if (!running) { queue = []; renderQ(); } };
+$('btn-run').onclick = runQueue;
+$('btn-snd').onclick = () => { soundOn = !soundOn; $('btn-snd').textContent = soundOn ? '🔊 เสียง' : '🔇 ปิด'; };
+$('btn-fs').onclick = () => { if (!document.fullscreenElement) (document.documentElement.requestFullscreen?.() || Promise.resolve()).catch(() => {}); else document.exitFullscreen?.().catch(() => {}); };
+document.addEventListener('fullscreenchange', () => { const on = !!document.fullscreenElement; $('btn-fs').textContent = on ? '✕ ออกเต็มจอ' : '⛶ เต็มจอ'; $('btn-fs').classList.toggle('on', on); });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+buildLevel();
+let lt = performance.now();
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - lt) / 1000); lt = now;
+  if (portal) portal.rotation.y += dt * 2.2;
+  renderer.render(scene, camera);
+}
+if (location.hash === '#teacher') showTeacher(); else showStart();
+addEventListener('hashchange', () => { if (location.hash === '#teacher') showTeacher(); });
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

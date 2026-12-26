@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>เบอร์เกอร์มาสเตอร์ 3D | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมวิชาการงานอาชีพ 3 มิติ ประกอบเบอร์เกอร์ตามออเดอร์ ฝึกความคล่องแคล่วและสุขอนามัยอาหาร — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/games/burger-master/">
+<meta property="og:title" content="เบอร์เกอร์มาสเตอร์ 3D | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมวิชาการงานอาชีพ 3 มิติ ประกอบเบอร์เกอร์ตามออเดอร์ ฝึกความคล่องแคล่วและสุขอนามัยอาหาร — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/img/games/burger-master.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/games/burger-master/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#fde68a;font:15px/1.45 Sarabun,"Noto Sans Thai",sans-serif;color:#14213d;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:20;flex-wrap:wrap}
+.hud-l,.hud-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill,.btn-top{pointer-events:auto;background:rgba(15,23,42,.82);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.32);border-radius:999px;padding:4px 12px;font:600 13px Mitr,sans-serif;color:#fff}
+.pill.gold{border-color:#facc15;color:#fef08a}
+.btn-top{cursor:pointer;text-decoration:none;background:rgba(180,83,9,.9)}.btn-top.on{background:#facc15;color:#0f172a}
+.order-card{position:fixed;top:56px;left:10px;z-index:20;background:rgba(255,255,255,.95);border:3px solid #92400e;border-radius:16px;padding:10px 12px;min-width:170px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.order-card h3{font:600 14px Mitr,sans-serif;color:#92400e;margin-bottom:4px}
+.order-list{display:flex;flex-direction:column-reverse;gap:3px;font-size:13.5px}
+.order-list .dn{opacity:.4;text-decoration:line-through}
+.dock{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:25;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:calc(100vw - 16px);background:rgba(255,255,255,.92);border:3px solid #92400e;border-radius:18px;padding:8px 10px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.ing{border:2.5px solid #14213d;border-radius:12px;padding:7px 11px;font:600 13.5px Mitr,sans-serif;cursor:pointer;background:#fef3c7;color:#14213d;box-shadow:0 3px 0 #14213d}
+.ing:active{transform:translateY(2px);box-shadow:0 1px 0 #14213d}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(15,23,42,.92);color:#fef08a;border:2px solid #facc15;border-radius:999px;padding:6px 16px;font:600 14px Mitr,sans-serif;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1}
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.62);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
+.modal-bg.on{display:flex}
+.panel{background:#fff;border:3px solid #92400e;border-radius:22px;padding:22px;max-width:480px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.mh{font:600 22px Mitr,sans-serif;color:#92400e;margin-bottom:6px;text-align:center}
+.tag{font-size:14.5px;color:#475569;margin-bottom:12px;text-align:center}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#facc15,#f59e0b);color:#14213d;border:2.5px solid #14213d;border-radius:14px;padding:10px 18px;font:600 15.5px Mitr,sans-serif;cursor:pointer;box-shadow:0 4px 0 #14213d}
+.go.ghost{background:#f1f5f9;color:#1e293b}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="hud">
+  <div class="hud-l">
+    <a class="btn-top" href="../../#games">← คลังสื่อ</a>
+    <span class="pill gold" id="p-score">⭐ 0</span>
+    <span class="pill" id="p-ord">🍔 ออเดอร์ 1/5</span>
+  </div>
+  <div class="hud-r">
+    <span class="pill" id="p-time">⏱️ 60s</span>
+    <button class="btn-top" id="btn-snd" type="button">🔊 เสียง</button>
+    <button class="btn-top" id="btn-fs" type="button">⛶ เต็มจอ</button>
+  </div>
+</div>
+<div class="order-card" id="ord-card" style="display:none">
+  <h3>📋 รายการ (เรียงล่าง→บน)</h3>
+  <div class="order-list" id="ord-list"></div>
+</div>
+<div class="dock" id="dock">
+  <button class="ing" data-i="bunB">🍞 ขนมปังล่าง</button>
+  <button class="ing" data-i="lettuce">🥬 ผักกาด</button>
+  <button class="ing" data-i="tomato">🍅 มะเขือเทศ</button>
+  <button class="ing" data-i="patty">🥩 เนื้อย่าง</button>
+  <button class="ing" data-i="cheese">🧀 ชีส</button>
+  <button class="ing" data-i="bunT">🍔 ขนมปังบน</button>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-bg on" id="modal"><div class="panel" id="panel"></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+const $ = id => document.getElementById(id);
+let soundOn = true, AC = null;
+function beep(f, d = 0.12, t = 'triangle') {
+  if (!soundOn) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime;
+    o.type = t; o.frequency.value = f; g.gain.setValueAtTime(0.08, n); g.gain.exponentialRampToValueAtTime(0.001, n + d);
+    o.connect(g).connect(AC.destination); o.start(n); o.stop(n + d + 0.02);
+  } catch (e) {}
+}
+const INGS = {
+  bunB: { n: '🍞 ขนมปังล่าง', c: '#d97706', h: 0.48, r: 1.55 },
+  lettuce: { n: '🥬 ผักกาด', c: '#22c55e', h: 0.24, r: 1.65 },
+  tomato: { n: '🍅 มะเขือเทศ', c: '#ef4444', h: 0.26, r: 1.42 },
+  patty: { n: '🥩 เนื้อย่าง', c: '#78350f', h: 0.42, r: 1.5 },
+  cheese: { n: '🧀 ชีส', c: '#facc15', h: 0.16, r: 1.58, box: true },
+  bunT: { n: '🍔 ขนมปังบน', c: '#d97706', h: 0.72, r: 1.55, dome: true }
+};
+const ORDERS = [
+  ['bunB', 'lettuce', 'patty', 'bunT'],
+  ['bunB', 'patty', 'cheese', 'tomato', 'bunT'],
+  ['bunB', 'lettuce', 'tomato', 'patty', 'cheese', 'bunT'],
+  ['bunB', 'cheese', 'patty', 'lettuce', 'patty', 'bunT'],
+  ['bunB', 'lettuce', 'patty', 'cheese', 'tomato', 'patty', 'bunT']
+];
+let toastT = 0;
+function toast(tx) { const el = $('toast'); el.textContent = tx; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1800); }
+
+const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#fef3c7');
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 4.6, 8.8); camera.lookAt(0, 1.4, 0);
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#fbbf24', 1.0));
+const dl = new THREE.DirectionalLight('#fffbeb', 1.15); dl.position.set(6, 12, 8); scene.add(dl);
+
+// Kitchen counter & plate
+const counter = new THREE.Mesh(new THREE.BoxGeometry(18, 1.2, 10), new THREE.MeshStandardMaterial({ color: '#b45309', roughness: 0.5 }));
+counter.position.y = -0.7; scene.add(counter);
+const plate = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 1.9, 0.22, 32), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.2 }));
+plate.position.y = 0.02; scene.add(plate);
+
+const stackGrp = new THREE.Group(); scene.add(stackGrp);
+let playerName = localStorage.getItem('kd-bm-name') || 'เชฟเบอร์เกอร์';
+let ordIdx = 0, stepIdx = 0, score = 0, timeLeft = 60, playing = false, stackH = 0.14;
+
+function addLayer3D(key) {
+  const spec = INGS[key];
+  let m;
+  if (spec.box) m = new THREE.Mesh(new THREE.BoxGeometry(spec.r * 1.75, spec.h, spec.r * 1.75), new THREE.MeshStandardMaterial({ color: spec.c, roughness: 0.35 }));
+  else if (spec.dome) m = new THREE.Mesh(new THREE.SphereGeometry(spec.r, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: spec.c, roughness: 0.4 }));
+  else m = new THREE.Mesh(new THREE.CylinderGeometry(spec.r, spec.r, spec.h, 24), new THREE.MeshStandardMaterial({ color: spec.c, roughness: 0.4 }));
+  m.position.y = spec.dome ? stackH : stackH + spec.h / 2;
+  m.userData.ty = m.position.y; m.position.y += 2.2;
+  stackGrp.add(m);
+  stackH += spec.h * 0.85;
+}
+function clearStack() { while (stackGrp.children.length) stackGrp.remove(stackGrp.children[0]); stackH = 0.14; }
+function renderOrder() {
+  const ord = ORDERS[ordIdx];
+  $('ord-list').innerHTML = ord.map((k, i) => `<div class="${i < stepIdx ? 'dn' : ''}">${i + 1}. ${INGS[k].n}</div>`).join('');
+  $('p-score').textContent = `⭐ ${score}`;
+  $('p-ord').textContent = `🍔 ออเดอร์ ${Math.min(ordIdx + 1, 5)}/5`;
+  $('p-time').textContent = `⏱️ ${Math.ceil(timeLeft)}s`;
+}
+function saveResult(sc, win) {
+  try {
+    const arr = JSON.parse(localStorage.getItem('kd-bm-t') || '[]');
+    arr.unshift({ name: playerName, sc, win, ts: Date.now() });
+    localStorage.setItem('kd-bm-t', JSON.stringify(arr.slice(0, 80)));
+  } catch (e) {}
+}
+function showTeacher() {
+  $('ord-card').style.display = 'none';
+  let rows = []; try { rows = JSON.parse(localStorage.getItem('kd-bm-t') || '[]'); } catch (e) {}
+  const avg = rows.length ? Math.round(rows.reduce((a, r) => a + (r.sc || 0), 0) / rows.length) : 0;
+  $('panel').innerHTML = `<h2 class="mh">👩‍🏫 สำหรับครู: สรุปผลเบอร์เกอร์มาสเตอร์ 3D</h2>
+    <p class="tag">สรุปคะแนนผู้เล่นในเครื่องนี้ (${rows.length} รอบ · เฉลี่ย ${avg})</p>
+    <div style="max-height:220px;overflow-y:auto;background:#f8fafc;border-radius:12px;padding:8px 10px;margin-bottom:12px;font-size:13.5px">
+      ${rows.length ? rows.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #cbd5e1"><span>${i + 1}. <b>${r.name}</b> ${r.win ? '🏆' : ''}</span><b>${r.sc} คะแนน</b></div>`).join('') : '<div style="color:#64748b;text-align:center;padding:14px">ยังไม่มีประวัติการเล่น</div>'}
+    </div>
+    <div style="display:flex;gap:8px"><button class="go" id="t-back" style="flex:1">← กลับหน้าเกม</button><button class="go ghost" id="t-clr">🗑️ ล้างประวัติ</button></div>`;
+  $('modal').classList.add('on');
+  $('t-back').onclick = () => { if (location.hash === '#teacher') history.replaceState(null, '', location.pathname); showStart(); };
+  $('t-clr').onclick = () => { localStorage.removeItem('kd-bm-t'); showTeacher(); };
+}
+function showStart() {
+  $('ord-card').style.display = 'none';
+  $('panel').innerHTML = `<h2 class="mh">🍔 เบอร์เกอร์มาสเตอร์ 3D</h2>
+    <p class="tag">เรียงวัตถุดิบ 3 มิติตามออเดอร์ให้ครบ 5 จาน ภายใน 60 วินาที!</p>
+    <input id="bm-inp" maxlength="32" value="${playerName === 'เชฟเบอร์เกอร์' ? '' : playerName.replace(/"/g,'&quot;')}" placeholder="ชื่อผู้เล่น (เช่น ด.ญ.พลอย ป.4)" style="width:100%;padding:9px 12px;border:2px solid #cbd5e1;border-radius:10px;font:600 15px Sarabun,sans-serif;margin-bottom:10px">
+    <button class="go" id="m-go" style="width:100%;margin-bottom:8px">▶ เปิดร้านเลย!</button>
+    <div style="text-align:center"><button id="m-teach" type="button" style="background:none;border:0;color:#92400e;text-decoration:underline;font:600 13.5px Mitr,sans-serif;cursor:pointer;padding:4px">👩‍🏫 สำหรับครู: สรุปผลทั้งห้อง</button></div>`;
+  $('modal').classList.add('on');
+  $('m-go').onclick = () => { const inp = $('bm-inp'); if (inp && inp.value.trim()) { playerName = inp.value.trim(); localStorage.setItem('kd-bm-name', playerName); } startGame(); };
+  $('m-teach').onclick = showTeacher;
+}
+function startGame() {
+  clearStack(); ordIdx = 0; stepIdx = 0; score = 0; timeLeft = 60; playing = true;
+  $('modal').classList.remove('on'); $('ord-card').style.display = 'block';
+  renderOrder();
+}
+function showEnd(win) {
+  playing = false; $('ord-card').style.display = 'none';
+  saveResult(score, win);
+  const rk = score >= 140 ? 'มาสเตอร์เชฟตัวจริง' : score >= 90 ? 'เชฟฝีมือเยี่ยม' : 'เชฟฝึกหัด';
+  $('panel').innerHTML = `<h2 class="mh">${win ? '🏆 เสิร์ฟครบทั้ง 5 ออเดอร์!' : '⏱️ หมดเวลาแล้ว!'}</h2>
+    <div style="border:4px double #c9952e;background:#fffaf0;border-radius:12px;padding:12px;margin:8px 0 12px;text-align:center">
+      <div style="font:600 12px Sarabun,sans-serif;color:#64748b">เกียรติบัตรออนไลน์ · คลังสื่อครูโดฟเดฟ</div>
+      <div style="font:600 20px Mitr,sans-serif;color:#92400e;margin:3px 0">${playerName}</div>
+      <div style="font-size:13.5px">ผ่านกิจกรรม <b>เบอร์เกอร์มาสเตอร์ 3D</b> · ${score} คะแนน (<b>${rk}</b>)</div>
+    </div>
+    <div style="display:flex;gap:8px"><button class="go" id="m-re" style="flex:1">🔄 เล่นใหม่</button><button class="go ghost" id="m-prt">🖨️ พิมพ์เกียรติบัตร</button></div>`;
+  $('modal').classList.add('on');
+  $('m-re').onclick = startGame; $('m-prt').onclick = () => window.print();
+}
+
+document.querySelectorAll('.ing').forEach(b => b.onclick = () => {
+  if (!playing) return;
+  const want = ORDERS[ordIdx][stepIdx];
+  if (b.dataset.i === want) {
+    addLayer3D(want); stepIdx++; score += 10; beep(520 + stepIdx * 65, 0.1);
+    if (stepIdx >= ORDERS[ordIdx].length) {
+      score += 20; beep(880, 0.16); toast('🍔 เสิร์ฟสำเร็จ! +20 โบนัส');
+      setTimeout(() => { clearStack(); ordIdx++; stepIdx = 0; if (ordIdx >= ORDERS.length) showEnd(true); else renderOrder(); }, 550);
+    } else renderOrder();
+  } else {
+    beep(210, 0.18, 'sawtooth'); timeLeft = Math.max(0, timeLeft - 3); toast('❌ ผิดชั้น! ดูลำดับซ้ายบน (-3 วิ)'); renderOrder();
+  }
+});
+$('btn-snd').onclick = () => { soundOn = !soundOn; $('btn-snd').textContent = soundOn ? '🔊 เสียง' : '🔇 ปิด'; };
+$('btn-fs').onclick = () => { if (!document.fullscreenElement) (document.documentElement.requestFullscreen?.() || Promise.resolve()).catch(() => {}); else document.exitFullscreen?.().catch(() => {}); };
+document.addEventListener('fullscreenchange', () => { const on = !!document.fullscreenElement; $('btn-fs').textContent = on ? '✕ ออกเต็มจอ' : '⛶ เต็มจอ'; $('btn-fs').classList.toggle('on', on); });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+// Show demo burger on title screen
+['bunB', 'lettuce', 'tomato', 'patty', 'cheese', 'bunT'].forEach(addLayer3D);
+
+let lt = performance.now();
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - lt) / 1000); lt = now;
+  stackGrp.rotation.y += dt * 0.55;
+  stackGrp.children.forEach(c => { if (c.userData.ty != null) c.position.y += (c.userData.ty - c.position.y) * Math.min(1, dt * 12); });
+  if (playing) {
+    timeLeft -= dt; $('p-time').textContent = `⏱️ ${Math.max(0, Math.ceil(timeLeft))}s`;
+    if (timeLeft <= 0) showEnd(false);
+  }
+  renderer.render(scene, camera);
+}
+if (location.hash === '#teacher') showTeacher(); else showStart();
+addEventListener('hashchange', () => { if (location.hash === '#teacher') showTeacher(); });
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
