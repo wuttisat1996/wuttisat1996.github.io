@@ -14,21 +14,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
 .wrap{max-width:720px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
-h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
-.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #123325;background:#fff;color:#123325;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#0c4d35}
+.card{background:#fff;border:3px solid #123325;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #10b981;text-align:center}
 .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
-.pill{padding:5px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#eff6ff;font:600 14px Mitr,sans-serif}
+.pill{padding:5px 14px;border-radius:999px;border:2px solid #123325;background:#e6f5ec;font:600 14px Mitr,sans-serif}
 .staff-box{background:#fffdf7;border:2px solid #cbd5e1;border-radius:16px;padding:10px;margin:0 auto 12px;max-width:440px}
 .fb{font:600 18px Mitr,sans-serif;min-height:30px;margin-bottom:12px}
 .fb.ok{color:#16a34a}.fb.bad{color:#dc2626}
 .ans-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
 @media(max-width:560px){.ans-grid{grid-template-columns:repeat(4,1fr)}}
-.abtn{padding:14px 4px;border-radius:14px;border:2.5px solid #1d1b2e;background:#f8fafc;font:600 15px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #cbd5e1}
-.abtn:hover{background:#eff6ff;border-color:#1e3a8a}
+.abtn{padding:14px 4px;border-radius:14px;border:2.5px solid #123325;background:#f8fafc;font:600 15px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #cbd5e1}
+.abtn:hover{background:#e6f5ec;border-color:#0c4d35}
 .abtn small{display:block;font:500 12px Sarabun,sans-serif;color:#64748b}
 </style>
 </head>
@@ -82,10 +82,10 @@ function playFreq(f){
 }
 function drawStaff(n){
   let lines='';
-  for(const y of [50,70,90,110,130]) lines+=`<line x1="25" y1="${y}" x2="355" y2="${y}" stroke="#1d1b2e" stroke-width="2.4"/>`;
-  const ledger=n.ledger?`<line x1="185" y1="150" x2="235" y2="150" stroke="#1d1b2e" stroke-width="2.4"/>`:'';
-  const stem=n.y<=90?`<line x1="196" y1="${n.y}" x2="196" y2="${n.y+52}" stroke="#1e3a8a" stroke-width="3.5"/>`:`<line x1="224" y1="${n.y}" x2="224" y2="${n.y-52}" stroke="#1e3a8a" stroke-width="3.5"/>`;
-  $('staff').innerHTML=`<svg viewBox="0 0 380 180" style="width:100%;height:auto;display:block">${lines}${ledger}<text x="38" y="132" font-size="112" font-family="serif" fill="#1d1b2e">𝄞</text><ellipse cx="210" cy="${n.y}" rx="15" ry="11" transform="rotate(-14 210 ${n.y})" fill="#1e3a8a"/>${stem}</svg>`;
+  for(const y of [50,70,90,110,130]) lines+=`<line x1="25" y1="${y}" x2="355" y2="${y}" stroke="#123325" stroke-width="2.4"/>`;
+  const ledger=n.ledger?`<line x1="185" y1="150" x2="235" y2="150" stroke="#123325" stroke-width="2.4"/>`:'';
+  const stem=n.y<=90?`<line x1="196" y1="${n.y}" x2="196" y2="${n.y+52}" stroke="#0c4d35" stroke-width="3.5"/>`:`<line x1="224" y1="${n.y}" x2="224" y2="${n.y-52}" stroke="#0c4d35" stroke-width="3.5"/>`;
+  $('staff').innerHTML=`<svg viewBox="0 0 380 180" style="width:100%;height:auto;display:block">${lines}${ledger}<text x="38" y="132" font-size="112" font-family="serif" fill="#123325">𝄞</text><ellipse cx="210" cy="${n.y}" rx="15" ry="11" transform="rotate(-14 210 ${n.y})" fill="#0c4d35"/>${stem}</svg>`;
 }
 function nextQ(){
   cur=BANK[Math.floor(Math.random()*BANK.length)];

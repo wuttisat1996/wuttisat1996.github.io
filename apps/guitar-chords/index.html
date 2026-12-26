@@ -14,19 +14,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
 .wrap{max-width:920px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
-h1{font:600 24px Mitr,sans-serif;color:#1e3a8a}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #123325;background:#fff;color:#123325;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 24px Mitr,sans-serif;color:#0c4d35}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.tab{padding:8px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
-.tab.on{background:#ffd23f}
+.tab{padding:8px 16px;border-radius:999px;border:2px solid #123325;background:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.tab.on{background:#10b981}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
-.card{background:#fff;border:2.5px solid #1d1b2e;border-radius:18px;padding:14px;text-align:center;box-shadow:4px 4px 0 #ffd23f}
-.card h2{font:600 22px Mitr,sans-serif;color:#1e3a8a;margin-bottom:6px}
+.card{background:#fff;border:2.5px solid #123325;border-radius:18px;padding:14px;text-align:center;box-shadow:4px 4px 0 #10b981}
+.card h2{font:600 22px Mitr,sans-serif;color:#0c4d35;margin-bottom:6px}
 .card svg{width:140px;height:155px;display:block;margin:0 auto 8px}
-.play{padding:7px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#1e3a8a;color:#fff;font:600 13px Mitr,sans-serif;cursor:pointer}
+.play{padding:7px 16px;border-radius:999px;border:2px solid #123325;background:#0c4d35;color:#fff;font:600 13px Mitr,sans-serif;cursor:pointer}
 .play:active{transform:scale(.95)}
 </style>
 </head>
@@ -86,14 +86,14 @@ function svgChord(c){
   const x0=22,y0=28,sw=19,fh=26;
   let out=`<svg viewBox="0 0 140 155" aria-label="คอร์ด ${c.n}">`;
   for(let i=0;i<6;i++) out+=`<line x1="${x0+i*sw}" y1="${y0}" x2="${x0+i*sw}" y2="${y0+4*fh}" stroke="#334155" stroke-width="${i<3?2:1.3}"/>`;
-  for(let j=0;j<5;j++) out+=`<line x1="${x0}" y1="${y0+j*fh}" x2="${x0+5*sw}" y2="${y0+j*fh}" stroke="#1d1b2e" stroke-width="${j===0?4.5:1.5}"/>`;
+  for(let j=0;j<5;j++) out+=`<line x1="${x0}" y1="${y0+j*fh}" x2="${x0+5*sw}" y2="${y0+j*fh}" stroke="#123325" stroke-width="${j===0?4.5:1.5}"/>`;
   c.f.forEach((fr,i)=>{
     const cx=x0+i*sw;
     if(fr<0) out+=`<text x="${cx}" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#ef4444">×</text>`;
     else if(fr===0) out+=`<circle cx="${cx}" cy="14" r="5" fill="none" stroke="#16a34a" stroke-width="2"/>`;
     else if(fr<=4){
       const cy=y0+(fr-0.5)*fh;
-      out+=`<circle cx="${cx}" cy="${cy}" r="8.5" fill="#1e3a8a"/>`;
+      out+=`<circle cx="${cx}" cy="${cy}" r="8.5" fill="#0c4d35"/>`;
       if(c.fg[i]) out+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${c.fg[i]}</text>`;
     }
   });
