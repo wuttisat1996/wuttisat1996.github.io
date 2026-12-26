@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพเปลี่ยนคีย์เพลง (Chord Transposer) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยนักดนตรีและครู: วางเนื้อเพลงพร้อมคอร์ดแล้วกดเพิ่ม/ลดคีย์เพลงทีละครึ่งเสียงได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/chord-transposer/">
+<meta property="og:title" content="แอพเปลี่ยนคีย์เพลง (Chord Transposer) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="วางเนื้อเพลงพร้อมคอร์ดแล้วกดเพิ่ม/ลดคีย์เพลงได้ทันที พร้อมคัดลอกและพิมพ์ — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/chord-transposer/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:860px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #0c4d35;background:#fff;color:#0c4d35;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#0c4d35}
+.card{background:#fff;border:3px solid #0c4d35;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #10b981;margin-bottom:16px}
+.row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.btn{padding:9px 18px;border-radius:999px;border:2px solid #0c4d35;background:#10b981;color:#fff;font:600 14.5px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#e6f5ec;color:#0c4d35}
+textarea{width:100%;height:160px;border:2px solid #c7e2d3;border-radius:12px;padding:12px;font:15.5px/1.7 Sarabun,sans-serif}
+pre{background:#f4fbf7;border:2px solid #c7e2d3;border-radius:12px;padding:14px;font:600 16px/1.75 Sarabun,sans-serif;white-space:pre-wrap;min-height:120px}
+@media print{.no-print{display:none!important}body{background:#fff}.card{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🔁 แอพเปลี่ยนคีย์เพลง (Transposer)</h1></div>
+  <div class="card no-print">
+    <p style="color:#48695a;margin-bottom:8px">ใส่คอร์ดในวงเล็บเหลี่ยม เช่น <code>[C] สวัสดี [Am] วันนี้ [F] สดใส [G]</code></p>
+    <textarea id="src">[C] วันนี้ท้องฟ้า [Am] แจ่มใสเหลือเกิน
+[F] เดินไปโรงเรียน [G] พร้อมรอยยิ้ม
+[C] เสียงเพลงบรรเลง [Am] ก้องกังวาน
+[F] สนุกสนาน [G] ไปด้วยกัน [C]</textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn alt" id="btn-dn" type="button">−1 ลดคีย์ (ครึ่งเสียง)</button>
+      <span style="font:600 16px Mitr,sans-serif;color:#0c4d35">ปรับคีย์: <b id="semi">0</b></span>
+      <button class="btn" id="btn-up" type="button">+1 เพิ่มคีย์ (ครึ่งเสียง)</button>
+      <button class="btn alt" id="btn-rst" type="button">↺ คีย์เดิม</button>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px" class="no-print">
+      <b style="font:600 16px Mitr,sans-serif;color:#0c4d35">ผลลัพธ์คอร์ดเพลง</b>
+      <div style="display:flex;gap:8px">
+        <button class="btn alt" id="btn-cp" type="button" style="padding:6px 14px;font-size:13px">📋 คัดลอก</button>
+        <button class="btn alt" onclick="window.print()" type="button" style="padding:6px 14px;font-size:13px">🖨️ พิมพ์</button>
+      </div>
+    </div>
+    <pre id="out"></pre>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLAT={Db:'C#',Eb:'D#',Gb:'F#',Ab:'G#',Bb:'A#'};
+let semi=0;
+function trChord(ch){
+  return ch.replace(/([A-G][#b]?)/g,m=>{
+    const norm=FLAT[m]||m;
+    const idx=NOTES.indexOf(norm);
+    return idx<0?m:NOTES[(idx+semi%12+12)%12];
+  });
+}
+function render(){
+  $('semi').textContent=(semi>0?'+':'')+semi;
+  $('out').textContent=$('src').value.replace(/\[([^\]]+)\]/g,(_,c)=>`[${trChord(c)}]`);
+}
+$('btn-dn').onclick=()=>{semi--;render();};
+$('btn-up').onclick=()=>{semi++;render();};
+$('btn-rst').onclick=()=>{semi=0;render();};
+$('src').oninput=render;
+$('btn-cp').onclick=()=>navigator.clipboard?.writeText($('out').textContent).then(()=>{$('btn-cp').textContent='✅ คัดลอกแล้ว';setTimeout(()=>$('btn-cp').textContent='📋 คัดลอก',1400);});
+render();
+</script>
+</body>
+</html>

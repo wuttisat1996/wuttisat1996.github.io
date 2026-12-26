@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพคอร์ดอูคูเลเล่ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="ตารางคอร์ดอูคูเลเล่พื้นฐาน Major Minor 7th พร้อมแผนภาพจับสายและเสียงดีดจริง G-C-E-A — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/ukulele-chords/">
+<meta property="og:title" content="แอพคอร์ดอูคูเลเล่ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ตารางคอร์ดอูคูเลเล่พื้นฐาน Major Minor 7th พร้อมแผนภาพจับสายและเสียงดีดจริง — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/ukulele-chords/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:920px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #0c4d35;background:#fff;color:#0c4d35;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#0c4d35}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{padding:8px 16px;border-radius:999px;border:2px solid #0c4d35;background:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.tab.on{background:#10b981;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.card{background:#fff;border:2.5px solid #0c4d35;border-radius:18px;padding:14px;text-align:center;box-shadow:4px 4px 0 #10b981}
+.card h2{font:600 22px Mitr,sans-serif;color:#0c4d35;margin-bottom:6px}
+.card svg{width:128px;height:148px;display:block;margin:0 auto 8px}
+.play{padding:7px 16px;border-radius:999px;border:2px solid #0c4d35;background:#0c4d35;color:#fff;font:600 13px Mitr,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🪕 แอพคอร์ดอูคูเลเล่ (G-C-E-A)</h1></div>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="all">ทั้งหมด</button>
+    <button class="tab" data-t="maj">Major</button>
+    <button class="tab" data-t="min">Minor</button>
+    <button class="tab" data-t="7">7th</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const BASE=[392.00,261.63,329.63,440.00]; // G4 C4 E4 A4
+const CHORDS=[
+  {n:'C',t:'maj',f:[0,0,0,3],fg:[0,0,0,3]},
+  {n:'D',t:'maj',f:[2,2,2,0],fg:[1,2,3,0]},
+  {n:'F',t:'maj',f:[2,0,1,0],fg:[2,0,1,0]},
+  {n:'G',t:'maj',f:[0,2,3,2],fg:[0,1,3,2]},
+  {n:'A',t:'maj',f:[2,1,0,0],fg:[2,1,0,0]},
+  {n:'Bb',t:'maj',f:[3,2,1,1],fg:[3,2,1,1]},
+  {n:'Am',t:'min',f:[2,0,0,0],fg:[2,0,0,0]},
+  {n:'Dm',t:'min',f:[2,2,1,0],fg:[2,3,1,0]},
+  {n:'Em',t:'min',f:[0,4,3,2],fg:[0,3,2,1]},
+  {n:'Gm',t:'min',f:[0,2,3,1],fg:[0,2,3,1]},
+  {n:'Cm',t:'min',f:[0,3,3,3],fg:[0,1,2,3]},
+  {n:'C7',t:'7',f:[0,0,0,1],fg:[0,0,0,1]},
+  {n:'G7',t:'7',f:[0,2,1,2],fg:[0,2,1,3]},
+  {n:'D7',t:'7',f:[2,2,2,3],fg:[1,1,1,2]},
+  {n:'A7',t:'7',f:[0,1,0,0],fg:[0,1,0,0]},
+  {n:'E7',t:'7',f:[1,2,0,2],fg:[1,2,0,3]}
+];
+let AC=null;
+function strum(frets){
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    frets.forEach((fr,i)=>{
+      const t=AC.currentTime+i*0.045, f=BASE[i]*Math.pow(2,fr/12);
+      const o=AC.createOscillator(), g=AC.createGain();
+      o.type='triangle'; o.frequency.setValueAtTime(f,t);
+      g.gain.setValueAtTime(0.001,t); g.gain.exponentialRampToValueAtTime(0.18,t+0.015); g.gain.exponentialRampToValueAtTime(0.001,t+1.1);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t+1.15);
+    });
+  }catch(e){}
+}
+function svgUke(c){
+  const x0=26,y0=28,sw=25,fh=26;
+  let out=`<svg viewBox="0 0 128 148">`;
+  for(let i=0;i<4;i++) out+=`<line x1="${x0+i*sw}" y1="${y0}" x2="${x0+i*sw}" y2="${y0+4*fh}" stroke="#334155" stroke-width="2"/>`;
+  for(let j=0;j<5;j++) out+=`<line x1="${x0}" y1="${y0+j*fh}" x2="${x0+3*sw}" y2="${y0+j*fh}" stroke="#123325" stroke-width="${j===0?4.5:1.5}"/>`;
+  c.f.forEach((fr,i)=>{
+    const cx=x0+i*sw;
+    if(fr===0) out+=`<circle cx="${cx}" cy="14" r="5" fill="none" stroke="#0f8a5f" stroke-width="2"/>`;
+    else if(fr<=4){
+      const cy=y0+(fr-0.5)*fh;
+      out+=`<circle cx="${cx}" cy="${cy}" r="9" fill="#0c4d35"/>`;
+      if(c.fg[i]) out+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${c.fg[i]}</text>`;
+    }
+  });
+  return out+'</svg>';
+}
+let cur='all';
+function render(){
+  const list=cur==='all'?CHORDS:CHORDS.filter(c=>c.t===cur);
+  document.getElementById('grid').innerHTML=list.map(c=>`<div class="card"><h2>${c.n}</h2>${svgUke(c)}<button class="play" type="button" data-n="${c.n}">♪ ดีดฟังเสียง</button></div>`).join('');
+}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=b.dataset.t;render();};
+document.getElementById('grid').onclick=e=>{const b=e.target.closest('.play');if(!b)return;const c=CHORDS.find(x=>x.n===b.dataset.n);if(c)strum(c.f);};
+render();
+</script>
+</body>
+</html>
