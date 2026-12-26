@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://wuttisat1996.github.io/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"คลังสื่อครูโดฟเดฟ","alternateName":["KruDoveDave","คลังสื่อการสอนครูโดฟเดฟ"],"url":"https://wuttisat1996.github.io/","inLanguage":"th","description":"คลังสื่อการสอนออนไลน์โดยครูวุฒิศาสตร์ เทพอินแดง โรงเรียนบ้านแบง รวมเกมการเรียนรู้ 4 วิชา 11 เกม แบบฝึกทักษะดนตรีโต้ตอบ และแบบทดสอบออนไลน์","author":{"@type":"Person","name":"ครูวุฒิศาสตร์ เทพอินแดง","jobTitle":"ครูชำนาญการ คศ.2","worksFor":{"@type":"School","name":"โรงเรียนบ้านแบง สพป.หนองคาย เขต 2"},"sameAs":["https://www.facebook.com/krudovedave","https://www.youtube.com/@LikeSaraDaily","https://www.tiktok.com/@likesaradaily","https://www.instagram.com/likesaradaily/","https://www.facebook.com/LikeSaraDaily"]}}
+{"@context":"https://schema.org","@type":"WebSite","name":"คลังสื่อครูโดฟเดฟ","alternateName":["KruDoveDave","คลังสื่อการสอนครูโดฟเดฟ"],"url":"https://wuttisat1996.github.io/","inLanguage":"th","description":"คลังสื่อการสอนออนไลน์โดยครูวุฒิศาสตร์ เทพอินแดง โรงเรียนบ้านแบง รวมเกมการเรียนรู้ 4 วิชา 12 เกม แบบฝึกทักษะดนตรีโต้ตอบ และแบบทดสอบออนไลน์","author":{"@type":"Person","name":"ครูวุฒิศาสตร์ เทพอินแดง","jobTitle":"ครูชำนาญการ คศ.2","worksFor":{"@type":"School","name":"โรงเรียนบ้านแบง สพป.หนองคาย เขต 2"},"sameAs":["https://www.facebook.com/krudovedave","https://www.youtube.com/@LikeSaraDaily","https://www.tiktok.com/@likesaradaily","https://www.instagram.com/likesaradaily/","https://www.facebook.com/LikeSaraDaily"]}}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="th_TH">
@@ -369,7 +369,7 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
 <section><div class="wrap">
  <div class="sh"><h2>เมนู</h2><span>เลือกหัวข้อที่ต้องการ</span></div>
  <div class="quick">
-  <a class="q" href="#games" style="--c:#1f9e8a"><i>♪</i><b>เกมการเรียนรู้</b><span>11 เกม 4 วิชา + Melody Land</span></a>
+  <a class="q" href="#games" style="--c:#1f9e8a"><i>♪</i><b>เกมการเรียนรู้</b><span>12 เกม 4 วิชา + Melody Land</span></a>
   <a class="q" href="#ex" style="--c:#d98a1c"><i>✎</i><b>แบบฝึก</b><span>ฝึกจังหวะ โน้ต เปียโน เครื่องดนตรี</span></a>
   <a class="q" href="#quiz" style="--c:#7a4fc9"><i>✓</i><b>แบบทดสอบ</b><span>ทำข้อสอบ รู้คะแนนทันที</span></a>
   <a class="q" href="#profile" style="--c:#2f7dd1"><i>◆</i><b>ประวัติ</b><span>การทำงานและการศึกษา</span></a>
@@ -557,7 +557,7 @@ const GAME_GROUPS=[
   gl.innerHTML=shown.length?shown.map(g=>`<div class="ggrp" style="--c:${g.c}">
    <div class="ggrph"><i>${g.ic}</i><h3>${escg(g.t)}</h3><span>${g.items.length} เกม</span></div>
    <div class="ggrid">${g.items.map(x=>`<article class="gcard">
-    <a class="gthumb" href="games/${x.slug}/index.html" target="_blank" rel="noopener"><img src="img/games/${x.slug}.jpg?v=5" alt="ภาพตัวอย่างเกม ${escg(x.t)}" loading="lazy"></a>
+    <a class="gthumb" href="games/${x.slug}/index.html" target="_blank" rel="noopener"><img src="img/games/${x.slug}.jpg?v=6" alt="ภาพตัวอย่างเกม ${escg(x.t)}" loading="lazy"></a>
     <div class="gbody">
      <div class="gtop"><span class="gnum">เกมที่ ${x.no}${hasPlayed(x.slug)?" ✅":""}</span><span class="gtag">${escg(x.tag)}</span></div>
      <h4>${escg(x.t)}</h4>
@@ -1362,5 +1362,6 @@ document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>
 }
 }
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
 </body>
 </html>
