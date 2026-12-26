@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพฝึกฟังเสียง / ทายโน้ตดนตรี | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="ฝึกโสตทักษะดนตรี ฟังเสียงแล้วทายโน้ต โด-เร-มี-ฟา-ซอล-ลา-ที และทายคอร์ด Major/Minor — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/ear-training/">
+<meta property="og:title" content="แอพฝึกฟังเสียง / ทายโน้ตดนตรี | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ฝึกโสตทักษะดนตรี ฟังเสียงแล้วทายโน้ต โด-เร-มี-ฟา-ซอล-ลา-ที และทายคอร์ด Major/Minor — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/ear-training/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:720px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.pill{padding:5px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#eff6ff;font:600 14px Mitr,sans-serif}
+.mode-row{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.chip{padding:7px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#f8fafc;font:600 14px Mitr,sans-serif;cursor:pointer}
+.chip.on{background:#1e3a8a;color:#fff}
+.play-btn{padding:14px 28px;border-radius:999px;border:2.5px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 17px Mitr,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1d1b2e;margin-bottom:14px}
+.fb{font:600 18px Mitr,sans-serif;min-height:30px;margin-bottom:14px}
+.fb.ok{color:#16a34a}.fb.bad{color:#dc2626}
+.ans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px}
+.abtn{padding:14px 8px;border-radius:14px;border:2.5px solid #1d1b2e;background:#f8fafc;font:600 16px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #cbd5e1}
+.abtn:hover{background:#eff6ff;border-color:#1e3a8a}
+.abtn small{display:block;font:500 12px Sarabun,sans-serif;color:#64748b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>👂 แอพฝึกฟังเสียง / ทายโน้ตดนตรี</h1>
+  </div>
+  <div class="card">
+    <div class="mode-row">
+      <button class="chip on" data-m="note" type="button">🎵 ทายโน้ตเดี่ยว (โด–ที)</button>
+      <button class="chip" data-m="chord" type="button">🎹 ทายคอร์ด (Major / Minor)</button>
+    </div>
+    <div class="stats">
+      <span class="pill" id="st-ok">✅ ถูก: 0</span>
+      <span class="pill" id="st-tot">📊 ทั้งหมด: 0</span>
+      <span class="pill" id="st-str">🔥 ต่อเนื่อง: 0</span>
+    </div>
+    <button class="play-btn" id="btn-play" type="button">🔊 ฟังเสียงโจทย์</button>
+    <div class="fb" id="fb">กดปุ่มฟังเสียงแล้วเลือกคำตอบที่ถูกต้องครับ</div>
+    <div class="ans-grid" id="grid"></div>
+    <div style="margin-top:16px"><button class="chip" id="btn-ref" type="button">♪ ฟังเสียงโด (C4) เทียบก่อน</button></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const NOTES=[
+  {id:'C',th:'โด',f:261.63},{id:'D',th:'เร',f:293.66},{id:'E',th:'มี',f:329.63},
+  {id:'F',th:'ฟา',f:349.23},{id:'G',th:'ซอล',f:392.00},{id:'A',th:'ลา',f:440.00},{id:'B',th:'ที',f:493.88}
+];
+let mode='note', target=null, ok=0, tot=0, str=0, AC=null;
+function playFreq(f, d=0.75, delay=0){
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime+delay, o=AC.createOscillator(), g=AC.createGain();
+    o.type='triangle'; o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0.001,t); g.gain.exponentialRampToValueAtTime(0.24,t+0.02); g.gain.exponentialRampToValueAtTime(0.001,t+d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t+d+0.03);
+  }catch(e){}
+}
+function playTarget(){
+  if(!target) newQ();
+  if(mode==='note') playFreq(target.f, 0.9);
+  else {
+    const base=target.base;
+    const iv=target.type==='maj'?[0,4,7]:[0,3,7];
+    iv.forEach(s=>playFreq(base*Math.pow(2,s/12),1.1));
+  }
+}
+function newQ(){
+  if(mode==='note') target=NOTES[Math.floor(Math.random()*NOTES.length)];
+  else {
+    const root=NOTES[Math.floor(Math.random()*5)];
+    target={base:root.f,type:Math.random()<0.5?'maj':'min',id:Math.random()<0.5?'maj':'min'};
+    target.type=target.id;
+  }
+  renderGrid();
+}
+function renderGrid(){
+  if(mode==='note'){
+    $('grid').innerHTML=NOTES.map(n=>`<button class="abtn" type="button" data-a="${n.id}">${n.th}<small>${n.id}</small></button>`).join('');
+  }else{
+    $('grid').innerHTML=`<button class="abtn" type="button" data-a="maj">Major<small>เสียงสดใส ร่าเริง</small></button><button class="abtn" type="button" data-a="min">Minor<small>เสียงเศร้า นุ่มนวล</small></button>`;
+  }
+}
+function syncStats(){
+  $('st-ok').textContent=`✅ ถูก: ${ok}`;
+  $('st-tot').textContent=`📊 ทั้งหมด: ${tot}`;
+  $('st-str').textContent=`🔥 ต่อเนื่อง: ${str}`;
+}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+  mode=b.dataset.m;
+  document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));
+  $('fb').textContent='กดปุ่มฟังเสียงโจทย์ใหม่ครับ'; $('fb').className='fb';
+  newQ();
+});
+$('btn-play').onclick=playTarget;
+$('btn-ref').onclick=()=>playFreq(261.63,0.9);
+$('grid').onclick=e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  if(!target){playTarget();return;}
+  tot++;
+  if(b.dataset.a===target.id){
+    ok++; str++;
+    $('fb').textContent=mode==='note'?`✅ เก่งมาก! คือเสียง ${target.th} (${target.id})`:`✅ ถูกต้อง! เป็นคอร์ด ${target.type==='maj'?'Major':'Minor'}`;
+    $('fb').className='fb ok';
+  }else{
+    str=0;
+    $('fb').textContent=mode==='note'?`❌ ยังไม่ถูก คำตอบคือ ${target.th} (${target.id})`:`❌ คำตอบคือคอร์ด ${target.type==='maj'?'Major':'Minor'}`;
+    $('fb').className='fb bad';
+  }
+  syncStats();
+  setTimeout(()=>{newQ();playTarget();},950);
+};
+newQ();
+</script>
+</body>
+</html>
