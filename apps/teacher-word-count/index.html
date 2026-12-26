@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพนับคำ & จัดการข้อความ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: นับจำนวนตัวอักษร คำ บรรทัด เวลาอ่าน และจัดรูปแบบข้อความภาษาไทย/อังกฤษ — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-word-count/">
+<meta property="og:title" content="แอพนับคำ & จัดการข้อความ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="นับจำนวนตัวอักษร คำ บรรทัด และจัดรูปแบบข้อความภาษาไทย/อังกฤษทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-word-count/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#f4f7fc;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:820px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1e3a8a;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #3b82f6}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.sum div{background:#e8f0fe;border:2px solid #1e3a8a;border-radius:12px;padding:10px;text-align:center;font-size:13px;color:#475569}
+.sum b{display:block;font:600 24px Mitr,sans-serif;color:#1e3a8a}
+textarea{width:100%;height:210px;border:2px solid #cbd8ee;border-radius:14px;padding:12px;font:15.5px/1.6 Sarabun,sans-serif;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{padding:8px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#e8f0fe;color:#1e3a8a;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.btn.main{background:#3b82f6;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🔤 แอพนับคำ & จัดการข้อความ</h1></div>
+  <div class="card">
+    <div class="sum" id="sum"></div>
+    <textarea id="tx" placeholder="วางข้อความที่ต้องการนับคำหรือจัดรูปแบบที่นี่..."></textarea>
+    <div class="row">
+      <button class="btn" id="b-up" type="button">AA ตัวใหญ่</button>
+      <button class="btn" id="b-lo" type="button">aa ตัวเล็ก</button>
+      <button class="btn" id="b-tr" type="button">ลบบรรทัดว่าง</button>
+      <button class="btn main" id="b-cp" type="button">📋 คัดลอก</button>
+      <button class="btn" id="b-cl" type="button">🗑️ ล้าง</button>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function upd(){
+  const v=$('tx').value;
+  const chars=v.length, noSp=v.replace(/\s+/g,'').length;
+  const words=v.trim()?v.trim().split(/\s+/).length:0;
+  const lines=v?v.split(/\r?\n/).length:0;
+  $('sum').innerHTML=`<div><b>${chars}</b>ตัวอักษร</div><div><b>${noSp}</b>ไม่รวมเว้นวรรค</div><div><b>${words}</b>คำ (เว้นวรรค)</div><div><b>${lines}</b>บรรทัด</div>`;
+}
+$('tx').oninput=upd;
+$('b-up').onclick=()=>{$('tx').value=$('tx').value.toUpperCase();upd();};
+$('b-lo').onclick=()=>{$('tx').value=$('tx').value.toLowerCase();upd();};
+$('b-tr').onclick=()=>{$('tx').value=$('tx').value.split(/\r?\n/).filter(l=>l.trim()).join('\n');upd();};
+$('b-cp').onclick=()=>navigator.clipboard?.writeText($('tx').value).then(()=>{$('b-cp').textContent='✅ คัดลอกแล้ว';setTimeout(()=>$('b-cp').textContent='📋 คัดลอก',1200);});
+$('b-cl').onclick=()=>{$('tx').value='';upd();};
+upd();
+</script>
+</body>
+</html>

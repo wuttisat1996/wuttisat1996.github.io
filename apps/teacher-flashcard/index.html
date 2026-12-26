@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพแฟลชการ์ดคำศัพท์ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: แฟลชการ์ดพลิกดูคำแปล มีชุดคำศัพท์ภาษาอังกฤษ ดนตรี และเพิ่มการ์ดเองได้ — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-flashcard/">
+<meta property="og:title" content="แอพแฟลชการ์ดคำศัพท์ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="แฟลชการ์ดพลิกดูคำแปลสำหรับสอนหน้าห้องเรียน เพิ่มคำศัพท์เองได้ — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-flashcard/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#f4f7fc;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:740px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1e3a8a;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #3b82f6;text-align:center;margin-bottom:16px}
+.fcard{min-height:220px;border:3px solid #1e3a8a;border-radius:20px;background:linear-gradient(135deg,#e8f0fe,#ffffff);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;cursor:pointer;margin:14px 0;user-select:none}
+.fcard.back-side{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff}
+.fword{font:600 clamp(28px,7vw,44px)/1.2 Mitr,sans-serif}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+.btn{padding:9px 18px;border-radius:999px;border:2px solid #1e3a8a;background:#3b82f6;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#e8f0fe;color:#1e3a8a}
+input{padding:8px 10px;border:2px solid #cbd8ee;border-radius:10px;font:14.5px Sarabun,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🗂️ แอพแฟลชการ์ดคำศัพท์</h1></div>
+  <div class="card">
+    <div class="row">
+      <button class="btn alt" data-d="en" type="button">🇬🇧 อังกฤษ–ไทย</button>
+      <button class="btn alt" data-d="music" type="button">🎵 คำศัพท์ดนตรี</button>
+      <button class="btn alt" data-d="custom" type="button">✏️ การ์ดของฉัน</button>
+    </div>
+    <div class="fcard" id="fcard"><div class="fword" id="fword"></div><small id="fhint" style="margin-top:8px;opacity:.75">คลิกที่การ์ดเพื่อพลิกดูคำตอบ</small></div>
+    <div class="row">
+      <button class="btn alt" id="b-prev" type="button">← ก่อนหน้า</button>
+      <span id="idx" style="font:600 15px Mitr,sans-serif;color:#1e3a8a"></span>
+      <button class="btn" id="b-next" type="button">ถัดไป →</button>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font:600 15px Mitr,sans-serif;margin-bottom:8px">➕ เพิ่มการ์ดคำศัพท์ของฉันเอง</div>
+    <div class="row">
+      <input id="nf" placeholder="ด้านหน้า (คำถาม/คำศัพท์)" style="flex:1;min-width:160px">
+      <input id="nb" placeholder="ด้านหลัง (คำแปล/คำตอบ)" style="flex:1;min-width:160px">
+      <button class="btn" id="b-add" type="button">เพิ่มการ์ด</button>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const DECKS={
+  en:[['Apple','แอปเปิล'],['Teacher','คุณครู'],['Library','ห้องสมุด'],['Music','ดนตรี'],['Honesty','ความซื่อสัตย์'],['Computer','คอมพิวเตอร์']],
+  music:[['Piano','เบา (Soft)'],['Forte','ดัง (Loud)'],['Allegro','เร็ว สดใส'],['Andante','ช้าปานกลาง'],['Melody','ทำนองเพลง'],['Rhythm','จังหวะ']]
+};
+let custom=JSON.parse(localStorage.getItem('kd-fc-custom')||'null')||[['สวัสดี','Hello']];
+let deckName='en', i=0, flip=false;
+const getDeck=()=>deckName==='custom'?custom:DECKS[deckName];
+function render(){
+  const d=getDeck(); if(!d.length){$('fword').textContent='ยังไม่มีการ์ด';$('idx').textContent='0/0';return;}
+  if(i>=d.length)i=0; if(i<0)i=d.length-1;
+  $('fcard').classList.toggle('back-side',flip);
+  $('fword').textContent=d[i][flip?1:0];
+  $('fhint').textContent=flip?'คำตอบ / คำแปล (คลิกเพื่อกลับด้าน)':'คลิกที่การ์ดเพื่อพลิกดูคำตอบ';
+  $('idx').textContent=`${i+1} / ${d.length}`;
+}
+$('fcard').onclick=()=>{flip=!flip;render();};
+$('b-prev').onclick=()=>{i--;flip=false;render();};
+$('b-next').onclick=()=>{i++;flip=false;render();};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{deckName=b.dataset.d;i=0;flip=false;render();});
+$('b-add').onclick=()=>{const f=$('nf').value.trim(),b=$('nb').value.trim();if(!f||!b)return;custom.push([f,b]);localStorage.setItem('kd-fc-custom',JSON.stringify(custom));$('nf').value='';$('nb').value='';deckName='custom';i=custom.length-1;flip=false;render();};
+render();
+</script>
+</body>
+</html>
