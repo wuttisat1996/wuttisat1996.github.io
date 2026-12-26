@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพตั้งสายกีตาร์ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="ตั้งสายกีตาร์โปร่ง/ไฟฟ้ามาตรฐาน E A D G B E ด้วยไมโครโฟนแบบเรียลไทม์ พร้อมเสียงเทียบสาย — คลังสื่อครูโดฟเดฟ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:680px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 24px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.note-big{font:600 72px/1 Mitr,sans-serif;color:#1e3a8a;margin:8px 0 4px}
+.note-big.ok{color:#16a34a}
+.hz{font:600 16px Mitr,sans-serif;color:#64748b;margin-bottom:14px}
+.meter{position:relative;height:28px;background:linear-gradient(90deg,#ef4444 0%,#facc15 35%,#22c55e 50%,#facc15 65%,#ef4444 100%);border-radius:999px;border:2.5px solid #1d1b2e;margin:0 auto 10px;max-width:440px}
+.needle{position:absolute;top:-7px;left:50%;width:8px;height:40px;background:#1d1b2e;border-radius:4px;transform:translateX(-50%);transition:left .08s linear}
+.status{font:600 18px Mitr,sans-serif;min-height:28px;margin-bottom:16px}
+.btn-mic{padding:12px 26px;border-radius:999px;border:2.5px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 16px Mitr,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1d1b2e;margin-bottom:20px}
+.btn-mic.on{background:#22c55e;color:#fff}
+.strings{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
+.sbtn{padding:14px 4px;border-radius:14px;border:2.5px solid #1d1b2e;background:#f8fafc;color:#1d1b2e;font:600 16px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #cbd5e1}
+.sbtn small{display:block;font:500 11px Sarabun,sans-serif;color:#64748b}
+.sbtn.act{background:#1e3a8a;color:#fff}.sbtn.act small{color:#bae6fd}
+@media(max-width:480px){.strings{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🎸 แอพตั้งสายกีตาร์</h1>
+  </div>
+  <div class="card">
+    <p style="color:#5c5870;margin-bottom:8px">กดเปิดไมโครโฟนแล้วดีดสายกีตาร์ หรือแตะปุ่มสายด้านล่างเพื่อฟังเสียงเทียบ</p>
+    <div class="note-big" id="note">—</div>
+    <div class="hz" id="hz">0.0 Hz · สายมาตรฐาน (Standard E A D G B E)</div>
+    <div class="meter"><div class="needle" id="needle"></div></div>
+    <div class="status" id="status">พร้อมตั้งสายครับ</div>
+    <button class="btn-mic" id="btn-mic" type="button">🎤 เปิดไมโครโฟนตั้งสาย</button>
+    <div style="font:600 14px Mitr,sans-serif;color:#475569">แตะเพื่อฟังเสียงสายเปล่า</div>
+    <div class="strings" id="strings"></div>
+  </div>
+</div>
+<script>
+const STRINGS=[
+  {s:6,n:'E2',f:82.41,th:'สาย 6 (หนาสุด)'},
+  {s:5,n:'A2',f:110.00,th:'สาย 5'},
+  {s:4,n:'D3',f:146.83,th:'สาย 4'},
+  {s:3,n:'G3',f:196.00,th:'สาย 3'},
+  {s:2,n:'B3',f:246.94,th:'สาย 2'},
+  {s:1,n:'E4',f:329.63,th:'สาย 1 (บางสุด)'}
+];
+const $ = id => document.getElementById(id);
+let AC = null, micOn = false, stream = null, analyser = null, raf = 0;
+
+function playTone(freq){
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended') AC.resume();
+    const t = AC.currentTime;
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(0.28, t+0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, t+1.8);
+    o.connect(g).connect(AC.destination);
+    o.start(t); o.stop(t+1.85);
+  }catch(e){}
+}
+
+$('strings').innerHTML = STRINGS.map(x=>`<button class="sbtn" type="button" data-f="${x.f}" data-n="${x.n}">${x.n}<small>${x.th}</small></button>`).join('');
+$('strings').onclick = e => {
+  const b = e.target.closest('.sbtn'); if(!b) return;
+  document.querySelectorAll('.sbtn').forEach(x=>x.classList.remove('act'));
+  b.classList.add('act');
+  $('note').textContent = b.dataset.n;
+  $('note').classList.remove('ok');
+  $('hz').textContent = `${(+b.dataset.f).toFixed(2)} Hz · เสียงอ้างอิง`;
+  $('status').textContent = `♪ กำลังเล่นเสียงสาย ${b.dataset.n}`;
+  playTone(+b.dataset.f);
+};
+
+function autoCorrelate(buf, sr){
+  let rms=0; for(let i=0;i<buf.length;i++) rms+=buf[i]*buf[i];
+  rms = Math.sqrt(rms/buf.length); if(rms<0.012) return -1;
+  let r1=0, r2=buf.length-1;
+  for(let i=0;i<buf.length/2;i++){ if(Math.abs(buf[i])<0.2){r1=i;break;} }
+  for(let i=1;i<buf.length/2;i++){ if(Math.abs(buf[buf.length-i])<0.2){r2=buf.length-i;break;} }
+  buf = buf.slice(r1,r2);
+  const c = new Array(buf.length).fill(0);
+  for(let i=0;i<buf.length;i++) for(let j=0;j<buf.length-i;j++) c[i]+=buf[j]*buf[j+i];
+  let d=0; while(c[d]>c[d+1]) d++;
+  let maxval=-1, maxpos=-1;
+  for(let i=d;i<buf.length;i++){ if(c[i]>maxval){maxval=c[i];maxpos=i;} }
+  return maxpos>0 ? sr/maxpos : -1;
+}
+
+function updateMic(){
+  if(!micOn) return;
+  const buf = new Float32Array(analyser.fftSize);
+  analyser.getFloatTimeDomainData(buf);
+  const freq = autoCorrelate(buf, AC.sampleRate);
+  if(freq>65 && freq<420){
+    let best = STRINGS[0], minDiff = 1e9;
+    STRINGS.forEach(s=>{ const d = Math.abs(Math.log2(freq/s.f)); if(d<minDiff){minDiff=d;best=s;} });
+    const cents = Math.round(1200 * Math.log2(freq / best.f));
+    $('note').textContent = best.n;
+    $('hz').textContent = `${freq.toFixed(1)} Hz · เป้าหมาย ${best.f.toFixed(1)} Hz (${cents>=0?'+':''}${cents} cents)`;
+    const pct = Math.max(4, Math.min(96, 50 + cents));
+    $('needle').style.left = pct + '%';
+    const ok = Math.abs(cents) <= 5;
+    $('note').classList.toggle('ok', ok);
+    $('status').textContent = ok ? '✅ ตรงแล้ว! เป๊ะมากครับ' : cents < 0 ? '⬆️ สายต่ำไป — ขันให้ตึงขึ้น' : '⬇️ สายสูงไป — ผ่อนลงนิดนึง';
+    document.querySelectorAll('.sbtn').forEach(x=>x.classList.toggle('act', x.dataset.n===best.n));
+  }
+  raf = requestAnimationFrame(updateMic);
+}
+
+$('btn-mic').onclick = async () => {
+  if(micOn){
+    micOn=false; cancelAnimationFrame(raf);
+    stream?.getTracks().forEach(t=>t.stop());
+    $('btn-mic').textContent='🎤 เปิดไมโครโฟนตั้งสาย';
+    $('btn-mic').classList.remove('on');
+    $('status').textContent='ปิดไมโครโฟนแล้ว';
+    return;
+  }
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended') await AC.resume();
+    stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const src = AC.createMediaStreamSource(stream);
+    analyser = AC.createAnalyser(); analyser.fftSize = 2048;
+    src.connect(analyser);
+    micOn = true;
+    $('btn-mic').textContent='⏹️ ปิดไมโครโฟน';
+    $('btn-mic').classList.add('on');
+    $('status').textContent='ดีดสายกีตาร์ใกล้ๆ ไมค์ได้เลยครับ...';
+    updateMic();
+  }catch(e){
+    $('status').textContent='ไม่สามารถเข้าถึงไมโครโฟนได้ (ใช้ปุ่มฟังเสียงเทียบแทนได้ครับ)';
+  }
+};
+</script>
+</body>
+</html>

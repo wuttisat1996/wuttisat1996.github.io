@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>นาฬิกาจับเวลา & กระดานคะแนน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: นาฬิกาจับเวลาถอยหลังจอใหญ่สำหรับหน้าห้องเรียน พร้อมกระดานคะแนนทีม — คลังสื่อครูโดฟเดฟ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #ffd23f;margin-bottom:16px;text-align:center}
+.clock{font:600 clamp(56px,12vw,96px)/1 Mitr,sans-serif;color:#1e3a8a;margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.clock.warn{color:#e2492d}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+.btn{padding:9px 18px;border-radius:999px;border:2.5px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 14.5px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #1d1b2e}
+.btn.alt{background:#1e3a8a;color:#fff}
+.btn.sm{padding:6px 12px;font-size:13px;background:#f8fafc}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:12px}
+.team{background:#f8fafc;border:2.5px solid #1d1b2e;border-radius:16px;padding:12px}
+.team.lead{background:#fefce8;border-color:#f59e0b}
+.team input{width:100%;text-align:center;border:0;background:transparent;font:600 17px Mitr,sans-serif;color:#1e3a8a;margin-bottom:4px}
+.tscore{font:600 42px/1.1 Mitr,sans-serif;margin-bottom:8px}
+.tbtns{display:flex;gap:6px;justify-content:center}
+.tbtns button{padding:6px 11px;border-radius:10px;border:2px solid #1d1b2e;background:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.tbtns .p{background:#22c55e;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>⏱️ นาฬิกาจับเวลา & กระดานคะแนน</h1>
+  </div>
+  <div class="card">
+    <div style="font:600 15px Mitr,sans-serif;color:#64748b">นาฬิกาจับเวลาถอยหลังสำหรับทำกิจกรรมหน้าห้อง</div>
+    <div class="clock" id="clock">03:00</div>
+    <div class="row">
+      <button class="btn sm" data-s="60">1 นาที</button>
+      <button class="btn sm" data-s="180">3 นาที</button>
+      <button class="btn sm" data-s="300">5 นาที</button>
+      <button class="btn sm" data-s="600">10 นาที</button>
+      <button class="btn sm" data-s="900">15 นาที</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="btn-go" type="button">▶ เริ่มจับเวลา</button>
+      <button class="btn alt" id="btn-rst" type="button">↺ รีเซ็ต</button>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <h2 style="font:600 20px Mitr,sans-serif;color:#1e3a8a">🏆 กระดานคะแนนทีม</h2>
+      <div style="display:flex;gap:8px">
+        <button class="btn sm" id="btn-add" type="button">➕ เพิ่มทีม</button>
+        <button class="btn sm" id="btn-clr" type="button">↺ รีเซ็ตแต้ม</button>
+      </div>
+    </div>
+    <div class="teams" id="teams"></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let baseSec=180, sec=180, timer=null;
+function fmt(s){const m=Math.floor(s/60),r=s%60;return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;}
+function alarm(){
+  try{const a=new(window.AudioContext||window.webkitAudioContext)();[880,660,880].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=0.1;o.connect(g).connect(a.destination);o.start(a.currentTime+i*0.25);o.stop(a.currentTime+i*0.25+0.2);});}catch(e){}
+}
+function drawClock(){ $('clock').textContent=fmt(sec); $('clock').classList.toggle('warn',sec<=10); }
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{clearInterval(timer);timer=null;$('btn-go').textContent='▶ เริ่มจับเวลา';baseSec=+b.dataset.s;sec=baseSec;drawClock();});
+$('btn-go').onclick=()=>{
+  if(timer){clearInterval(timer);timer=null;$('btn-go').textContent='▶ เริ่มต่อ';return;}
+  if(sec<=0)sec=baseSec;
+  $('btn-go').textContent='⏸ หยุดชั่วคราว';
+  timer=setInterval(()=>{sec--;drawClock();if(sec<=0){clearInterval(timer);timer=null;$('btn-go').textContent='▶ เริ่มใหม่';alarm();}},1000);
+};
+$('btn-rst').onclick=()=>{clearInterval(timer);timer=null;$('btn-go').textContent='▶ เริ่มจับเวลา';sec=baseSec;drawClock();};
+
+let teams=JSON.parse(localStorage.getItem('kd-tt-teams')||'null')||[
+  {n:'ทีมสีแดง',s:0},{n:'ทีมสีฟ้า',s:0},{n:'ทีมสีเขียว',s:0},{n:'ทีมสีเหลือง',s:0}
+];
+function saveT(){localStorage.setItem('kd-tt-teams',JSON.stringify(teams));}
+function renderT(){
+  const max=Math.max(1,...teams.map(t=>t.s));
+  $('teams').innerHTML=teams.map((t,i)=>`<div class="team${t.s===max&&t.s>0?' lead':''}"><input value="${t.n.replace(/"/g,'&quot;')}" data-ni="${i}"><div class="tscore">${t.s}</div><div class="tbtns"><button data-d="-1" data-i="${i}">-1</button><button class="p" data-d="1" data-i="${i}">+1</button><button class="p" data-d="5" data-i="${i}">+5</button></div></div>`).join('');
+}
+$('teams').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;teams[+b.dataset.i].s=Math.max(0,teams[+b.dataset.i].s+ +b.dataset.d);saveT();renderT();};
+$('teams').oninput=e=>{if(e.target.dataset.ni!=null){teams[+e.target.dataset.ni].n=e.target.value;saveT();}};
+$('btn-add').onclick=()=>{teams.push({n:'ทีมที่ '+(teams.length+1),s:0});saveT();renderT();};
+$('btn-clr').onclick=()=>{teams.forEach(t=>t.s=0);saveT();renderT();};
+drawClock();renderT();
+</script>
+</body>
+</html>

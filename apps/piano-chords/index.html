@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพคอร์ดเปียโน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="คีย์บอร์ดเปียโน 2 อ็อกเทฟ พร้อมไฮไลต์คอร์ด Major Minor 7th Maj7 m7 Sus4 และปุ่มเล่นเสียงจริง — คลังสื่อครูโดฟเดฟ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:920px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 24px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #ffd23f}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.chip{padding:7px 12px;border-radius:10px;border:2px solid #1d1b2e;background:#f8fafc;font:600 14px Mitr,sans-serif;cursor:pointer}
+.chip.on{background:#1e3a8a;color:#fff}
+.info{text-align:center;margin:10px 0 14px;font:600 18px Mitr,sans-serif;color:#1e3a8a}
+.info small{display:block;font:500 14px Sarabun,sans-serif;color:#475569}
+.pwrap{overflow-x:auto;padding-bottom:6px}
+.piano{position:relative;display:flex;width:784px;height:185px;margin:0 auto;user-select:none}
+.wkey{flex:1;height:100%;background:#fff;border:2px solid #1d1b2e;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:600 12px Mitr,sans-serif;color:#64748b;cursor:pointer}
+.wkey.hl{background:#ffd23f;color:#1d1b2e}
+.wkey:active{background:#facc15}
+.bkey{position:absolute;top:0;width:36px;height:112px;background:#1d1b2e;border:2px solid #000;border-radius:0 0 6px 6px;z-index:2;cursor:pointer;color:#94a3b8;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:600 10px Mitr,sans-serif}
+.bkey.hl{background:#e2492d;color:#fff}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.btn{padding:10px 20px;border-radius:999px;border:2.5px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 15px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #1d1b2e}
+.btn.alt{background:#1e3a8a;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🎹 แอพคอร์ดเปียโน</h1>
+  </div>
+  <div class="card">
+    <div class="row" id="roots"></div>
+    <div class="row" id="quals"></div>
+    <div class="info" id="info"></div>
+    <div class="pwrap"><div class="piano" id="piano"></div></div>
+    <div class="acts">
+      <button class="btn" id="btn-chord" type="button">♪ กดเล่นคอร์ดพร้อมกัน</button>
+      <button class="btn alt" id="btn-arp" type="button">♫ เล่นทีละโน้ต (Arpeggio)</button>
+    </div>
+  </div>
+</div>
+<script>
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const TH=['โด','โด#','เร','เร#','มี','ฟา','ฟา#','ซอล','ซอล#','ลา','ลา#','ที'];
+const QUALS=[
+  {id:'maj',l:'Major',iv:[0,4,7]},
+  {id:'min',l:'Minor',iv:[0,3,7]},
+  {id:'7',l:'7',iv:[0,4,7,10]},
+  {id:'maj7',l:'Maj7',iv:[0,4,7,11]},
+  {id:'m7',l:'m7',iv:[0,3,7,10]},
+  {id:'sus4',l:'Sus4',iv:[0,5,7]}
+];
+let root=0, qual=QUALS[0], AC=null;
+function playMidi(m, delay=0, dur=1.0){
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const f=440*Math.pow(2,(m-69)/12), t=AC.currentTime+delay;
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.type='triangle';o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0.001,t);g.gain.exponentialRampToValueAtTime(0.22,t+0.015);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+0.03);
+  }catch(e){}
+}
+
+const WHITE_IDX=[0,2,4,5,7,9,11];
+const piano=document.getElementById('piano');
+const keyEls={};
+let wPos=0;
+for(let oct=4;oct<=5;oct++){
+  for(let n=0;n<12;n++){
+    const midi=(oct+1)*12+n;
+    const isB=NAMES[n].includes('#');
+    const el=document.createElement('div');
+    if(!isB){
+      el.className='wkey'; el.textContent=NAMES[n]+oct;
+      piano.appendChild(el); wPos++;
+    }else{
+      el.className='bkey'; el.textContent=NAMES[n];
+      el.style.left=(wPos*56-18)+'px';
+      piano.appendChild(el);
+    }
+    el.onclick=()=>playMidi(midi,0,0.8);
+    keyEls[midi]=el;
+  }
+}
+
+function getNotes(){ return qual.iv.map(i=>60+root+i); }
+function render(){
+  document.getElementById('roots').innerHTML=NAMES.map((n,i)=>`<button class="chip${i===root?' on':''}" data-r="${i}">${n}</button>`).join('');
+  document.getElementById('quals').innerHTML=QUALS.map(q=>`<button class="chip${q.id===qual.id?' on':''}" data-q="${q.id}">${q.l}</button>`).join('');
+  const notes=getNotes();
+  Object.values(keyEls).forEach(el=>el.classList.remove('hl'));
+  notes.forEach(m=>{if(keyEls[m])keyEls[m].classList.add('hl');});
+  const en=notes.map(m=>NAMES[m%12]).join(' - ');
+  const th=notes.map(m=>TH[m%12]).join(' - ');
+  document.getElementById('info').innerHTML=`คอร์ด ${NAMES[root]}${qual.id==='maj'?'':qual.l}<small>${en} · (${th})</small>`;
+}
+document.getElementById('roots').onclick=e=>{const b=e.target.closest('[data-r]');if(b){root=+b.dataset.r;render();}};
+document.getElementById('quals').onclick=e=>{const b=e.target.closest('[data-q]');if(b){qual=QUALS.find(q=>q.id===b.dataset.q);render();}};
+document.getElementById('btn-chord').onclick=()=>getNotes().forEach(m=>playMidi(m,0,1.2));
+document.getElementById('btn-arp').onclick=()=>getNotes().forEach((m,i)=>playMidi(m,i*0.22,0.9));
+render();
+</script>
+</body>
+</html>

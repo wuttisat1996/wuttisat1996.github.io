@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>วงล้อสุ่มชื่อ & แบ่งกลุ่ม | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: วงล้อสุ่มชื่อนักเรียนหน้าห้องเรียน และระบบแบ่งกลุ่มอัตโนมัติ — คลังสื่อครูโดฟเดฟ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr);gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #ffd23f}
+.wheel-box{position:relative;width:min(360px,80vw);margin:0 auto 14px;aspect-ratio:1/1}
+canvas{width:100%;height:100%;display:block}
+.ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #e2492d;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.win{text-align:center;font:600 22px Mitr,sans-serif;color:#e2492d;min-height:34px;margin-bottom:10px}
+.btn{padding:10px 20px;border-radius:999px;border:2.5px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 15px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #1d1b2e}
+.btn.alt{background:#1e3a8a;color:#fff}
+textarea{width:100%;height:200px;border:2px solid #cbd5e1;border-radius:12px;padding:10px;font:15px/1.5 Sarabun,sans-serif;margin:8px 0 10px}
+.grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.grp{background:#f8fafc;border:2px solid #1e3a8a;border-radius:12px;padding:10px}
+.grp h3{font:600 15px Mitr,sans-serif;color:#1e3a8a;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🎡 วงล้อสุ่มชื่อ & แบ่งกลุ่มนักเรียน</h1>
+  </div>
+  <div class="grid">
+    <div class="card" style="text-align:center">
+      <div class="wheel-box"><div class="ptr"></div><canvas id="cv" width="420" height="420"></canvas></div>
+      <div class="win" id="win">กดปุ่มหมุนวงล้อได้เลยครับ!</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn" id="btn-spin" type="button">🎡 หมุนวงล้อสุ่มชื่อ</button>
+        <label style="display:inline-flex;align-items:center;gap:6px;font:600 13.5px Sarabun,sans-serif"><input type="checkbox" id="rm-win"> ตัดชื่อที่ออกแล้ว</label>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font:600 16px Mitr,sans-serif">📋 รายชื่อนักเรียน (บรรทัดละ 1 ชื่อ)</div>
+      <textarea id="names"></textarea>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label style="font:600 14px Sarabun,sans-serif">แบ่งเป็น <input id="gnum" type="number" min="2" max="12" value="4" style="width:58px;padding:4px 6px;border:2px solid #cbd5e1;border-radius:8px;font:600 14px Mitr"> กลุ่ม</label>
+        <button class="btn alt" id="btn-grp" type="button">👥 สุ่มแบ่งกลุ่ม</button>
+        <button class="btn" id="btn-cp" type="button" style="display:none">📋 คัดลอกผล</button>
+      </div>
+      <div class="grps" id="grps"></div>
+    </div>
+  </div>
+</div>
+<script>
+const DEFAULT=['ด.ช.ก้อง','ด.ญ.ฟ้า','ด.ช.วิน','ด.ญ.พลอย','ด.ช.ภูมิ','ด.ญ.มะลิ','ด.ช.เต้','ด.ญ.นิ้ง'].join('\n');
+const COLS=['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316'];
+const $=id=>document.getElementById(id);
+$('names').value=localStorage.getItem('kd-tw-names')||DEFAULT;
+const getList=()=>$('names').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+const save=()=>localStorage.setItem('kd-tw-names',$('names').value);
+
+const cv=$('cv'), ctx=cv.getContext('2d');
+let angle=0, spinning=false, lastGrpText='';
+function draw(){
+  const list=getList(), R=200, cx=210, cy=210;
+  ctx.clearRect(0,0,420,420);
+  if(!list.length){ctx.fillStyle='#cbd5e1';ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();return;}
+  const arc=Math.PI*2/list.length;
+  list.forEach((n,i)=>{
+    const a0=angle+i*arc, a1=a0+arc;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,a0,a1);ctx.closePath();
+    ctx.fillStyle=COLS[i%COLS.length];ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(a0+arc/2);ctx.textAlign='right';
+    ctx.fillStyle='#fff';ctx.font='600 18px Mitr,sans-serif';ctx.fillText(n.slice(0,14),R-16,6);ctx.restore();
+  });
+  ctx.beginPath();ctx.arc(cx,cy,22,0,Math.PI*2);ctx.fillStyle='#1d1b2e';ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy,14,0,Math.PI*2);ctx.fillStyle='#ffd23f';ctx.fill();
+}
+function beep(f,d=0.12){
+  try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=0.08;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d);}catch(e){}
+}
+$('names').oninput=()=>{save();draw();};
+$('btn-spin').onclick=()=>{
+  const list=getList();if(!list.length||spinning)return;
+  spinning=true;
+  const dur=3000, start=performance.now(), aStart=angle, delta=Math.PI*8+Math.random()*Math.PI*4;
+  const step=now=>{
+    const t=Math.min(1,(now-start)/dur), ease=1-Math.pow(1-t,3);
+    angle=aStart+delta*ease;draw();
+    if(t<1)requestAnimationFrame(step);
+    else{
+      spinning=false;
+      const arc=Math.PI*2/list.length;
+      const norm=((-Math.PI/2-angle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+      const idx=Math.floor(norm/arc)%list.length;
+      const winner=list[idx];
+      $('win').textContent=`🎉 ผู้โชคดี: ${winner}!`;
+      beep(880,0.2);
+      if($('rm-win').checked){const nl=list.filter((_,i)=>i!==idx);$('names').value=nl.join('\n');save();draw();}
+    }
+  };
+  requestAnimationFrame(step);
+};
+$('btn-grp').onclick=()=>{
+  const list=getList().sort(()=>Math.random()-0.5);
+  const k=Math.max(2,Math.min(12,+$('gnum').value||4));
+  const gs=Array.from({length:k},()=>[]);
+  list.forEach((n,i)=>gs[i%k].push(n));
+  $('grps').innerHTML=gs.map((g,i)=>`<div class="grp"><h3>กลุ่มที่ ${i+1} (${g.length} คน)</h3>${g.map(x=>`<div>• ${x}</div>`).join('')}</div>`).join('');
+  lastGrpText=gs.map((g,i)=>`กลุ่มที่ ${i+1}: ${g.join(', ')}`).join('\n');
+  $('btn-cp').style.display='inline-block';
+};
+$('btn-cp').onclick=()=>navigator.clipboard?.writeText(lastGrpText).then(()=>{ $('btn-cp').textContent='✅ คัดลอกแล้ว';setTimeout(()=>$('btn-cp').textContent='📋 คัดลอกผล',1400); });
+draw();
+</script>
+</body>
+</html>

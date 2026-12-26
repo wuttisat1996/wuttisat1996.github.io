@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพจังหวะกลองพื้นฐาน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องตีจังหวะกลอง 16 จังหวะ พร้อมจังหวะสำเร็จรูป ป๊อป ร็อก บอสซา มาร์ช รำวงไทย และปรับ BPM ได้ — คลังสื่อครูโดฟเดฟ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:940px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 24px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #ffd23f}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.btn{padding:9px 18px;border-radius:999px;border:2.5px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 14.5px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #1d1b2e}
+.btn.on{background:#22c55e;color:#fff}
+.btn.alt{background:#f8fafc}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pre{padding:6px 12px;border-radius:999px;border:2px solid #1d1b2e;background:#eff6ff;font:600 13px Mitr,sans-serif;cursor:pointer}
+.seq{overflow-x:auto}
+.srow{display:grid;grid-template-columns:100px repeat(16,minmax(28px,1fr));gap:4px;align-items:center;margin-bottom:6px;min-width:620px}
+.slb{font:600 13.5px Mitr,sans-serif}
+.pad{height:38px;border-radius:7px;border:2px solid #cbd5e1;background:#f8fafc;cursor:pointer}
+.pad.beat{border-color:#94a3b8}
+.pad.on{background:#1e3a8a;border-color:#1d1b2e}
+.pad.cur{outline:3px solid #facc15}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🥁 แอพจังหวะกลองพื้นฐาน</h1>
+  </div>
+  <div class="card">
+    <div class="ctrl">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="btn-play" type="button">▶ เล่นจังหวะ</button>
+        <button class="btn alt" id="btn-clr" type="button">🗑️ ล้างทั้งหมด</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font:600 14px Mitr,sans-serif">
+        <span>ความเร็ว: <b id="bpm-v">105</b> BPM</span>
+        <input id="bpm" type="range" min="60" max="180" value="105">
+      </div>
+    </div>
+    <div class="presets">
+      <button class="pre" data-p="pop">🎵 ป๊อปพื้นฐาน</button>
+      <button class="pre" data-p="rock">🎸 ร็อกมันส์ๆ</button>
+      <button class="pre" data-p="march">🎺 มาร์ชโรงเรียน</button>
+      <button class="pre" data-p="ramwong">🪘 รำวงไทย</button>
+    </div>
+    <div class="seq" id="seq"></div>
+  </div>
+</div>
+<script>
+const TRACKS=[
+  {id:'kick',n:'🔊 กระเดื่อง'},
+  {id:'snare',n:'💥 สแนร์'},
+  {id:'hat',n:'✨ ไฮแฮท'},
+  {id:'clap',n:'👏 ปรบมือ'}
+];
+const PRESETS={
+  pop:{bpm:105,g:[[1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0]]},
+  rock:{bpm:122,g:[[1,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0]]},
+  march:{bpm:116,g:[[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0,0,0,1,1,1,0,1,0],[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]},
+  ramwong:{bpm:100,g:[[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0],[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0]]}
+};
+let grid=PRESETS.pop.g.map(r=>r.slice()), bpm=105, playing=false, step=0, timer=null, AC=null;
+
+function hit(id){
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime;
+    if(id==='kick'){
+      const o=AC.createOscillator(),g=AC.createGain();
+      o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+0.12);
+      g.gain.setValueAtTime(0.45,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);
+      o.connect(g).connect(AC.destination);o.start(t);o.stop(t+0.2);
+    }else{
+      const b=AC.createBuffer(1,AC.sampleRate*0.14|0,AC.sampleRate),d=b.getChannelData(0);
+      for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+      const s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();
+      s.buffer=b;f.type='highpass';f.frequency.value=id==='hat'?5500:id==='clap'?1800:1200;
+      g.gain.value=id==='hat'?0.18:0.32;
+      s.connect(f).connect(g).connect(AC.destination);s.start(t);
+    }
+  }catch(e){}
+}
+function render(){
+  document.getElementById('seq').innerHTML=TRACKS.map((tr,ti)=>`<div class="srow"><div class="slb">${tr.n}</div>${grid[ti].map((v,si)=>`<button type="button" class="pad${si%4===0?' beat':''}${v?' on':''}${playing&&si===step?' cur':''}" data-t="${ti}" data-s="${si}" aria-label="${tr.n} จังหวะ ${si+1}"></button>`).join('')}</div>`).join('');
+}
+function tick(){
+  for(let ti=0;ti<4;ti++) if(grid[ti][step]) hit(TRACKS[ti].id);
+  document.querySelectorAll('.pad').forEach(p=>p.classList.toggle('cur', +p.dataset.s===step));
+  step=(step+1)%16;
+}
+function restartTimer(){
+  clearInterval(timer);
+  if(playing) timer=setInterval(tick, (60000/bpm)/4);
+}
+document.getElementById('seq').onclick=e=>{
+  const p=e.target.closest('.pad');if(!p)return;
+  const ti=+p.dataset.t,si=+p.dataset.s;
+  grid[ti][si]=grid[ti][si]?0:1;
+  p.classList.toggle('on',!!grid[ti][si]);
+  if(grid[ti][si]) hit(TRACKS[ti].id);
+};
+document.getElementById('btn-play').onclick=()=>{
+  playing=!playing;
+  const b=document.getElementById('btn-play');
+  b.textContent=playing?'⏹️ หยุด':'▶ เล่นจังหวะ';
+  b.classList.toggle('on',playing);
+  if(playing){step=0;tick();restartTimer();}else{clearInterval(timer);document.querySelectorAll('.pad').forEach(p=>p.classList.remove('cur'));}
+};
+document.getElementById('btn-clr').onclick=()=>{grid=grid.map(r=>r.map(()=>0));render();};
+document.getElementById('bpm').oninput=e=>{bpm=+e.target.value;document.getElementById('bpm-v').textContent=bpm;restartTimer();};
+document.querySelectorAll('.pre').forEach(b=>b.onclick=()=>{
+  const pr=PRESETS[b.dataset.p];bpm=pr.bpm;grid=pr.g.map(r=>r.slice());
+  document.getElementById('bpm').value=bpm;document.getElementById('bpm-v').textContent=bpm;
+  render();restartTimer();
+});
+render();
+</script>
+</body>
+</html>

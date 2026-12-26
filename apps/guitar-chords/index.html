@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพคอร์ดกีตาร์ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="รวมตารางคอร์ดกีตาร์พื้นฐาน Major Minor 7th พร้อมแผนภาพนิ้วและปุ่มดีดฟังเสียงจริง — คลังสื่อครูโดฟเดฟ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:920px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 24px Mitr,sans-serif;color:#1e3a8a}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{padding:8px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.tab.on{background:#ffd23f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
+.card{background:#fff;border:2.5px solid #1d1b2e;border-radius:18px;padding:14px;text-align:center;box-shadow:4px 4px 0 #ffd23f}
+.card h2{font:600 22px Mitr,sans-serif;color:#1e3a8a;margin-bottom:6px}
+.card svg{width:140px;height:155px;display:block;margin:0 auto 8px}
+.play{padding:7px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#1e3a8a;color:#fff;font:600 13px Mitr,sans-serif;cursor:pointer}
+.play:active{transform:scale(.95)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🎶 แอพคอร์ดกีตาร์พื้นฐาน</h1>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="all">ทั้งหมด</button>
+    <button class="tab" data-t="maj">Major</button>
+    <button class="tab" data-t="min">Minor</button>
+    <button class="tab" data-t="7">7th</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const BASE=[82.41,110,146.83,196,246.94,329.63];
+const CHORDS=[
+  {n:'C',t:'maj',f:[-1,3,2,0,1,0],fg:[0,3,2,0,1,0]},
+  {n:'D',t:'maj',f:[-1,-1,0,2,3,2],fg:[0,0,0,1,3,2]},
+  {n:'E',t:'maj',f:[0,2,2,1,0,0],fg:[0,2,3,1,0,0]},
+  {n:'F',t:'maj',f:[1,3,3,2,1,1],fg:[1,3,4,2,1,1]},
+  {n:'G',t:'maj',f:[3,2,0,0,0,3],fg:[2,1,0,0,0,3]},
+  {n:'A',t:'maj',f:[-1,0,2,2,2,0],fg:[0,0,1,2,3,0]},
+  {n:'B',t:'maj',f:[-1,2,4,4,4,2],fg:[0,1,2,3,4,1]},
+  {n:'Am',t:'min',f:[-1,0,2,2,1,0],fg:[0,0,2,3,1,0]},
+  {n:'Dm',t:'min',f:[-1,-1,0,2,3,1],fg:[0,0,0,2,3,1]},
+  {n:'Em',t:'min',f:[0,2,2,0,0,0],fg:[0,2,3,0,0,0]},
+  {n:'Bm',t:'min',f:[-1,2,4,4,3,2],fg:[0,1,3,4,2,1]},
+  {n:'C7',t:'7',f:[-1,3,2,3,1,0],fg:[0,3,2,4,1,0]},
+  {n:'D7',t:'7',f:[-1,-1,0,2,1,2],fg:[0,0,0,2,1,3]},
+  {n:'E7',t:'7',f:[0,2,0,1,0,0],fg:[0,2,0,1,0,0]},
+  {n:'G7',t:'7',f:[3,2,0,0,0,1],fg:[3,2,0,0,0,1]},
+  {n:'A7',t:'7',f:[-1,0,2,0,2,0],fg:[0,0,2,0,3,0]}
+];
+let AC=null;
+function strum(frets){
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    let delay=0;
+    frets.forEach((fr,i)=>{
+      if(fr<0)return;
+      const freq=BASE[i]*Math.pow(2,fr/12);
+      const t=AC.currentTime+delay;
+      const o=AC.createOscillator(),g=AC.createGain();
+      o.type='triangle';o.frequency.setValueAtTime(freq,t);
+      g.gain.setValueAtTime(0.001,t);g.gain.exponentialRampToValueAtTime(0.14,t+0.015);g.gain.exponentialRampToValueAtTime(0.001,t+1.4);
+      o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.45);
+      delay+=0.045;
+    });
+  }catch(e){}
+}
+function svgChord(c){
+  const x0=22,y0=28,sw=19,fh=26;
+  let out=`<svg viewBox="0 0 140 155" aria-label="คอร์ด ${c.n}">`;
+  for(let i=0;i<6;i++) out+=`<line x1="${x0+i*sw}" y1="${y0}" x2="${x0+i*sw}" y2="${y0+4*fh}" stroke="#334155" stroke-width="${i<3?2:1.3}"/>`;
+  for(let j=0;j<5;j++) out+=`<line x1="${x0}" y1="${y0+j*fh}" x2="${x0+5*sw}" y2="${y0+j*fh}" stroke="#1d1b2e" stroke-width="${j===0?4.5:1.5}"/>`;
+  c.f.forEach((fr,i)=>{
+    const cx=x0+i*sw;
+    if(fr<0) out+=`<text x="${cx}" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#ef4444">×</text>`;
+    else if(fr===0) out+=`<circle cx="${cx}" cy="14" r="5" fill="none" stroke="#16a34a" stroke-width="2"/>`;
+    else if(fr<=4){
+      const cy=y0+(fr-0.5)*fh;
+      out+=`<circle cx="${cx}" cy="${cy}" r="8.5" fill="#1e3a8a"/>`;
+      if(c.fg[i]) out+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${c.fg[i]}</text>`;
+    }
+  });
+  return out+'</svg>';
+}
+let cur='all';
+function render(){
+  const list=cur==='all'?CHORDS:CHORDS.filter(c=>c.t===cur);
+  document.getElementById('grid').innerHTML=list.map(c=>`<div class="card"><h2>${c.n}</h2>${svgChord(c)}<button class="play" type="button" data-n="${c.n}">♪ ดีดฟังเสียง</button></div>`).join('');
+}
+document.getElementById('tabs').onclick=e=>{
+  const b=e.target.closest('.tab');if(!b)return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');cur=b.dataset.t;render();
+};
+document.getElementById('grid').onclick=e=>{
+  const b=e.target.closest('.play');if(!b)return;
+  const c=CHORDS.find(x=>x.n===b.dataset.n);if(c)strum(c.f);
+};
+render();
+</script>
+</body>
+</html>
