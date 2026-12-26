@@ -25,6 +25,8 @@
 <meta name="twitter:description" content="เกมการเรียนรู้ แบบฝึกดนตรี และแบบทดสอบออนไลน์ เล่นได้ทั้งมือถือและคอม">
 <meta name="twitter:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd23f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@700&family=Mitr:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -377,7 +379,12 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
 </div>
 
 <section class="page" id="p-games"><div class="wrap">
- <div class="sh"><h2>เกมการเรียนรู้</h2><span>11 เกม 4 วิชา · เล่นได้ทุกอุปกรณ์</span></div>
+ <div class="sh"><h2>เกมการเรียนรู้</h2><span>12 เกม 4 วิชา · เล่นได้ทุกอุปกรณ์</span></div>
+ <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
+  <input id="g-search" type="search" placeholder="🔍 ค้นหาเกม เช่น 3D, คอม, ดนตรี, ทำฟาร์ม..." style="flex:1;min-width:210px;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Sarabun,sans-serif">
+  <button type="button" id="g-rand" style="padding:9px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 14px Mitr,sans-serif;cursor:pointer;box-shadow:2px 2px 0 #1d1b2e">🎲 สุ่มเกมเล่น</button>
+ </div>
+ <div id="g-pass" style="margin-bottom:12px;padding:10px 14px;border-radius:14px;background:var(--soft);border:2px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:600 14px Sarabun,sans-serif"></div>
  <div class="gtabs" id="g-tabs" role="tablist" aria-label="เลือกดูเกมตามวิชา"></div>
  <div class="gfeat-wrap" id="g-feat">
   <div class="feature">
@@ -392,13 +399,13 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
    </div>
   </div>
   <div class="feature">
-   <a class="feat-img" href="games/melody-land/index.html" target="_blank" rel="noopener"><img src="img/games/melody-land.jpg" alt="ภาพตัวอย่างเกม Melody Land ดินแดนแห่งเสียงเพลง"></a>
+   <a class="feat-img" href="https://melody-land.netlify.app/" target="_blank" rel="noopener"><img src="img/games/melody-land.jpg" alt="ภาพตัวอย่างเกม Melody Land ดินแดนแห่งเสียงเพลง"></a>
    <div>
     <div class="tags"><b>เกมแนะนำ</b><b>เปียโน</b><b>ผ่านด่าน</b><b>เล่นฟรี</b></div>
     <h3>Melody Land<br><span style="font-size:22px;color:#1f9e8a">ดินแดนแห่งเสียงเพลง</span></h3>
     <p>เล่นเปียโนให้ตรงจังหวะเพื่อผ่านด่าน ช่วยโน้ตตี้กลับสู่ Melody Land</p>
     <ul class="how"><li>เปิดในเบราว์เซอร์ ไม่ต้องติดตั้ง</li><li>เล่นได้ทั้งมือถือและคอม (รองรับเต็มจอ)</li></ul>
-    <a class="play" href="games/melody-land/index.html" target="_blank" rel="noopener">เล่นเลย →</a>
+    <a class="play" href="https://melody-land.netlify.app/" target="_blank" rel="noopener">เล่นเลย →</a>
     <span class="url">melody-land.netlify.app</span>
    </div>
   </div>
@@ -529,20 +536,30 @@ const GAME_GROUPS=[
  ]}
 ];
 {
- const gt=document.getElementById("g-tabs"),gl=document.getElementById("g-list"),gf=document.getElementById("g-feat");
+ const gt=document.getElementById("g-tabs"),gl=document.getElementById("g-list"),gf=document.getElementById("g-feat"),gs=document.getElementById("g-search"),gr=document.getElementById("g-rand"),gp=document.getElementById("g-pass");
  const escg=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- let curG="all";
+ let curG="all",qStr="";
+ const STORE_KEYS={"kondee-sri-banbaeng-v2":"kd-v2","honesty-tycoon":"kd-ht-t","ladder-kondee":"kd-ld-t","farm-sukjai":"kd-fm-t","kitchen-banbaeng":"kd-kc-t","fix-banbaeng":"kd-fx-t","cyber-guard":"kd-cg-t","escape-computer-room":"kd-es-t","code-bot-banbaeng":"kd-rb-t","band-banbaeng":"kd-bd-t","klong-yao":"kd-ky-t","ponglang-banbaeng":"kd-pl-t"};
+ const hasPlayed=slug=>{try{const k=STORE_KEYS[slug];if(!k)return false;const v=localStorage.getItem(k);return !!(v&&v!=="[]"&&v!=="{}")}catch(e){return false}};
+ const renderPassport=()=>{
+  const allItems=GAME_GROUPS.flatMap(g=>g.items);
+  const done=allItems.filter(x=>hasPlayed(x.slug)).length;
+  const pct=Math.round((done/allItems.length)*100);
+  gp.innerHTML=`<div>🏅 <b>พาสปอร์ตนักเรียนรู้:</b> เล่นแล้ว <b>${done}/${allItems.length}</b> เกม (${pct}%)</div><div style="flex:1;min-width:140px;max-width:260px;height:10px;background:var(--line);border-radius:999px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:linear-gradient(90deg,#1f9e8a,#f59e0b);border-radius:999px"></i></div>`;
+ };
  const renderGames=()=>{
   const tot=GAME_GROUPS.reduce((a,g)=>a+g.items.length,0);
   gt.innerHTML=`<button type="button" class="gtab all${curG==="all"?" on":""}" data-g="all" role="tab" aria-selected="${curG==="all"}">ทั้งหมด (${tot} เกม)</button>`+
    GAME_GROUPS.map(g=>`<button type="button" class="gtab${curG===g.id?" on":""}" data-g="${g.id}" style="--tc:${g.c}" role="tab" aria-selected="${curG===g.id}">${g.ic} ${escg(g.t)} (${g.items.length})</button>`).join("");
-  const shown=curG==="all"?GAME_GROUPS:GAME_GROUPS.filter(g=>g.id===curG);
-  gl.innerHTML=shown.map(g=>`<div class="ggrp" style="--c:${g.c}">
+  const q=qStr.trim().toLowerCase();
+  const base=curG==="all"?GAME_GROUPS:GAME_GROUPS.filter(g=>g.id===curG);
+  const shown=base.map(g=>({...g,items:q?g.items.filter(x=>(x.t+" "+x.tag+" "+x.d).toLowerCase().includes(q)):g.items})).filter(g=>g.items.length>0);
+  gl.innerHTML=shown.length?shown.map(g=>`<div class="ggrp" style="--c:${g.c}">
    <div class="ggrph"><i>${g.ic}</i><h3>${escg(g.t)}</h3><span>${g.items.length} เกม</span></div>
    <div class="ggrid">${g.items.map(x=>`<article class="gcard">
     <a class="gthumb" href="games/${x.slug}/index.html" target="_blank" rel="noopener"><img src="img/games/${x.slug}.jpg?v=5" alt="ภาพตัวอย่างเกม ${escg(x.t)}" loading="lazy"></a>
     <div class="gbody">
-     <div class="gtop"><span class="gnum">เกมที่ ${x.no}</span><span class="gtag">${escg(x.tag)}</span></div>
+     <div class="gtop"><span class="gnum">เกมที่ ${x.no}${hasPlayed(x.slug)?" ✅":""}</span><span class="gtag">${escg(x.tag)}</span></div>
      <h4>${escg(x.t)}</h4>
      <p>${escg(x.d)}</p>
      <div class="gacts">
@@ -551,10 +568,13 @@ const GAME_GROUPS=[
      </div>
     </div>
    </article>`).join("")}</div>
-  </div>`).join("");
-  gf.hidden=!(curG==="all"||curG==="music");
+  </div>`).join(""):'<p style="text-align:center;padding:24px;color:var(--mute)">ไม่พบเกมที่ค้นหา ลองพิมพ์คำอื่นดูนะครับ</p>';
+  gf.hidden=!(!q&&(curG==="all"||curG==="music"));
+  renderPassport();
  };
  gt.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){curG=b.dataset.g;renderGames()}});
+ gs.addEventListener("input",e=>{qStr=e.target.value;renderGames()});
+ gr.addEventListener("click",()=>{const all=GAME_GROUPS.flatMap(g=>g.items);const pick=all[Math.floor(Math.random()*all.length)];window.open("games/"+pick.slug+"/index.html","_blank","noopener")});
  renderGames();
 }
 const EX=[

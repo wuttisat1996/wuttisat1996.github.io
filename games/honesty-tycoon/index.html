@@ -243,28 +243,41 @@ BOARD.forEach((b, i) => {
   b.owner = -1; b.lv = 0; b.house = null;
 });
 
-function makeToken(col, offset) {
+function makeToken(col, offset, isBlue = false) {
   const g = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.18, 16), new THREE.MeshStandardMaterial({ color: '#facc15', metalness: 0.4 }));
-  base.position.y = 0.09; g.add(base);
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.38, 0.7, 14), new THREE.MeshStandardMaterial({ color: col, roughness: 0.3 }));
-  body.position.y = 0.5; g.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 12), new THREE.MeshLambertMaterial({ color: '#fde2c8' }));
-  head.position.y = 1.08; g.add(head);
-  const crown = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.32, 6), new THREE.MeshStandardMaterial({ color: '#facc15' }));
-  crown.position.y = 1.44; g.add(crown);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.5, 0.16, 18), new THREE.MeshStandardMaterial({ color: '#facc15', metalness: 0.45, roughness: 0.25 }));
+  base.position.y = 0.08; g.add(base);
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.36, 0.34, 14), new THREE.MeshStandardMaterial({ color: col, roughness: 0.35 }));
+  skirt.position.y = 0.33; g.add(skirt);
+  const shirt = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.36, 14), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.4 }));
+  shirt.position.y = 0.66; g.add(shirt);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 18, 14), new THREE.MeshLambertMaterial({ color: '#fde2c8' }));
+  head.position.y = 1.1; g.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.335, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), new THREE.MeshLambertMaterial({ color: '#1e293b' }));
+  hair.position.y = 1.14; g.add(hair);
+  // Eyes & rosy cheeks
+  const eyeM = new THREE.MeshBasicMaterial({ color: '#0f172a' });
+  const cheekM = new THREE.MeshBasicMaterial({ color: '#fb7185' });
+  for (const sx of [-0.11, 0.11]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), eyeM);
+    eye.position.set(sx, 1.1, 0.29); g.add(eye);
+    const ch = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), cheekM);
+    ch.position.set(sx * 1.65, 1.03, 0.25); g.add(ch);
+  }
+  const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.31, 0.16, 14), new THREE.MeshStandardMaterial({ color: isBlue ? '#2563eb' : '#ef4444', roughness: 0.3 }));
+  hat.position.y = 1.44; g.add(hat);
   g.userData.off = offset;
   scene.add(g);
   return g;
 }
 
-// Twin 3D Dice (LINE Let's Get Rich!)
+// Twin 3D Dice
 const makeDie = x => {
   const d = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.05, 1.05), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.2 }));
   d.position.set(x, 2.2, 2.8); d.visible = false; scene.add(d); return d;
 };
 const dice = [makeDie(-0.85), makeDie(0.85)];
-const tokens = [makeToken('#ef4444', -0.45), makeToken('#3b82f6', 0.45)];
+const tokens = [makeToken('#ef4444', -0.45, false), makeToken('#3b82f6', 0.45, true)];
 let players = [], turn = 0, rolling = false, roundCount = 1, flyMode = false;
 const sparks = [];
 
@@ -381,15 +394,25 @@ function nextTurn(wasDouble = false) {
     const sc1 = players[1].stars + Math.floor(players[1].money / 10);
     saveHTResult(sc0, players[0].stars, players[0].money, sc0 >= sc1);
     const win = sc0 > sc1 ? players[0].name : sc1 > sc0 ? players[1].name : 'เสมอกัน!';
+    const rk = sc0 >= 40 ? 'ยอดเศรษฐีสุจริต' : sc0 >= 25 ? 'พลเมืองดีต้นแบบ' : 'นักเรียนรู้สุจริต';
     $('panel').innerHTML = `<h2 class="mh">🏆 จบเกมเศรษฐีคนดี!</h2>
       <p class="tag">ผู้ชนะคือ <b>${win}</b></p>
-      <div style="background:#f8fafc;border-radius:12px;padding:12px;margin-bottom:12px;font-size:14.5px">
+      <div style="border:4px double #c9952e;background:#fffaf0;border-radius:12px;padding:12px;margin-bottom:10px;text-align:center">
+        <div style="font:600 12px Sarabun,sans-serif;color:#64748b">เกียรติบัตรออนไลน์ · คลังสื่อครูโดฟเดฟ</div>
+        <div style="font:600 20px Mitr,sans-serif;color:#1e3a8a;margin:3px 0">${players[0].name}</div>
+        <div style="font-size:13.5px">ผ่านกิจกรรม <b>เกมเศรษฐีสุจริต 3D</b> · ${sc0} คะแนน (<b>${rk}</b>)</div>
+      </div>
+      <div style="background:#f8fafc;border-radius:12px;padding:10px;margin-bottom:10px;font-size:14px">
         <div>🔴 ${players[0].name}: ⭐ ${players[0].stars} แต้ม · ฿${players[0].money}</div>
         <div>🔵 ${players[1].name}: ⭐ ${players[1].stars} แต้ม · ฿${players[1].money}</div>
       </div>
-      <button class="go" id="m-re" style="width:100%">🔄 เล่นใหม่อีกครั้ง</button>`;
+      <div style="display:flex;gap:8px">
+        <button class="go" id="m-re" style="flex:1">🔄 เล่นใหม่</button>
+        <button class="go ghost" id="m-prt">🖨️ พิมพ์เกียรติบัตร</button>
+      </div>`;
     $('modal').classList.add('on');
     $('m-re').onclick = showTitle;
+    $('m-prt').onclick = () => window.print();
     return;
   }
   turn = (turn + 1) % 2;
@@ -570,6 +593,7 @@ function animate(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
   starTop.rotation.y += dt * 1.5;
+  tokens.forEach((tk, i) => { tk.position.y = 0.32 + (i === turn ? Math.abs(Math.sin(now * 0.005)) * 0.18 : 0); });
   clouds.forEach(c => { c.position.x += dt * 0.8; if (c.position.x > 65) c.position.x = -65; });
   for (let i = sparks.length - 1; i >= 0; i--) {
     const s = sparks[i]; s.life -= dt;

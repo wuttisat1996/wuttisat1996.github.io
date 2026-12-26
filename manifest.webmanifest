@@ -1,0 +1,17 @@
+{
+  "name": "คลังสื่อครูโดฟเดฟ — เกมการเรียนรู้",
+  "short_name": "คลังสื่อครูโดฟเดฟ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#ffd23f",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "img/games/kondee-sri-banbaeng-v2.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
