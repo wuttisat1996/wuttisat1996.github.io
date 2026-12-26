@@ -34,6 +34,12 @@ h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
 .tbtns{display:flex;gap:6px;justify-content:center}
 .tbtns button{padding:6px 11px;border-radius:10px;border:2px solid #0f172a;background:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
 .tbtns .p{background:#22c55e;color:#fff}
+
+/* KD_POLISH_V1 */
+button,.btn,.back,.chip,.tab,.play,.abtn,.sbtn,.cbtn,.obtn,.ing{transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+button:hover,.btn:hover,.back:hover,.play:hover{filter:brightness(1.04)}
+button:active,.btn:active,.play:active{transform:translateY(1.5px)}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -98,6 +104,12 @@ $('teams').oninput=e=>{if(e.target.dataset.ni!=null){teams[+e.target.dataset.ni]
 $('btn-add').onclick=()=>{teams.push({n:'ทีมที่ '+(teams.length+1),s:0});saveT();renderT();};
 $('btn-clr').onclick=()=>{teams.forEach(t=>t.s=0);saveT();renderT();};
 drawClock();renderT();
+</script>
+
+<!-- KD_APP_FS -->
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(30,58,138,.2)">⛶ เต็มจอ</button>
+<script>
+(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();
 </script>
 </body>
 </html>

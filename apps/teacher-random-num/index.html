@@ -27,6 +27,12 @@ input[type=number]{width:76px;padding:6px 8px;border:2px solid #cbd5e1;border-ra
 .btn.alt{background:#f8fafc;padding:9px 18px;font-size:14px}
 .hist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
 .hist span{display:inline-block;min-width:36px;padding:4px 10px;border-radius:999px;background:#e8f0fe;border:2px solid #1e3a8a;font:600 14px Mitr,sans-serif;color:#1e3a8a}
+
+/* KD_POLISH_V1 */
+button,.btn,.back,.chip,.tab,.play,.abtn,.sbtn,.cbtn,.obtn,.ing{transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+button:hover,.btn:hover,.back:hover,.play:hover{filter:brightness(1.04)}
+button:active,.btn:active,.play:active{transform:translateY(1.5px)}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -77,6 +83,12 @@ $('btn-go').onclick=()=>{
 };
 $('btn-rst').onclick=()=>{used=[];$('num').textContent='?';renderHist();};
 renderHist();
+</script>
+
+<!-- KD_APP_FS -->
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(30,58,138,.2)">⛶ เต็มจอ</button>
+<script>
+(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();
 </script>
 </body>
 </html>

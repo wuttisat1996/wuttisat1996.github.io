@@ -25,6 +25,12 @@ h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
 .chords{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .ch{padding:10px 6px;border-radius:12px;border:2px solid #1e3a8a;background:#e8f0fe;font:600 15px Mitr,sans-serif;cursor:pointer}
 .ch small{display:block;font-size:11px;color:#475569}
+
+/* KD_POLISH_V1 */
+button,.btn,.back,.chip,.tab,.play,.abtn,.sbtn,.cbtn,.obtn,.ing{transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+button:hover,.btn:hover,.back:hover,.play:hover{filter:brightness(1.04)}
+button:active,.btn:active,.play:active{transform:translateY(1.5px)}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -91,6 +97,12 @@ function draw(){
 document.getElementById('wheel').onclick=e=>{const i=e.target.dataset.i;if(i!=null){sel=+i;playChord(KEYS[sel].f,false);draw();}};
 document.getElementById('info').onclick=e=>{const b=e.target.closest('[data-ci]');if(!b)return;const idx=+b.dataset.ci;const semi=[0,2,4,5,7,9][idx];playChord(KEYS[sel].f*Math.pow(2,semi/12),[1,2,5].includes(idx));};
 draw();
+</script>
+
+<!-- KD_APP_FS -->
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(30,58,138,.2)">⛶ เต็มจอ</button>
+<script>
+(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();
 </script>
 </body>
 </html>

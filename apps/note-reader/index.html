@@ -30,6 +30,12 @@ h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
 .abtn{padding:14px 4px;border-radius:14px;border:2.5px solid #0f172a;background:#f8fafc;font:600 15px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #cbd5e1}
 .abtn:hover{background:#e8f0fe;border-color:#1e3a8a}
 .abtn small{display:block;font:500 12px Sarabun,sans-serif;color:#64748b}
+
+/* KD_POLISH_V1 */
+button,.btn,.back,.chip,.tab,.play,.abtn,.sbtn,.cbtn,.obtn,.ing{transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+button:hover,.btn:hover,.back:hover,.play:hover{filter:brightness(1.04)}
+button:active,.btn:active,.play:active{transform:translateY(1.5px)}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -101,6 +107,12 @@ $('grid').onclick=e=>{
   setTimeout(nextQ,800);
 };
 nextQ();
+</script>
+
+<!-- KD_APP_FS -->
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(30,58,138,.2)">⛶ เต็มจอ</button>
+<script>
+(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();
 </script>
 </body>
 </html>
