@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพเมโทรนอม | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เมโทรนอมออนไลน์ความแม่นยำสูง ปรับ BPM 40-220 เลือกอัตราจังหวะ 2/4 3/4 4/4 6/8 พร้อมปุ่ม Tap Tempo — คลังสื่อครูโดฟเดฟ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:680px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 24px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:24px 20px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.bpm-num{font:600 76px/1 Mitr,sans-serif;color:#1e3a8a;margin:4px 0}
+.tempo-lbl{font:600 16px Mitr,sans-serif;color:#e2492d;margin-bottom:16px}
+.beats{display:flex;gap:12px;justify-content:center;margin:14px 0 20px;flex-wrap:wrap}
+.dot{width:34px;height:34px;border-radius:50%;border:3px solid #1d1b2e;background:#f1f5f9;transition:transform .08s,background .08s}
+.dot.on{background:#ffd23f;transform:scale(1.22)}
+.dot.on.acc{background:#e2492d}
+.slider-row{display:flex;align-items:center;gap:10px;max-width:440px;margin:0 auto 16px}
+.slider-row input{flex:1}
+.nbtn{width:40px;height:40px;border-radius:50%;border:2px solid #1d1b2e;background:#f8fafc;font:600 20px Mitr,sans-serif;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.chip{padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#f8fafc;font:600 14px Mitr,sans-serif;cursor:pointer}
+.chip.on{background:#1e3a8a;color:#fff}
+.btn{padding:12px 28px;border-radius:999px;border:2.5px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 16px Mitr,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1d1b2e}
+.btn.on{background:#22c55e;color:#fff}
+.btn.alt{background:#eff6ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>⏱️ แอพเมโทรนอม</h1>
+  </div>
+  <div class="card">
+    <div style="font:600 13.5px Mitr,sans-serif;color:#64748b">BPM (จังหวะต่อนาที)</div>
+    <div class="bpm-num" id="bpm-v">100</div>
+    <div class="tempo-lbl" id="tempo-lbl">Moderato (ปานกลาง)</div>
+    <div class="beats" id="beats"></div>
+    <div class="slider-row">
+      <button class="nbtn" id="btn-m" type="button">−</button>
+      <input id="bpm" type="range" min="40" max="220" value="100">
+      <button class="nbtn" id="btn-p" type="button">+</button>
+    </div>
+    <div class="row" id="sigs">
+      <button class="chip" data-s="2">2/4</button>
+      <button class="chip" data-s="3">3/4</button>
+      <button class="chip on" data-s="4">4/4</button>
+      <button class="chip" data-s="6">6/8</button>
+    </div>
+    <div class="row" id="snds">
+      <button class="chip on" data-k="click">คลิก (Click)</button>
+      <button class="chip" data-k="wood">ไม้เคาะ (Wood)</button>
+      <button class="chip" data-k="beep">บี๊บ (Beep)</button>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="btn-go" type="button">▶ เริ่มเมโทรนอม</button>
+      <button class="btn alt" id="btn-tap" type="button">🥁 แตะตามจังหวะ</button>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let bpm=100, sig=4, snd='click', playing=false, beat=0, timer=null, AC=null, nextTime=0;
+let taps=[];
+
+function tempoName(b){
+  if(b<60) return 'Largo (ช้ามาก)';
+  if(b<76) return 'Adagio (ช้า)';
+  if(b<108) return 'Andante / Moderato (ปานกลาง)';
+  if(b<120) return 'Allegretto (ค่อนข้างเร็ว)';
+  if(b<168) return 'Allegro (เร็ว)';
+  return 'Presto (เร็วมาก)';
+}
+function renderDots(){
+  $('beats').innerHTML=Array.from({length:sig},(_,i)=>`<div class="dot" id="d${i}"></div>`).join('');
+}
+function setBpm(v){
+  bpm=Math.max(40,Math.min(220,Math.round(v)));
+  $('bpm').value=bpm; $('bpm-v').textContent=bpm; $('tempo-lbl').textContent=tempoName(bpm);
+}
+function playClick(time, accent){
+  if(!AC) return;
+  const o=AC.createOscillator(), g=AC.createGain();
+  if(snd==='wood'){
+    o.type='sine'; o.frequency.setValueAtTime(accent?1150:780,time);
+    o.frequency.exponentialRampToValueAtTime(accent?420:290,time+0.04);
+    g.gain.setValueAtTime(accent?0.35:0.22,time); g.gain.exponentialRampToValueAtTime(0.001,time+0.055);
+  }else if(snd==='beep'){
+    o.type='sine'; o.frequency.setValueAtTime(accent?1046:784,time);
+    g.gain.setValueAtTime(accent?0.24:0.15,time); g.gain.exponentialRampToValueAtTime(0.001,time+0.08);
+  }else{
+    o.type='triangle'; o.frequency.setValueAtTime(accent?1400:950,time);
+    g.gain.setValueAtTime(accent?0.35:0.2,time); g.gain.exponentialRampToValueAtTime(0.001,time+0.035);
+  }
+  o.connect(g).connect(AC.destination); o.start(time); o.stop(time+0.09);
+}
+function scheduler(){
+  while(nextTime < AC.currentTime + 0.1){
+    const cur=beat;
+    playClick(nextTime, cur===0);
+    const delay=Math.max(0,(nextTime-AC.currentTime)*1000);
+    setTimeout(()=>{
+      document.querySelectorAll('.dot').forEach(d=>d.classList.remove('on','acc'));
+      const el=$('d'+cur);
+      if(el){ el.classList.add('on'); if(cur===0) el.classList.add('acc'); }
+    }, delay);
+    nextTime += 60.0 / bpm;
+    beat = (beat + 1) % sig;
+  }
+}
+$('btn-go').onclick=()=>{
+  playing=!playing;
+  const b=$('btn-go');
+  b.textContent=playing?'⏹️ หยุด':'▶ เริ่มเมโทรนอม';
+  b.classList.toggle('on',playing);
+  if(playing){
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended') AC.resume();
+    beat=0; nextTime=AC.currentTime+0.05;
+    scheduler();
+    timer=setInterval(scheduler, 25);
+  }else{
+    clearInterval(timer);
+    document.querySelectorAll('.dot').forEach(d=>d.classList.remove('on','acc'));
+  }
+};
+$('bpm').oninput=e=>setBpm(+e.target.value);
+$('btn-m').onclick=()=>setBpm(bpm-2);
+$('btn-p').onclick=()=>setBpm(bpm+2);
+$('sigs').onclick=e=>{
+  const b=e.target.closest('[data-s]');if(!b)return;
+  sig=+b.dataset.s;beat=0;
+  document.querySelectorAll('#sigs .chip').forEach(c=>c.classList.toggle('on',c===b));
+  renderDots();
+};
+$('snds').onclick=e=>{
+  const b=e.target.closest('[data-k]');if(!b)return;
+  snd=b.dataset.k;
+  document.querySelectorAll('#snds .chip').forEach(c=>c.classList.toggle('on',c===b));
+};
+$('btn-tap').onclick=()=>{
+  const now=performance.now();
+  if(taps.length && now-taps[taps.length-1]>2000) taps=[];
+  taps.push(now);
+  if(taps.length>=2){
+    const diffs=[]; for(let i=1;i<taps.length;i++) diffs.push(taps[i]-taps[i-1]);
+    const avg=diffs.reduce((a,b)=>a+b,0)/diffs.length;
+    setBpm(60000/avg);
+  }
+  if(taps.length>6) taps.shift();
+};
+renderDots();
+</script>
+</body>
+</html>
