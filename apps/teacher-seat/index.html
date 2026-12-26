@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพจัดผังที่นั่งนักเรียน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: สุ่มจัดผังที่นั่งนักเรียน สลับโต๊ะได้ง่าย ปรับจำนวนแถว/คอลัมน์ และพิมพ์ติดห้องเรียน — คลังสื่อครูโดฟเดฟ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:1040px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #ffd23f;margin-bottom:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.btn{padding:8px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#1e3a8a;color:#fff}
+.board{background:#14532d;color:#fff;text-align:center;padding:8px;border-radius:10px;border:3px solid #78350f;font:600 15px Mitr,sans-serif;margin-bottom:14px;max-width:460px;margin-inline:auto}
+.seats{display:grid;gap:10px}
+.desk{background:#fef3c7;border:2.5px solid #92400e;border-radius:12px;padding:10px 6px;text-align:center;font:600 13.5px Sarabun,sans-serif;cursor:pointer;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:transform .1s}
+.desk.sel{background:#bae6fd;border-color:#1d4ed8;transform:scale(1.05)}
+.desk.empty{background:#f1f5f9;border-style:dashed;border-color:#94a3b8;color:#94a3b8}
+.desk small{font-size:11px;color:#64748b}
+textarea{width:100%;height:110px;border:2px solid #cbd5e1;border-radius:10px;padding:8px;font:14px Sarabun,sans-serif;margin-top:8px}
+@media print{.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🪑 แอพจัดผังที่นั่งนักเรียน</h1>
+  </div>
+  <div class="card">
+    <div class="ctrl no-print">
+      <label style="font:600 14px Mitr,sans-serif">แถว: <input id="rows" type="number" min="2" max="8" value="4" style="width:54px;padding:4px;border:2px solid #cbd5e1;border-radius:8px"></label>
+      <label style="font:600 14px Mitr,sans-serif">คอลัมน์: <input id="cols" type="number" min="2" max="8" value="6" style="width:54px;padding:4px;border:2px solid #cbd5e1;border-radius:8px"></label>
+      <button class="btn" id="btn-shuf" type="button">🎲 สุ่มจัดที่นั่ง</button>
+      <button class="btn alt" onclick="window.print()" type="button">🖨️ พิมพ์ผังที่นั่ง</button>
+      <span style="font-size:13px;color:#64748b">(แตะ 2 โต๊ะเพื่อสลับที่นักเรียน)</span>
+    </div>
+    <div class="board">📋 หน้ากระดาน / โต๊ะครู</div>
+    <div class="seats" id="seats"></div>
+  </div>
+  <div class="card no-print">
+    <div style="font:600 15px Mitr,sans-serif">📝 รายชื่อนักเรียน (บรรทัดละ 1 คน)</div>
+    <textarea id="names"></textarea>
+    <button class="btn alt" id="btn-apply" type="button" style="margin-top:8px">💾 นำรายชื่อไปจัดผัง</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const DEF=['ก้อง','ฟ้า','วิน','พลอย','ภูมิ','มะลิ','เต้','นิ้ง','เจมส์','เนย','บอส','มิ้น','ปาล์ม','แก้ม','กันต์','น้ำ'].map((x,i)=>((i%2?'ด.ญ.':'ด.ช.')+x));
+let names=JSON.parse(localStorage.getItem('kd-seat-names')||'null')||DEF;
+let sel=-1;
+$('names').value=names.join('\n');
+
+function render(){
+  const r=Math.max(2,Math.min(8,+$('rows').value||4));
+  const c=Math.max(2,Math.min(8,+$('cols').value||6));
+  const total=r*c;
+  const el=$('seats');
+  el.style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`;
+  el.innerHTML=Array.from({length:total},(_,i)=>{
+    const nm=names[i]||'';
+    return `<button type="button" class="desk${nm?'':' empty'}${sel===i?' sel':''}" data-i="${i}"><small>โต๊ะ ${i+1}</small><div>${nm||'ว่าง'}</div></button>`;
+  }).join('');
+}
+$('seats').onclick=e=>{
+  const d=e.target.closest('.desk');if(!d)return;
+  const idx=+d.dataset.i;
+  if(sel<0){sel=idx;}
+  else if(sel===idx){sel=-1;}
+  else{const tmp=names[sel]||'';names[sel]=names[idx]||'';names[idx]=tmp;sel=-1;localStorage.setItem('kd-seat-names',JSON.stringify(names));}
+  render();
+};
+$('btn-shuf').onclick=()=>{
+  const filled=names.filter(Boolean).sort(()=>Math.random()-0.5);
+  names=filled; sel=-1;
+  localStorage.setItem('kd-seat-names',JSON.stringify(names));
+  render();
+};
+$('btn-apply').onclick=()=>{
+  names=$('names').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  sel=-1; localStorage.setItem('kd-seat-names',JSON.stringify(names));
+  render();
+};
+$('rows').onchange=render; $('cols').onchange=render;
+render();
+</script>
+</body>
+</html>
