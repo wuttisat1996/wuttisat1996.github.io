@@ -644,7 +644,8 @@ const GAME_GROUPS=[
   const allItems=GAME_GROUPS.flatMap(g=>g.items);
   const done=allItems.filter(x=>hasPlayed(x.slug)).length;
   const pct=Math.round((done/allItems.length)*100);
-  gp.innerHTML=`<div>🏅 <b>พาสปอร์ตนักเรียนรู้:</b> เล่นแล้ว <b>${done}/${allItems.length}</b> เกม (${pct}%)</div><div style="flex:1;min-width:140px;max-width:260px;height:10px;background:var(--line);border-radius:999px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:linear-gradient(90deg,#1f9e8a,#f59e0b);border-radius:999px"></i></div>`;
+  const badge=done>=16?'👑 ตำนานคลังสื่อ':done>=12?'🥇 ซูเปอร์สตาร์':done>=8?'🥈 นักเรียนรู้ตัวจริง':done>=4?'🥉 นักสำรวจ':done>=1?'🌱 นักเริ่มต้น':'🎮 ยังไม่ได้เริ่ม';
+  gp.innerHTML=`<div>🏅 <b>พาสปอร์ตนักเรียนรู้:</b> เล่นแล้ว <b>${done}/${allItems.length}</b> เกม (${pct}%) · <span style="padding:2px 10px;border-radius:999px;background:var(--pill);font-size:13px">${badge}</span></div><div style="flex:1;min-width:140px;max-width:260px;height:10px;background:var(--line);border-radius:999px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:linear-gradient(90deg,#2563eb,#3b82f6);border-radius:999px"></i></div>`;
  };
  const renderGames=()=>{
   const tot=GAME_GROUPS.reduce((a,g)=>a+g.items.length,0);

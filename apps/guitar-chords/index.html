@@ -47,6 +47,7 @@ button:active,.btn:active,.play:active{transform:translateY(1.5px)}
     <button class="tab" data-t="maj">Major</button>
     <button class="tab" data-t="min">Minor</button>
     <button class="tab" data-t="7">7th</button>
+    <input id="gq" type="search" placeholder="🔍 ค้นหาคอร์ด เช่น Am, G7..." style="margin-left:auto;padding:7px 14px;border-radius:999px;border:2px solid #cbd8ee;font:600 14px Sarabun,sans-serif;min-width:180px">
   </div>
   <div class="grid" id="grid"></div>
 </div>
@@ -105,11 +106,13 @@ function svgChord(c){
   });
   return out+'</svg>';
 }
-let cur='all';
+let cur='all', qStr='';
 function render(){
-  const list=cur==='all'?CHORDS:CHORDS.filter(c=>c.t===cur);
+  const q=qStr.trim().toLowerCase();
+  const list=CHORDS.filter(c=>(cur==='all'||c.t===cur)&&(!q||c.n.toLowerCase().includes(q)));
   document.getElementById('grid').innerHTML=list.map(c=>`<div class="card"><h2>${c.n}</h2>${svgChord(c)}<button class="play" type="button" data-n="${c.n}">♪ ดีดฟังเสียง</button></div>`).join('');
 }
+document.getElementById('gq').oninput=e=>{qStr=e.target.value;render();};
 document.getElementById('tabs').onclick=e=>{
   const b=e.target.closest('.tab');if(!b)return;
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
