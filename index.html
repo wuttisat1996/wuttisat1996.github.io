@@ -1473,6 +1473,41 @@ document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>
 }
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+// แบ่งกลุ่มแอพช่วยครู 23 ตัวเป็น 3 หมวดย่อยให้อ่านและหาง่ายขึ้น
+(()=>{
+ const pApps=document.getElementById('p-apps');
+ const grps=pApps?.querySelectorAll('.ggrp');
+ if(!grps||grps.length<2)return;
+ const teacherGrp=grps[1];
+ const cards=[...teacherGrp.querySelectorAll('.gcard')];
+ const defs=[
+  {id:'doc',ic:'📄',t:'งานเอกสาร PDF / รูปภาพ / ลิงก์',c:'#0f8a5f'},
+  {id:'class',ic:'🏫',t:'จัดการชั้นเรียน & ประเมินผล',c:'#2f7dd1'},
+  {id:'act',ic:'🎲',t:'สื่อ & กิจกรรมหน้าห้อง',c:'#d98a1c'}
+ ];
+ const buckets={doc:[],class:[],act:[]};
+ const map={'teacher-qr':'doc','teacher-shortener':'doc','teacher-img2pdf':'doc','teacher-pdf-merge':'doc','teacher-pdf-split':'doc','teacher-pdf2img':'doc','teacher-img-resize':'doc','teacher-grade':'class','teacher-attendance':'class','teacher-seat':'class','teacher-routine':'class','teacher-saving':'class','teacher-bmi':'class','teacher-eval':'class','teacher-idcard':'class','teacher-cert':'class','teacher-quiz-gen':'class','teacher-wheel':'act','teacher-timer':'act','teacher-noise':'act','teacher-tts':'act','teacher-random-num':'act','teacher-points':'act'};
+ cards.forEach(c=>{const s=c.querySelector('[data-aqr]')?.dataset.aqr||'';buckets[map[s]||'class'].push(c);});
+ const frag=document.createDocumentFragment();
+ defs.forEach(d=>{
+  const box=document.createElement('div');
+  box.className='ggrp';box.style.setProperty('--c',d.c);
+  box.innerHTML=`<div class="ggrph"><i>${d.ic}</i><h3>${d.t}</h3><span>${buckets[d.id].length} แอพ</span></div><div class="ggrid"></div>`;
+  const gg=box.querySelector('.ggrid');
+  buckets[d.id].forEach(c=>gg.appendChild(c));
+  frag.appendChild(box);
+ });
+ teacherGrp.replaceWith(frag);
+})();
+// ปุ่มลอยกลับขึ้นด้านบน (Back to Top)
+(()=>{
+ const bt=document.createElement('button');
+ bt.type='button';bt.textContent='↑';bt.title='กลับขึ้นด้านบน';bt.setAttribute('aria-label','กลับขึ้นด้านบน');
+ bt.style='position:fixed;right:16px;bottom:18px;z-index:99;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#0c4d35;color:#fff;font:700 20px Mitr,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(12,77,53,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s';
+ bt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+ document.body.appendChild(bt);
+ addEventListener('scroll',()=>{const on=scrollY>280;bt.style.opacity=on?'1':'0';bt.style.pointerEvents=on?'auto':'none';},{passive:true});
+})();
 document.getElementById('p-apps')?.addEventListener('click',e=>{
  const tb=e.target.closest('[data-ac]');
  if(tb){
