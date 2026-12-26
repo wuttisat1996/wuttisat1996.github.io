@@ -41,6 +41,8 @@ body{background:linear-gradient(180deg,#f4f7fc 0%,#eaf0fa 100%) fixed}
 @keyframes kdFade{from{opacity:.85;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(max-width:560px){body{padding:10px}.card{padding:14px;border-radius:16px}h1{font-size:19px}}
 </style>
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <div class="wrap">
@@ -89,6 +91,11 @@ $('btn-mk').onclick=async()=>{
     $('st').textContent='✅ รวมไฟล์ PDF เรียบร้อย!';
   }catch(e){ $('st').textContent='⚠️ เกิดข้อผิดพลาด (ไฟล์อาจมีรหัสผ่านล็อกไว้)'; }
 };
+</script>
+
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(30,58,138,.2)">⛶ เต็มจอ</button>
+<script>
+(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;const sync=()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';};b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.();};document.addEventListener('fullscreenchange',sync);sync();})();
 </script>
 </body>
 </html>

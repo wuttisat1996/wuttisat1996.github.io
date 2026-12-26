@@ -4,35 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>แอพเปียโนมินิ & อัดทำนองสั้นๆ | คลังสื่อครูโดฟเดฟ</title>
-<meta name="description" content="คีย์บอร์ดเปียโนมินิ 2 อ็อกเทฟ เลือกเสียง Piano Organ Synth อัดทำนองและกดเล่นวนซ้ำได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta name="description" content="คีย์บอร์ดเปียโนมินิ 2 อ็อกเทฟ เลือกเสียง Piano Organ Synth สลับอ็อกเทฟ อัดทำนอง ปรับความเร็ว วนซ้ำ และบันทึกทำนองอัตโนมัติ — คลังสื่อครูโดฟเดฟ">
 <link rel="canonical" href="https://wuttisat1996.github.io/apps/mini-synth/">
 <meta property="og:title" content="แอพเปียโนมินิ & อัดทำนองสั้นๆ | คลังสื่อครูโดฟเดฟ">
-<meta property="og:description" content="คีย์บอร์ดเปียโนมินิ เลือกเสียง Piano Organ Synth อัดทำนองและเล่นวนซ้ำได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="คีย์บอร์ดเปียโนมินิ เลือกเสียง Piano Organ Synth สลับอ็อกเทฟ อัดทำนอง ปรับความเร็ว และเล่นวนซ้ำได้ทันที — คลังสื่อครูโดฟเดฟ">
 <meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
 <meta property="og:url" content="https://wuttisat1996.github.io/apps/mini-synth/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100dvh;background:linear-gradient(180deg,#f4f7fc 0%,#eaf0fa 100%) fixed;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px}
-.wrap{max-width:940px;margin:0 auto}
+body{min-height:100dvh;background:linear-gradient(180deg,#f4f7fc 0%,#eaf0fa 100%) fixed;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 72px}
+.wrap{max-width:960px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;text-decoration:none;font:600 13.5px Mitr,sans-serif}
 h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
 .card{background:#fff;border:3px solid #1e3a8a;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(30,58,138,.1)}
-.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:14px}
-.chip{padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#e8f0fe;color:#1e3a8a;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:12px}
+.ctrl-box{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:2px solid #cbd5e1;background:#f8fafc;font:600 13px Mitr,sans-serif;color:#1e3a8a}
+.ctrl-box button{width:26px;height:26px;border-radius:999px;border:1.5px solid #1e3a8a;background:#fff;color:#1e3a8a;font:700 14px Mitr,sans-serif;cursor:pointer}
+.ctrl-box input[type=range]{width:96px;accent-color:#1e3a8a;cursor:pointer}
+.chip{padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#e8f0fe;color:#1e3a8a;font:600 13.5px Mitr,sans-serif;cursor:pointer;transition:.12s}
 .chip.on{background:#1e3a8a;color:#fff}
-.btn{padding:9px 18px;border-radius:999px;border:2px solid #1e3a8a;background:#3b82f6;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn{padding:9px 16px;border-radius:999px;border:2px solid #1e3a8a;background:#2563eb;color:#fff;font:600 13.5px Mitr,sans-serif;cursor:pointer}
 .btn.rec{background:#ef4444;border-color:#991b1b}
+.btn.rec.on{animation:pulse 1s infinite}
+.btn.stop{background:#475569;border-color:#1e293b}
 .btn.alt{background:#e8f0fe;color:#1e3a8a}
-.pwrap{overflow-x:auto;padding-bottom:6px;margin-top:10px}
-.piano{position:relative;display:flex;width:784px;height:190px;margin:0 auto;user-select:none}
-.wkey{flex:1;height:100%;background:#fff;border:2px solid #1e3a8a;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:600 11.5px Mitr,sans-serif;color:#64748b;cursor:pointer;transition:background .06s}
+.btn.loop.on{background:#0f766e;border-color:#115e59;color:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+#st{text-align:center;font:600 14px Mitr,sans-serif;color:#475569;margin-bottom:10px;min-height:22px}
+.pwrap{overflow-x:auto;padding-bottom:6px;margin-top:6px}
+.piano{position:relative;display:flex;width:784px;height:194px;margin:0 auto;user-select:none;touch-action:manipulation}
+.wkey{flex:1;height:100%;background:#fff;border:2px solid #1e3a8a;border-radius:0 0 9px 9px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;gap:2px;font:600 11.5px Mitr,sans-serif;color:#64748b;cursor:pointer;transition:background .06s}
+.wkey small{font:600 9.5px Sarabun,sans-serif;color:#94a3b8}
 .wkey.act{background:#bae6fd;color:#0f172a}
-.bkey{position:absolute;top:0;width:36px;height:114px;background:#0f172a;border:2px solid #000;border-radius:0 0 6px 6px;z-index:2;cursor:pointer;color:#94a3b8;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:600 10px Mitr,sans-serif}
+.bkey{position:absolute;top:0;width:36px;height:116px;background:#0f172a;border:2px solid #000;border-radius:0 0 7px 7px;z-index:2;cursor:pointer;color:#cbd5e1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;gap:1px;font:600 9.5px Mitr,sans-serif}
+.bkey small{font:600 8.5px Sarabun,sans-serif;color:#64748b}
 .bkey.act{background:#2563eb;color:#fff}
+.notes-bar{margin-top:14px;padding:10px 12px;border-radius:14px;border:2px dashed #cbd5e1;background:#f8fafc;min-height:48px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.notes-bar .empty{color:#94a3b8;font-size:13.5px;width:100%;text-align:center}
+.nchip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#e8f0fe;border:1.5px solid #93c5fd;color:#1e3a8a;font:600 12px Mitr,sans-serif;transition:.1s}
+.nchip.play{background:#1e3a8a;border-color:#1e3a8a;color:#fff;transform:scale(1.08)}
+.hint{text-align:center;font-size:12.5px;color:#64748b;margin-top:8px}
 </style>
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <div class="wrap">
@@ -42,69 +59,214 @@ h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
       <button class="chip on" data-v="piano" type="button">🎹 Piano</button>
       <button class="chip" data-v="organ" type="button">🎼 Organ</button>
       <button class="chip" data-v="synth" type="button">🎛️ Synth</button>
+      <span class="ctrl-box">อ็อกเทฟ
+        <button id="oct-dn" type="button" aria-label="ลดอ็อกเทฟ">−</button>
+        <span id="oct-lbl">C4–B5</span>
+        <button id="oct-up" type="button" aria-label="เพิ่มอ็อกเทฟ">+</button>
+      </span>
+      <span class="ctrl-box">ความเร็ว <input id="spd" type="range" min="0.5" max="2" step="0.1" value="1"> <span id="spd-lbl">1.0×</span></span>
     </div>
     <div class="row">
       <button class="btn rec" id="b-rec" type="button">● อัดทำนอง</button>
       <button class="btn" id="b-play" type="button">▶ เล่นที่อัด</button>
+      <button class="btn loop" id="b-loop" type="button">🔁 วนซ้ำ: ปิด</button>
+      <button class="btn stop" id="b-stop" type="button">■ หยุด</button>
       <button class="btn alt" id="b-demo" type="button">♪ เพลงตัวอย่าง</button>
       <button class="btn alt" id="b-clr" type="button">🗑️ ล้าง</button>
     </div>
-    <div id="st" style="text-align:center;font:600 14px Mitr,sans-serif;color:#475569;margin-bottom:8px">แตะคีย์บอร์ดหรือกดปุ่ม A S D F G H J K บนคอมพิวเตอร์ได้เลยครับ</div>
+    <div id="st">แตะคีย์บอร์ดหรือกดปุ่ม A–K (คีย์ขาว) / W E T Y U (คีย์ดำ) บนคอมพิวเตอร์ได้เลยครับ</div>
     <div class="pwrap"><div class="piano" id="piano"></div></div>
+    <div class="notes-bar" id="notes-bar"><span class="empty">โน้ตที่อัดไว้จะแสดงที่นี่ (บันทึกอัตโนมัติในเครื่อง)</span></div>
+    <div class="hint">เคล็ดลับ: กดปุ่ม <b>● อัดทำนอง</b> แล้วเล่นโน้ต กดอีกครั้งเพื่อหยุดอัด จากนั้นปรับความเร็วหรือเปิด <b>🔁 วนซ้ำ</b> ได้เลย</div>
   </div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
+const STORE_KEY='kd_mini_synth_v1';
 const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-const KMAP={a:60,s:62,d:64,f:65,g:67,h:69,j:71,k:72};
-let AC=null, voice='piano', recording=false, recStart=0, events=[];
-const keyEls={};
+const KMAP_REL={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12};
+const KLABEL={0:'A',1:'W',2:'S',3:'E',4:'D',5:'F',6:'T',7:'G',8:'Y',9:'H',10:'U',11:'J',12:'K'};
+let AC=null, voice='piano', recording=false, recStart=0, events=[], octShift=0, speed=1, loopOn=false, playingTimers=[];
+let keyEls={};
 
-function playMidi(m){
+function midiName(m){return NAMES[m%12]+(Math.floor(m/12)-1);}
+function baseMidi(){return (4+octShift+1)*12;} // default C4=60
+
+function saveState(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify({events,voice,octShift,speed}));}catch(e){}
+}
+function loadState(){
+  try{
+    const d=JSON.parse(localStorage.getItem(STORE_KEY)||'null');
+    if(!d)return;
+    if(Array.isArray(d.events))events=d.events;
+    if(['piano','organ','synth'].includes(d.voice))voice=d.voice;
+    if(typeof d.octShift==='number')octShift=Math.max(-1,Math.min(1,d.octShift));
+    if(typeof d.speed==='number')speed=Math.max(0.5,Math.min(2,d.speed));
+  }catch(e){}
+}
+
+function playMidi(m, fromUser=true){
   try{
     AC=AC||new(window.AudioContext||window.webkitAudioContext)();
     if(AC.state==='suspended')AC.resume();
     const f=440*Math.pow(2,(m-69)/12), t=AC.currentTime;
     const o=AC.createOscillator(), g=AC.createGain();
-    if(voice==='organ'){o.type='sine';g.gain.setValueAtTime(0.001,t);g.gain.linearRampToValueAtTime(0.24,t+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+0.9);}
-    else if(voice==='synth'){o.type='sawtooth';const flt=AC.createBiquadFilter();flt.type='lowpass';flt.frequency.value=1200;o.connect(flt).connect(g);g.gain.setValueAtTime(0.001,t);g.gain.exponentialRampToValueAtTime(0.16,t+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+0.65);o.frequency.setValueAtTime(f,t);g.connect(AC.destination);o.start(t);o.stop(t+0.7);flash(m);if(recording)events.push({m,t:Date.now()-recStart});return;}
-    else{o.type='triangle';g.gain.setValueAtTime(0.001,t);g.gain.exponentialRampToValueAtTime(0.24,t+0.015);g.gain.exponentialRampToValueAtTime(0.001,t+0.85);}
-    o.frequency.setValueAtTime(f,t);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+0.95);
+    if(voice==='organ'){
+      o.type='sine';
+      g.gain.setValueAtTime(0.001,t);
+      g.gain.linearRampToValueAtTime(0.24,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.001,t+0.9);
+      o.frequency.setValueAtTime(f,t);
+      o.connect(g).connect(AC.destination);
+      o.start(t);o.stop(t+0.95);
+    }else if(voice==='synth'){
+      o.type='sawtooth';
+      const flt=AC.createBiquadFilter();
+      flt.type='lowpass';flt.frequency.value=1250;
+      o.frequency.setValueAtTime(f,t);
+      o.connect(flt).connect(g).connect(AC.destination);
+      g.gain.setValueAtTime(0.001,t);
+      g.gain.exponentialRampToValueAtTime(0.16,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.001,t+0.68);
+      o.start(t);o.stop(t+0.72);
+    }else{
+      o.type='triangle';
+      g.gain.setValueAtTime(0.001,t);
+      g.gain.exponentialRampToValueAtTime(0.25,t+0.015);
+      g.gain.exponentialRampToValueAtTime(0.001,t+0.88);
+      o.frequency.setValueAtTime(f,t);
+      o.connect(g).connect(AC.destination);
+      o.start(t);o.stop(t+0.95);
+    }
   }catch(e){}
   flash(m);
-  if(recording) events.push({m,t:Date.now()-recStart});
-}
-function flash(m){const el=keyEls[m];if(!el)return;el.classList.add('act');setTimeout(()=>el.classList.remove('act'),180);}
-
-let wPos=0;
-for(let oct=4;oct<=5;oct++){
-  for(let n=0;n<12;n++){
-    const midi=(oct+1)*12+n, isB=NAMES[n].includes('#'), el=document.createElement('div');
-    if(!isB){el.className='wkey';el.textContent=NAMES[n]+oct;$('piano').appendChild(el);wPos++;}
-    else{el.className='bkey';el.textContent=NAMES[n];el.style.left=(wPos*56-18)+'px';$('piano').appendChild(el);}
-    el.onpointerdown=()=>playMidi(midi);
-    keyEls[midi]=el;
+  if(recording && fromUser){
+    events.push({m,t:Date.now()-recStart});
+    renderNotes();
+    saveState();
   }
 }
-addEventListener('keydown',e=>{const m=KMAP[e.key.toLowerCase()];if(m&&!e.repeat)playMidi(m);});
-$('voices').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;voice=b.dataset.v;document.querySelectorAll('#voices .chip').forEach(x=>x.classList.toggle('on',x===b));};
-$('b-rec').onclick=()=>{
-  recording=!recording;
-  if(recording){events=[];recStart=Date.now();$('b-rec').textContent='■ หยุดอัด';$('st').textContent='🔴 กำลังอัดทำนอง...';}
-  else{$('b-rec').textContent='● อัดทำนอง';$('st').textContent=`✅ อัดแล้ว ${events.length} โน้ต กด ▶ เพื่อเล่น`;}
+
+function flash(m){
+  const el=keyEls[m];
+  if(!el)return;
+  el.classList.add('act');
+  setTimeout(()=>el.classList.remove('act'),180);
+}
+
+function renderPiano(){
+  const p=$('piano');
+  p.innerHTML='';keyEls={};
+  const startOct=4+octShift;
+  let wPos=0;
+  for(let oct=startOct;oct<=startOct+1;oct++){
+    for(let n=0;n<12;n++){
+      const midi=(oct+1)*12+n, rel=midi-baseMidi(), isB=NAMES[n].includes('#'), el=document.createElement('div');
+      const kLbl=KLABEL[rel]?`<small>${KLABEL[rel]}</small>`:'';
+      if(!isB){el.className='wkey';el.innerHTML=`<span>${NAMES[n]+oct}</span>${kLbl}`;p.appendChild(el);wPos++;}
+      else{el.className='bkey';el.innerHTML=`<span>${NAMES[n]}</span>${kLbl}`;el.style.left=(wPos*56-18)+'px';p.appendChild(el);}
+      el.onpointerdown=e=>{e.preventDefault();playMidi(midi,true);};
+      keyEls[midi]=el;
+    }
+  }
+  $('oct-lbl').textContent=`C${startOct}–B${startOct+1}`;
+}
+
+function renderNotes(activeIdx=-1){
+  const bar=$('notes-bar');
+  if(!events.length){bar.innerHTML='<span class="empty">โน้ตที่อัดไว้จะแสดงที่นี่ (บันทึกอัตโนมัติในเครื่อง)</span>';return;}
+  bar.innerHTML=events.map((ev,i)=>`<span class="nchip${i===activeIdx?' play':''}">${midiName(ev.m)}</span>`).join('');
+}
+
+function stopPlayback(){
+  playingTimers.forEach(id=>clearTimeout(id));
+  playingTimers=[];
+  document.querySelectorAll('.nchip.play').forEach(el=>el.classList.remove('play'));
+}
+
+function playSequence(seq, allowLoop=false, label='กำลังเล่น'){
+  stopPlayback();
+  if(!seq.length){$('st').textContent='ยังไม่มีโน้ตที่อัดไว้ครับ';return;}
+  recording=false;$('b-rec').classList.remove('on');$('b-rec').textContent='● อัดทำนอง';
+  const run=()=>{
+    seq.forEach((ev,i)=>{
+      const delay=Math.round(ev.t/speed);
+      playingTimers.push(setTimeout(()=>{
+        playMidi(ev.m,false);
+        if(allowLoop) renderNotes(i);
+      },delay));
+    });
+    const total=Math.round((seq[seq.length-1].t+500)/speed);
+    playingTimers.push(setTimeout(()=>{
+      if(allowLoop && loopOn){run();}
+      else{renderNotes(-1);$('st').textContent=`✅ เล่นจบ ${seq.length} โน้ตแล้ว`;}
+    },total));
+  };
+  $('st').textContent=`▶ ${label} ${seq.length} โน้ต (${speed.toFixed(1)}×${allowLoop&&loopOn?' · วนซ้ำ':''})`;
+  run();
+}
+
+loadState();
+document.querySelectorAll('#voices .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===voice));
+$('spd').value=speed;$('spd-lbl').textContent=speed.toFixed(1)+'×';
+renderPiano();
+renderNotes();
+if(events.length)$('st').textContent=`📂 โหลดทำนองที่บันทึกไว้ (${events.length} โน้ต) กด ▶ เพื่อเล่น`;
+
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  const rel=KMAP_REL[e.key.toLowerCase()];
+  if(rel!==undefined && !e.repeat) playMidi(baseMidi()+rel,true);
+});
+
+$('voices').onclick=e=>{
+  const b=e.target.closest('[data-v]');
+  if(!b)return;
+  voice=b.dataset.v;
+  document.querySelectorAll('#voices .chip').forEach(x=>x.classList.toggle('on',x===b));
+  saveState();
 };
-$('b-play').onclick=()=>{
-  if(!events.length){$('st').textContent='ยังไม่มีโน้ตที่อัดไว้ครับ';return;}
-  const wasRec=recording;recording=false;$('b-rec').textContent='● อัดทำนอง';
-  events.forEach(ev=>setTimeout(()=>{playMidi(ev.m);},ev.t));
-  $('st').textContent=`▶ กำลังเล่น ${events.length} โน้ต...`;
+$('oct-dn').onclick=()=>{if(octShift>-1){octShift--;renderPiano();saveState();}};
+$('oct-up').onclick=()=>{if(octShift<1){octShift++;renderPiano();saveState();}};
+$('spd').oninput=e=>{speed=parseFloat(e.target.value);$('spd-lbl').textContent=speed.toFixed(1)+'×';saveState();};
+
+$('b-rec').onclick=()=>{
+  stopPlayback();
+  recording=!recording;
+  $('b-rec').classList.toggle('on',recording);
+  if(recording){
+    events=[];recStart=Date.now();renderNotes();saveState();
+    $('b-rec').textContent='■ หยุดอัด';
+    $('st').textContent='🔴 กำลังอัดทำนอง... แตะคีย์บอร์ดได้เลย';
+  }else{
+    $('b-rec').textContent='● อัดทำนอง';
+    $('st').textContent=`✅ อัดแล้ว ${events.length} โน้ต (บันทึกอัตโนมัติ) กด ▶ เพื่อเล่น`;
+    saveState();
+  }
+};
+$('b-play').onclick=()=>playSequence(events,true,'กำลังเล่นที่อัด');
+$('b-loop').onclick=()=>{
+  loopOn=!loopOn;
+  $('b-loop').classList.toggle('on',loopOn);
+  $('b-loop').textContent=`🔁 วนซ้ำ: ${loopOn?'เปิด':'ปิด'}`;
+};
+$('b-stop').onclick=()=>{
+  stopPlayback();recording=false;
+  $('b-rec').classList.remove('on');$('b-rec').textContent='● อัดทำนอง';
+  renderNotes(-1);
+  $('st').textContent='■ หยุดเล่นแล้ว';
 };
 $('b-demo').onclick=()=>{
-  const demo=[[60,0],[60,300],[67,600],[67,900],[69,1200],[69,1500],[67,1800],[65,2400],[65,2700],[64,3000],[64,3300],[62,3600],[62,3900],[60,4200]];
-  demo.forEach(([m,t])=>setTimeout(()=>playMidi(m),t));
-  $('st').textContent='♪ กำลังเล่นเพลงตัวอย่าง (Twinkle Twinkle)';
+  const demo=[[60,0],[60,300],[67,600],[67,900],[69,1200],[69,1500],[67,1800],[65,2400],[65,2700],[64,3000],[64,3300],[62,3600],[62,3900],[60,4200]].map(([m,t])=>({m,t}));
+  playSequence(demo,false,'เพลงตัวอย่าง (Twinkle Twinkle)');
 };
-$('b-clr').onclick=()=>{events=[];recording=false;$('b-rec').textContent='● อัดทำนอง';$('st').textContent='ล้างทำนองเรียบร้อย';};
+$('b-clr').onclick=()=>{
+  stopPlayback();events=[];recording=false;
+  $('b-rec').classList.remove('on');$('b-rec').textContent='● อัดทำนอง';
+  renderNotes();saveState();
+  $('st').textContent='ล้างทำนองเรียบร้อย';
+};
 </script>
 <button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(30,58,138,.2)">⛶ เต็มจอ</button>
 <script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
