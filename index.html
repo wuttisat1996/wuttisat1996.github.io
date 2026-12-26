@@ -474,10 +474,14 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
  </div>
 </div></div>
 <section><div class="wrap">
+ <div style="margin-bottom:22px;position:relative">
+  <input id="global-search" type="search" placeholder="🔍 ค้นหาด่วนทั้งเว็บ เช่น QR, เปียโน, ขลุ่ย, จับเวลา, สุ่มกลุ่ม, ต้านทุจริต..." aria-label="ค้นหาเกมและแอพทั้งหมด" style="width:100%;padding:12px 18px;border-radius:999px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font:600 15.5px Sarabun,sans-serif;box-shadow:0 4px 14px rgba(29,27,46,.08)">
+  <div id="global-results" hidden style="margin-top:8px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;display:grid;gap:6px;max-height:360px;overflow-y:auto;box-shadow:0 12px 28px rgba(29,27,46,.14)"></div>
+ </div>
  <div class="sh"><h2>เมนู</h2><span>เลือกหัวข้อที่ต้องการ</span></div>
  <div class="quick">
   <a class="q" href="#games" style="--c:#1f9e8a"><i>♪</i><b>เกมการเรียนรู้</b><span>16 เกม 4 วิชา + Melody Land</span></a>
-  <a class="q" href="#apps" style="--c:#e2492d"><i>⚡</i><b>แอพ & เครื่องมือ</b><span>13 แอพดนตรี + 33 แอพช่วยครู</span></a>
+  <a class="q" href="#apps" style="--c:#e2492d"><i>⚡</i><b>แอพ & เครื่องมือ</b><span>14 แอพดนตรี + 35 แอพช่วยครู</span></a>
   <a class="q" href="#ex" style="--c:#d98a1c"><i>✎</i><b>แบบฝึก</b><span>ฝึกจังหวะ โน้ต เปียโน เครื่องดนตรี</span></a>
   <a class="q" href="#quiz" style="--c:#7a4fc9"><i>✓</i><b>แบบทดสอบ</b><span>ทำข้อสอบ รู้คะแนนทันที</span></a>
   <a class="q" href="#profile" style="--c:#2f7dd1"><i>◆</i><b>ประวัติ</b><span>การทำงานและการศึกษา</span></a>
@@ -535,7 +539,7 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
 </div></section>
 
 <section class="page" id="p-apps"><div class="wrap">
- <div class="sh"><h2>แอพดนตรี & เครื่องมือช่วยครู</h2><span>46 แอพ · เปิดใช้งานฟรีในเบราว์เซอร์ ใช้ได้ทั้งคอมและมือถือ</span></div>
+ <div class="sh"><h2>แอพดนตรี & เครื่องมือช่วยครู</h2><span>49 แอพ · เปิดใช้งานฟรีในเบราว์เซอร์ ใช้ได้ทั้งคอมและมือถือ</span></div>
  <details style="margin-bottom:12px;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font:500 14px/1.6 Sarabun,sans-serif">
   <summary style="cursor:pointer;font:600 14.5px Mitr,sans-serif;color:var(--ink)">💡 วิธีใช้งานด่วนสำหรับผู้ใช้งานครั้งแรก (คลิกเพื่อดู)</summary>
   <ul style="margin:8px 0 2px 18px">
@@ -552,14 +556,14 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
   <input id="a-search" type="search" placeholder="🔍 ค้นหาแอพ เช่น QR, PDF, กีตาร์, เช็คชื่อ, เกรด..." style="flex:1;min-width:210px;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Sarabun,sans-serif">
  </div>
  <div class="gtabs" id="a-tabs" role="tablist" style="margin-bottom:14px">
-  <button type="button" class="gtab all on" data-ac="all">ทั้งหมด (46)</button>
-  <button type="button" class="gtab" data-ac="music" style="--tc:#1f9e8a">♪ ดนตรี (13)</button>
+  <button type="button" class="gtab all on" data-ac="all">ทั้งหมด (49)</button>
+  <button type="button" class="gtab" data-ac="music" style="--tc:#1f9e8a">♪ ดนตรี (14)</button>
   <button type="button" class="gtab" data-ac="doc" style="--tc:#d98a1c">📄 PDF / รูป / ลิงก์ (8)</button>
   <button type="button" class="gtab" data-ac="class" style="--tc:#2f7dd1">🏫 จัดการชั้นเรียน (15)</button>
   <button type="button" class="gtab" data-ac="act" style="--tc:#d98a1c">🎲 สื่อ / กิจกรรม (9)</button>
  </div>
  <div class="ggrp" style="--c:#1f9e8a">
-  <div class="ggrph"><i>♪</i><h3>แอพดนตรี (Music Apps)</h3><span>13 แอพ</span></div>
+  <div class="ggrph"><i>♪</i><h3>แอพดนตรี (Music Apps)</h3><span>14 แอพ</span></div>
   <div class="ggrid">
    <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 1</span><span class="gtag">ไมโครโฟน + เสียงเทียบ</span></div><h4>🎸 แอพตั้งสายกีตาร์</h4><p>ตั้งสายมาตรฐาน E A D G B E แบบเรียลไทม์ด้วยไมค์ พร้อมเสียงสายเปล่า</p><div class="gacts"><a class="gplay" href="apps/guitar-tuner/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="guitar-tuner" data-qt="แอพตั้งสายกีตาร์" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="guitar-tuner" style="cursor:pointer">📤</button></div></div></article>
    <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 2</span><span class="gtag">Major / Minor / 7th</span></div><h4>🎶 แอพคอร์ดกีตาร์</h4><p>แผนภาพจับคอร์ดกีตาร์พร้อมเลขนิ้ว และปุ่มดีดฟังเสียงจริง</p><div class="gacts"><a class="gplay" href="apps/guitar-chords/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="guitar-chords" data-qt="แอพคอร์ดกีตาร์" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="guitar-chords" style="cursor:pointer">📤</button></div></div></article>
@@ -574,13 +578,16 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
    <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 43</span><span class="gtag">Piano / Organ / Synth</span></div><h4>🎹 เปียโนมินิ & อัดทำนอง<span class="badge-new">✨ ใหม่</span></h4><p>คีย์บอร์ด 2 อ็อกเทฟ เลือกเสียงได้ 3 แบบ อัดทำนอง ปรับความเร็ว วนซ้ำ และบันทึกอัตโนมัติ</p><div class="gacts"><a class="gplay" href="apps/mini-synth/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="mini-synth" data-qt="เปียโนมินิ & อัดทำนอง" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="mini-synth" style="cursor:pointer">📤</button></div></div></article>
    <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 44</span><span class="gtag">Chord Progression</span></div><h4>🎼 แอพสร้างทางเดินคอร์ด<span class="badge-new">✨ ใหม่</span></h4><p>เลือกคีย์และแพตเทิร์นคอร์ดยอดฮิต I–V–vi–IV, ii–V–I, Canon กดเล่นวนซ้ำและปรับ BPM ได้ทันที</p><div class="gacts"><a class="gplay" href="apps/chord-progression/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="chord-progression" data-qt="แอพสร้างทางเดินคอร์ด" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="chord-progression" style="cursor:pointer">📤</button></div></div></article>
    <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 45</span><span class="gtag">Scale Explorer</span></div><h4>🎹 แอพค้นหาสเกล & โน้ต<span class="badge-new">✨ ใหม่</span></h4><p>เลือกคีย์และชนิดสเกล Major, Minor, Pentatonic, Blues, Dorian ดูบนคีย์บอร์ดและฟังเสียงไล่ระดับได้ทันที</p><div class="gacts"><a class="gplay" href="apps/scale-explorer/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="scale-explorer" data-qt="แอพค้นหาสเกล & โน้ต" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="scale-explorer" style="cursor:pointer">📤</button></div></div></article>
+   <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 47</span><span class="gtag">ดนตรีไทย</span></div><h4>🪈 แอพผังนิ้วขลุ่ยเพียงออ<span class="badge-new">✨ ใหม่</span></h4><p>ดูแผนภาพปิด-เปิดรูขลุ่ยเพียงออสำหรับโน้ตไทย ด ร ม ฟ ซ ล ท พร้อมกดฟังเสียงเทียบและเป่าไล่เสียง</p><div class="gacts"><a class="gplay" href="apps/thai-flute-chart/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="thai-flute-chart" data-qt="แอพผังนิ้วขลุ่ยเพียงออ" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="thai-flute-chart" style="cursor:pointer">📤</button></div></div></article>
   </div>
  </div>
  <div class="ggrp" style="--c:#2f7dd1">
-  <div class="ggrph"><i>★</i><h3>แอพช่วยครูในการทำงาน (Teacher Tools)</h3><span>33 แอพ</span></div>
+  <div class="ggrph"><i>★</i><h3>แอพช่วยครูในการทำงาน (Teacher Tools)</h3><span>35 แอพ</span></div>
   <div class="ggrid">
    <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 8</span><span class="gtag">สุ่มชื่อ + แบ่งกลุ่ม</span></div><h4>🎡 วงล้อสุ่มชื่อ & แบ่งกลุ่ม</h4><p>บันทึกรายชื่อห้องอัตโนมัติ หมุนวงล้อสุ่มนักเรียน และแบ่งกลุ่มพร้อมคัดลอกส่ง LINE</p><div class="gacts"><a class="gplay" href="apps/teacher-wheel/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="teacher-wheel" data-qt="วงล้อสุ่มชื่อ & แบ่งกลุ่ม" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="teacher-wheel" style="cursor:pointer">📤</button></div></div></article>
    <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 46</span><span class="gtag">ขึ้นจอห้องสอบ</span></div><h4>🕒 นาฬิกาจับเวลาสอบขึ้นจอ<span class="badge-new">✨ ใหม่</span></h4><p>ตัวเลขยักษ์เต็มจอ ใส่ชื่อวิชา/ห้องสอบได้ เปลี่ยนสีเตือนเขียว→เหลือง→แดงพร้อมเสียงเตือนอัตโนมัติ</p><div class="gacts"><a class="gplay" href="apps/teacher-exam-timer/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="teacher-exam-timer" data-qt="นาฬิกาจับเวลาสอบขึ้นจอ" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="teacher-exam-timer" style="cursor:pointer">📤</button></div></div></article>
+   <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 48</span><span class="gtag">สุ่มแบ่งกลุ่ม</span></div><h4>👥 แอพสุ่มแบ่งกลุ่มนักเรียน<span class="badge-new">✨ ใหม่</span></h4><p>วางรายชื่อนักเรียนแล้วสุ่มแบ่งกลุ่มเท่าๆ กัน เลือกตามจำนวนกลุ่มหรือจำนวนคน คัดลอกส่ง LINE ได้ทันที</p><div class="gacts"><a class="gplay" href="apps/teacher-group-maker/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="teacher-group-maker" data-qt="แอพสุ่มแบ่งกลุ่มนักเรียน" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="teacher-group-maker" style="cursor:pointer">📤</button></div></div></article>
+   <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 49</span><span class="gtag">ใบงาน + เฉลย</span></div><h4>📝 แอพสร้างใบงานจับคู่คำ<span class="badge-new">✨ ใหม่</span></h4><p>กรอกคู่คำศัพท์หรือสัญลักษณ์ดนตรี สลับฝั่งให้อัตโนมัติ จัดหน้าพิมพ์พร้อมหน้าเฉลยแยกทันที</p><div class="gacts"><a class="gplay" href="apps/teacher-matching-gen/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="teacher-matching-gen" data-qt="แอพสร้างใบงานจับคู่คำ" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="teacher-matching-gen" style="cursor:pointer">📤</button></div></div></article>
    <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 9</span><span class="gtag">จอใหญ่หน้าห้อง</span></div><h4>⏱️ นาฬิกาจับเวลา & กระดานคะแนน</h4><p>ตัวนับถอยหลังสำหรับทำกิจกรรม พร้อมเสียงแจ้งเตือนและตารางคะแนนทีม</p><div class="gacts"><a class="gplay" href="apps/teacher-timer/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="teacher-timer" data-qt="นาฬิกาจับเวลา & กระดานคะแนน" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="teacher-timer" style="cursor:pointer">📤</button></div></div></article>
    <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 10</span><span class="gtag">Export CSV / Excel</span></div><h4>📊 เครื่องคิดเกรด & ตัดเกรด</h4><p>คำนวณคะแนนรวม ตัดเกรด 4–0 อัตโนมัติ สรุปค่าเฉลี่ย สูงสุด/ต่ำสุด และส่งออก CSV</p><div class="gacts"><a class="gplay" href="apps/teacher-grade/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="teacher-grade" data-qt="เครื่องคิดเกรด & ตัดเกรด" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="teacher-grade" style="cursor:pointer">📤</button></div></div></article>
    <article class="gcard"><div class="gbody"><div class="gtop"><span class="gnum">แอพที่ 11</span><span class="gtag">เช็คชื่อ + ส่ง LINE</span></div><h4>✅ แอพเช็คชื่อนักเรียน</h4><p>เช็คชื่อ มา/สาย/ลา/ขาด รายวัน สรุปเปอร์เซ็นต์ คัดลอกส่ง LINE และส่งออก CSV</p><div class="gacts"><a class="gplay" href="apps/teacher-attendance/index.html" target="_blank" rel="noopener">▶ เปิดใช้งาน</a><button type="button" class="gteach" data-aqr="teacher-attendance" data-qt="แอพเช็คชื่อนักเรียน" style="cursor:pointer">QR</button><button type="button" class="gteach" data-acp="teacher-attendance" style="cursor:pointer">📤</button></div></div></article>
@@ -1609,7 +1616,7 @@ document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>
   {id:'act',ic:'🎲',t:'สื่อ & กิจกรรมหน้าห้อง',c:'#d98a1c'}
  ];
  const buckets={doc:[],class:[],act:[]};
- const map={'teacher-qr':'doc','teacher-shortener':'doc','teacher-img2pdf':'doc','teacher-pdf-merge':'doc','teacher-pdf-split':'doc','teacher-pdf2img':'doc','teacher-img-resize':'doc','teacher-word-count':'doc','teacher-grade':'class','teacher-attendance':'class','teacher-seat':'class','teacher-routine':'class','teacher-saving':'class','teacher-bmi':'class','teacher-eval':'class','teacher-idcard':'class','teacher-cert':'class','teacher-quiz-gen':'class','teacher-timetable':'class','teacher-duty':'class','teacher-homeroom':'class','teacher-ai-prompt':'class','teacher-todo':'class','teacher-wheel':'act','teacher-timer':'act','teacher-noise':'act','teacher-tts':'act','teacher-random-num':'act','teacher-points':'act','live-quiz':'act','teacher-whiteboard':'act','teacher-flashcard':'act','teacher-exam-timer':'act'};
+ const map={'teacher-qr':'doc','teacher-shortener':'doc','teacher-img2pdf':'doc','teacher-pdf-merge':'doc','teacher-pdf-split':'doc','teacher-pdf2img':'doc','teacher-img-resize':'doc','teacher-word-count':'doc','teacher-grade':'class','teacher-attendance':'class','teacher-seat':'class','teacher-routine':'class','teacher-saving':'class','teacher-bmi':'class','teacher-eval':'class','teacher-idcard':'class','teacher-cert':'class','teacher-quiz-gen':'class','teacher-timetable':'class','teacher-duty':'class','teacher-homeroom':'class','teacher-ai-prompt':'class','teacher-todo':'class','teacher-wheel':'act','teacher-timer':'act','teacher-noise':'act','teacher-tts':'act','teacher-random-num':'act','teacher-points':'act','live-quiz':'act','teacher-whiteboard':'act','teacher-flashcard':'act','teacher-exam-timer':'act','teacher-group-maker':'act','teacher-matching-gen':'act'};
  cards.forEach(c=>{const s=c.querySelector('[data-aqr]')?.dataset.aqr||'';buckets[map[s]||'class'].push(c);});
  const frag=document.createDocumentFragment();
  defs.forEach(d=>{
@@ -1660,7 +1667,7 @@ let curAC='all';
 const CAT_MAP={
  'teacher-qr':'doc','teacher-shortener':'doc','teacher-img2pdf':'doc','teacher-pdf-merge':'doc','teacher-pdf-split':'doc','teacher-pdf2img':'doc','teacher-img-resize':'doc','teacher-word-count':'doc',
  'teacher-grade':'class','teacher-attendance':'class','teacher-seat':'class','teacher-routine':'class','teacher-saving':'class','teacher-bmi':'class','teacher-eval':'class','teacher-idcard':'class','teacher-cert':'class','teacher-quiz-gen':'class','teacher-timetable':'class','teacher-duty':'class','teacher-homeroom':'class','teacher-ai-prompt':'class','teacher-todo':'class',
- 'teacher-wheel':'act','teacher-timer':'act','teacher-noise':'act','teacher-tts':'act','teacher-random-num':'act','teacher-points':'act','live-quiz':'act','teacher-whiteboard':'act','teacher-flashcard':'act','teacher-exam-timer':'act'
+ 'teacher-wheel':'act','teacher-timer':'act','teacher-noise':'act','teacher-tts':'act','teacher-random-num':'act','teacher-points':'act','live-quiz':'act','teacher-whiteboard':'act','teacher-flashcard':'act','teacher-exam-timer':'act','teacher-group-maker':'act','teacher-matching-gen':'act'
 };
 function filterApps(){
  const q=(document.getElementById('a-search')?.value||'').trim().toLowerCase();
@@ -1719,7 +1726,7 @@ let deferredPrompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById('pwa-btn');if(b)b.hidden=false;});
 document.getElementById('pwa-btn')?.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('pwa-btn').hidden=true;});
 document.getElementById('share-site')?.addEventListener('click',async function(){
-  const shareData={title:'คลังสื่อครูโดฟเดฟ',text:'รวมเกมการเรียนรู้ 16 เกม แอพดนตรี และเครื่องมือช่วยครู 46 แอพ ใช้งานฟรี!',url:'https://wuttisat1996.github.io/'};
+  const shareData={title:'คลังสื่อครูโดฟเดฟ',text:'รวมเกมการเรียนรู้ 16 เกม แอพดนตรี และเครื่องมือช่วยครู 49 แอพ ใช้งานฟรี!',url:'https://wuttisat1996.github.io/'};
   if(navigator.share){try{await navigator.share(shareData);return;}catch(e){if(e&&e.name==='AbortError')return;}}
   try{await navigator.clipboard.writeText(shareData.url);const o=this.textContent;this.textContent='✓ คัดลอกลิงก์แล้ว';setTimeout(()=>this.textContent=o,1800);}catch(_){}
 });
@@ -1736,6 +1743,39 @@ document.getElementById('share-site')?.addEventListener('click',async function()
   document.getElementById('fs-dn')?.addEventListener('click',()=>{pct=Math.max(85,pct-10);apply();});
   document.getElementById('fs-up')?.addEventListener('click',()=>{pct=Math.min(130,pct+10);apply();});
   if(pct!==100)apply();
+})();
+(()=>{
+  const inp=document.getElementById('global-search');
+  const box=document.getElementById('global-results');
+  if(!inp||!box)return;
+  const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  let items=[];
+  const buildIndex=()=>{
+    items=[];
+    document.querySelectorAll('#p-apps .gcard').forEach(c=>{
+      const a=c.querySelector('a.gplay');
+      const h=c.querySelector('h4');
+      const p=c.querySelector('p');
+      if(a&&h)items.push({type:'แอพ',title:h.textContent.replace('✨ ใหม่','').trim(),desc:p?p.textContent.trim():'',href:a.getAttribute('href'),color:'#e2492d'});
+    });
+    document.querySelectorAll('#p-games .gcard, #g-feat .feature').forEach(c=>{
+      const a=c.querySelector('a.gplay, a.play');
+      const h=c.querySelector('h4, h3');
+      const p=c.querySelector('p');
+      if(a&&h)items.push({type:'เกม',title:h.textContent.trim(),desc:p?p.textContent.trim():'',href:a.getAttribute('href'),color:'#1f9e8a'});
+    });
+  };
+  const run=()=>{
+    const q=inp.value.trim().toLowerCase();
+    if(!q){box.hidden=true;box.innerHTML='';return;}
+    if(!items.length)buildIndex();
+    const hits=items.filter(x=>(x.title+' '+x.desc).toLowerCase().includes(q)).slice(0,12);
+    box.hidden=false;
+    if(!hits.length){box.innerHTML='<div style="padding:10px;text-align:center;color:var(--mute);font-size:14px">ไม่พบรายการที่ตรงกับคำค้นหาครับ</div>';return;}
+    box.innerHTML=hits.map(x=>`<a href="${esc(x.href)}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none"><span style="flex:none;padding:2px 8px;border-radius:999px;background:${x.color};color:#fff;font:600 11.5px Mitr,sans-serif">${x.type}</span><span style="flex:1;min-width:0"><b style="display:block;font:600 14.5px Mitr,sans-serif">${esc(x.title)}</b><small style="display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.desc)}</small></span></a>`).join('');
+  };
+  inp.addEventListener('input',run);
+  inp.addEventListener('focus',()=>{if(!items.length)buildIndex();});
 })();
 </script>
 </body>
