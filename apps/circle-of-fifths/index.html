@@ -14,17 +14,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+body{min-height:100dvh;background:#f4f7fc;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px}
 .wrap{max-width:920px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #0c4d35;background:#fff;color:#0c4d35;text-decoration:none;font:600 13.5px Mitr,sans-serif}
-h1{font:600 22px Mitr,sans-serif;color:#0c4d35}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1fr);gap:16px;align-items:center}
 @media(max-width:740px){.grid{grid-template-columns:1fr}}
-.card{background:#fff;border:3px solid #0c4d35;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #10b981;text-align:center}
+.card{background:#fff;border:3px solid #1e3a8a;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #3b82f6;text-align:center}
 .chords{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.ch{padding:10px 6px;border-radius:12px;border:2px solid #0c4d35;background:#e6f5ec;font:600 15px Mitr,sans-serif;cursor:pointer}
-.ch small{display:block;font-size:11px;color:#48695a}
+.ch{padding:10px 6px;border-radius:12px;border:2px solid #1e3a8a;background:#e8f0fe;font:600 15px Mitr,sans-serif;cursor:pointer}
+.ch small{display:block;font-size:11px;color:#475569}
 </style>
 </head>
 <body>
@@ -73,18 +73,18 @@ function draw(){
     const x1=cx+rOut*Math.cos(a0), y1=cy+rOut*Math.sin(a0), x2=cx+rOut*Math.cos(a1), y2=cy+rOut*Math.sin(a1);
     const x3=cx+rMid*Math.cos(a1), y3=cy+rMid*Math.sin(a1), x4=cx+rMid*Math.cos(a0), y4=cy+rMid*Math.sin(a0);
     const act=i===sel;
-    s+=`<path data-i="${i}" d="M${x1},${y1} A${rOut},${rOut} 0 0,1 ${x2},${y2} L${x3},${y3} A${rMid},${rMid} 0 0,0 ${x4},${y4} Z" fill="${act?'#0c4d35':'#e6f5ec'}" stroke="#fff" stroke-width="2.5"/>`;
-    s+=`<text data-i="${i}" x="${cx+136*Math.cos(am)}" y="${cy+136*Math.sin(am)+6}" text-anchor="middle" font-family="Mitr" font-size="16" font-weight="600" fill="${act?'#fff':'#0c4d35'}">${k.n}</text>`;
+    s+=`<path data-i="${i}" d="M${x1},${y1} A${rOut},${rOut} 0 0,1 ${x2},${y2} L${x3},${y3} A${rMid},${rMid} 0 0,0 ${x4},${y4} Z" fill="${act?'#1e3a8a':'#e8f0fe'}" stroke="#fff" stroke-width="2.5"/>`;
+    s+=`<text data-i="${i}" x="${cx+136*Math.cos(am)}" y="${cy+136*Math.sin(am)+6}" text-anchor="middle" font-family="Mitr" font-size="16" font-weight="600" fill="${act?'#fff':'#1e3a8a'}">${k.n}</text>`;
     const ix1=cx+rMid*Math.cos(a0), iy1=cy+rMid*Math.sin(a0), ix2=cx+rMid*Math.cos(a1), iy2=cy+rMid*Math.sin(a1);
     const ix3=cx+rIn*Math.cos(a1), iy3=cy+rIn*Math.sin(a1), ix4=cx+rIn*Math.cos(a0), iy4=cy+rIn*Math.sin(a0);
-    s+=`<path data-i="${i}" d="M${ix1},${iy1} A${rMid},${rMid} 0 0,1 ${ix2},${iy2} L${ix3},${iy3} A${rIn},${rIn} 0 0,0 ${ix4},${iy4} Z" fill="${act?'#10b981':'#f4fbf7'}" stroke="#fff" stroke-width="2"/>`;
-    s+=`<text data-i="${i}" x="${cx+82*Math.cos(am)}" y="${cy+82*Math.sin(am)+5}" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="600" fill="${act?'#fff':'#48695a'}">${k.m}</text>`;
+    s+=`<path data-i="${i}" d="M${ix1},${iy1} A${rMid},${rMid} 0 0,1 ${ix2},${iy2} L${ix3},${iy3} A${rIn},${rIn} 0 0,0 ${ix4},${iy4} Z" fill="${act?'#3b82f6':'#f4f7fc'}" stroke="#fff" stroke-width="2"/>`;
+    s+=`<text data-i="${i}" x="${cx+82*Math.cos(am)}" y="${cy+82*Math.sin(am)+5}" text-anchor="middle" font-family="Mitr" font-size="12" font-weight="600" fill="${act?'#fff':'#475569'}">${k.m}</text>`;
   });
-  s+=`<circle cx="${cx}" cy="${cy}" r="${rIn}" fill="#fff" stroke="#0c4d35" stroke-width="2"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Mitr" font-size="16" font-weight="600" fill="#0c4d35">Key ${KEYS[sel].n}</text>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${rIn}" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Mitr" font-size="16" font-weight="600" fill="#1e3a8a">Key ${KEYS[sel].n}</text>`;
   document.getElementById('wheel').innerHTML=s;
   const k=KEYS[sel];
-  document.getElementById('info').innerHTML=`<h2 style="font:600 28px Mitr,sans-serif;color:#0c4d35">คีย์ ${k.n} Major</h2>
-    <div style="color:#48695a;margin:4px 0 8px">Relative Minor: <b>${k.m}</b> · เครื่องหมายตั้งเสียง: <b>${k.sig}</b></div>
+  document.getElementById('info').innerHTML=`<h2 style="font:600 28px Mitr,sans-serif;color:#1e3a8a">คีย์ ${k.n} Major</h2>
+    <div style="color:#475569;margin:4px 0 8px">Relative Minor: <b>${k.m}</b> · เครื่องหมายตั้งเสียง: <b>${k.sig}</b></div>
     <div style="font:600 14px Mitr,sans-serif;margin-top:8px">คอร์ดหลักในคีย์นี้ (แตะเพื่อฟังเสียง)</div>
     <div class="chords">${k.ch.map((c,i)=>`<button type="button" class="ch" data-ci="${i}">${c}<small>${ROM[i]}</small></button>`).join('')}</div>`;
 }

@@ -14,17 +14,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+body{min-height:100dvh;background:#f4f7fc;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px}
 .wrap{max-width:860px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #0c4d35;background:#fff;color:#0c4d35;text-decoration:none;font:600 13.5px Mitr,sans-serif}
-h1{font:600 22px Mitr,sans-serif;color:#0c4d35}
-.card{background:#fff;border:3px solid #0c4d35;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #10b981;margin-bottom:16px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1e3a8a;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #3b82f6;margin-bottom:16px}
 .row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.btn{padding:9px 18px;border-radius:999px;border:2px solid #0c4d35;background:#10b981;color:#fff;font:600 14.5px Mitr,sans-serif;cursor:pointer}
-.btn.alt{background:#e6f5ec;color:#0c4d35}
-textarea{width:100%;height:160px;border:2px solid #c7e2d3;border-radius:12px;padding:12px;font:15.5px/1.7 Sarabun,sans-serif}
-pre{background:#f4fbf7;border:2px solid #c7e2d3;border-radius:12px;padding:14px;font:600 16px/1.75 Sarabun,sans-serif;white-space:pre-wrap;min-height:120px}
+.btn{padding:9px 18px;border-radius:999px;border:2px solid #1e3a8a;background:#3b82f6;color:#fff;font:600 14.5px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#e8f0fe;color:#1e3a8a}
+textarea{width:100%;height:160px;border:2px solid #cbd8ee;border-radius:12px;padding:12px;font:15.5px/1.7 Sarabun,sans-serif}
+pre{background:#f4f7fc;border:2px solid #cbd8ee;border-radius:12px;padding:14px;font:600 16px/1.75 Sarabun,sans-serif;white-space:pre-wrap;min-height:120px}
 @media print{.no-print{display:none!important}body{background:#fff}.card{border:0;box-shadow:none}}
 </style>
 </head>
@@ -32,21 +32,21 @@ pre{background:#f4fbf7;border:2px solid #c7e2d3;border-radius:12px;padding:14px;
 <div class="wrap">
   <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🔁 แอพเปลี่ยนคีย์เพลง (Transposer)</h1></div>
   <div class="card no-print">
-    <p style="color:#48695a;margin-bottom:8px">ใส่คอร์ดในวงเล็บเหลี่ยม เช่น <code>[C] สวัสดี [Am] วันนี้ [F] สดใส [G]</code></p>
+    <p style="color:#475569;margin-bottom:8px">ใส่คอร์ดในวงเล็บเหลี่ยม เช่น <code>[C] สวัสดี [Am] วันนี้ [F] สดใส [G]</code></p>
     <textarea id="src">[C] วันนี้ท้องฟ้า [Am] แจ่มใสเหลือเกิน
 [F] เดินไปโรงเรียน [G] พร้อมรอยยิ้ม
 [C] เสียงเพลงบรรเลง [Am] ก้องกังวาน
 [F] สนุกสนาน [G] ไปด้วยกัน [C]</textarea>
     <div class="row" style="margin-top:12px">
       <button class="btn alt" id="btn-dn" type="button">−1 ลดคีย์ (ครึ่งเสียง)</button>
-      <span style="font:600 16px Mitr,sans-serif;color:#0c4d35">ปรับคีย์: <b id="semi">0</b></span>
+      <span style="font:600 16px Mitr,sans-serif;color:#1e3a8a">ปรับคีย์: <b id="semi">0</b></span>
       <button class="btn" id="btn-up" type="button">+1 เพิ่มคีย์ (ครึ่งเสียง)</button>
       <button class="btn alt" id="btn-rst" type="button">↺ คีย์เดิม</button>
     </div>
   </div>
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px" class="no-print">
-      <b style="font:600 16px Mitr,sans-serif;color:#0c4d35">ผลลัพธ์คอร์ดเพลง</b>
+      <b style="font:600 16px Mitr,sans-serif;color:#1e3a8a">ผลลัพธ์คอร์ดเพลง</b>
       <div style="display:flex;gap:8px">
         <button class="btn alt" id="btn-cp" type="button" style="padding:6px 14px;font-size:13px">📋 คัดลอก</button>
         <button class="btn alt" onclick="window.print()" type="button" style="padding:6px 14px;font-size:13px">🖨️ พิมพ์</button>

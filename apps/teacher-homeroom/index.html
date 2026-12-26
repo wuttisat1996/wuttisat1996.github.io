@@ -14,19 +14,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+body{min-height:100dvh;background:#f4f7fc;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px}
 .wrap{max-width:860px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #0c4d35;background:#fff;color:#0c4d35;text-decoration:none;font:600 13.5px Mitr,sans-serif}
-h1{font:600 22px Mitr,sans-serif;color:#0c4d35}
-.card{background:#fff;border:3px solid #0c4d35;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #10b981;margin-bottom:16px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1e3a8a;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #3b82f6;margin-bottom:16px}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 @media(max-width:580px){.form{grid-template-columns:1fr}}
-input,select,textarea{width:100%;padding:8px 10px;border:2px solid #c7e2d3;border-radius:10px;font:14.5px Sarabun,sans-serif}
+input,select,textarea{width:100%;padding:8px 10px;border:2px solid #cbd8ee;border-radius:10px;font:14.5px Sarabun,sans-serif}
 textarea{height:84px;margin-bottom:10px}
-.btn{padding:9px 18px;border-radius:999px;border:2px solid #0c4d35;background:#10b981;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
-.btn.alt{background:#e6f5ec;color:#0c4d35}
-.item{border:2px solid #c7e2d3;border-radius:14px;padding:12px;margin-bottom:10px;background:#f4fbf7}
+.btn{padding:9px 18px;border-radius:999px;border:2px solid #1e3a8a;background:#3b82f6;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#e8f0fe;color:#1e3a8a}
+.item{border:2px solid #cbd8ee;border-radius:14px;padding:12px;margin-bottom:10px;background:#f4f7fc}
 @media print{.no-print{display:none!important}body{background:#fff}.card{border:0;box-shadow:none}}
 </style>
 </head>
@@ -46,7 +46,7 @@ textarea{height:84px;margin-bottom:10px}
       <button class="btn alt" onclick="window.print()" type="button">🖨️ พิมพ์รายงาน</button>
     </div>
   </div>
-  <div class="card"><h2 style="font:600 18px Mitr,sans-serif;color:#0c4d35;margin-bottom:10px">รายการบันทึกทั้งหมด</h2><div id="list"></div></div>
+  <div class="card"><h2 style="font:600 18px Mitr,sans-serif;color:#1e3a8a;margin-bottom:10px">รายการบันทึกทั้งหมด</h2><div id="list"></div></div>
 </div>
 <script>
 const $=id=>document.getElementById(id);

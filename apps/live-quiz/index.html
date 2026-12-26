@@ -15,26 +15,26 @@
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+body{min-height:100dvh;background:#f4f7fc;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px}
 .wrap{max-width:860px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #0c4d35;background:#fff;color:#0c4d35;text-decoration:none;font:600 13.5px Mitr,sans-serif}
-h1{font:600 22px Mitr,sans-serif;color:#0c4d35}
-.card{background:#fff;border:3px solid #0c4d35;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #10b981;text-align:center;margin-bottom:16px}
-.btn{padding:12px 22px;border-radius:999px;border:2.5px solid #0c4d35;background:#10b981;color:#fff;font:600 15.5px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #0c4d35}
-.btn.alt{background:#0c4d35;color:#fff}
-.btn.ghost{background:#e6f5ec;color:#0c4d35}
-.code-big{font:600 clamp(44px,10vw,72px)/1 Mitr,sans-serif;color:#0c4d35;letter-spacing:8px;margin:10px 0}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1e3a8a;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #3b82f6;text-align:center;margin-bottom:16px}
+.btn{padding:12px 22px;border-radius:999px;border:2.5px solid #1e3a8a;background:#3b82f6;color:#fff;font:600 15.5px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #1e3a8a}
+.btn.alt{background:#1e3a8a;color:#fff}
+.btn.ghost{background:#e8f0fe;color:#1e3a8a}
+.code-big{font:600 clamp(44px,10vw,72px)/1 Mitr,sans-serif;color:#1e3a8a;letter-spacing:8px;margin:10px 0}
 .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 @media(max-width:560px){.opt-grid{grid-template-columns:1fr}}
-.obtn{padding:20px 14px;border-radius:16px;border:3px solid #123325;color:#fff;font:600 18px Mitr,sans-serif;cursor:pointer;box-shadow:0 4px 0 #123325}
+.obtn{padding:20px 14px;border-radius:16px;border:3px solid #0f172a;color:#fff;font:600 18px Mitr,sans-serif;cursor:pointer;box-shadow:0 4px 0 #0f172a}
 .o0{background:#e11d48}.o1{background:#2563eb}.o2{background:#d97706}.o3{background:#059669}
 .obtn:active{transform:translateY(2px)}
-input,select{padding:10px 14px;border:2px solid #c7e2d3;border-radius:12px;font:600 16px Sarabun,sans-serif;text-align:center}
+input,select{padding:10px 14px;border:2px solid #cbd8ee;border-radius:12px;font:600 16px Sarabun,sans-serif;text-align:center}
 .plist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
-.plist span{background:#e6f5ec;border:2px solid #10b981;padding:5px 12px;border-radius:999px;font:600 14px Mitr,sans-serif}
+.plist span{background:#e8f0fe;border:2px solid #3b82f6;padding:5px 12px;border-radius:999px;font:600 14px Mitr,sans-serif}
 .lb{max-width:460px;margin:12px auto;text-align:left}
-.lb div{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px dashed #c7e2d3;font:600 16px Mitr,sans-serif}
+.lb div{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px dashed #cbd8ee;font:600 16px Mitr,sans-serif}
 </style>
 </head>
 <body>
@@ -76,8 +76,8 @@ function connect(onOk){
 function pub(obj){cli.publish('krudovedave/lq/'+room,JSON.stringify(obj));}
 
 function showHome(){
-  $('view').innerHTML=`<h2 style="font:600 24px Mitr,sans-serif;color:#0c4d35;margin-bottom:8px">เลือกบทบาทของคุณ</h2>
-    <p style="color:#48695a;margin-bottom:18px">แข่งขันตอบคำถามสดแบบเรียลไทม์ ผ่านมือถือ/แท็บเล็ต/คอมพิวเตอร์</p>
+  $('view').innerHTML=`<h2 style="font:600 24px Mitr,sans-serif;color:#1e3a8a;margin-bottom:8px">เลือกบทบาทของคุณ</h2>
+    <p style="color:#475569;margin-bottom:18px">แข่งขันตอบคำถามสดแบบเรียลไทม์ ผ่านมือถือ/แท็บเล็ต/คอมพิวเตอร์</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="btn alt" id="b-host" type="button">👩‍🏫 สำหรับครู: สร้างห้องแข่งขัน</button>
       <button class="btn" id="b-join" type="button">📱 สำหรับนักเรียน: เข้าร่วมห้อง</button>
@@ -90,9 +90,9 @@ function getCustomQs(){try{return JSON.parse(localStorage.getItem('kd-lq-custom'
 function showCustomEditor(){
   let qs=getCustomQs();
   const draw=()=>{
-    $('view').innerHTML=`<h2 style="font:600 22px Mitr,sans-serif;color:#0c4d35;margin-bottom:10px">✏️ สร้างชุดคำถามเอง</h2>
+    $('view').innerHTML=`<h2 style="font:600 22px Mitr,sans-serif;color:#1e3a8a;margin-bottom:10px">✏️ สร้างชุดคำถามเอง</h2>
       <div style="text-align:left;max-height:360px;overflow-y:auto;margin-bottom:12px">
-        ${qs.map((x,i)=>`<div style="border:2px solid #c7e2d3;border-radius:12px;padding:10px;margin-bottom:8px;background:#f4fbf7">
+        ${qs.map((x,i)=>`<div style="border:2px solid #cbd8ee;border-radius:12px;padding:10px;margin-bottom:8px;background:#f4f7fc">
           <div style="display:flex;gap:6px;margin-bottom:6px"><b style="padding-top:6px">${i+1}.</b><input style="flex:1;text-align:left" value="${x.q.replace(/"/g,'&quot;')}" data-i="${i}" data-k="q"><button type="button" data-del="${i}" style="border:0;background:none;cursor:pointer;font-size:16px">🗑️</button></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${x.c.map((tx,ci)=>`<label style="display:flex;gap:4px;align-items:center;font-size:13.5px"><input type="radio" name="ra${i}" ${x.a===ci?'checked':''} data-i="${i}" data-a="${ci}"><input style="flex:1;text-align:left;padding:6px 8px;font-size:13.5px" value="${tx.replace(/"/g,'&quot;')}" data-i="${i}" data-c="${ci}"></label>`).join('')}</div>
         </div>`).join('')}
@@ -151,9 +151,9 @@ function showHostSetup(){
 }
 function renderLobby(){
   const url=`https://wuttisat1996.github.io/apps/live-quiz/?room=${room}`;
-  $('view').innerHTML=`<div style="font:600 15px Mitr,sans-serif;color:#48695a">รหัสห้องแข่งขัน</div>
+  $('view').innerHTML=`<div style="font:600 15px Mitr,sans-serif;color:#475569">รหัสห้องแข่งขัน</div>
     <div class="code-big">${room}</div>
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}" alt="QR" style="width:170px;height:170px;border:2px solid #c7e2d3;border-radius:12px;margin:0 auto 10px;display:block">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}" alt="QR" style="width:170px;height:170px;border:2px solid #cbd8ee;border-radius:12px;margin:0 auto 10px;display:block">
     <div style="font:600 15px Mitr,sans-serif">ผู้เข้าร่วม (${players.size} คน)</div>
     <div class="plist">${[...players.keys()].map(n=>`<span>${n}</span>`).join('')||'<small style="color:#64748b">รอนักเรียนสแกนหรือกรอกรหัส...</small>'}</div>
     <button class="btn" id="b-start" type="button">▶ เริ่มคำถามข้อที่ 1</button>`;
@@ -163,16 +163,16 @@ function pushQ(){
   if(qIdx>=qList.length){pub({t:'end'});showHostLB();return;}
   const q=qList[qIdx];
   pub({t:'q',idx:qIdx,q:q.q,c:q.c,a:q.a});
-  $('view').innerHTML=`<div style="font:600 14px Mitr,sans-serif;color:#0f8a5f">ข้อที่ ${qIdx+1}/${qList.length}</div>
+  $('view').innerHTML=`<div style="font:600 14px Mitr,sans-serif;color:#2563eb">ข้อที่ ${qIdx+1}/${qList.length}</div>
     <h2 style="font:600 24px Mitr,sans-serif;margin:8px 0">${q.q}</h2>
-    <div id="ans-cnt" data-c="0" style="font:600 16px Mitr,sans-serif;color:#48695a;margin-bottom:8px">ตอบแล้ว: 0</div>
+    <div id="ans-cnt" data-c="0" style="font:600 16px Mitr,sans-serif;color:#475569;margin-bottom:8px">ตอบแล้ว: 0</div>
     <div class="opt-grid">${q.c.map((tx,i)=>`<div class="obtn o${i}">${SHAPES[i]} ${tx}</div>`).join('')}</div>
     <button class="btn alt" id="b-next" style="margin-top:16px" type="button">${qIdx+1<qList.length?'ข้อต่อไป →':'🏆 สรุปอันดับผู้ชนะ'}</button>`;
   $('b-next').onclick=()=>{qIdx++;pushQ();};
 }
 function showHostLB(){
   const sorted=[...players.entries()].sort((a,b)=>b[1]-a[1]);
-  $('view').innerHTML=`<h2 style="font:600 26px Mitr,sans-serif;color:#0c4d35">🏆 สรุปผลคะแนน</h2>
+  $('view').innerHTML=`<h2 style="font:600 26px Mitr,sans-serif;color:#1e3a8a">🏆 สรุปผลคะแนน</h2>
     <div class="lb">${sorted.map(([n,sc],i)=>`<div><span>${i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.'} ${n}</span><span>${sc} แต้ม</span></div>`).join('')||'<div>ยังไม่มีผู้เล่น</div>'}</div>
     <button class="btn" id="b-re" type="button">🔄 เล่นรอบใหม่</button>`;
   $('b-re').onclick=showHostSetup;
@@ -197,7 +197,7 @@ function showJoin(){
         let d;try{d=JSON.parse(buf.toString())}catch{return}
         if(d.t==='q'){
           curAnswered=false;
-          $('view').innerHTML=`<div style="font:600 14px Mitr,sans-serif;color:#0f8a5f">ข้อที่ ${d.idx+1} · คะแนนฉัน ${myScore}</div>
+          $('view').innerHTML=`<div style="font:600 14px Mitr,sans-serif;color:#2563eb">ข้อที่ ${d.idx+1} · คะแนนฉัน ${myScore}</div>
             <h2 style="font:600 19px Mitr,sans-serif;margin:8px 0">${d.q}</h2>
             <div class="opt-grid">${d.c.map((tx,i)=>`<button type="button" class="obtn o${i}" data-i="${i}">${SHAPES[i]} ${tx}</button>`).join('')}</div>`;
           $('view').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
@@ -208,7 +208,7 @@ function showJoin(){
           });
         }
         if(d.t==='end'){
-          $('view').innerHTML=`<h2 style="font:600 26px Mitr,sans-serif;color:#0c4d35">🎉 จบการแข่งขัน!</h2><p style="font:600 20px Mitr,sans-serif;margin:12px 0">${me}: ${myScore} คะแนน</p><button class="btn" onclick="location.reload()">เล่นใหม่</button>`;
+          $('view').innerHTML=`<h2 style="font:600 26px Mitr,sans-serif;color:#1e3a8a">🎉 จบการแข่งขัน!</h2><p style="font:600 20px Mitr,sans-serif;margin:12px 0">${me}: ${myScore} คะแนน</p><button class="btn" onclick="location.reload()">เล่นใหม่</button>`;
         }
       });
       pub({t:'join',n:me});
