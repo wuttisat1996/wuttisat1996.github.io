@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เครื่องมือสร้างบัตรนักเรียน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: สร้างบัตรประจำตัวนักเรียน ใส่รูป ชื่อ เลขที่ ชั้นเรียน และสั่งพิมพ์ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-idcard/">
+<meta property="og:title" content="เครื่องมือสร้างบัตรนักเรียน | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="สร้างบัตรประจำตัวนักเรียน ใส่รูป ชื่อ เลขที่ ชั้นเรียน และสั่งพิมพ์ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-idcard/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:780px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #ffd23f;margin-bottom:16px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+.form label{font:600 13.5px Mitr,sans-serif;display:block}
+.form input{width:100%;padding:7px 10px;border:2px solid #cbd5e1;border-radius:10px;font:14.5px Sarabun,sans-serif;margin-top:4px}
+.btn{padding:10px 20px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 14.5px Mitr,sans-serif;cursor:pointer}
+.idcard{width:340px;max-width:100%;margin:0 auto;border:3px solid #1e3a8a;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.id-head{background:#1e3a8a;color:#fff;padding:12px;text-align:center}
+.id-head b{font:600 17px Mitr,sans-serif;display:block}
+.id-body{display:flex;gap:14px;padding:16px;align-items:center}
+.id-pic{width:88px;height:110px;border-radius:10px;border:2px solid #cbd5e1;background:#f1f5f9;display:grid;place-items:center;overflow:hidden;flex:none;color:#94a3b8;font-size:12px;text-align:center}
+.id-pic img{width:100%;height:100%;object-fit:cover}
+.id-info b{font:600 17px Mitr,sans-serif;color:#1e3a8a;display:block;margin-bottom:4px}
+.id-foot{background:#ffd23f;padding:6px 12px;text-align:center;font:600 12.5px Mitr,sans-serif;color:#1d1b2e}
+@media print{.no-print{display:none!important}body{background:#fff}.card{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🪪 เครื่องมือสร้างบัตรนักเรียน</h1></div>
+  <div class="card no-print">
+    <div class="form">
+      <label>โรงเรียน <input id="sch" value="โรงเรียนบ้านแบง"></label>
+      <label>ชื่อ-สกุล <input id="nm" value="ด.ช.ก้องภพ ใจดี"></label>
+      <label>ชั้นเรียน <input id="cl" value="ป.5/1"></label>
+      <label>เลขประจำตัว <input id="idn" value="12345"></label>
+      <label>ปีการศึกษา <input id="yr" value="2569"></label>
+      <label>รูปนักเรียน <input type="file" id="pic" accept="image/*"></label>
+    </div>
+    <button class="btn" onclick="window.print()" type="button">🖨️ พิมพ์บัตรนักเรียน</button>
+  </div>
+  <div class="card">
+    <div class="idcard">
+      <div class="id-head"><b id="o-sch">โรงเรียนบ้านแบง</b><small>บัตรประจำตัวนักเรียน</small></div>
+      <div class="id-body">
+        <div class="id-pic" id="o-pic">รูปนักเรียน</div>
+        <div class="id-info">
+          <b id="o-nm">ด.ช.ก้องภพ ใจดี</b>
+          <div>ชั้นเรียน: <span id="o-cl">ป.5/1</span></div>
+          <div>เลขประจำตัว: <span id="o-idn">12345</span></div>
+        </div>
+      </div>
+      <div class="id-foot">ปีการศึกษา <span id="o-yr">2569</span></div>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+['sch','nm','cl','idn','yr'].forEach(id=>$(id).oninput=()=>$('o-'+id).textContent=$(id).value);
+$('pic').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>$('o-pic').innerHTML=`<img src="${r.result}" alt="รูปนักเรียน">`;r.readAsDataURL(f);};
+</script>
+</body>
+</html>

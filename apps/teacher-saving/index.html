@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สมุดออมทรัพย์นักเรียน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: บันทึกฝาก-ถอนเงินออมนักเรียนรายคน คำนวณยอดคงเหลือและยอดรวมทั้งห้อง ส่งออก CSV ได้ — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-saving/">
+<meta property="og:title" content="สมุดออมทรัพย์นักเรียน | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="บันทึกฝาก-ถอนเงินออมนักเรียน คำนวณยอดคงเหลือและยอดรวมทั้งห้อง — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-saving/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #ffd23f;margin-bottom:16px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.sum div{background:#dcfce7;border:2px solid #15803d;border-radius:12px;padding:10px;text-align:center;font-size:13px;color:#166534}
+.sum b{display:block;font:600 26px Mitr,sans-serif;color:#14532d}
+.btn{padding:6px 12px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 13px Mitr,sans-serif;cursor:pointer}
+.btn.add{background:#22c55e;color:#fff}.btn.sub{background:#ef4444;color:#fff}.btn.alt{background:#1e3a8a;color:#fff}
+.list{display:grid;gap:8px;margin-top:10px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f8fafc;border:2px solid #e2e8f0;border-radius:12px;padding:10px 12px}
+.bal{font:600 18px Mitr,sans-serif;color:#15803d}
+input[type=text]{padding:7px 10px;border:2px solid #cbd5e1;border-radius:10px;font:14.5px Sarabun,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🐷 สมุดออมทรัพย์นักเรียน</h1></div>
+  <div class="card">
+    <div class="sum" id="sum"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <input type="text" id="new-nm" placeholder="เพิ่มชื่อนักเรียนใหม่..." style="flex:1;min-width:180px">
+      <button class="btn alt" id="btn-add" type="button">➕ เพิ่มนักเรียน</button>
+      <button class="btn" id="btn-csv" type="button">📥 ส่งออก CSV</button>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let rows=JSON.parse(localStorage.getItem('kd-sav-rows')||'null')||[
+  {n:'ด.ช.ก้องภพ ใจดี',b:120},{n:'ด.ญ.ฟ้าใส รักเรียน',b:250},{n:'ด.ช.ธนวิน สมบัติ',b:85},{n:'ด.ญ.มะลิ แสนสุข',b:160}
+];
+const save=()=>localStorage.setItem('kd-sav-rows',JSON.stringify(rows));
+function render(){
+  const tot=rows.reduce((a,r)=>a+r.b,0);
+  $('sum').innerHTML=`<div><b>${rows.length}</b>จำนวนนักเรียน</div><div><b>฿${tot.toLocaleString('th-TH')}</b>ยอดออมรวมทั้งห้อง</div>`;
+  $('list').innerHTML=rows.map((r,i)=>`<div class="item"><div><b>${i+1}. ${r.n}</b><div class="bal">฿${r.b.toLocaleString('th-TH')}</div></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn add" data-i="${i}" data-d="5">+5</button><button class="btn add" data-i="${i}" data-d="10">+10</button><button class="btn add" data-i="${i}" data-d="20">+20</button><button class="btn sub" data-i="${i}" data-d="-10">-10</button><button class="btn" style="background:#f1f5f9" data-del="${i}">🗑️</button></div></div>`).join('');
+}
+$('list').onclick=e=>{
+  const d=e.target.closest('[data-d]'), x=e.target.closest('[data-del]');
+  if(d){rows[+d.dataset.i].b=Math.max(0,rows[+d.dataset.i].b+ +d.dataset.d);save();render();}
+  if(x){rows.splice(+x.dataset.del,1);save();render();}
+};
+$('btn-add').onclick=()=>{const v=$('new-nm').value.trim();if(!v)return;rows.push({n:v,b:0});$('new-nm').value='';save();render();};
+$('btn-csv').onclick=()=>{const csv='\uFEFFเลขที่,ชื่อ-สกุล,ยอดเงินออม(บาท)\n'+rows.map((r,i)=>`${i+1},"${r.n}",${r.b}`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='savings.csv';a.click();};
+render();
+</script>
+</body>
+</html>

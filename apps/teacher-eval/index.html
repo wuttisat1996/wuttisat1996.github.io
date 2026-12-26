@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แบบประเมินคุณลักษณะอันพึงประสงค์ 8 ประการ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: ประเมินคุณลักษณะอันพึงประสงค์ 8 ประการ (0-3) คำนวณระดับคุณภาพอัตโนมัติ และส่งออก CSV — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-eval/">
+<meta property="og:title" content="ประเมินคุณลักษณะอันพึงประสงค์ 8 ประการ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ประเมินคุณลักษณะ 8 ประการ (0-3) คำนวณระดับคุณภาพอัตโนมัติ และส่งออก CSV — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-eval/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:1040px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #ffd23f}
+.btn{padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#1e3a8a;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid #e2e8f0;padding:7px 4px;text-align:center}
+th{background:#f8fafc;font:600 12px Mitr,sans-serif}
+td select{padding:4px;border:1.5px solid #cbd5e1;border-radius:6px;font:600 13px Sarabun,sans-serif}
+td input{width:140px;padding:4px 6px;border:1.5px solid #cbd5e1;border-radius:6px;font:600 13.5px Sarabun,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>📋 ประเมินคุณลักษณะอันพึงประสงค์ 8 ประการ</h1></div>
+  <div class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn" id="btn-add" type="button">➕ เพิ่มนักเรียน</button>
+      <button class="btn alt" id="btn-csv" type="button">📥 ส่งออก CSV</button>
+      <button class="btn" style="background:#f8fafc" onclick="window.print()" type="button">🖨️ พิมพ์สรุปผล</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>#</th><th>ชื่อ-สกุล</th><th>1.รักชาติ</th><th>2.ซื่อสัตย์</th><th>3.มีวินัย</th><th>4.ใฝ่เรียน</th><th>5.พอเพียง</th><th>6.มุ่งมั่น</th><th>7.รักไทย</th><th>8.จิตสาธารณะ</th><th>เฉลี่ย</th><th>ระดับ</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let rows=JSON.parse(localStorage.getItem('kd-ev-rows')||'null')||[
+  {n:'ด.ช.ก้องภพ ใจดี',s:[3,3,3,3,3,3,3,3]},
+  {n:'ด.ญ.ฟ้าใส รักเรียน',s:[3,3,2,3,3,2,3,3]}
+];
+const lvl=a=>a>=2.5?'ดีเยี่ยม (3)':a>=1.5?'ดี (2)':a>=1?'ผ่าน (1)':'ไม่ผ่าน (0)';
+const save=()=>localStorage.setItem('kd-ev-rows',JSON.stringify(rows));
+function render(){
+  $('tb').innerHTML=rows.map((r,i)=>{
+    const avg=r.s.reduce((x,y)=>x+y,0)/8;
+    return `<tr><td>${i+1}</td><td><input value="${r.n.replace(/"/g,'&quot;')}" data-i="${i}"></td>${r.s.map((v,k)=>`<td><select data-i="${i}" data-k="${k}">${[3,2,1,0].map(n=>`<option value="${n}" ${v===n?'selected':''}>${n}</option>`).join('')}</select></td>`).join('')}<td><b>${avg.toFixed(2)}</b></td><td><b>${lvl(avg)}</b></td></tr>`;
+  }).join('');
+}
+$('tb').oninput=e=>{
+  const i=e.target.dataset.i,k=e.target.dataset.k;if(i==null)return;
+  if(k==null){rows[+i].n=e.target.value;save();return;}
+  rows[+i].s[+k]=+e.target.value;save();render();
+};
+$('btn-add').onclick=()=>{rows.push({n:'นักเรียนคนที่ '+(rows.length+1),s:[3,3,3,3,3,3,3,3]});save();render();};
+$('btn-csv').onclick=()=>{const csv='\uFEFFเลขที่,ชื่อ-สกุล,1,2,3,4,5,6,7,8,เฉลี่ย,ระดับ\n'+rows.map((r,i)=>{const avg=r.s.reduce((x,y)=>x+y,0)/8;return `${i+1},"${r.n}",${r.s.join(',')},${avg.toFixed(2)},${lvl(avg)}`;}).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='traits-eval.csv';a.click();};
+render();
+</script>
+</body>
+</html>

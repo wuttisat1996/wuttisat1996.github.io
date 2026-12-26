@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บันทึกกิจวัตรประจำวัน (ดื่มนม/แปรงฟัน/อาหาร) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครูประถม/อนุบาล: บันทึกการดื่มนม แปรงฟัน และอาหารกลางวันของนักเรียนรายวัน พร้อมส่งออก CSV — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-routine/">
+<meta property="og:title" content="บันทึกกิจวัตรประจำวัน | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="บันทึกการดื่มนม แปรงฟัน และอาหารกลางวันรายวัน พร้อมสรุปผลและส่งออก CSV — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-routine/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #ffd23f;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.btn{padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#1e3a8a;color:#fff}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.sum div{background:#eff6ff;border:2px solid #1e3a8a;border-radius:12px;padding:8px;text-align:center;font-size:13px;color:#475569}
+.sum b{display:block;font:600 22px Mitr,sans-serif;color:#1e3a8a}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid #e2e8f0;padding:8px 6px;text-align:center}
+th{background:#f8fafc;font:600 13.5px Mitr,sans-serif}
+td.nm{text-align:left;font-weight:600}
+input[type=checkbox]{width:22px;height:22px;cursor:pointer;accent-color:#16a34a}
+input[type=date]{padding:6px 10px;border:2px solid #1d1b2e;border-radius:10px;font:600 14px Sarabun,sans-serif}
+textarea{width:100%;height:100px;border:2px solid #cbd5e1;border-radius:10px;padding:8px;font:14px Sarabun,sans-serif;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🥛 บันทึกกิจวัตรประจำวัน</h1></div>
+  <div class="card">
+    <div class="row">
+      <label style="font:600 14px Mitr,sans-serif">วันที่: <input type="date" id="dt"></label>
+      <button class="btn" id="btn-all" type="button">✅ ครบทุกคน</button>
+      <button class="btn alt" id="btn-csv" type="button">📥 ส่งออก CSV</button>
+    </div>
+    <div class="sum" id="sum"></div>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>#</th><th>ชื่อ-สกุล</th><th>🥛 ดื่มนม</th><th>🪥 แปรงฟัน</th><th>🍚 อาหารกลางวัน</th></tr></thead><tbody id="tb"></tbody></table>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font:600 15px Mitr,sans-serif">📝 แก้ไขรายชื่อนักเรียน (บรรทัดละ 1 คน)</div>
+    <textarea id="roster"></textarea>
+    <button class="btn alt" id="btn-save" type="button" style="margin-top:8px">💾 บันทึกรายชื่อ</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const DEF=['ด.ช.ก้องภพ ใจดี','ด.ญ.ฟ้าใส รักเรียน','ด.ช.ธนวิน สมบัติ','ด.ญ.มะลิ แสนสุข','ด.ช.ภูมิพัฒน์ เก่งกล้า'];
+$('dt').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
+let roster=JSON.parse(localStorage.getItem('kd-rt-roster')||'null')||DEF;
+let db=JSON.parse(localStorage.getItem('kd-rt-db')||'{}');
+$('roster').value=roster.join('\n');
+const getD=()=>db[$('dt').value]||{};
+const saveDB=()=>localStorage.setItem('kd-rt-db',JSON.stringify(db));
+function render(){
+  const d=getD(); let m=0,b=0,l=0;
+  roster.forEach(n=>{const x=d[n]||{};if(x.m)m++;if(x.b)b++;if(x.l)l++;});
+  $('sum').innerHTML=`<div><b>${m}/${roster.length}</b>ดื่มนม</div><div><b>${b}/${roster.length}</b>แปรงฟัน</div><div><b>${l}/${roster.length}</b>อาหารกลางวัน</div>`;
+  $('tb').innerHTML=roster.map((n,i)=>{const x=d[n]||{};return `<tr><td>${i+1}</td><td class="nm">${n}</td><td><input type="checkbox" data-i="${i}" data-k="m" ${x.m?'checked':''}></td><td><input type="checkbox" data-i="${i}" data-k="b" ${x.b?'checked':''}></td><td><input type="checkbox" data-i="${i}" data-k="l" ${x.l?'checked':''}></td></tr>`;}).join('');
+}
+$('tb').onchange=e=>{const i=e.target.dataset.i,k=e.target.dataset.k;if(i==null)return;const dt=$('dt').value;if(!db[dt])db[dt]={};const n=roster[+i];if(!db[dt][n])db[dt][n]={};db[dt][n][k]=e.target.checked;saveDB();render();};
+$('dt').onchange=render;
+$('btn-all').onclick=()=>{const dt=$('dt').value;db[dt]={};roster.forEach(n=>db[dt][n]={m:true,b:true,l:true});saveDB();render();};
+$('btn-save').onclick=()=>{roster=$('roster').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);localStorage.setItem('kd-rt-roster',JSON.stringify(roster));render();};
+$('btn-csv').onclick=()=>{const d=getD();const csv='\uFEFFวันที่,เลขที่,ชื่อ-สกุล,ดื่มนม,แปรงฟัน,อาหารกลางวัน\n'+roster.map((n,i)=>{const x=d[n]||{};return `${$('dt').value},${i+1},"${n}",${x.m?'1':'0'},${x.b?'1':'0'},${x.l?'1':'0'}`;}).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`routine-${$('dt').value}.csv`;a.click();};
+render();
+</script>
+</body>
+</html>

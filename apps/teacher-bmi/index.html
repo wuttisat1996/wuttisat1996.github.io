@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บันทึกน้ำหนัก-ส่วนสูง & คำนวณ BMI นักเรียน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: บันทึกน้ำหนัก ส่วนสูง คำนวณค่า BMI พร้อมแปลผลโภชนาการและส่งออก CSV — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-bmi/">
+<meta property="og:title" content="บันทึกน้ำหนัก-ส่วนสูง & BMI | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="คำนวณค่า BMI นักเรียน พร้อมแปลผลโภชนาการและส่งออก CSV — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-bmi/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #ffd23f;margin-bottom:16px}
+.btn{padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#1e3a8a;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border-bottom:1px solid #e2e8f0;padding:8px 6px;text-align:center}
+th{background:#f8fafc;font:600 13.5px Mitr,sans-serif}
+td input{width:100%;min-width:60px;padding:5px 7px;border:1.5px solid #cbd5e1;border-radius:8px;text-align:center;font:600 14px Sarabun,sans-serif}
+td input.nm{text-align:left;min-width:140px}
+.bdg{display:inline-block;padding:2px 10px;border-radius:999px;font:600 13px Mitr,sans-serif}
+.b-ok{background:#bbf7d0;color:#14532d}.b-lo{background:#bae6fd;color:#0c4a6e}.b-hi{background:#fef08a;color:#713f12}.b-ob{background:#fecaca;color:#7f1d1d}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>⚖️ น้ำหนัก-ส่วนสูง & คำนวณ BMI</h1></div>
+  <div class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn" id="btn-add" type="button">➕ เพิ่มนักเรียน</button>
+      <button class="btn alt" id="btn-csv" type="button">📥 ส่งออก CSV</button>
+      <button class="btn" style="background:#f8fafc" onclick="window.print()" type="button">🖨️ พิมพ์สรุปผล</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>#</th><th>ชื่อ-สกุล</th><th>น้ำหนัก (กก.)</th><th>ส่วนสูง (ซม.)</th><th>BMI</th><th>แปลผล</th><th>ลบ</th></tr></thead><tbody id="tb"></tbody></table>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let rows=JSON.parse(localStorage.getItem('kd-bmi-rows')||'null')||[
+  {n:'ด.ช.ก้องภพ ใจดี',w:34,h:138},{n:'ด.ญ.ฟ้าใส รักเรียน',w:30,h:135},{n:'ด.ช.ธนวิน สมบัติ',w:46,h:140}
+];
+const save=()=>localStorage.setItem('kd-bmi-rows',JSON.stringify(rows));
+function bmiOf(w,h){const m=h/100;return m>0?w/(m*m):0;}
+function statusOf(b){
+  if(b<=0)return['-',''];
+  if(b<18.5)return['ผอม / น้ำหนักน้อย','b-lo'];
+  if(b<23)return['สมส่วน (ปกติ)','b-ok'];
+  if(b<25)return['เริ่มท้วม','b-hi'];
+  return['น้ำหนักเกิน / อ้วน','b-ob'];
+}
+function render(){
+  $('tb').innerHTML=rows.map((r,i)=>{
+    const b=bmiOf(+r.w,+r.h), [lbl,cls]=statusOf(b);
+    return `<tr><td>${i+1}</td><td><input class="nm" value="${r.n.replace(/"/g,'&quot;')}" data-i="${i}" data-k="n"></td><td><input type="number" step="0.1" value="${r.w}" data-i="${i}" data-k="w"></td><td><input type="number" step="0.1" value="${r.h}" data-i="${i}" data-k="h"></td><td><b>${b?b.toFixed(1):'-'}</b></td><td><span class="bdg ${cls}">${lbl}</span></td><td><button type="button" data-del="${i}" style="border:0;background:none;cursor:pointer;font-size:16px">🗑️</button></td></tr>`;
+  }).join('');
+}
+$('tb').oninput=e=>{
+  const i=e.target.dataset.i,k=e.target.dataset.k;if(i==null)return;
+  rows[+i][k]=k==='n'?e.target.value:+e.target.value; save();
+  if(k!=='n'){const tr=e.target.closest('tr'),b=bmiOf(+rows[+i].w,+rows[+i].h),[lbl,cls]=statusOf(b);tr.children[4].innerHTML=`<b>${b?b.toFixed(1):'-'}</b>`;tr.children[5].innerHTML=`<span class="bdg ${cls}">${lbl}</span>`;}
+};
+$('tb').onclick=e=>{const d=e.target.closest('[data-del]');if(!d)return;rows.splice(+d.dataset.del,1);save();render();};
+$('btn-add').onclick=()=>{rows.push({n:'นักเรียนคนที่ '+(rows.length+1),w:32,h:136});save();render();};
+$('btn-csv').onclick=()=>{const csv='\uFEFFเลขที่,ชื่อ-สกุล,น้ำหนัก(กก.),ส่วนสูง(ซม.),BMI,แปลผล\n'+rows.map((r,i)=>{const b=bmiOf(+r.w,+r.h);return `${i+1},"${r.n}",${r.w},${r.h},${b.toFixed(1)},${statusOf(b)[0]}`;}).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='bmi-summary.csv';a.click();};
+render();
+</script>
+</body>
+</html>

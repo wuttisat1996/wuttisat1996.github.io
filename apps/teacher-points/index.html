@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>การ์ดสะสมแต้มความดีนักเรียน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: ให้แต้มเสริมแรงบวกนักเรียนแบบเรียลไทม์ จัดอันดับกระดานเกียรติยศ และส่งออก CSV — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-points/">
+<meta property="og:title" content="การ์ดสะสมแต้มความดีนักเรียน | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ให้แต้มเสริมแรงบวกนักเรียน จัดอันดับกระดานเกียรติยศในห้องเรียน — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-points/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #ffd23f;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.stu{background:#f8fafc;border:2.5px solid #1d1b2e;border-radius:16px;padding:14px;text-align:center}
+.stu.top1{background:#fefce8;border-color:#f59e0b}
+.pts{font:600 36px/1.1 Mitr,sans-serif;color:#1e3a8a;margin:6px 0}
+.btn{padding:6px 11px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 13px Mitr,sans-serif;cursor:pointer}
+.btn.p{background:#22c55e;color:#fff}.btn.m{background:#ef4444;color:#fff}.btn.alt{background:#1e3a8a;color:#fff}
+input[type=text]{padding:7px 10px;border:2px solid #cbd5e1;border-radius:10px;font:14.5px Sarabun,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🌟 การ์ดสะสมแต้มความดี</h1></div>
+  <div class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="text" id="new-nm" placeholder="เพิ่มชื่อนักเรียน..." style="flex:1;min-width:180px">
+      <button class="btn alt" id="btn-add" type="button">➕ เพิ่มการ์ด</button>
+      <button class="btn" id="btn-sort" type="button">🏆 เรียงตามอันดับ</button>
+      <button class="btn" style="background:#f1f5f9" id="btn-rst" type="button">↺ รีเซ็ตแต้ม</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let rows=JSON.parse(localStorage.getItem('kd-pts-rows')||'null')||[
+  {n:'ด.ช.ก้องภพ ใจดี',p:12},{n:'ด.ญ.ฟ้าใส รักเรียน',p:15},{n:'ด.ช.ธนวิน สมบัติ',p:9},{n:'ด.ญ.มะลิ แสนสุข',p:11}
+];
+const save=()=>localStorage.setItem('kd-pts-rows',JSON.stringify(rows));
+function beep(f){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=0.07;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+0.12);}catch(e){}}
+function render(){
+  const max=Math.max(1,...rows.map(r=>r.p));
+  $('grid').innerHTML=rows.map((r,i)=>`<div class="stu${r.p===max&&r.p>0?' top1':''}"><div style="font:600 15.5px Mitr,sans-serif">${r.p===max&&r.p>0?'👑 ':''}${r.n}</div><div class="pts">⭐ ${r.p}</div><div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap"><button class="btn p" data-i="${i}" data-d="1">+1 มีวินัย</button><button class="btn p" data-i="${i}" data-d="2">+2 ช่วยเพื่อน</button><button class="btn m" data-i="${i}" data-d="-1">-1 เตือน</button></div></div>`).join('');
+}
+$('grid').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;rows[+b.dataset.i].p=Math.max(0,rows[+b.dataset.i].p+d);beep(d>0?880:280);save();render();};
+$('btn-add').onclick=()=>{const v=$('new-nm').value.trim();if(!v)return;rows.push({n:v,p:0});$('new-nm').value='';save();render();};
+$('btn-sort').onclick=()=>{rows.sort((a,b)=>b.p-a.p);save();render();};
+$('btn-rst').onclick=()=>{if(confirm('รีเซ็ตแต้มทั้งหมดเป็น 0 ใช่ไหมครับ?')){rows.forEach(r=>r.p=0);save();render();}};
+render();
+</script>
+</body>
+</html>
