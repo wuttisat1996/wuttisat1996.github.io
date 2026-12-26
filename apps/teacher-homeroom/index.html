@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บันทึกโฮมรูม & เยี่ยมบ้าน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: บันทึกกิจกรรมโฮมรูม การดูแลช่วยเหลือนักเรียน และรายงานเยี่ยมบ้าน พร้อมส่งออก CSV — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-homeroom/">
+<meta property="og:title" content="บันทึกโฮมรูม & เยี่ยมบ้าน | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="บันทึกกิจกรรมโฮมรูมและรายงานเยี่ยมบ้าน พร้อมส่งออก CSV และพิมพ์รายงาน — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-homeroom/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:860px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #0c4d35;background:#fff;color:#0c4d35;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#0c4d35}
+.card{background:#fff;border:3px solid #0c4d35;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #10b981;margin-bottom:16px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+@media(max-width:580px){.form{grid-template-columns:1fr}}
+input,select,textarea{width:100%;padding:8px 10px;border:2px solid #c7e2d3;border-radius:10px;font:14.5px Sarabun,sans-serif}
+textarea{height:84px;margin-bottom:10px}
+.btn{padding:9px 18px;border-radius:999px;border:2px solid #0c4d35;background:#10b981;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#e6f5ec;color:#0c4d35}
+.item{border:2px solid #c7e2d3;border-radius:14px;padding:12px;margin-bottom:10px;background:#f4fbf7}
+@media print{.no-print{display:none!important}body{background:#fff}.card{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🏡 บันทึกโฮมรูม & เยี่ยมบ้าน</h1></div>
+  <div class="card no-print">
+    <div class="form">
+      <input type="date" id="dt">
+      <select id="cat"><option>โฮมรูมประจำวัน</option><option>เยี่ยมบ้านนักเรียน</option><option>ติดตามพฤติกรรม/ให้คำปรึกษา</option></select>
+      <input type="text" id="who" placeholder="ชื่อนักเรียน / ชั้นเรียน (เช่น ป.5/1)" style="grid-column:1/-1">
+    </div>
+    <textarea id="note" placeholder="บันทึกรายละเอียด สิ่งที่พบ หรือแนวทางช่วยเหลือ..."></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="btn-save" type="button">💾 บันทึกข้อมูล</button>
+      <button class="btn alt" id="btn-csv" type="button">📥 ส่งออก CSV</button>
+      <button class="btn alt" onclick="window.print()" type="button">🖨️ พิมพ์รายงาน</button>
+    </div>
+  </div>
+  <div class="card"><h2 style="font:600 18px Mitr,sans-serif;color:#0c4d35;margin-bottom:10px">รายการบันทึกทั้งหมด</h2><div id="list"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('dt').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
+let logs=JSON.parse(localStorage.getItem('kd-hr-logs')||'[]');
+function render(){
+  $('list').innerHTML=logs.length?logs.map((x,i)=>`<div class="item"><div style="display:flex;justify-content:space-between;gap:8px"><b>${x.cat} · ${x.who}</b><small>${x.dt} <button class="no-print" data-del="${i}" style="border:0;background:none;cursor:pointer">🗑️</button></small></div><p style="margin-top:4px">${x.note}</p></div>`).join(''):'<div style="color:#64748b;text-align:center;padding:12px">ยังไม่มีบันทึก</div>';
+}
+$('btn-save').onclick=()=>{
+  const who=$('who').value.trim(), note=$('note').value.trim();
+  if(!who||!note){alert('กรอกชื่อและรายละเอียดให้ครบครับ');return;}
+  logs.unshift({dt:$('dt').value,cat:$('cat').value,who,note});
+  localStorage.setItem('kd-hr-logs',JSON.stringify(logs));
+  $('who').value='';$('note').value='';render();
+};
+$('list').onclick=e=>{const d=e.target.closest('[data-del]');if(!d)return;logs.splice(+d.dataset.del,1);localStorage.setItem('kd-hr-logs',JSON.stringify(logs));render();};
+$('btn-csv').onclick=()=>{const csv='\uFEFFวันที่,ประเภท,นักเรียน/ชั้น,รายละเอียด\n'+logs.map(x=>`${x.dt},"${x.cat}","${x.who}","${x.note.replace(/"/g,'""')}"`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='homeroom-log.csv';a.click();};
+render();
+</script>
+</body>
+</html>

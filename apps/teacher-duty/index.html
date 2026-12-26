@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพตารางเวรทำความสะอาด | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: สุ่มและจัดตารางเวรทำความสะอาดห้องเรียน จันทร์-ศุกร์ พร้อมพิมพ์ติดบอร์ด — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-duty/">
+<meta property="og:title" content="แอพตารางเวรทำความสะอาด | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="สุ่มจัดตารางเวรทำความสะอาดห้องเรียน จันทร์-ศุกร์ พร้อมพิมพ์ติดบอร์ด — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-duty/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #0c4d35;background:#fff;color:#0c4d35;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#0c4d35}
+.card{background:#fff;border:3px solid #0c4d35;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #10b981;margin-bottom:16px}
+.btn{padding:8px 16px;border-radius:999px;border:2px solid #0c4d35;background:#10b981;color:#fff;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#e6f5ec;color:#0c4d35}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.day{border:2.5px solid #0c4d35;border-radius:14px;overflow:hidden;background:#f4fbf7}
+.day h3{background:#0c4d35;color:#fff;padding:7px;text-align:center;font:600 15px Mitr,sans-serif}
+.day div{padding:10px;min-height:90px}
+textarea{width:100%;height:110px;border:2px solid #c7e2d3;border-radius:10px;padding:8px;font:14px Sarabun,sans-serif;margin-top:6px}
+@media print{.no-print{display:none!important}body{background:#fff}.card{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🧹 ตารางเวรทำความสะอาด</h1></div>
+  <div class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px" class="no-print">
+      <button class="btn" id="btn-shuf" type="button">🎲 สุ่มเวรทั้งสัปดาห์</button>
+      <button class="btn alt" onclick="window.print()" type="button">🖨️ พิมพ์ติดบอร์ด</button>
+    </div>
+    <h2 style="text-align:center;font:600 19px Mitr,sans-serif;color:#0c4d35">🧹 ตารางเวรประจำวัน (จันทร์–ศุกร์)</h2>
+    <div class="days" id="days"></div>
+  </div>
+  <div class="card no-print">
+    <div style="font:600 15px Mitr,sans-serif">📋 รายชื่อนักเรียน (บรรทัดละ 1 คน)</div>
+    <textarea id="names"></textarea>
+    <button class="btn" id="btn-save" type="button" style="margin-top:8px">💾 บันทึกและจัดเวร</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const DAYS=['วันจันทร์','วันอังคาร','วันพุธ','วันพฤหัสบดี','วันศุกร์'];
+const DEF=['ด.ช.ก้อง','ด.ญ.ฟ้า','ด.ช.วิน','ด.ญ.พลอย','ด.ช.ภูมิ','ด.ญ.มะลิ','ด.ช.เต้','ด.ญ.นิ้ง','ด.ช.เจมส์','ด.ญ.เนย','ด.ช.บอส','ด.ญ.มิ้น','ด.ช.ปาล์ม','ด.ญ.แก้ม','ด.ช.กันต์'];
+let names=JSON.parse(localStorage.getItem('kd-dt-names')||'null')||DEF;
+$('names').value=names.join('\n');
+function render(list){
+  const gs=[[],[],[],[],[]];
+  list.forEach((n,i)=>gs[i%5].push(n));
+  $('days').innerHTML=DAYS.map((d,i)=>`<div class="day"><h3>${d}</h3><div>${gs[i].map(x=>`<div>• ${x}</div>`).join('')}</div></div>`).join('');
+}
+$('btn-shuf').onclick=()=>{const sh=[...names].sort(()=>Math.random()-0.5);names=sh;localStorage.setItem('kd-dt-names',JSON.stringify(names));render(names);};
+$('btn-save').onclick=()=>{names=$('names').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);localStorage.setItem('kd-dt-names',JSON.stringify(names));render(names);};
+render(names);
+</script>
+</body>
+</html>

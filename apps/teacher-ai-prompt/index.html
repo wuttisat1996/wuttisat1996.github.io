@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สร้าง Prompt AI ช่วยเขียนแผนการสอน & ข้อสอบ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: สร้างคำสั่ง Prompt คุณภาพสูงสำหรับ ChatGPT/Gemini เพื่อเขียนแผนการสอน ข้อสอบ ใบงาน และรูบริก — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-ai-prompt/">
+<meta property="og:title" content="สร้าง Prompt AI ช่วยเขียนแผนการสอน & ข้อสอบ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="สร้าง Prompt สำหรับ ChatGPT/Gemini ช่วยเขียนแผนการสอน ข้อสอบ และใบงานในคลิกเดียว — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-ai-prompt/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:820px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #0c4d35;background:#fff;color:#0c4d35;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 21px Mitr,sans-serif;color:#0c4d35}
+.card{background:#fff;border:3px solid #0c4d35;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #10b981;margin-bottom:16px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:580px){.form{grid-template-columns:1fr}}
+label{font:600 13.5px Mitr,sans-serif;display:block}
+input,select,textarea{width:100%;padding:8px 10px;border:2px solid #c7e2d3;border-radius:10px;font:14.5px Sarabun,sans-serif;margin-top:4px}
+textarea{height:185px;background:#f4fbf7;font-size:15px;line-height:1.6}
+.btn{padding:10px 20px;border-radius:999px;border:2px solid #0c4d35;background:#10b981;color:#fff;font:600 14.5px Mitr,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🤖 สร้าง Prompt AI สำหรับครู</h1></div>
+  <div class="card">
+    <div class="form">
+      <label>งานที่ต้องการให้ AI ช่วย
+        <select id="task">
+          <option value="plan">เขียนแผนการจัดการเรียนรู้ (Active Learning)</option>
+          <option value="quiz">ออกข้อสอบปรนัย 4 ตัวเลือก พร้อมเฉลย</option>
+          <option value="sheet">ออกแบบใบงานกิจกรรมสนุกๆ</option>
+          <option value="rubric">สร้างเกณฑ์การให้คะแนน (Rubric)</option>
+          <option value="parent">ร่างข้อความแจ้งผู้ปกครองสุภาพ</option>
+        </select>
+      </label>
+      <label>ระดับชั้น <input id="grade" value="ประถมศึกษาปีที่ 5"></label>
+      <label>รายวิชา <input id="subj" value="ดนตรี"></label>
+      <label>เรื่อง / หัวข้อ <input id="topic" value="อัตราจังหวะและโน้ตสากลเบื้องต้น"></label>
+    </div>
+    <label>Prompt พร้อมใช้งาน (คัดลอกไปวางใน ChatGPT / Gemini ได้เลย)<textarea id="out" readonly></textarea></label>
+    <div style="margin-top:12px;text-align:center"><button class="btn" id="btn-cp" type="button">📋 คัดลอก Prompt</button></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function build(){
+  const t=$('task').value, g=$('grade').value, s=$('subj').value, tp=$('topic').value;
+  const templates={
+    plan:`คุณคือครูผู้เชี่ยวชาญด้านการออกแบบการเรียนรู้ ช่วยเขียนแผนการจัดการเรียนรู้แบบ Active Learning\n- รายวิชา: ${s}\n- ระดับชั้น: ${g}\n- เรื่อง: ${tp}\n- ระยะเวลา: 1 ชั่วโมง\nขอครบหัวข้อ: มาตรฐาน/ตัวชี้วัด, จุดประสงค์การเรียนรู้ (KPA), กิจกรรมนำ-สอน-สรุป, สื่อการสอน, และการวัดผลประเมินผล`,
+    quiz:`ช่วยออกข้อสอบปรนัย 4 ตัวเลือก (ก ข ค ง) จำนวน 10 ข้อ พร้อมเฉลยและคำอธิบายสั้นๆ\n- รายวิชา: ${s}\n- ระดับชั้น: ${g}\n- เรื่อง: ${tp}\nขอให้ระดับความยากคละกันระหว่างง่าย ปานกลาง และคิดวิเคราะห์`,
+    sheet:`ช่วยออกแบบใบงานกิจกรรมสนุกๆ เข้าใจง่ายสำหรับนักเรียน\n- รายวิชา: ${s}\n- ระดับชั้น: ${g}\n- เรื่อง: ${tp}\nแบ่งเป็น 3 ตอนสั้นๆ พร้อมคำชี้แจงที่เด็กอ่านเองได้ทันที`,
+    rubric:`ช่วยสร้างตารางเกณฑ์การให้คะแนน (Rubric) แบบ 4 ระดับ (ดีมาก 4 / ดี 3 / พอใช้ 2 / ปรับปรุง 1)\n- รายวิชา: ${s}\n- ระดับชั้น: ${g}\n- ชิ้นงาน/เรื่อง: ${tp}`,
+    parent:`ช่วยร่างข้อความแจ้งผู้ปกครองด้วยน้ำเสียงสุภาพ เป็นกันเอง และกระชับ เพื่อส่งทางไลน์กลุ่มห้องเรียน\n- ระดับชั้น: ${g}\n- เรื่อง: ${tp}`
+  };
+  $('out').value=templates[t];
+}
+['task','grade','subj','topic'].forEach(id=>$(id).oninput=build);
+$('btn-cp').onclick=()=>navigator.clipboard?.writeText($('out').value).then(()=>{$('btn-cp').textContent='✅ คัดลอกแล้ว';setTimeout(()=>$('btn-cp').textContent='📋 คัดลอก Prompt',1400);});
+build();
+</script>
+</body>
+</html>

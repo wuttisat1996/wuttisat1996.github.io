@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพตารางสอน / ตารางเรียน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: จัดตารางสอนและตารางเรียน จันทร์-ศุกร์ 7 คาบ บันทึกอัตโนมัติและพิมพ์ A4 แนวนอนได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-timetable/">
+<meta property="og:title" content="แอพตารางสอน / ตารางเรียน | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="จัดตารางสอนและตารางเรียน จันทร์-ศุกร์ 7 คาบ บันทึกอัตโนมัติและพิมพ์ A4 — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-timetable/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#f4fbf7;color:#123325;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:1040px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #0c4d35;background:#fff;color:#0c4d35;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#0c4d35}
+.card{background:#fff;border:3px solid #0c4d35;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #10b981}
+.btn{padding:8px 16px;border-radius:999px;border:2px solid #0c4d35;background:#10b981;color:#fff;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#e6f5ec;color:#0c4d35}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{border:2px solid #c7e2d3;padding:6px;text-align:center}
+th{background:#0c4d35;color:#fff;font:600 13.5px Mitr,sans-serif}
+td.day{background:#e6f5ec;font:600 14px Mitr,sans-serif;color:#0c4d35}
+td input{width:100%;border:0;text-align:center;font:600 13.5px Sarabun,sans-serif;background:transparent;padding:4px}
+@page{size:A4 landscape;margin:10mm}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.card{border:0;box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>📅 ตารางสอน / ตารางเรียน</h1></div>
+  <div class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px" class="no-print">
+      <input id="tt-title" value="ตารางสอน ภาคเรียนที่ 2/2569" style="padding:7px 12px;border:2px solid #c7e2d3;border-radius:10px;font:600 15px Mitr,sans-serif;min-width:260px">
+      <div style="display:flex;gap:8px">
+        <button class="btn alt" id="btn-clr" type="button">🗑️ ล้างตาราง</button>
+        <button class="btn" onclick="window.print()" type="button">🖨️ พิมพ์ A4 แนวนอน</button>
+      </div>
+    </div>
+    <h2 id="p-head" style="text-align:center;font:600 19px Mitr,sans-serif;color:#0c4d35;margin-bottom:10px">ตารางสอน ภาคเรียนที่ 2/2569</h2>
+    <div style="overflow-x:auto"><table id="tbl"></table></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const DAYS=['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์'];
+const TIMES=['08:30','09:30','10:30','11:30','12:30','13:30','14:30'];
+let data=JSON.parse(localStorage.getItem('kd-tt-grid')||'{}');
+$('tt-title').value=localStorage.getItem('kd-tt-title')||'ตารางสอน ภาคเรียนที่ 2/2569';
+$('p-head').textContent=$('tt-title').value;
+function render(){
+  $('tbl').innerHTML=`<thead><tr><th>วัน / คาบ</th>${TIMES.map((t,i)=>`<th>คาบ ${i+1}<br><small>${t}</small></th>`).join('')}</tr></thead><tbody>`+
+    DAYS.map((d,di)=>`<tr><td class="day">${d}</td>${TIMES.map((_,pi)=>`<td><input value="${(data[di+'_'+pi]||'').replace(/"/g,'&quot;')}" data-k="${di+'_'+pi}" placeholder="-"></td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+$('tbl').oninput=e=>{const k=e.target.dataset.k;if(!k)return;data[k]=e.target.value;localStorage.setItem('kd-tt-grid',JSON.stringify(data));};
+$('tt-title').oninput=e=>{$('p-head').textContent=e.target.value;localStorage.setItem('kd-tt-title',e.target.value);};
+$('btn-clr').onclick=()=>{if(confirm('ล้างข้อมูลตารางทั้งหมดใช่ไหมครับ?')){data={};localStorage.removeItem('kd-tt-grid');render();}};
+render();
+</script>
+</body>
+</html>
