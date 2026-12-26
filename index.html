@@ -333,6 +333,19 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
 .vdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:5px;animation:vpulse 1.6s infinite}
 @keyframes vpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.25)}}
 @media(max-width:720px){.vstats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* KD_TIDY_UI_V2 */
+.gcard{display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;box-shadow:0 4px 14px rgba(30,58,138,.06)}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(30,58,138,.12);border-color:var(--acc)}
+.gbody{display:flex;flex-direction:column;flex:1}
+.gacts{margin-top:auto;padding-top:10px}
+.q{transition:transform .16s ease,box-shadow .16s ease}
+.q:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(30,58,138,.1)}
+.fact,.vst{transition:transform .15s ease,box-shadow .15s ease}
+.fact:hover,.vst:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(30,58,138,.09)}
+.panel{box-shadow:0 6px 20px rgba(30,58,138,.06)}
+.gtab{transition:transform .12s ease,background .12s ease,color .12s ease}
+.gtab:hover{transform:translateY(-1px)}
+@media(max-width:640px){.wrap{padding:0 16px}.banner{padding:36px 0}.banner .wrap{grid-template-columns:1fr;gap:24px;text-align:center}.photo{max-width:250px;margin:0 auto}.facts{text-align:left}}
 </style>
 </head>
 <body>

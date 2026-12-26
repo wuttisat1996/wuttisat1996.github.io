@@ -26,6 +26,13 @@ input[type=text],input[type=date]{padding:9px 12px;border:2px solid #cbd8ee;bord
 .item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:2px solid #cbd8ee;border-radius:12px;margin-bottom:8px;background:#f4f7fc}
 .item.done{opacity:.55;text-decoration:line-through}
 input[type=checkbox]{width:20px;height:20px;accent-color:#1e3a8a;cursor:pointer}
+
+/* KD_TIDY_V2 */
+body{background:linear-gradient(180deg,#f4f7fc 0%,#eaf0fa 100%) fixed}
+.card{box-shadow:0 10px 28px rgba(30,58,138,.1)!important;border-color:#1e3a8a!important}
+.wrap{animation:kdFade .22s ease}
+@keyframes kdFade{from{opacity:.85;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:560px){body{padding:10px}.card{padding:14px;border-radius:16px}h1{font-size:19px}}
 </style>
 </head>
 <body>
