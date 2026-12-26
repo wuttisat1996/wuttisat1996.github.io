@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพสร้างใบงาน & ข้อสอบปรนัย | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: สร้างข้อสอบปรนัย 4 ตัวเลือก สลับข้อ/ตัวเลือกได้ ดูเฉลยครู และพิมพ์ใบงานขนาด A4 — คลังสื่อครูโดฟเดฟ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:940px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #ffd23f;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.btn{padding:8px 15px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:#1e3a8a;color:#fff}
+.btn.sm{padding:6px 12px;font-size:13px;background:#f8fafc}
+input[type=text],select{padding:7px 10px;border:2px solid #cbd5e1;border-radius:10px;font:14.5px Sarabun,sans-serif}
+.q-edit{border:2px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:10px;background:#f8fafc}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+@media(max-width:600px){.choices{grid-template-columns:1fr}}
+.sheet-head{text-align:center;border-bottom:2px solid #1d1b2e;padding-bottom:10px;margin-bottom:16px}
+.sheet-head h2{font:600 20px Mitr,sans-serif;color:#0f172a}
+.qitem{margin-bottom:14px;break-inside:avoid}
+.qitem b{display:block;margin-bottom:4px;font-size:15.5px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;padding-left:18px}
+.ans{color:#15803d;font-weight:700;text-decoration:underline}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.card{border:0;box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>📝 แอพสร้างใบงาน & ข้อสอบปรนัย</h1>
+  </div>
+  <div class="card no-print">
+    <div class="row">
+      <label style="font:600 14px Mitr,sans-serif">ชื่อใบงาน: <input type="text" id="title" value="แบบทดสอบประจำบท" style="min-width:220px"></label>
+      <button class="btn sm" id="btn-sample" type="button">✨ โหลดตัวอย่าง (ดนตรี)</button>
+      <button class="btn sm" id="btn-shuf" type="button">🔀 สลับลำดับข้อ</button>
+      <button class="btn sm" id="btn-key" type="button">🔑 แสดงเฉลยครู</button>
+      <button class="btn alt" onclick="window.print()" type="button">🖨️ พิมพ์ A4 / PDF</button>
+    </div>
+    <div id="editor"></div>
+    <button class="btn" id="btn-add" type="button">➕ เพิ่มข้อสอบ</button>
+  </div>
+  <div class="card" id="sheet"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const LB=['ก','ข','ค','ง'];
+const SAMPLE=[
+  {q:'โน้ตตัวแรกของบันไดเสียง C Major คือเสียงใด?',c:['โด (C)','เร (D)','มี (E)','ฟา (F)'],a:0},
+  {q:'เครื่องดนตรีใดจัดเป็นเครื่องเป่าลมไม้?',c:['ทรัมเป็ต','ขลุ่ยเพียงออ','กลองยาว','ไซโลโฟน'],a:1},
+  {q:'อัตราจังหวะ 4/4 มีกี่จังหวะใน 1 ห้องเพลง?',c:['2 จังหวะ','3 จังหวะ','4 จังหวะ','6 จังหวะ'],a:2},
+  {q:'บรรทัด 5 เส้น มีช่องว่างทั้งหมดกี่ช่อง?',c:['3 ช่อง','4 ช่อง','5 ช่อง','6 ช่อง'],a:1}
+];
+let qs=JSON.parse(localStorage.getItem('kd-qg-qs')||'null')||SAMPLE.map(x=>({...x,c:[...x.c]}));
+let showKey=false;
+const save=()=>localStorage.setItem('kd-qg-qs',JSON.stringify(qs));
+
+function renderSheet(){
+  const t=$('title').value||'แบบทดสอบ';
+  $('sheet').innerHTML=`<div class="sheet-head"><h2>${t}${showKey?' (เฉลยครู)':''}</h2><div style="margin-top:6px;font-size:14.5px">ชื่อ-สกุล ........................................................ ชั้น ............... เลขที่ ........ คะแนน ........ / ${qs.length}</div></div>`+
+    qs.map((x,i)=>`<div class="qitem"><b>${i+1}. ${x.q}</b><div class="qopts">${x.c.map((tx,ci)=>`<div class="${showKey&&ci===x.a?'ans':''}">${LB[ci]}. ${tx}${showKey&&ci===x.a?' ✓':''}</div>`).join('')}</div></div>`).join('');
+}
+function renderEditor(){
+  $('editor').innerHTML=qs.map((x,i)=>`<div class="q-edit">
+    <div style="display:flex;gap:8px;align-items:center"><b style="min-width:44px">ข้อ ${i+1}</b><input type="text" value="${x.q.replace(/"/g,'&quot;')}" data-i="${i}" data-k="q" style="flex:1"><button type="button" data-del="${i}" style="border:0;background:none;cursor:pointer;font-size:17px">🗑️</button></div>
+    <div class="choices">${x.c.map((tx,ci)=>`<div style="display:flex;gap:4px;align-items:center"><input type="radio" name="a${i}" ${x.a===ci?'checked':''} data-i="${i}" data-a="${ci}" title="เลือกเป็นคำตอบที่ถูก"><span>${LB[ci]}.</span><input type="text" value="${tx.replace(/"/g,'&quot;')}" data-i="${i}" data-c="${ci}" style="flex:1"></div>`).join('')}</div>
+  </div>`).join('');
+  renderSheet();
+}
+$('editor').oninput=e=>{
+  const i=e.target.dataset.i;if(i==null)return;
+  if(e.target.dataset.k==='q') qs[+i].q=e.target.value;
+  if(e.target.dataset.c!=null) qs[+i].c[+e.target.dataset.c]=e.target.value;
+  save(); renderSheet();
+};
+$('editor').onchange=e=>{if(e.target.dataset.a!=null){qs[+e.target.dataset.i].a=+e.target.dataset.a;save();renderSheet();}};
+$('editor').onclick=e=>{const d=e.target.closest('[data-del]');if(!d)return;qs.splice(+d.dataset.del,1);save();renderEditor();};
+$('title').oninput=renderSheet;
+$('btn-add').onclick=()=>{qs.push({q:'คำถามข้อใหม่...',c:['ตัวเลือก 1','ตัวเลือก 2','ตัวเลือก 3','ตัวเลือก 4'],a:0});save();renderEditor();};
+$('btn-shuf').onclick=()=>{qs.sort(()=>Math.random()-0.5);save();renderEditor();};
+$('btn-sample').onclick=()=>{qs=SAMPLE.map(x=>({...x,c:[...x.c]}));save();renderEditor();};
+$('btn-key').onclick=()=>{showKey=!showKey;$('btn-key').textContent=showKey?'🙈 ซ่อนเฉลยครู':'🔑 แสดงเฉลยครู';renderSheet();};
+renderEditor();
+</script>
+</body>
+</html>
