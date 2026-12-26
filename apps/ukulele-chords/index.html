@@ -50,22 +50,45 @@ button:active,.btn:active,.play:active{transform:translateY(1.5px)}
 <script>
 const BASE=[392.00,261.63,329.63,440.00]; // G4 C4 E4 A4
 const CHORDS=[
+  // Major (12 keys incl. # / b)
   {n:'C',t:'maj',f:[0,0,0,3],fg:[0,0,0,3]},
+  {n:'C#/Db',t:'maj',f:[1,1,1,4],fg:[1,1,1,4]},
   {n:'D',t:'maj',f:[2,2,2,0],fg:[1,2,3,0]},
+  {n:'D#/Eb',t:'maj',f:[0,3,3,1],fg:[0,2,3,1]},
+  {n:'E',t:'maj',f:[4,4,4,2],fg:[2,3,4,1]},
   {n:'F',t:'maj',f:[2,0,1,0],fg:[2,0,1,0]},
+  {n:'F#/Gb',t:'maj',f:[3,1,2,1],fg:[3,1,2,1]},
   {n:'G',t:'maj',f:[0,2,3,2],fg:[0,1,3,2]},
+  {n:'G#/Ab',t:'maj',f:[5,3,4,3],fg:[3,1,2,1]},
   {n:'A',t:'maj',f:[2,1,0,0],fg:[2,1,0,0]},
-  {n:'Bb',t:'maj',f:[3,2,1,1],fg:[3,2,1,1]},
-  {n:'Am',t:'min',f:[2,0,0,0],fg:[2,0,0,0]},
-  {n:'Dm',t:'min',f:[2,2,1,0],fg:[2,3,1,0]},
-  {n:'Em',t:'min',f:[0,4,3,2],fg:[0,3,2,1]},
-  {n:'Gm',t:'min',f:[0,2,3,1],fg:[0,2,3,1]},
+  {n:'A#/Bb',t:'maj',f:[3,2,1,1],fg:[3,2,1,1]},
+  {n:'B',t:'maj',f:[4,3,2,2],fg:[3,2,1,1]},
+  // Minor (12 keys incl. # / b)
   {n:'Cm',t:'min',f:[0,3,3,3],fg:[0,1,2,3]},
+  {n:'C#m/Dbm',t:'min',f:[1,4,4,4],fg:[1,2,3,4]},
+  {n:'Dm',t:'min',f:[2,2,1,0],fg:[2,3,1,0]},
+  {n:'D#m/Ebm',t:'min',f:[3,3,2,1],fg:[3,4,2,1]},
+  {n:'Em',t:'min',f:[0,4,3,2],fg:[0,3,2,1]},
+  {n:'Fm',t:'min',f:[1,0,1,3],fg:[1,0,2,4]},
+  {n:'F#m/Gbm',t:'min',f:[2,1,2,0],fg:[2,1,3,0]},
+  {n:'Gm',t:'min',f:[0,2,3,1],fg:[0,2,3,1]},
+  {n:'G#m/Abm',t:'min',f:[4,3,4,2],fg:[3,2,4,1]},
+  {n:'Am',t:'min',f:[2,0,0,0],fg:[2,0,0,0]},
+  {n:'A#m/Bbm',t:'min',f:[3,1,1,1],fg:[3,1,1,1]},
+  {n:'Bm',t:'min',f:[4,2,2,2],fg:[3,1,1,1]},
+  // 7th (12 keys incl. # / b)
   {n:'C7',t:'7',f:[0,0,0,1],fg:[0,0,0,1]},
-  {n:'G7',t:'7',f:[0,2,1,2],fg:[0,2,1,3]},
+  {n:'C#7/Db7',t:'7',f:[1,1,1,2],fg:[1,1,1,2]},
   {n:'D7',t:'7',f:[2,2,2,3],fg:[1,1,1,2]},
+  {n:'D#7/Eb7',t:'7',f:[3,3,3,4],fg:[1,1,1,2]},
+  {n:'E7',t:'7',f:[1,2,0,2],fg:[1,2,0,3]},
+  {n:'F7',t:'7',f:[2,3,1,3],fg:[2,3,1,4]},
+  {n:'F#7/Gb7',t:'7',f:[3,4,2,4],fg:[2,3,1,4]},
+  {n:'G7',t:'7',f:[0,2,1,2],fg:[0,2,1,3]},
+  {n:'G#7/Ab7',t:'7',f:[1,3,2,3],fg:[1,3,2,4]},
   {n:'A7',t:'7',f:[0,1,0,0],fg:[0,1,0,0]},
-  {n:'E7',t:'7',f:[1,2,0,2],fg:[1,2,0,3]}
+  {n:'A#7/Bb7',t:'7',f:[1,2,1,1],fg:[1,2,1,1]},
+  {n:'B7',t:'7',f:[2,3,2,2],fg:[1,2,1,1]}
 ];
 let AC=null;
 function strum(frets){
@@ -82,17 +105,25 @@ function strum(frets){
   }catch(e){}
 }
 function svgUke(c){
-  const x0=26,y0=28,sw=25,fh=26;
+  const pos=c.f.filter(x=>x>0);
+  const maxF=pos.length?Math.max(...pos):1;
+  const minF=pos.length?Math.min(...pos):1;
+  const base=maxF>4?minF:1;
+  const x0=30,y0=28,sw=23,fh=26;
   let out=`<svg viewBox="0 0 128 148">`;
+  if(base>1) out+=`<text x="11" y="${y0+18}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">${base}fr</text>`;
   for(let i=0;i<4;i++) out+=`<line x1="${x0+i*sw}" y1="${y0}" x2="${x0+i*sw}" y2="${y0+4*fh}" stroke="#334155" stroke-width="2"/>`;
-  for(let j=0;j<5;j++) out+=`<line x1="${x0}" y1="${y0+j*fh}" x2="${x0+3*sw}" y2="${y0+j*fh}" stroke="#0f172a" stroke-width="${j===0?4.5:1.5}"/>`;
+  for(let j=0;j<5;j++) out+=`<line x1="${x0}" y1="${y0+j*fh}" x2="${x0+3*sw}" y2="${y0+j*fh}" stroke="#0f172a" stroke-width="${j===0&&base===1?4.5:1.5}"/>`;
   c.f.forEach((fr,i)=>{
     const cx=x0+i*sw;
     if(fr===0) out+=`<circle cx="${cx}" cy="14" r="5" fill="none" stroke="#2563eb" stroke-width="2"/>`;
-    else if(fr<=4){
-      const cy=y0+(fr-0.5)*fh;
-      out+=`<circle cx="${cx}" cy="${cy}" r="9" fill="#1e3a8a"/>`;
-      if(c.fg[i]) out+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${c.fg[i]}</text>`;
+    else{
+      const rel=fr-base+1;
+      if(rel>=1&&rel<=4){
+        const cy=y0+(rel-0.5)*fh;
+        out+=`<circle cx="${cx}" cy="${cy}" r="8.8" fill="#1e3a8a"/>`;
+        if(c.fg[i]) out+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${c.fg[i]}</text>`;
+      }
     }
   });
   return out+'</svg>';
