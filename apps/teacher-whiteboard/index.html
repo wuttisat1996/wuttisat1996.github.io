@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>กระดานไวท์บอร์ดหน้าห้องเรียน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: กระดานไวท์บอร์ดออนไลน์สำหรับวาดรูป เขียนอธิบายบนทีวี/โปรเจกเตอร์ พร้อมยางลบ เลือกสี และบันทึกเป็น PNG — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-whiteboard/">
+<meta property="og:title" content="กระดานไวท์บอร์ดหน้าห้องเรียน | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="กระดานไวท์บอร์ดออนไลน์สำหรับสอนหน้าห้องเรียน วาดได้ลื่น บันทึกภาพได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-whiteboard/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#f4f7fc;color:#0f172a;font:14px/1.4 Sarabun,sans-serif}
+.bar{position:fixed;top:0;left:0;right:0;z-index:10;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.back,.tbtn{padding:6px 12px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font:600 13px Mitr,sans-serif;cursor:pointer}
+.tbtn.on{background:#fff;color:#1e3a8a}
+.dot{width:28px;height:28px;border-radius:50%;border:2.5px solid #fff;cursor:pointer}
+.dot.on{transform:scale(1.18);box-shadow:0 0 0 2px #facc15}
+canvas{position:fixed;top:54px;left:0;width:100vw;height:calc(100vh - 54px);background:#fff;cursor:crosshair;touch-action:none}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="grp">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <button class="dot on" data-c="#0f172a" style="background:#0f172a"></button>
+    <button class="dot" data-c="#2563eb" style="background:#2563eb"></button>
+    <button class="dot" data-c="#e11d48" style="background:#e11d48"></button>
+    <button class="dot" data-c="#16a34a" style="background:#16a34a"></button>
+    <button class="dot" data-c="#d97706" style="background:#d97706"></button>
+    <input type="range" id="sz" min="2" max="26" value="5" style="width:80px" title="ขนาดปากกา">
+  </div>
+  <div class="grp">
+    <button class="tbtn on" id="b-pen" type="button">✏️ ปากกา</button>
+    <button class="tbtn" id="b-era" type="button">🧹 ยางลบ</button>
+    <button class="tbtn" id="b-clr" type="button">🗑️ ล้างกระดาน</button>
+    <button class="tbtn" id="b-dl" type="button">📥 บันทึก PNG</button>
+    <button class="tbtn" id="b-fs" type="button">⛶ เต็มจอ</button>
+  </div>
+</div>
+<canvas id="cv"></canvas>
+<script>
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+let col='#0f172a', era=false, drawing=false, lx=0, ly=0;
+function resize(){
+  const img=cv.width&&cv.height?ctx.getImageData(0,0,cv.width,cv.height):null;
+  cv.width=innerWidth; cv.height=Math.max(100,innerHeight-54);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+  if(img) ctx.putImageData(img,0,0);
+}
+resize(); addEventListener('resize',resize);
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+cv.addEventListener('pointerdown',e=>{drawing=true;[lx,ly]=pos(e);cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{
+  if(!drawing)return;
+  const[x,y]=pos(e);
+  ctx.strokeStyle=era?'#ffffff':col;
+  ctx.lineWidth=era?(+document.getElementById('sz').value*3):+document.getElementById('sz').value;
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(x,y); ctx.stroke();
+  lx=x; ly=y;
+});
+addEventListener('pointerup',()=>drawing=false);
+document.querySelectorAll('.dot').forEach(b=>b.onclick=()=>{
+  col=b.dataset.c; era=false;
+  document.querySelectorAll('.dot').forEach(x=>x.classList.toggle('on',x===b));
+  document.getElementById('b-pen').classList.add('on');
+  document.getElementById('b-era').classList.remove('on');
+});
+document.getElementById('b-pen').onclick=()=>{era=false;document.getElementById('b-pen').classList.add('on');document.getElementById('b-era').classList.remove('on');};
+document.getElementById('b-era').onclick=()=>{era=true;document.getElementById('b-era').classList.add('on');document.getElementById('b-pen').classList.remove('on');};
+document.getElementById('b-clr').onclick=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);};
+document.getElementById('b-dl').onclick=()=>{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='whiteboard.png';a.click();};
+document.getElementById('b-fs').onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};
+</script>
+</body>
+</html>

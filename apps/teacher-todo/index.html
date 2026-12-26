@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>รายการงานครู & แผนกิจกรรม | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: จดบันทึกงานที่ต้องทำ วันส่งรายงาน และกิจกรรมโรงเรียน พร้อมติ๊กเสร็จสิ้นและบันทึกอัตโนมัติ — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-todo/">
+<meta property="og:title" content="รายการงานครู & แผนกิจกรรม | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="จดบันทึกงานที่ต้องทำ วันส่งรายงาน และกิจกรรมโรงเรียน บันทึกอัตโนมัติ — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-todo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#f4f7fc;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:780px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1e3a8a;border-radius:22px;padding:20px;box-shadow:6px 6px 0 #3b82f6;margin-bottom:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input[type=text],input[type=date]{padding:9px 12px;border:2px solid #cbd8ee;border-radius:10px;font:15px Sarabun,sans-serif}
+.btn{padding:9px 18px;border-radius:999px;border:2px solid #1e3a8a;background:#3b82f6;color:#fff;font:600 14.5px Mitr,sans-serif;cursor:pointer}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:2px solid #cbd8ee;border-radius:12px;margin-bottom:8px;background:#f4f7fc}
+.item.done{opacity:.55;text-decoration:line-through}
+input[type=checkbox]{width:20px;height:20px;accent-color:#1e3a8a;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🗓️ รายการงานครู & แผนกิจกรรม</h1></div>
+  <div class="card">
+    <div class="row">
+      <input type="text" id="tx" placeholder="เพิ่มงานที่ต้องทำ เช่น ส่งแผนการสอน ป.5..." style="flex:1;min-width:200px">
+      <input type="date" id="dt">
+      <button class="btn" id="btn-add" type="button">➕ เพิ่มงาน</button>
+    </div>
+    <div id="sum" style="font:600 14px Mitr,sans-serif;color:#475569;margin-bottom:10px"></div>
+    <div id="list"></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('dt').value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
+let rows=JSON.parse(localStorage.getItem('kd-todo-rows')||'null')||[
+  {t:'ตรวจแบบฝึกหัดวิชาดนตรี ป.5',d:$('dt').value,done:false},
+  {t:'เตรียมสไลด์กิจกรรมหน้าห้องเรียน',d:$('dt').value,done:false}
+];
+const save=()=>localStorage.setItem('kd-todo-rows',JSON.stringify(rows));
+function render(){
+  const d=rows.filter(r=>r.done).length;
+  $('sum').textContent=`ทั้งหมด ${rows.length} งาน · เสร็จแล้ว ${d} งาน · คงเหลือ ${rows.length-d} งาน`;
+  $('list').innerHTML=rows.map((r,i)=>`<div class="item${r.done?' done':''}"><label style="display:flex;align-items:center;gap:10px;flex:1;cursor:pointer"><input type="checkbox" data-i="${i}" ${r.done?'checked':''}><span><b>${r.t}</b><br><small style="color:#475569">กำหนด: ${r.d||'-'}</small></span></label><button type="button" data-del="${i}" style="border:0;background:none;cursor:pointer;font-size:17px">🗑️</button></div>`).join('');
+}
+$('btn-add').onclick=()=>{const t=$('tx').value.trim();if(!t)return;rows.unshift({t,d:$('dt').value,done:false});$('tx').value='';save();render();};
+$('list').onchange=e=>{if(e.target.dataset.i==null)return;rows[+e.target.dataset.i].done=e.target.checked;save();render();};
+$('list').onclick=e=>{const d=e.target.closest('[data-del]');if(!d)return;rows.splice(+d.dataset.del,1);save();render();};
+render();
+</script>
+</body>
+</html>
