@@ -14,41 +14,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100dvh;background:linear-gradient(180deg,#f4f7fc 0%,#eaf0fa 100%) fixed;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 72px}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#0f172a;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 72px}
 .wrap{max-width:960px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;text-decoration:none;font:600 13.5px Mitr,sans-serif}
-h1{font:600 22px Mitr,sans-serif;color:#1e3a8a}
-.card{background:#fff;border:3px solid #1e3a8a;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(30,58,138,.1)}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1d1b2e}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(29,27,46,.1)}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:12px}
-.ctrl-box{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:2px solid #cbd5e1;background:#f8fafc;font:600 13px Mitr,sans-serif;color:#1e3a8a}
-.ctrl-box button{width:26px;height:26px;border-radius:999px;border:1.5px solid #1e3a8a;background:#fff;color:#1e3a8a;font:700 14px Mitr,sans-serif;cursor:pointer}
-.ctrl-box input[type=range]{width:96px;accent-color:#1e3a8a;cursor:pointer}
-.chip{padding:7px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#e8f0fe;color:#1e3a8a;font:600 13.5px Mitr,sans-serif;cursor:pointer;transition:.12s}
-.chip.on{background:#1e3a8a;color:#fff}
-.btn{padding:9px 16px;border-radius:999px;border:2px solid #1e3a8a;background:#2563eb;color:#fff;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.ctrl-box{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:2px solid #cbd5e1;background:#f8fafc;font:600 13px Mitr,sans-serif;color:#1d1b2e}
+.ctrl-box button{width:26px;height:26px;border-radius:999px;border:1.5px solid #1d1b2e;background:#fff;color:#1d1b2e;font:700 14px Mitr,sans-serif;cursor:pointer}
+.ctrl-box input[type=range]{width:96px;accent-color:#1d1b2e;cursor:pointer}
+.chip{padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff6d8;color:#1d1b2e;font:600 13.5px Mitr,sans-serif;cursor:pointer;transition:.12s}
+.chip.on{background:#1d1b2e;color:#fff}
+.btn{padding:9px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#d98a1c;color:#fff;font:600 13.5px Mitr,sans-serif;cursor:pointer}
 .btn.rec{background:#ef4444;border-color:#991b1b}
 .btn.rec.on{animation:pulse 1s infinite}
 .btn.stop{background:#475569;border-color:#1e293b}
-.btn.alt{background:#e8f0fe;color:#1e3a8a}
+.btn.alt{background:#fff6d8;color:#1d1b2e}
 .btn.loop.on{background:#0f766e;border-color:#115e59;color:#fff}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
 #st{text-align:center;font:600 14px Mitr,sans-serif;color:#475569;margin-bottom:10px;min-height:22px}
 .pwrap{overflow-x:auto;padding-bottom:6px;margin-top:6px}
 .piano{position:relative;display:flex;width:784px;height:194px;margin:0 auto;user-select:none;touch-action:manipulation}
-.wkey{flex:1;height:100%;background:#fff;border:2px solid #1e3a8a;border-radius:0 0 9px 9px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;gap:2px;font:600 11.5px Mitr,sans-serif;color:#64748b;cursor:pointer;transition:background .06s}
+.wkey{flex:1;height:100%;background:#fff;border:2px solid #1d1b2e;border-radius:0 0 9px 9px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;gap:2px;font:600 11.5px Mitr,sans-serif;color:#64748b;cursor:pointer;transition:background .06s}
 .wkey small{font:600 9.5px Sarabun,sans-serif;color:#94a3b8}
 .wkey.act{background:#bae6fd;color:#0f172a}
 .bkey{position:absolute;top:0;width:36px;height:116px;background:#0f172a;border:2px solid #000;border-radius:0 0 7px 7px;z-index:2;cursor:pointer;color:#cbd5e1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;gap:1px;font:600 9.5px Mitr,sans-serif}
 .bkey small{font:600 8.5px Sarabun,sans-serif;color:#64748b}
-.bkey.act{background:#2563eb;color:#fff}
+.bkey.act{background:#d98a1c;color:#fff}
 .notes-bar{margin-top:14px;padding:10px 12px;border-radius:14px;border:2px dashed #cbd5e1;background:#f8fafc;min-height:48px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .notes-bar .empty{color:#94a3b8;font-size:13.5px;width:100%;text-align:center}
-.nchip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#e8f0fe;border:1.5px solid #93c5fd;color:#1e3a8a;font:600 12px Mitr,sans-serif;transition:.1s}
-.nchip.play{background:#1e3a8a;border-color:#1e3a8a;color:#fff;transform:scale(1.08)}
+.nchip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#fff6d8;border:1.5px solid #93c5fd;color:#1d1b2e;font:600 12px Mitr,sans-serif;transition:.1s}
+.nchip.play{background:#1d1b2e;border-color:#1d1b2e;color:#fff;transform:scale(1.08)}
 .hint{text-align:center;font-size:12.5px;color:#64748b;margin-top:8px}
 </style>
-<meta name="theme-color" content="#1e3a8a">
+<meta name="theme-color" content="#1d1b2e">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -268,7 +268,7 @@ $('b-clr').onclick=()=>{
   $('st').textContent='ล้างทำนองเรียบร้อย';
 };
 </script>
-<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(30,58,138,.2)">⛶ เต็มจอ</button>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
 <script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
 </body>
 </html>
