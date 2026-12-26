@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>เกมเศรษฐีสุจริต 3D | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมต้านทุจริตศึกษา 3 มิติ ทอยลูกเต๋าคู่ สร้างแลนด์มาร์คความดี แข่งขันสะสมแต้มสุจริต — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/games/honesty-tycoon/">
+<meta property="og:title" content="เกมเศรษฐีสุจริต 3D | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมต้านทุจริตศึกษา 3 มิติ ทอยลูกเต๋าคู่ สร้างแลนด์มาร์คความดี แข่งขันสะสมแต้มสุจริต — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/img/games/honesty-tycoon.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/games/honesty-tycoon/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="importmap">
@@ -285,10 +291,41 @@ function syncHUD() {
   $('btn-roll').disabled = rolling || players[turn].ai || flyMode;
 }
 
-function startNew(aiMode) {
+function resetBoard() {
   BOARD.forEach(b => { b.owner = -1; b.lv = 0; if (b.house) { houseGroup.remove(b.house); b.house = null; } });
+}
+let player1Name = localStorage.getItem('kd-ht-name') || 'ผู้เล่น 1';
+function saveHTResult(sc, stars, money, win) {
+  try {
+    const arr = JSON.parse(localStorage.getItem('kd-ht-t') || '[]');
+    arr.unshift({ name: player1Name, sc, stars, money, win, ts: Date.now() });
+    localStorage.setItem('kd-ht-t', JSON.stringify(arr.slice(0, 80)));
+  } catch (e) {}
+}
+function showTeacher() {
+  let rows = [];
+  try { rows = JSON.parse(localStorage.getItem('kd-ht-t') || '[]'); } catch (e) {}
+  const avg = rows.length ? Math.round(rows.reduce((a, r) => a + (r.sc || 0), 0) / rows.length) : 0;
+  const wins = rows.filter(r => r.win).length;
+  $('panel').innerHTML = `<h2 class="mh">👩‍🏫 สำหรับครู: สรุปผลเกมเศรษฐีสุจริต</h2>
+    <p class="tag">สรุปคะแนนผู้เล่นในเครื่องนี้ (${rows.length} รอบ · ชนะ ${wins} · คะแนนเฉลี่ย ${avg})</p>
+    <div style="max-height:220px;overflow-y:auto;background:#f8fafc;border-radius:12px;padding:8px 10px;margin-bottom:12px;font-size:13.5px">
+      ${rows.length ? rows.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #cbd5e1"><span>${i + 1}. <b>${r.name}</b> ${r.win ? '🏆' : ''}</span><span>⭐${r.stars} · ฿${r.money} · <b>${r.sc} คะแนน</b></span></div>`).join('') : '<div style="color:#64748b;text-align:center;padding:14px">ยังไม่มีประวัติการเล่น</div>'}
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="go" id="t-back" style="flex:1">← กลับหน้าเกม</button>
+      <button class="go ghost" id="t-clr">🗑️ ล้างประวัติ</button>
+    </div>`;
+  $('modal').classList.add('on');
+  $('t-back').onclick = () => { if (location.hash === '#teacher') history.replaceState(null, '', location.pathname); showTitle(); };
+  $('t-clr').onclick = () => { localStorage.removeItem('kd-ht-t'); showTeacher(); };
+}
+function startNew(aiMode) {
+  const inp = $('p1-inp');
+  if (inp && inp.value.trim()) { player1Name = inp.value.trim(); localStorage.setItem('kd-ht-name', player1Name); }
+  resetBoard();
   players = [
-    { name: 'ผู้เล่น 1', money: 200, stars: 0, pos: 0, ai: false, skip: false, col: '#ef4444' },
+    { name: player1Name, money: 200, stars: 0, pos: 0, ai: false, skip: false, col: '#ef4444' },
     { name: aiMode ? 'น้องต้นกล้า (AI)' : 'ผู้เล่น 2', money: 200, stars: 0, pos: 0, ai: aiMode, skip: false, col: '#3b82f6' }
   ];
   turn = 0; roundCount = 1; rolling = false; flyMode = false;
@@ -300,11 +337,14 @@ function startNew(aiMode) {
 function showTitle() {
   $('panel').innerHTML = `<h2 class="mh">🎲 เกมเศรษฐีสุจริต</h2>
     <p class="tag">ทอยลูกเต๋าคู่ 3 มิติ ลุ้นดับเบิ้ล! สร้างแลนด์มาร์คความดีรอบโรงเรียนสุจริต!</p>
+    <input id="p1-inp" maxlength="32" value="${player1Name === 'ผู้เล่น 1' ? '' : player1Name.replace(/"/g,'&quot;')}" placeholder="ชื่อผู้เล่น (เช่น ด.ช.ก้อง ป.5)" style="width:100%;padding:9px 12px;border:2px solid #cbd5e1;border-radius:10px;font:600 15px Sarabun,sans-serif;margin-bottom:10px">
     <button class="go" id="m-1p" style="width:100%;margin-bottom:8px">🤖 เล่น 1 คน (แข่งกับน้องต้นกล้า AI)</button>
-    <button class="go ghost" id="m-2p" style="width:100%">👥 เล่น 2 คน (ผลัดกันทอยกับเพื่อน)</button>`;
+    <button class="go ghost" id="m-2p" style="width:100%;margin-bottom:8px">👥 เล่น 2 คน (ผลัดกันทอยกับเพื่อน)</button>
+    <div style="text-align:center"><button id="m-teach" type="button" style="background:none;border:0;color:#1d4ed8;text-decoration:underline;font:600 13.5px Mitr,sans-serif;cursor:pointer;padding:4px">👩‍🏫 สำหรับครู: สรุปผลทั้งห้อง</button></div>`;
   $('modal').classList.add('on');
   $('m-1p').onclick = () => { beep(660, 0.08); startNew(true); };
   $('m-2p').onclick = () => { beep(660, 0.08); startNew(false); };
+  $('m-teach').onclick = showTeacher;
 }
 
 function buildHouse(tileIdx, pi) {
@@ -339,6 +379,7 @@ function nextTurn(wasDouble = false) {
   if (roundCount > 10) {
     const sc0 = players[0].stars + Math.floor(players[0].money / 10);
     const sc1 = players[1].stars + Math.floor(players[1].money / 10);
+    saveHTResult(sc0, players[0].stars, players[0].money, sc0 >= sc1);
     const win = sc0 > sc1 ? players[0].name : sc1 > sc0 ? players[1].name : 'เสมอกัน!';
     $('panel').innerHTML = `<h2 class="mh">🏆 จบเกมเศรษฐีคนดี!</h2>
       <p class="tag">ผู้ชนะคือ <b>${win}</b></p>
@@ -538,7 +579,8 @@ function animate(now) {
   renderer.render(scene, camera);
 }
 
-showTitle();
+if (location.hash === '#teacher') showTeacher(); else showTitle();
+addEventListener('hashchange', () => { if (location.hash === '#teacher') showTeacher(); });
 requestAnimationFrame(animate);
 </script>
 </body>

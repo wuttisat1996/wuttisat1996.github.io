@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>ไซเบอร์การ์ด | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมวิชาคอมพิวเตอร์ 3 มิติ วางป้อมป้องกันเซิร์ฟเวอร์และตอบคำถามวิทยาการคำนวณ — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/games/cyber-guard/">
+<meta property="og:title" content="ไซเบอร์การ์ด | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมวิชาคอมพิวเตอร์ 3 มิติ วางป้อมป้องกันเซิร์ฟเวอร์และตอบคำถามวิทยาการคำนวณ — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/img/games/cyber-guard.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/games/cyber-guard/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="importmap">
@@ -322,18 +328,52 @@ function addBurst(x, y, z, col, count = 8) {
   }
 }
 
+let cgPlayerName = localStorage.getItem('kd-cg-name') || 'ผู้พิทักษ์ไซเบอร์';
+function saveCGResult(sc, wv, stars, win) {
+  try {
+    const arr = JSON.parse(localStorage.getItem('kd-cg-t') || '[]');
+    arr.unshift({ name: cgPlayerName, sc, wv, stars, win, ts: Date.now() });
+    localStorage.setItem('kd-cg-t', JSON.stringify(arr.slice(0, 80)));
+  } catch (e) {}
+}
+function showTeacher() {
+  paused = true;
+  let rows = [];
+  try { rows = JSON.parse(localStorage.getItem('kd-cg-t') || '[]'); } catch (e) {}
+  const avg = rows.length ? Math.round(rows.reduce((a, r) => a + (r.sc || 0), 0) / rows.length) : 0;
+  const wins = rows.filter(r => r.win).length;
+  $('panel').innerHTML = `<h2 class="mh">👩‍🏫 สำหรับครู: สรุปผลไซเบอร์การ์ด</h2>
+    <p class="tag">สรุปคะแนนผู้เล่นในเครื่องนี้ (${rows.length} รอบ · ผ่านครบเวฟ ${wins} · คะแนนเฉลี่ย ${avg})</p>
+    <div style="max-height:220px;overflow-y:auto;background:#1e293b;border-radius:12px;padding:8px 10px;margin-bottom:12px;font-size:13.5px;color:#e2e8f0">
+      ${rows.length ? rows.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #334155"><span>${i + 1}. <b>${r.name}</b> ${r.win ? '🏆' : ''}</span><span>🌊${r.wv}/5 · ⭐${r.stars} · <b>${r.sc} คะแนน</b></span></div>`).join('') : '<div style="color:#94a3b8;text-align:center;padding:14px">ยังไม่มีประวัติการเล่น</div>'}
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="go" id="cg-tback" style="flex:1">← กลับหน้าเกม</button>
+      <button class="go" id="cg-tclr" style="background:#334155;color:#fff">🗑️ ล้างประวัติ</button>
+    </div>`;
+  $('modal').classList.add('on');
+  $('cg-tback').onclick = () => { if (location.hash === '#teacher') history.replaceState(null, '', location.pathname); showStart(); };
+  $('cg-tclr').onclick = () => { localStorage.removeItem('kd-cg-t'); showTeacher(); };
+}
 function showStart() {
   paused = true;
   $('panel').innerHTML = `<h2 class="mh">🛡️ ไซเบอร์การ์ด</h2>
     <p class="tag">เกมวิชาคอมพิวเตอร์ & วิทยาการคำนวณ 3 มิติ: ป้องกันเซิร์ฟเวอร์โรงเรียนจากไวรัส หนอนคอมฯ และแรนซัมแวร์!</p>
-    <div style="background:#1e293b;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#e2e8f0;margin-bottom:12px">
+    <div style="background:#1e293b;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#e2e8f0;margin-bottom:10px">
       <div>1️⃣ เลือกป้อมด้านล่างแล้ว <b>แตะฐานวงกลมเรืองแสง 3 มิติ</b> เพื่อติดตั้ง (แตะซ้ำเพื่ออัปเกรด!)</div>
       <div>2️⃣ กดปุ่ม <b>⚡ ตอบคำถามปล่อย EMP</b> เพื่อปล่อยคลื่น 3D ทำลายไวรัสทั้งกระดาน (+💾 40)</div>
       <div>3️⃣ ลากนิ้ว/เมาส์เพื่อหมุนมุมกล้อง 360° ได้อิสระ!</div>
     </div>
-    <button class="go" id="g-start" style="width:100%">▶ เริ่มภารกิจ 3 มิติ!</button>`;
+    <input id="cg-inp" maxlength="32" value="${cgPlayerName === 'ผู้พิทักษ์ไซเบอร์' ? '' : cgPlayerName.replace(/"/g,'&quot;')}" placeholder="ชื่อผู้เล่น (เช่น ด.ญ.ฟ้า ป.6)" style="width:100%;padding:9px 12px;border:2px solid #334155;background:#1e293b;color:#fff;border-radius:10px;font:600 15px Sarabun,sans-serif;margin-bottom:10px">
+    <button class="go" id="g-start" style="width:100%;margin-bottom:8px">▶ เริ่มภารกิจ 3 มิติ!</button>
+    <div style="text-align:center"><button id="cg-teach" type="button" style="background:none;border:0;color:#7dd3fc;text-decoration:underline;font:600 13.5px Mitr,sans-serif;cursor:pointer;padding:4px">👩‍🏫 สำหรับครู: สรุปผลทั้งห้อง</button></div>`;
   $('modal').classList.add('on');
-  $('g-start').onclick = () => { beep(660, 0.08); resetGame(); };
+  $('g-start').onclick = () => {
+    const inp = $('cg-inp');
+    if (inp && inp.value.trim()) { cgPlayerName = inp.value.trim(); localStorage.setItem('kd-cg-name', cgPlayerName); }
+    beep(660, 0.08); resetGame();
+  };
+  $('cg-teach').onclick = showTeacher;
 }
 
 function openEmpQuiz() {
@@ -365,6 +405,7 @@ function openEmpQuiz() {
 function showEnd(win) {
   playing = false; paused = true;
   const stars = hp >= 8 ? 3 : hp >= 4 ? 2 : 1;
+  saveCGResult(score, wave, win ? stars : 0, win);
   $('panel').innerHTML = `<h2 class="mh">${win ? '🏆 ปกป้องเซิร์ฟเวอร์สำเร็จ!' : '💥 เซิร์ฟเวอร์ถูกไวรัสโจมตี!'}</h2>
     <p class="tag">${win ? `สุดยอด! ได้ ${'⭐'.repeat(stars)} · คะแนนรวม ${score}` : `มาถึงเวฟ ${wave}/${maxWave} · คะแนนรวม ${score}`}</p>
     <button class="go" id="g-retry" style="width:100%">🔄 เล่นใหม่อีกครั้ง</button>`;
@@ -541,7 +582,8 @@ document.addEventListener('fullscreenchange',()=>{
   btnFs.classList.toggle('on',on);
 });
 buildPads();
-showStart();
+if (location.hash === '#teacher') showTeacher(); else showStart();
+addEventListener('hashchange', () => { if (location.hash === '#teacher') showTeacher(); });
 requestAnimationFrame(animate);
 </script>
 </body>
