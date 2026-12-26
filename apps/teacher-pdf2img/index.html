@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพแปลง PDF เป็นรูปภาพ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: แปลงหน้า PDF เป็นไฟล์รูปภาพ PNG ส่งเข้ากลุ่ม LINE ได้ทันที ทำงานในเครื่อง 100% — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-pdf2img/">
+<meta property="og:title" content="แอพแปลง PDF เป็นรูปภาพ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เครื่องมือช่วยครู: แปลงหน้า PDF เป็นไฟล์รูปภาพ PNG ส่งเข้ากลุ่ม LINE ได้ทันที ทำงานในเครื่อง 100% — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-pdf2img/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:860px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.drop{display:block;border:3px dashed #1e3a8a;border-radius:16px;padding:26px 16px;background:#eff6ff;cursor:pointer;margin-bottom:14px;font:600 16px Mitr,sans-serif;color:#1e3a8a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.pg{border:2px solid #cbd5e1;border-radius:12px;padding:8px;background:#f8fafc}
+.pg img{width:100%;height:auto;border-radius:6px;display:block;margin-bottom:8px}
+.pg a{display:inline-block;padding:5px 14px;border-radius:999px;background:#1e3a8a;color:#fff;text-decoration:none;font:600 13px Mitr,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>📄 แอพแปลง PDF เป็นรูปภาพ</h1></div>
+  <div class="card">
+    <label class="drop">📂 เลือกไฟล์ PDF เพื่อแปลงทุกหน้าเป็นรูป PNG<input type="file" id="file" accept="application/pdf" hidden></label>
+    <div id="st" style="font:600 14.5px Mitr,sans-serif;color:#475569"></div>
+    <div class="grid" id="grid"></div>
+    <p style="font-size:12.5px;color:#64748b;margin-top:14px">🔒 ทำงานในเบราว์เซอร์ของคุณ 100% ไม่อัปโหลดเอกสารขึ้นเซิร์ฟเวอร์</p>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  $('grid').innerHTML=''; $('st').textContent='กำลังแปลงไฟล์...';
+  try{
+    const buf=await f.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+    const maxP=Math.min(pdf.numPages,15);
+    for(let i=1;i<=maxP;i++){
+      const page=await pdf.getPage(i);
+      const vp=page.getViewport({scale:1.6});
+      const c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
+      await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+      const url=c.toDataURL('image/png');
+      const div=document.createElement('div'); div.className='pg';
+      div.innerHTML=`<img src="${url}" alt="หน้า ${i}"><div style="font:600 13px Mitr,sans-serif;margin-bottom:4px">หน้า ${i}</div><a href="${url}" download="page-${i}.png">📥 ดาวน์โหลด PNG</a>`;
+      $('grid').appendChild(div);
+    }
+    $('st').textContent=`✅ แปลงสำเร็จ ${maxP} หน้า${pdf.numPages>15?' (จำกัดสูงสุด 15 หน้า/ครั้ง)':''}`;
+  }catch(err){$('st').textContent='⚠️ ไม่สามารถเปิดไฟล์ PDF นี้ได้';}
+};
+</script>
+</body>
+</html>

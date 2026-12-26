@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพอ่านออกเสียงข้อความ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: แปลงข้อความภาษาไทย/อังกฤษเป็นเสียงอ่าน ปรับความเร็วเสียงได้สำหรับสอนหน้าห้อง — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-tts/">
+<meta property="og:title" content="แอพอ่านออกเสียงข้อความ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เครื่องมือช่วยครู: แปลงข้อความภาษาไทย/อังกฤษเป็นเสียงอ่าน ปรับความเร็วเสียงได้สำหรับสอนหน้าห้อง — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-tts/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:740px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #ffd23f}
+textarea{width:100%;height:170px;border:2px solid #cbd5e1;border-radius:14px;padding:12px;font:16px/1.6 Sarabun,sans-serif;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+select{padding:7px 10px;border:2px solid #cbd5e1;border-radius:10px;font:14px Sarabun,sans-serif;max-width:260px}
+.btn{padding:11px 22px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 15px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #1d1b2e}
+.btn.stop{background:#ef4444;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🗣️ แอพอ่านออกเสียงข้อความ</h1></div>
+  <div class="card">
+    <textarea id="txt" placeholder="พิมพ์ข้อความภาษาไทยหรือภาษาอังกฤษที่ต้องการให้อ่านออกเสียง...">สวัสดีครับนักเรียนทุกคน วันนี้เรามาเรียนรู้วิชาดนตรีและวิทยาการคำนวณกันนะครับ</textarea>
+    <div class="row">
+      <label style="font:600 14px Mitr,sans-serif">ภาษา:
+        <select id="lang"><option value="th-TH">🇹🇭 ภาษาไทย</option><option value="en-US">🇺🇸 ภาษาอังกฤษ (US)</option></select>
+      </label>
+      <label style="font:600 14px Mitr,sans-serif">ความเร็ว: <b id="rv">0.95</b>x <input type="range" id="rate" min="0.5" max="1.6" step="0.05" value="0.95"></label>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="btn-play" type="button">🔊 อ่านออกเสียง</button>
+      <button class="btn stop" id="btn-stop" type="button">⏹️ หยุดอ่าน</button>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('rate').oninput=e=>$('rv').textContent=e.target.value;
+$('btn-play').onclick=()=>{
+  if(!('speechSynthesis' in window)){alert('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียงครับ');return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance($('txt').value.trim());
+  u.lang=$('lang').value; u.rate=+$('rate').value;
+  const v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith(u.lang.slice(0,2).toLowerCase()));
+  if(v) u.voice=v;
+  speechSynthesis.speak(u);
+};
+$('btn-stop').onclick=()=>speechSynthesis?.cancel();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพออกเกียรติบัตรออนไลน์ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: กรอกชื่อนักเรียน กิจกรรม วันที่ แล้วสั่งพิมพ์ใบเกียรติบัตรกรอบทองขนาด A4 แนวนอนได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-cert/">
+<meta property="og:title" content="แอพออกเกียรติบัตรออนไลน์ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เครื่องมือช่วยครู: กรอกชื่อนักเรียน กิจกรรม วันที่ แล้วสั่งพิมพ์ใบเกียรติบัตรกรอบทองขนาด A4 แนวนอนได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-cert/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:920px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:18px;box-shadow:6px 6px 0 #ffd23f;margin-bottom:16px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.form label{font:600 13.5px Mitr,sans-serif;display:block}
+.form input{width:100%;padding:8px 10px;border:2px solid #cbd5e1;border-radius:10px;font:14.5px Sarabun,sans-serif;margin-top:4px}
+.btn{padding:10px 20px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 14.5px Mitr,sans-serif;cursor:pointer}
+.cert{border:10px double #b4831f;background:linear-gradient(135deg,#fffef8,#fff8e1);padding:42px 28px;text-align:center;color:#1d1b2e;position:relative}
+.cert h2{font:600 42px Mitr,sans-serif;color:#92400e;margin:6px 0 10px}
+.cert .sch{font:600 18px Mitr,sans-serif;color:#1e3a8a}
+.cert .nm{font:600 34px Mitr,sans-serif;color:#1e3a8a;margin:14px 0 10px}
+.cert .desc{font-size:18px;color:#334155;max-width:640px;margin:0 auto 14px}
+.cert .sig{margin-top:36px;display:inline-block;min-width:240px}
+.cert .line{border-bottom:1.5px dotted #475569;height:28px;margin-bottom:6px}
+@page{size:A4 landscape;margin:10mm}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.card{border:0;box-shadow:none;padding:0}.cert{min-height:180mm;display:flex;flex-direction:column;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🎓 แอพออกเกียรติบัตรออนไลน์</h1></div>
+  <div class="card no-print">
+    <div class="form">
+      <label>หน่วยงาน / โรงเรียน <input id="sch" value="โรงเรียนบ้านแบง"></label>
+      <label>ชื่อผู้ได้รับเกียรติบัตร <input id="nm" value="ด.ช.ก้องภพ ใจดี"></label>
+      <label>ชื่อกิจกรรม / ผลงาน <input id="ev" value="เข้าร่วมกิจกรรมการเรียนรู้ดีเด่น ประจำปีการศึกษา 2569"></label>
+      <label>วันที่ออกให้ <input id="dt" value="26 ธันวาคม 2569"></label>
+      <label>ชื่อผู้ลงนาม <input id="sg" value="(นายวุฒิศาสตร์ เทพอินแดง)"></label>
+      <label>ตำแหน่ง <input id="ps" value="ครูผู้สอน"></label>
+    </div>
+    <button class="btn" onclick="window.print()" type="button">🖨️ พิมพ์เกียรติบัตร A4 แนวนอน / บันทึก PDF</button>
+  </div>
+  <div class="card">
+    <div class="cert" id="cert"></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function render(){
+  $('cert').innerHTML=`<div class="sch">${$('sch').value}</div><h2>เกียรติบัตร</h2><div style="font-size:17px">ขอมอบเกียรติบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า</div><div class="nm">${$('nm').value}</div><div class="desc">${$('ev').value}</div><div style="font-size:15.5px;color:#475569">ให้ไว้ ณ วันที่ ${$('dt').value}</div><div class="sig"><div class="line"></div><div style="font:600 16px Mitr,sans-serif">${$('sg').value}</div><div style="font-size:14.5px;color:#475569">${$('ps').value}</div></div>`;
+}
+['sch','nm','ev','dt','sg','ps'].forEach(id=>$(id).oninput=render);
+render();
+</script>
+</body>
+</html>

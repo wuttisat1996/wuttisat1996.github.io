@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพย่อขนาดรูปภาพ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: ลดขนาดและบีบอัดรูปภาพกิจกรรมโรงเรียนก่อนอัปโหลดลงระบบรายงาน ทำงานในเครื่อง 100% — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-img-resize/">
+<meta property="og:title" content="แอพย่อขนาดรูปภาพ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เครื่องมือช่วยครู: ลดขนาดและบีบอัดรูปภาพกิจกรรมโรงเรียนก่อนอัปโหลดลงระบบรายงาน ทำงานในเครื่อง 100% — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-img-resize/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:740px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.drop{display:block;border:3px dashed #1e3a8a;border-radius:16px;padding:26px 16px;background:#eff6ff;cursor:pointer;margin-bottom:14px;font:600 16px Mitr,sans-serif;color:#1e3a8a}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:12px;font:600 14px Mitr,sans-serif}
+select{padding:6px 10px;border:2px solid #cbd5e1;border-radius:8px;font:600 14px Sarabun,sans-serif}
+img{max-width:100%;max-height:280px;border-radius:12px;border:2px solid #e2e8f0;margin:10px auto;display:none}
+.btn{padding:11px 22px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 15px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #1d1b2e}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🗜️ แอพย่อขนาดรูปภาพ</h1></div>
+  <div class="card">
+    <label class="drop">📂 เลือกรูปภาพที่ต้องการย่อขนาด (JPG / PNG / WebP)<input type="file" id="file" accept="image/*" hidden></label>
+    <div class="row">
+      <label>ความกว้างสูงสุด:
+        <select id="mw"><option value="800">800 px</option><option value="1024" selected>1024 px</option><option value="1280">1280 px</option><option value="1920">1920 px</option></select>
+      </label>
+      <label>คุณภาพ: <b id="qv">80</b>% <input type="range" id="q" min="30" max="95" value="80"></label>
+    </div>
+    <img id="prev" alt="">
+    <div id="info" style="font:600 14px Mitr,sans-serif;color:#1e3a8a;margin-bottom:12px"></div>
+    <button class="btn" id="btn-dl" type="button" disabled>📥 ดาวน์โหลดรูปที่ย่อแล้ว (JPG)</button>
+    <p style="font-size:12.5px;color:#64748b;margin-top:14px">🔒 ทำงานในเบราว์เซอร์ของคุณ 100% ไม่อัปโหลดรูปขึ้นเซิร์ฟเวอร์</p>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let srcImg=null, origKB=0, outUrl='';
+function process(){
+  if(!srcImg) return;
+  const maxW=+$('mw').value, qual=(+$('q').value)/100;
+  let w=srcImg.width, h=srcImg.height;
+  if(w>maxW){ h=Math.round(h*(maxW/w)); w=maxW; }
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  c.getContext('2d').drawImage(srcImg,0,0,w,h);
+  outUrl=c.toDataURL('image/jpeg',qual);
+  const newKB=Math.round((outUrl.length*0.75)/1024);
+  $('prev').src=outUrl; $('prev').style.display='block';
+  $('info').textContent=`เดิม ${origKB} KB → เหลือ ${newKB} KB (ขนาด ${w}×${h} px)`;
+  $('btn-dl').disabled=false;
+}
+$('file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  origKB=Math.round(f.size/1024);
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{srcImg=im;process();};im.src=r.result;};
+  r.readAsDataURL(f);
+};
+$('mw').onchange=process;
+$('q').oninput=e=>{$('qv').textContent=e.target.value;process();};
+$('btn-dl').onclick=()=>{const a=document.createElement('a');a.href=outUrl;a.download='resized.jpg';a.click();};
+</script>
+</body>
+</html>

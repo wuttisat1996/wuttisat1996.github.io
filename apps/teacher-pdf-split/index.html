@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพแยกไฟล์ PDF | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: แยกเฉพาะหน้าที่ต้องการออกจากไฟล์ PDF ทำงานในเครื่อง 100% ปลอดภัย — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-pdf-split/">
+<meta property="og:title" content="แอพแยกไฟล์ PDF | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เครื่องมือช่วยครู: แยกเฉพาะหน้าที่ต้องการออกจากไฟล์ PDF ทำงานในเครื่อง 100% ปลอดภัย — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-pdf-split/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:740px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.drop{display:block;border:3px dashed #1e3a8a;border-radius:16px;padding:26px 16px;background:#eff6ff;cursor:pointer;margin-bottom:14px;font:600 16px Mitr,sans-serif;color:#1e3a8a}
+input[type=text]{width:100%;max-width:340px;padding:9px 12px;border:2px solid #cbd5e1;border-radius:10px;font:600 15px Sarabun,sans-serif;text-align:center;margin:8px 0 12px}
+.btn{padding:11px 22px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 15px Mitr,sans-serif;cursor:pointer;box-shadow:0 3px 0 #1d1b2e}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>✂️ แอพแยกไฟล์ PDF</h1></div>
+  <div class="card">
+    <label class="drop">📂 เลือกไฟล์ PDF ที่ต้องการแยกหน้า<input type="file" id="file" accept="application/pdf" hidden></label>
+    <div id="info" style="font:600 14.5px Mitr,sans-serif;color:#1e3a8a;margin-bottom:6px"></div>
+    <div style="font-size:14px;color:#475569">ระบุหน้าที่ต้องการดึงออก (เช่น <code>1,3,5-7</code>)</div>
+    <input type="text" id="rng" placeholder="เช่น 1-3, 5">
+    <br><button class="btn" id="btn-go" type="button" disabled>✂️ แยกไฟล์ & ดาวน์โหลด PDF</button>
+    <div id="st" style="font:600 14px Mitr,sans-serif;color:#475569;margin-top:10px"></div>
+    <p style="font-size:12.5px;color:#64748b;margin-top:14px">🔒 ทำงานในเบราว์เซอร์ของคุณ 100% ไม่อัปโหลดเอกสารขึ้นเซิร์ฟเวอร์</p>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let srcBytes=null, total=0;
+$('file').onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  srcBytes=await f.arrayBuffer();
+  try{
+    const d=await window.PDFLib.PDFDocument.load(srcBytes);
+    total=d.getPageCount();
+    $('info').textContent=`ไฟล์: ${f.name} (ทั้งหมด ${total} หน้า)`;
+    $('rng').value=`1-${Math.min(2,total)}`;
+    $('btn-go').disabled=false;
+  }catch(err){$('info').textContent='ไม่สามารถเปิดไฟล์ PDF นี้ได้';}
+};
+function parsePages(str,max){
+  const out=[];
+  str.split(',').forEach(part=>{
+    part=part.trim();
+    if(/^\d+$/.test(part)){const n=+part;if(n>=1&&n<=max)out.push(n-1);}
+    else if(/^(\d+)-(\d+)$/.test(part)){const[,a,b]=part.match(/^(\d+)-(\d+)$/);for(let i=+a;i<=+b;i++)if(i>=1&&i<=max)out.push(i-1);}
+  });
+  return [...new Set(out)];
+}
+$('btn-go').onclick=async()=>{
+  const idxs=parsePages($('rng').value,total);
+  if(!idxs.length){$('st').textContent='⚠️ กรุณาระบุเลขหน้าให้ถูกต้องครับ';return;}
+  $('st').textContent='กำลังแยกหน้า...';
+  const src=await window.PDFLib.PDFDocument.load(srcBytes);
+  const dst=await window.PDFLib.PDFDocument.create();
+  const pages=await dst.copyPages(src,idxs);
+  pages.forEach(p=>dst.addPage(p));
+  const out=await dst.save();
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([out],{type:'application/pdf'}));
+  a.download='split-pages.pdf'; a.click();
+  $('st').textContent=`✅ แยก ${idxs.length} หน้าเรียบร้อยแล้ว!`;
+};
+</script>
+</body>
+</html>

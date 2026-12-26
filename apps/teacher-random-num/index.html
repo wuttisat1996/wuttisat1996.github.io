@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอพสุ่มเลขที่ & จับสลาก | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เครื่องมือช่วยครู: สุ่มเลขที่นักเรียนหรือจับสลากของรางวัลแบบไม่ซ้ำกัน พร้อมประวัติเลขที่ออกแล้ว — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-random-num/">
+<meta property="og:title" content="แอพสุ่มเลขที่ & จับสลาก | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เครื่องมือช่วยครู: สุ่มเลขที่นักเรียนหรือจับสลากของรางวัลแบบไม่ซ้ำกัน พร้อมประวัติเลขที่ออกแล้ว — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-random-num/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px}
+.wrap{max-width:680px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 23px Mitr,sans-serif;color:#1e3a8a}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:24px;box-shadow:6px 6px 0 #ffd23f;text-align:center}
+.num{font:600 clamp(76px,18vw,120px)/1 Mitr,sans-serif;color:#e2492d;margin:10px 0 14px}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:14px;font:600 14px Mitr,sans-serif}
+input[type=number]{width:76px;padding:6px 8px;border:2px solid #cbd5e1;border-radius:10px;text-align:center;font:600 15px Mitr,sans-serif}
+.btn{padding:12px 26px;border-radius:999px;border:2.5px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 16px Mitr,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1d1b2e}
+.btn.alt{background:#f8fafc;padding:9px 18px;font-size:14px}
+.hist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+.hist span{display:inline-block;min-width:36px;padding:4px 10px;border-radius:999px;background:#eff6ff;border:2px solid #1e3a8a;font:600 14px Mitr,sans-serif;color:#1e3a8a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🎲 แอพสุ่มเลขที่ & จับสลาก</h1></div>
+  <div class="card">
+    <div class="row">
+      <label>ตั้งแต่เลข: <input type="number" id="min" value="1"></label>
+      <label>ถึงเลข: <input type="number" id="max" value="30"></label>
+      <label style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="uniq" checked> ไม่ให้ซ้ำกัน</label>
+    </div>
+    <div class="num" id="num">?</div>
+    <div class="row">
+      <button class="btn" id="btn-go" type="button">🎲 สุ่มเลขเลย!</button>
+      <button class="btn alt" id="btn-rst" type="button">↺ เริ่มใหม่</button>
+    </div>
+    <div style="font:600 13.5px Mitr,sans-serif;color:#64748b;margin-top:8px" id="left"></div>
+    <div class="hist" id="hist"></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let used=[];
+function renderHist(){
+  $('hist').innerHTML=used.map(n=>`<span>${n}</span>`).join('');
+  const a=+$('min').value, b=+$('max').value;
+  const total=Math.max(0,b-a+1);
+  $('left').textContent=$('uniq').checked?`ออกแล้ว ${used.length}/${total} เลข`:'';
+}
+$('btn-go').onclick=()=>{
+  const a=+$('min').value, b=+$('max').value;
+  if(b<a)return;
+  let pool=[];
+  for(let i=a;i<=b;i++) if(!$('uniq').checked || !used.includes(i)) pool.push(i);
+  if(!pool.length){alert('สุ่มครบทุกเลขแล้วครับ กด "เริ่มใหม่" เพื่อล้างประวัติ');return;}
+  let ticks=0;
+  const iv=setInterval(()=>{
+    $('num').textContent=pool[Math.floor(Math.random()*pool.length)];
+    ticks++;
+    if(ticks>=12){
+      clearInterval(iv);
+      const pick=pool[Math.floor(Math.random()*pool.length)];
+      $('num').textContent=pick;
+      used.unshift(pick); renderHist();
+      try{const ac=new(window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=0.08;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+0.15);}catch(e){}
+    }
+  },45);
+};
+$('btn-rst').onclick=()=>{used=[];$('num').textContent='?';renderHist();};
+renderHist();
+</script>
+</body>
+</html>
