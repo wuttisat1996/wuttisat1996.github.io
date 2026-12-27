@@ -561,10 +561,10 @@ footer a{color:#2b261d;text-decoration:none;display:block;padding:2px 0}footer a
  </div>
  <div class="gtabs" id="a-tabs" role="tablist" style="margin-bottom:14px">
   <button type="button" class="gtab all on" data-ac="all">ทั้งหมด (104)</button>
-  <button type="button" class="gtab" data-ac="music" style="--tc:#1f9e8a">♪ ดนตรี (22)</button>
   <button type="button" class="gtab" data-ac="doc" style="--tc:#d98a1c">📄 PDF / รูป / ลิงก์ (8)</button>
   <button type="button" class="gtab" data-ac="class" style="--tc:#2f7dd1">🏫 จัดการชั้นเรียน (15)</button>
   <button type="button" class="gtab" data-ac="act" style="--tc:#d98a1c">🎲 สื่อ / กิจกรรม (9)</button>
+  <button type="button" class="gtab" data-ac="music" style="--tc:#1f9e8a">♪ ดนตรี (22)</button>
  </div>
  <div class="ggrp" style="--c:#1f9e8a">
   <div class="ggrph"><i>♪</i><h3>แอพดนตรี (Music Apps)</h3><span>25 แอพ</span></div>
@@ -1701,6 +1701,7 @@ document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>
   frag.appendChild(box);
  });
  teacherGrp.replaceWith(frag);
+ grps[0].parentElement.appendChild(grps[0]);
  pApps.querySelectorAll('.ggrp').forEach(g=>{
   g.querySelectorAll('.gnum').forEach((el,i)=>{el.textContent='แอพที่ '+(i+1);});
  });
