@@ -27,7 +27,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/games/kondee-sri-banbaeng-v2.jpg">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#ffd23f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@700&family=Mitr:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -36,16 +36,9 @@
    PICTURE: the teacher's portrait in the banner; the game's pixel-art cover as a wide feature
    COLOUR and TYPE: Sunny Yellow, Clean White, and Deep Ink theme; Mitr + Sarabun
    LAYOUT: sticky top bar (logo left, menu right), banner (photo | name + fact cards), game feature (cover | text), work | education columns, footer */
-:root{color-scheme:light dark;
- --bg:#ffffff;--band:#ffd23f;--ink:#111111;--mute:#525252;--card:#ffffff;--line:#f0dfa0;--acc:#b45309;--top:#111111;
- --shadow:#e2b21f;--pill:#fff6cc;--soft:#fffbe6;--alt:#fff3b8;--okbg:#fef3c7;--nobg:#fee2e2;--curbg:#fef9c3;--hit:rgba(255,210,63,.24);--pwrap:#18181b}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
- --bg:#0b0b0d;--band:#18181b;--ink:#fafafa;--mute:#a3a3a3;--card:#141417;--line:#332d1c;--acc:#ffd23f;--top:#09090b;
- --shadow:#000000;--pill:#262214;--soft:#1f1c12;--alt:#121215;--okbg:#2b2510;--nobg:#3d1a14;--curbg:#262214;--hit:rgba(255,210,63,.16);--pwrap:#09090b}}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark;
- --bg:#0b0b0d;--band:#18181b;--ink:#fafafa;--mute:#a3a3a3;--card:#141417;--line:#332d1c;--acc:#ffd23f;--top:#09090b;
- --shadow:#000000;--pill:#262214;--soft:#1f1c12;--alt:#121215;--okbg:#2b2510;--nobg:#3d1a14;--curbg:#262214;--hit:rgba(255,210,63,.16);--pwrap:#09090b}
+:root{color-scheme:light;
+ --bg:#ffffff;--band:#fff6cc;--ink:#111111;--mute:#525252;--card:#ffffff;--line:#efe0a3;--acc:#b45309;--top:#ffd23f;
+ --shadow:#e2b21f;--pill:#fff4c2;--soft:#fffbe6;--alt:#fff7d1;--okbg:#fef3c7;--nobg:#fee2e2;--curbg:#fef9c3;--hit:rgba(255,210,63,.28);--pwrap:#fff6cc}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:116px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
@@ -53,19 +46,19 @@ h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.15;ma
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
-.top{position:sticky;top:0;z-index:10;background:var(--top);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.top{position:sticky;top:0;z-index:10;background:#ffd23f;color:#111111;border-bottom:2px solid #e6b822;box-shadow:0 2px 12px rgba(17,17,17,.08)}
 .top .wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:12px;padding-bottom:10px}
 .top-bar{position:relative;display:flex;align-items:center;justify-content:center;width:100%}
-.logo{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;text-decoration:none;font-family:Mitr;font-weight:600;font-size:22px;white-space:nowrap}
-.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ffd23f;color:#111111;font-style:normal;font-size:21px;box-shadow:0 2px 8px rgba(0,0,0,.16)}
-.thbtn{position:absolute;right:0;top:50%;transform:translateY(-50%);font:inherit;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;white-space:nowrap}
+.logo{display:flex;align-items:center;justify-content:center;gap:12px;color:#111111;text-decoration:none;font-family:Mitr;font-weight:600;font-size:22px;white-space:nowrap}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#111111;color:#ffd23f;font-style:normal;font-size:21px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.thbtn{position:absolute;right:0;top:50%;transform:translateY(-50%);font:inherit;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #111111;background:#ffffff;color:#111111;cursor:pointer;white-space:nowrap}
 .thbtn:hover{background:rgba(255,255,255,.16)}
 .thbtn:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
-.menu{display:flex;gap:3px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding-top:6px;border-top:1px solid rgba(255,255,255,.1);width:100%}
+.menu{display:flex;gap:3px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding-top:6px;border-top:1px solid rgba(17,17,17,.12);width:100%}
 .menu a:first-child{margin-left:auto}.menu a:last-child{margin-right:auto}
-.menu a{flex:none;color:#e9e4f5;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 11px;border-radius:9px;min-height:36px;display:flex;align-items:center;white-space:nowrap}
-.menu a:hover{background:rgba(255,255,255,.1);color:#fff}
-.menu a[aria-current]{background:#ffd23f;color:#111111}
+.menu a{flex:none;color:#111111;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 11px;border-radius:9px;min-height:36px;display:flex;align-items:center;white-space:nowrap}
+.menu a:hover{background:rgba(17,17,17,.08);color:#111111}
+.menu a[aria-current]{background:#111111;color:#ffd23f}
 
 .banner{background:linear-gradient(135deg,var(--band) 0%,var(--alt) 100%);padding:56px 0;border-bottom:1px solid var(--line)}
 .banner .wrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:52px;align-items:center}
@@ -314,7 +307,7 @@ footer span{display:block;padding:2px 0}
 .qrev .snd{font-size:14px;min-height:40px;padding:0 12px}
 .qrev b{display:block}.qrev span{display:block;color:var(--mute);font-size:15px}.qrev .ra{color:#1f9e8a;font-weight:600}
 @media(max-width:600px){.qopts{grid-template-columns:1fr}}
-footer{background:var(--top);color:#d8d2e6;padding:40px 0;font-size:15px}
+footer{background:#ffd23f;color:#111111;padding:28px 0;text-align:center;font-size:15px;border-top:2px solid #e6b822}
 footer .wrap{display:grid;grid-template-columns:2fr 1fr;gap:32px}
 footer b{display:block;color:#fff;font-family:Mitr;font-weight:500;font-size:17px;margin-bottom:6px}
 footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a:hover{color:#ffd23f}
@@ -444,14 +437,10 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
 .gcard,.excard,.qsetc,.feature{border-radius:18px;box-shadow:0 4px 16px rgba(29,27,46,.05);transition:transform .16s ease,box-shadow .18s ease,border-color .16s ease}
 .gcard:hover,.excard:hover,.qsetc:hover{border-color:var(--acc);box-shadow:0 10px 26px rgba(29,27,46,.12)}
 .gtab.on{background:#111111!important;color:#ffd23f!important;border-color:#111111!important}
-:root[data-theme=dark] .gtab.on{background:#ffd23f!important;color:#111111!important;border-color:#ffd23f!important}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gtab.on{background:#ffd23f!important;color:#1d1b2e!important;border-color:#ffd23f!important}}
 .hub-pill{background:var(--soft)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
 /* Yellow-White / Yellow-Black crisp buttons */
 .gplay,.play{background:#ffd23f!important;color:#111111!important;border:1.5px solid #111111!important}
 .gplay:hover,.play:hover{filter:brightness(1.04)}
-:root[data-theme=dark] .banner{background:linear-gradient(135deg,#18181b 0%,#0b0b0d 100%);border-bottom:2px solid #ffd23f}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .banner{background:linear-gradient(135deg,#18181b 0%,#0b0b0d 100%);border-bottom:2px solid #ffd23f}}
 /* ===== Apps Layout (Single Clean Mode, No Descriptions) ===== */
 #p-apps .a-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 #p-apps .ggrph{cursor:pointer;user-select:none;padding:6px 4px;border-radius:12px;transition:background .15s}
@@ -483,7 +472,6 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
  <div class="top-bar">
   <a class="logo" href="#home"><i>♪</i><span>คลังสื่อครูโดฟเดฟ</span></a>
   <button type="button" class="thbtn" id="pwa-btn" hidden style="margin-left:auto;background:#ffd23f;color:#1d1b2e;border-color:#1d1b2e">📲 <span>ติดตั้งแอพ</span></button>
-  <button type="button" class="thbtn" id="thbtn" aria-label="สลับโหมดสว่างและมืด">🌙 <span>โหมดมืด</span></button>
  </div>
  <nav class="menu">
   <a href="#home" data-p="home">หน้าแรก</a><a href="#games" data-p="games">เกม</a><a href="#apps" data-p="apps">แอพ & เครื่องมือ</a><a href="#ex" data-p="ex">แบบฝึก</a><a href="#quiz" data-p="quiz">แบบทดสอบ</a><a href="#profile" data-p="profile">ประวัติ</a><a href="#links" data-p="links">ลิงก์ที่เกี่ยวข้อง</a>
