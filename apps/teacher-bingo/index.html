@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เครื่องสร้างเกมบิงโกห้องเรียน | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="กรอกคำศัพท์หรือชื่อโน้ตดนตรี สุ่มสร้างการ์ดบิงโกไม่ซ้ำหน้าสำหรับพิมพ์แจกนักเรียน พร้อมปุ่มสุ่มเรียกคำหน้าห้องในตัว — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-bingo/">
+<meta property="og:title" content="เครื่องสร้างเกมบิงโกห้องเรียน | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="สร้างการ์ดบิงโกคำศัพท์ไม่ซ้ำชุด พร้อมโหมดสุ่มเรียกคำหน้าห้องเรียน — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-bingo/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1d1b2e}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(29,27,46,.1);margin-bottom:16px}
+label{display:block;font:600 14px Mitr,sans-serif;margin-bottom:6px}
+textarea,input[type=text],input[type=number],select{padding:8px 12px;border-radius:12px;border:2px solid #eadfc2;background:#fffaf0;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif}
+textarea{width:100%;min-height:110px;resize:vertical}
+input[type=number]{width:70px;text-align:center;font-family:Mitr,sans-serif;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{padding:9px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#1f9e8a;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn.yel{background:#ffd23f;color:#1d1b2e}
+.btn.cor{background:#e2492d}
+.btn.alt{background:#fff6d8;color:#1d1b2e}
+.caller{text-align:center;background:#1d1b2e;color:#fff;border-radius:18px;padding:18px;margin-bottom:16px}
+.caller .cur{font:600 clamp(26px,5vw,44px) Mitr,sans-serif;color:#ffd23f;margin:6px 0;min-height:1.3em}
+.hist{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.hchip{padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);font:600 13px Sarabun,sans-serif}
+.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.bsheet{background:#fff;border:3px solid #1d1b2e;border-radius:18px;padding:14px;page-break-inside:avoid}
+.bsheet h2{font:600 20px Mitr,sans-serif;text-align:center;margin-bottom:4px;color:#1d1b2e}
+.bsheet .meta{text-align:center;font-size:12.5px;color:#5c5870;margin-bottom:8px}
+.bgrid{display:grid;gap:4px}
+.bcell{aspect-ratio:1/1;border:2px solid #1d1b2e;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;font:600 13px/1.2 Mitr,Sarabun,sans-serif;background:#fffaf0;color:#1d1b2e;cursor:pointer;word-break:break-word}
+.bcell.free{background:#ffd23f}
+.bcell.mark{background:#dff5ef;border-color:#1f9e8a;color:#0f766e}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.sheets{grid-template-columns:repeat(2,1fr);gap:12px}.bsheet{border-width:2px;box-shadow:none}}
+@media(max-width:600px){body{padding:12px 12px 76px}h1{font-size:18px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🎯 เครื่องสร้างเกมบิงโกห้องเรียน</h1></div>
+  <div class="card no-print">
+    <label for="words">คำศัพท์ / รายการ (บรรทัดละ 1 คำ — แนะนำอย่างน้อย 16–25 คำ)</label>
+    <textarea id="words"></textarea>
+    <div class="row">
+      <input id="title" type="text" value="บิงโกดนตรีหรรษา" placeholder="ชื่อเกม" style="min-width:170px">
+      <select id="sz"><option value="4">ตาราง 4×4 (16 ช่อง)</option><option value="5">ตาราง 5×5 (25 ช่อง · กลางฟรี)</option></select>
+      <span style="font:600 13.5px Mitr,sans-serif">จำนวนแผ่น <input id="cnt" type="number" min="1" max="40" value="4"></span>
+      <button class="btn" id="b-gen" type="button">🔀 สร้างการ์ดบิงโก</button>
+      <button class="btn yel" id="b-print" type="button">🖨️ พิมพ์การ์ดทั้งหมด</button>
+      <button class="btn alt" id="b-music" type="button">ชุดดนตรี</button>
+      <button class="btn alt" id="b-eng" type="button">ชุดอังกฤษ</button>
+    </div>
+  </div>
+
+  <div class="caller no-print">
+    <div style="font:600 13.5px Mitr,sans-serif;color:#e2e8f0">📢 เครื่องสุ่มเรียกคำหน้าห้อง</div>
+    <div class="cur" id="cur-word">กด "สุ่มคำถัดไป" เพื่อเริ่มเกม!</div>
+    <div class="row" style="justify-content:center">
+      <button class="btn cor" id="b-draw" type="button">🎲 สุ่มคำถัดไป</button>
+      <button class="btn alt" id="b-reset-call" type="button">↺ เริ่มเรียกใหม่</button>
+    </div>
+    <div class="hist" id="hist"></div>
+  </div>
+
+  <div class="sheets" id="sheets"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const MUSIC=['โด','เร','มี','ฟา','ซอล','ลา','ที','กีตาร์','เปียโน','กลองชุด','ขลุ่ย','ระนาด','ไวโอลิน','ไมโครโฟน','จังหวะ','ทำนอง','คอร์ด','สเกล','ชาร์ป','แฟลต','เมโทรนอม','กุญแจซอล','กุญแจฟา','ตัวกลม','ตัวขาว','ตัวดำ'];
+const ENG=['Apple','Banana','Cat','Dog','Elephant','Fish','Guitar','House','Ice cream','Jump','Kite','Lion','Music','Notebook','Orange','Piano','Queen','Rainbow','School','Teacher','Umbrella','Violin','Water','Xylophone','Yellow','Zebra'];
+const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+
+let pool=[], drawn=[];
+function getWords(){return $('words').value.split('\n').map(s=>s.trim()).filter(Boolean);}
+function resetCaller(){
+  pool=shuffle(getWords());drawn=[];
+  $('cur-word').textContent='พร้อมเรียกคำ ('+pool.length+' คำ)';
+  $('hist').innerHTML='';
+}
+function draw(){
+  if(!pool.length&&!drawn.length)resetCaller();
+  if(!pool.length){$('cur-word').textContent='✅ เรียกครบทุกคำแล้ว!';return;}
+  const w=pool.pop();drawn.unshift(w);
+  $('cur-word').textContent=w;
+  $('hist').innerHTML=drawn.slice(0,20).map(x=>`<span class="hchip">${esc(x)}</span>`).join('');
+}
+function build(){
+  const words=getWords(), sz=+$('sz').value, cnt=Math.max(1,Math.min(40,+$('cnt').value||4));
+  const title=$('title').value.trim()||'บิงโกห้องเรียน';
+  const need=sz===5?24:16;
+  if(words.length<need){
+    $('sheets').innerHTML=`<div class="card"><p style="text-align:center">กรุณาใส่คำศัพท์อย่างน้อย ${need} คำ สำหรับตาราง ${sz}×${sz} (ตอนนี้มี ${words.length} คำ)</p></div>`;
+    return;
+  }
+  let html='';
+  for(let i=1;i<=cnt;i++){
+    const pick=shuffle(words).slice(0,need);
+    const cells=[];
+    for(let k=0;k<sz*sz;k++){
+      if(sz===5&&k===12) cells.push('<div class="bcell free">★ FREE</div>');
+      else{const idx=sz===5&&k>12?k-1:k;cells.push(`<div class="bcell" onclick="this.classList.toggle('mark')">${esc(pick[idx])}</div>`);}
+    }
+    html+=`<div class="bsheet"><h2>${esc(title)}</h2><div class="meta">แผ่นที่ ${i} · ชื่อ ......................................</div><div class="bgrid" style="grid-template-columns:repeat(${sz},1fr)">${cells.join('')}</div></div>`;
+  }
+  $('sheets').innerHTML=html;
+  resetCaller();
+}
+
+$('words').value=MUSIC.join('\n');
+$('b-gen').onclick=build;
+$('b-print').onclick=()=>window.print();
+$('b-music').onclick=()=>{$('title').value='บิงโกดนตรีหรรษา';$('words').value=MUSIC.join('\n');build();};
+$('b-eng').onclick=()=>{$('title').value='English Bingo';$('words').value=ENG.join('\n');build();};
+$('b-draw').onclick=draw;
+$('b-reset-call').onclick=resetCaller;
+build();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
