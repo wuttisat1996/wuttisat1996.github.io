@@ -879,7 +879,7 @@ const GAME_GROUPS=[
   }
  });
  gs.addEventListener("input",e=>{qStr=e.target.value;renderGames()});
- gr.addEventListener("click",()=>{const all=GAME_GROUPS.flatMap(g=>g.items);const pick=all[Math.floor(Math.random()*all.length)];window.open("games/"+pick.slug+"/index.html","_blank","noopener")});
+ gr?.addEventListener("click",()=>{const all=GAME_GROUPS.flatMap(g=>g.items);const pick=all[Math.floor(Math.random()*all.length)];window.open("games/"+pick.slug+"/index.html","_blank","noopener")});
  renderGames();
 }
 const EX=[
