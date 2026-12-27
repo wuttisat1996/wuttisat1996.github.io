@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="แอพแก้ข้อความใน PDF ออนไลน์ฟรี ปิดทับข้อความเดิม (Whiteout) พิมพ์ข้อความภาษาไทยทับตำแหน่งเดิม ไฮไลต์ วาดเขียน ใส่ลายเซ็น แล้วบันทึกเป็น PDF ใหม่ได้ทันที ไม่ต้องอัปโหลดขึ้นเซิร์ฟเวอร์">
+<meta property="og:title" content="แก้ข้อความใน PDF — คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ปิดทับข้อความเดิม พิมพ์ข้อความภาษาไทยทับ ใส่ลายเซ็น ไฮไลต์ และดาวน์โหลดเป็น PDF ใหม่ ปลอดภัย 100% ทำงานในเบราว์เซอร์">
+<meta property="og:type" content="website">
+<title>แก้ข้อความใน PDF — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Crect x='14' y='10' width='36' height='44' rx='5' fill='%23fffaf0' stroke='%23ffd23f' stroke-width='3'/%3E%3Cpath d='M22 24h20M22 32h14' stroke='%231d1b2e' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M36 38l10-10 4 4-10 10-5 1z' fill='%23e2492d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+:root{
+  --bg:#fffaf0;
+  --card:#ffffff;
+  --ink:#1d1b2e;
+  --muted:#635f78;
+  --sun:#ffd23f;
+  --sun-soft:#fff3c4;
+  --coral:#e2492d;
+  --ok:#16a34a;
+  --border:#e9dfc4;
+  --shadow:0 10px 28px rgba(29,27,46,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Sarabun",system-ui,-apple-system,sans-serif;min-height:100%}
+body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--ink);color:#fff;
+  padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  box-shadow:0 4px 16px rgba(29,27,46,.22);
+}
+.topbar-l{display:flex;align-items:center;gap:10px;min-width:0}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.12);color:#fff;
+  padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700;
+  white-space:nowrap;border:1px solid rgba(255,255,255,.16);
+}
+.back-btn:hover{background:rgba(255,255,255,.2)}
+.brand{display:flex;flex-direction:column;min-width:0}
+.brand b{font-size:15px;line-height:1.2;color:var(--sun);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{font-size:11px;color:#d6d3e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.icon-btn{
+  background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18);
+  border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.icon-btn:hover{background:rgba(255,255,255,.22)}
+.btn-export{
+  background:var(--sun);color:var(--ink);border:0;border-radius:10px;
+  padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;
+  box-shadow:0 3px 0 #c99d0f;
+}
+.btn-export:hover{filter:brightness(1.03)}
+.btn-export:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+.wrap{max-width:1200px;margin:0 auto;padding:16px 14px}
+
+.dropzone{
+  background:var(--card);border:3px dashed #e2c97a;border-radius:22px;
+  padding:46px 20px;text-align:center;box-shadow:var(--shadow);
+  cursor:pointer;transition:.18s ease;
+}
+.dropzone:hover,.dropzone.drag{border-color:var(--coral);background:#fff9e6;transform:translateY(-1px)}
+.dz-ico{font-size:52px;line-height:1;margin-bottom:10px}
+.dropzone h1{margin:0 0 8px;font-size:24px;color:var(--ink)}
+.dropzone p{margin:0 auto 18px;max-width:560px;color:var(--muted);font-size:14px;line-height:1.6}
+.dz-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--sun);color:var(--ink);border:2px solid var(--ink);
+  border-radius:14px;padding:12px 22px;font-size:15px;font-weight:800;cursor:pointer;
+  box-shadow:0 4px 0 var(--ink);
+}
+.dz-btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.dz-tips{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px;
+}
+.dz-tip{
+  background:var(--sun-soft);color:var(--ink);font-size:12px;font-weight:700;
+  padding:6px 12px;border-radius:999px;border:1px solid #f0da8a;
+}
+
+.editor{display:none;flex-direction:column;gap:12px}
+.editor.active{display:flex}
+
+.toolbar{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:8px 10px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+.tb-sep{width:1px;height:28px;background:var(--border);flex-shrink:0;margin:0 2px}
+.tbtn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#fff;border:1.5px solid var(--border);color:var(--ink);
+  padding:7px 11px;border-radius:10px;font-size:13px;font-weight:700;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;transition:.12s;
+}
+.tbtn:hover{background:var(--sun-soft);border-color:#e0c66c}
+.tbtn.active{background:var(--ink);color:var(--sun);border-color:var(--ink)}
+.tbtn.danger{color:var(--coral)}
+.tbtn:disabled{opacity:.4;cursor:not-allowed}
+
+.props-bar{
+  background:#fff;border:1px solid var(--border);border-radius:14px;
+  padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  font-size:13px;box-shadow:0 4px 14px rgba(29,27,46,.04);
+}
+.prop-group{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.prop-group label{color:var(--muted);font-weight:700;font-size:12px}
+.prop-group input[type="number"],.prop-group select{
+  border:1.5px solid var(--border);border-radius:8px;padding:4px 8px;
+  background:#fffaf0;color:var(--ink);font-size:13px;font-weight:700;
+}
+.prop-group input[type="number"]{width:64px}
+.prop-group input[type="color"]{
+  width:30px;height:28px;border:1.5px solid var(--border);border-radius:7px;padding:1px;background:#fff;cursor:pointer;
+}
+.mini-toggle{
+  background:#fffaf0;border:1.5px solid var(--border);border-radius:8px;
+  padding:4px 10px;font-size:13px;font-weight:800;cursor:pointer;color:var(--ink);
+}
+.mini-toggle.on{background:var(--sun);border-color:var(--ink)}
+.prop-text-input{
+  flex:1;min-width:180px;border:1.5px solid var(--border);border-radius:9px;
+  padding:6px 10px;font-size:14px;background:#fffaf0;color:var(--ink);
+}
+.prop-text-input:focus{outline:none;border-color:var(--coral);background:#fff}
+
+.page-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--sun-soft);border:1px solid #f0da8a;border-radius:12px;padding:7px 12px;
+}
+.pg-group{display:flex;align-items:center;gap:6px}
+.pg-info{font-size:13px;font-weight:800;padding:0 6px}
+.pg-hint{font-size:12px;color:#5a4d20;font-weight:600}
+
+.stage-outer{
+  background:#2c293f;border-radius:16px;padding:16px;
+  overflow:auto;display:flex;justify-content:center;align-items:flex-start;
+  min-height:460px;box-shadow:inset 0 2px 12px rgba(0,0,0,.28);
+}
+.page-wrap{
+  position:relative;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  touch-action:none;user-select:none;-webkit-user-select:none;
+}
+#pdf-canvas,#anno-canvas{display:block}
+#anno-canvas{
+  position:absolute;inset:0;width:100%;height:100%;cursor:default;
+}
+
+.notice{
+  background:#fff;border:1px solid var(--border);border-left:5px solid var(--sun);
+  border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--muted);line-height:1.6;
+}
+.notice b{color:var(--ink)}
+
+.toast{
+  position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.2s;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.loading-ov{
+  position:fixed;inset:0;background:rgba(29,27,46,.55);z-index:90;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.loading-ov.show{display:flex}
+.loading-box{
+  background:#fff;border-radius:18px;padding:24px 28px;text-align:center;
+  box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:320px;width:100%;
+}
+.spinner{
+  width:38px;height:38px;border:4px solid var(--sun-soft);border-top-color:var(--coral);
+  border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:640px){
+  .topbar{padding:8px 10px}
+  .brand span{display:none}
+  .btn-export{padding:7px 11px;font-size:12px}
+  .back-btn{padding:6px 9px;font-size:12px}
+  .icon-btn{padding:6px 8px;font-size:12px}
+  .dropzone{padding:34px 16px}
+  .dropzone h1{font-size:20px}
+  .stage-outer{padding:8px;min-height:360px}
+  .pg-hint{display:none}
+  .prop-text-input{min-width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-l">
+    <a class="back-btn" href="../../#apps">← กลับคลัง</a>
+    <div class="brand">
+      <b>✏️ แก้ข้อความใน PDF</b>
+      <span>ปิดทับ พิมพ์ภาษาไทยทับ ใส่ลายเซ็น — ปลอดภัย 100% ในเครื่อง</span>
+    </div>
+  </div>
+  <div class="topbar-r">
+    <button class="icon-btn" id="kd-app-fs" type="button" title="เต็มจอ">⛶</button>
+    <button class="btn-export" id="export-btn" type="button" disabled>⬇ บันทึก PDF</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="dropzone" id="dropzone">
+    <div class="dz-ico">📝</div>
+    <h1>แก้ข้อความใน PDF ได้ทันที</h1>
+    <p>เลือกไฟล์ PDF จากเครื่องของคุณ แล้วใช้ <b>ปิดทับข้อความเดิม (Whiteout)</b> คู่กับ <b>พิมพ์ข้อความใหม่</b> รองรับภาษาไทยคมชัด ใส่ลายเซ็น ไฮไลต์ และบันทึกเป็นไฟล์ PDF ใหม่ได้ทันทีโดยไม่อัปโหลดขึ้นเซิร์ฟเวอร์</p>
+    <label class="dz-btn" for="pdf-input">📂 เลือกไฟล์ PDF</label>
+    <input id="pdf-input" type="file" accept="application/pdf,.pdf" hidden>
+    <div class="dz-tips">
+      <span class="dz-tip">✓ รองรับฟอนต์ไทยคมชัด</span>
+      <span class="dz-tip">✓ ปิดทับข้อความเดิม</span>
+      <span class="dz-tip">✓ ลากย้าย / ย่อขยายได้</span>
+      <span class="dz-tip">✓ ทำงานในเบราว์เซอร์ 100%</span>
+    </div>
+  </section>
+
+  <section class="editor" id="editor">
+    <div class="toolbar" role="toolbar" aria-label="เครื่องมือแก้ไข PDF">
+      <button class="tbtn active" data-tool="select" type="button">👆 เลือก/ย้าย</button>
+      <button class="tbtn" data-tool="whiteout" type="button">⬜ ปิดทับ</button>
+      <button class="tbtn" data-tool="text" type="button">🔤 พิมพ์ข้อความ</button>
+      <button class="tbtn" data-tool="highlight" type="button">🖍 ไฮไลต์</button>
+      <button class="tbtn" data-tool="draw" type="button">✒ ปากกา</button>
+      <label class="tbtn" for="img-input" style="cursor:pointer">🖼 รูป/ลายเซ็น</label>
+      <input id="img-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <div class="tb-sep"></div>
+      <button class="tbtn" id="undo-btn" type="button" disabled>↩ ย้อนกลับ</button>
+      <button class="tbtn danger" id="del-btn" type="button" disabled>🗑 ลบชิ้นที่เลือก</button>
+      <button class="tbtn danger" id="clear-page-btn" type="button">ล้างหน้านี้</button>
+      <div class="tb-sep"></div>
+      <button class="tbtn" id="open-new-btn" type="button">📂 เปลี่ยนไฟล์</button>
+    </div>
+
+    <div class="props-bar" id="props-bar">
+      <div class="prop-group" id="p-text-wrap" style="flex:1;min-width:220px;display:none">
+        <label for="prop-text">ข้อความ</label>
+        <input class="prop-text-input" id="prop-text" type="text" placeholder="พิมพ์ข้อความภาษาไทยหรืออังกฤษ...">
+      </div>
+      <div class="prop-group" id="p-font-wrap">
+        <label for="prop-font">ฟอนต์</label>
+        <select id="prop-font">
+          <option value="Sarabun">Sarabun (ราชการ)</option>
+          <option value="Noto Sans Thai">Noto Sans Thai</option>
+        </select>
+      </div>
+      <div class="prop-group" id="p-size-wrap">
+        <label for="prop-size">ขนาด</label>
+        <input id="prop-size" type="number" min="6" max="120" value="18">
+      </div>
+      <div class="prop-group" id="p-color-wrap">
+        <label for="prop-color">สี</label>
+        <input id="prop-color" type="color" value="#1d1b2e">
+      </div>
+      <button class="mini-toggle" id="prop-bold" type="button" title="ตัวหนา">B</button>
+      <div class="prop-group" id="p-bg-wrap">
+        <label for="prop-bg-on">
+          <input id="prop-bg-on" type="checkbox"> พื้นหลังขาว
+        </label>
+      </div>
+      <div class="prop-group" id="p-fill-wrap" style="display:none">
+        <label for="prop-fill">สีปิดทับ</label>
+        <input id="prop-fill" type="color" value="#ffffff">
+      </div>
+    </div>
+
+    <div class="page-bar">
+      <div class="pg-group">
+        <button class="tbtn" id="prev-page" type="button">‹ ก่อนหน้า</button>
+        <span class="pg-info" id="page-info">หน้า 1 / 1</span>
+        <button class="tbtn" id="next-page" type="button">ถัดไป ›</button>
+      </div>
+      <span class="pg-hint" id="tool-hint">คลิกเพื่อเลือก ลากเพื่อย้าย หรือลากมุมขวาล่างเพื่อปรับขนาด</span>
+      <div class="pg-group">
+        <button class="tbtn" id="zoom-out" type="button">−</button>
+        <span class="pg-info" id="zoom-info">100%</span>
+        <button class="tbtn" id="zoom-in" type="button">+</button>
+        <button class="tbtn" id="zoom-fit" type="button">พอดีจอ</button>
+      </div>
+    </div>
+
+    <div class="stage-outer" id="stage-outer">
+      <div class="page-wrap" id="page-wrap">
+        <canvas id="pdf-canvas"></canvas>
+        <canvas id="anno-canvas"></canvas>
+      </div>
+    </div>
+
+    <div class="notice">
+      <b>💡 เคล็ดลับ:</b> ถ้าต้องการแก้ชื่อ วันที่ หรือตัวเลขใน PDF ให้กด <b>⬜ ปิดทับ</b> ลากคลุมข้อความเดิมก่อน แล้วกด <b>🔤 พิมพ์ข้อความ</b> วางทับ (หรือติ๊ก <b>พื้นหลังขาว</b> เพื่อให้ข้อความใหม่ปิดทับของเดิมในขั้นตอนเดียว) หากต้องแก้เอกสารยาวทั้งย่อหน้า แนะนำใช้แอพ <a href="../teacher-pdf2word/" style="color:var(--coral);font-weight:700;text-decoration:underline">PDF เป็น Word</a> ครับ
+    </div>
+  </section>
+</main>
+
+<div class="loading-ov" id="loading-ov">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <b id="loading-text">กำลังประมวลผล...</b>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
+  const $ = id => document.getElementById(id);
+  const dropzone = $('dropzone');
+  const editor = $('editor');
+  const pdfInput = $('pdf-input');
+  const imgInput = $('img-input');
+  const exportBtn = $('export-btn');
+  const pdfCanvas = $('pdf-canvas');
+  const annoCanvas = $('anno-canvas');
+  const pdfCtx = pdfCanvas.getContext('2d');
+  const annoCtx = annoCanvas.getContext('2d');
+  const pageWrap = $('page-wrap');
+  const stageOuter = $('stage-outer');
+
+  let rawPdfBytes = null;
+  let pdfDoc = null;
+  let fileName = 'edited-document.pdf';
+  let pageCount = 0;
+  let currentPage = 1;
+  let zoom = 1;
+  let baseWidth = 595;
+  let baseHeight = 842;
+  let renderScale = 1;
+
+  // All annotations stored in normalized PDF point space (unscaled baseWidth x baseHeight)
+  // pageAnnos[pageNum] = [ { id, type, ... } ]
+  let pageAnnos = {};
+  let undoStack = {}; // pageNum -> JSON snapshots
+  let selectedId = null;
+  let tool = 'select';
+  let nextId = 1;
+
+  let dragging = null; // { mode: 'move'|'resize'|'whiteout'|'draw'|'highlight', ... }
+  let toastTimer = null;
+
+  const TOOL_HINTS = {
+    select: 'คลิกเพื่อเลือก ลากเพื่อย้าย หรือลากมุมขวาล่างเพื่อปรับขนาด',
+    whiteout: 'ลากคลุมบริเวณข้อความเดิมที่ต้องการปิดทับ',
+    text: 'คลิกตำแหน่งที่ต้องการพิมพ์ข้อความบนหน้า PDF',
+    highlight: 'ลากเส้นไฮไลต์บนหน้า PDF',
+    draw: 'ลากเส้นปากกาหรือเซ็นชื่อบนหน้า PDF'
+  };
+
+  const state = {
+    font: 'Sarabun',
+    size: 18,
+    color: '#1d1b2e',
+    bold: false,
+    bgOn: false,
+    fill: '#ffffff',
+    hiColor: 'rgba(255,220,56,0.42)'
+  };
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function showLoading(show, text = 'กำลังประมวลผล...') {
+    $('loading-text').textContent = text;
+    $('loading-ov').classList.toggle('show', show);
+  }
+
+  function getAnnos(p = currentPage) {
+    if (!pageAnnos[p]) pageAnnos[p] = [];
+    return pageAnnos[p];
+  }
+
+  function pushUndo(p = currentPage) {
+    if (!undoStack[p]) undoStack[p] = [];
+    const snap = JSON.stringify(getAnnos(p).map(a => {
+      if (a.type === 'image') { const { imgEl, ...rest } = a; return rest; }
+      return a;
+    }));
+    undoStack[p].push(snap);
+    if (undoStack[p].length > 30) undoStack[p].shift();
+    updateButtons();
+  }
+
+  function undo() {
+    const stack = undoStack[currentPage];
+    if (!stack || !stack.length) return;
+    const snap = JSON.parse(stack.pop());
+    const imgCache = {};
+    getAnnos().forEach(a => { if (a.type === 'image' && a.imgEl) imgCache[a.id] = a.imgEl; });
+    pageAnnos[currentPage] = snap.map(a => {
+      if (a.type === 'image') {
+        if (imgCache[a.id]) { a.imgEl = imgCache[a.id]; }
+        else {
+          const im = new Image();
+          im.onload = () => drawAnnos();
+          im.src = a.src;
+          a.imgEl = im;
+        }
+      }
+      return a;
+    });
+    selectedId = null;
+    syncPropsBar();
+    drawAnnos();
+    updateButtons();
+  }
+
+  function updateButtons() {
+    $('undo-btn').disabled = !(undoStack[currentPage] && undoStack[currentPage].length);
+    $('del-btn').disabled = !selectedId;
+    $('prev-page').disabled = currentPage <= 1;
+    $('next-page').disabled = currentPage >= pageCount;
+    $('page-info').textContent = `หน้า ${currentPage} / ${pageCount}`;
+    $('zoom-info').textContent = `${Math.round(zoom * 100)}%`;
+  }
+
+  function setTool(t) {
+    tool = t;
+    document.querySelectorAll('.toolbar .tbtn[data-tool]').forEach(b => {
+      b.classList.toggle('active', b.dataset.tool === t);
+    });
+    $('tool-hint').textContent = TOOL_HINTS[t] || '';
+    annoCanvas.style.cursor =
+      t === 'text' ? 'text' :
+      (t === 'whiteout' || t === 'draw' || t === 'highlight') ? 'crosshair' : 'default';
+    if (t !== 'select') { selectedId = null; }
+    syncPropsBar();
+    drawAnnos();
+    updateButtons();
+  }
+
+  function getSelected() {
+    return getAnnos().find(a => a.id === selectedId) || null;
+  }
+
+  function syncPropsBar() {
+    const sel = getSelected();
+    const isText = tool === 'text' || (sel && sel.type === 'text');
+    const isWhite = tool === 'whiteout' || (sel && sel.type === 'whiteout');
+    const isDraw = tool === 'draw' || tool === 'highlight';
+
+    $('p-text-wrap').style.display = (sel && sel.type === 'text') ? 'flex' : 'none';
+    $('p-font-wrap').style.display = isText ? 'flex' : 'none';
+    $('p-size-wrap').style.display = (isText || isDraw) ? 'flex' : 'none';
+    $('p-color-wrap').style.display = (isText || isDraw) ? 'flex' : 'none';
+    $('prop-bold').style.display = isText ? 'inline-block' : 'none';
+    $('p-bg-wrap').style.display = isText ? 'flex' : 'none';
+    $('p-fill-wrap').style.display = isWhite ? 'flex' : 'none';
+
+    if (sel && sel.type === 'text') {
+      $('prop-text').value = sel.text;
+      $('prop-font').value = sel.font;
+      $('prop-size').value = sel.size;
+      $('prop-color').value = sel.color;
+      $('prop-bold').classList.toggle('on', !!sel.bold);
+      $('prop-bg-on').checked = !!sel.bgWhite;
+    } else if (sel && sel.type === 'whiteout') {
+      $('prop-fill').value = sel.fill || '#ffffff';
+    } else {
+      $('prop-font').value = state.font;
+      $('prop-size').value = state.size;
+      $('prop-color').value = state.color;
+      $('prop-bold').classList.toggle('on', state.bold);
+      $('prop-bg-on').checked = state.bgOn;
+      $('prop-fill').value = state.fill;
+    }
+  }
+
+  async function loadPdfFile(file) {
+    if (!file) return;
+    if (!window.pdfjsLib || !window.PDFLib) {
+      alert('ไม่สามารถโหลดไลบรารี PDF ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่ครับ');
+      return;
+    }
+    showLoading(true, 'กำลังเปิดไฟล์ PDF...');
+    try {
+      const ab = await file.arrayBuffer();
+      rawPdfBytes = new Uint8Array(ab);
+      fileName = file.name.replace(/\.pdf$/i, '') + '-edited.pdf';
+      pdfDoc = await pdfjsLib.getDocument({ data: rawPdfBytes.slice() }).promise;
+      pageCount = pdfDoc.numPages;
+      currentPage = 1;
+      pageAnnos = {};
+      undoStack = {};
+      selectedId = null;
+
+      dropzone.style.display = 'none';
+      editor.classList.add('active');
+      exportBtn.disabled = false;
+
+      await fitWidth();
+      showToast(`เปิดไฟล์สำเร็จ (${pageCount} หน้า)`);
+    } catch (err) {
+      console.error(err);
+      alert('ไม่สามารถเปิดไฟล์ PDF นี้ได้ กรุณาตรวจสอบว่าไฟล์ไม่เสียหายหรือไม่ได้ล็อกรหัสผ่านครับ');
+    } finally {
+      showLoading(false);
+    }
+  }
+
+  async function fitWidth() {
+    if (!pdfDoc) return;
+    const page = await pdfDoc.getPage(currentPage);
+    const vp = page.getViewport({ scale: 1 });
+    baseWidth = vp.width;
+    baseHeight = vp.height;
+    const avail = Math.max(260, stageOuter.clientWidth - 36);
+    zoom = Math.min(1.5, Math.max(0.45, avail / baseWidth));
+    await renderPage();
+  }
+
+  async function renderPage() {
+    if (!pdfDoc) return;
+    const page = await pdfDoc.getPage(currentPage);
+    const vp1 = page.getViewport({ scale: 1 });
+    baseWidth = vp1.width;
+    baseHeight = vp1.height;
+
+    const cssW = Math.round(baseWidth * zoom);
+    const cssH = Math.round(baseHeight * zoom);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderScale = zoom * dpr;
+
+    pdfCanvas.width = Math.round(baseWidth * renderScale);
+    pdfCanvas.height = Math.round(baseHeight * renderScale);
+    pdfCanvas.style.width = cssW + 'px';
+    pdfCanvas.style.height = cssH + 'px';
+
+    annoCanvas.width = pdfCanvas.width;
+    annoCanvas.height = pdfCanvas.height;
+    annoCanvas.style.width = cssW + 'px';
+    annoCanvas.style.height = cssH + 'px';
+
+    pageWrap.style.width = cssW + 'px';
+    pageWrap.style.height = cssH + 'px';
+
+    const vp = page.getViewport({ scale: renderScale });
+    pdfCtx.fillStyle = '#ffffff';
+    pdfCtx.fillRect(0, 0, pdfCanvas.width, pdfCanvas.height);
+    await page.render({ canvasContext: pdfCtx, viewport: vp }).promise;
+
+    drawAnnos();
+    updateButtons();
+  }
+
+  function measureTextBox(ctx, a) {
+    const weight = a.bold ? '700 ' : '400 ';
+    ctx.font = `${weight}${a.size}px "${a.font}", "Noto Sans Thai", "Sarabun", sans-serif`;
+    const m = ctx.measureText(a.text || ' ');
+    const w = Math.max(20, m.width + (a.bgWhite ? 8 : 2));
+    const h = a.size * 1.28;
+    return { w, h };
+  }
+
+  function drawSingleAnno(ctx, a, scale, showSelection) {
+    ctx.save();
+    ctx.scale(scale, scale);
+
+    if (a.type === 'whiteout') {
+      ctx.fillStyle = a.fill || '#ffffff';
+      ctx.fillRect(a.x, a.y, a.w, a.h);
+      if (showSelection) {
+        ctx.strokeStyle = '#e2492d';
+        ctx.lineWidth = 1.5 / scale;
+        ctx.setLineDash([4 / scale, 3 / scale]);
+        ctx.strokeRect(a.x, a.y, a.w, a.h);
+        ctx.setLineDash([]);
+        drawHandle(ctx, a.x + a.w, a.y + a.h, scale);
+      }
+    } else if (a.type === 'text') {
+      const { w, h } = measureTextBox(ctx, a);
+      a._w = w; a._h = h;
+      if (a.bgWhite) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(a.x - 4, a.y - 2, w, h);
+      }
+      ctx.fillStyle = a.color || '#1d1b2e';
+      const weight = a.bold ? '700 ' : '400 ';
+      ctx.font = `${weight}${a.size}px "${a.font}", "Noto Sans Thai", "Sarabun", sans-serif`;
+      ctx.textBaseline = 'top';
+      ctx.fillText(a.text || '', a.x, a.y);
+
+      if (showSelection) {
+        ctx.strokeStyle = '#e2492d';
+        ctx.lineWidth = 1.5 / scale;
+        ctx.setLineDash([4 / scale, 3 / scale]);
+        ctx.strokeRect(a.x - 4, a.y - 2, w, h);
+        ctx.setLineDash([]);
+      }
+    } else if (a.type === 'image') {
+      if (a.imgEl && a.imgEl.complete) {
+        ctx.drawImage(a.imgEl, a.x, a.y, a.w, a.h);
+      } else {
+        ctx.fillStyle = 'rgba(255,210,63,0.3)';
+        ctx.fillRect(a.x, a.y, a.w, a.h);
+      }
+      if (showSelection) {
+        ctx.strokeStyle = '#e2492d';
+        ctx.lineWidth = 1.5 / scale;
+        ctx.setLineDash([4 / scale, 3 / scale]);
+        ctx.strokeRect(a.x, a.y, a.w, a.h);
+        ctx.setLineDash([]);
+        drawHandle(ctx, a.x + a.w, a.y + a.h, scale);
+      }
+    } else if (a.type === 'path') {
+      if (a.points.length > 1) {
+        ctx.beginPath();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = a.color;
+        ctx.lineWidth = a.width;
+        ctx.globalAlpha = a.alpha || 1;
+        ctx.moveTo(a.points[0].x, a.points[0].y);
+        for (let i = 1; i < a.points.length; i++) {
+          ctx.lineTo(a.points[i].x, a.points[i].y);
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawHandle(ctx, x, y, scale) {
+    const r = 6 / scale;
+    ctx.fillStyle = '#e2492d';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.5 / scale;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  function drawAnnos() {
+    annoCtx.clearRect(0, 0, annoCanvas.width, annoCanvas.height);
+    const list = getAnnos();
+    for (const a of list) {
+      drawSingleAnno(annoCtx, a, renderScale, a.id === selectedId);
+    }
+  }
+
+  function getPoint(ev) {
+    const rect = annoCanvas.getBoundingClientRect();
+    return {
+      x: (ev.clientX - rect.left) / zoom,
+      y: (ev.clientY - rect.top) / zoom
+    };
+  }
+
+  function hitHandle(a, pt) {
+    if (a.type !== 'whiteout' && a.type !== 'image') return false;
+    const hx = a.x + a.w;
+    const hy = a.y + a.h;
+    const tol = 12 / zoom;
+    return Math.hypot(pt.x - hx, pt.y - hy) <= tol;
+  }
+
+  function hitTest(pt) {
+    const list = getAnnos();
+    for (let i = list.length - 1; i >= 0; i--) {
+      const a = list[i];
+      if (a.type === 'whiteout' || a.type === 'image') {
+        if (pt.x >= a.x - 4 && pt.x <= a.x + a.w + 4 && pt.y >= a.y - 4 && pt.y <= a.y + a.h + 4) return a;
+      } else if (a.type === 'text') {
+        const w = a._w || 60;
+        const h = a._h || (a.size * 1.3);
+        if (pt.x >= a.x - 6 && pt.x <= a.x + w + 4 && pt.y >= a.y - 4 && pt.y <= a.y + h + 4) return a;
+      }
+    }
+    return null;
+  }
+
+  annoCanvas.addEventListener('pointerdown', ev => {
+    if (!pdfDoc) return;
+    annoCanvas.setPointerCapture(ev.pointerId);
+    const pt = getPoint(ev);
+
+    if (tool === 'select') {
+      const cur = getSelected();
+      if (cur && hitHandle(cur, pt)) {
+        pushUndo();
+        dragging = { mode: 'resize', item: cur, startX: pt.x, startY: pt.y, origW: cur.w, origH: cur.h };
+        return;
+      }
+      const hit = hitTest(pt);
+      if (hit) {
+        selectedId = hit.id;
+        pushUndo();
+        dragging = { mode: 'move', item: hit, offsetX: pt.x - hit.x, offsetY: pt.y - hit.y };
+        syncPropsBar();
+        drawAnnos();
+        updateButtons();
+      } else {
+        selectedId = null;
+        syncPropsBar();
+        drawAnnos();
+        updateButtons();
+      }
+      return;
+    }
+
+    if (tool === 'whiteout') {
+      pushUndo();
+      const item = { id: nextId++, type: 'whiteout', x: pt.x, y: pt.y, w: 1, h: 1, fill: state.fill };
+      getAnnos().push(item);
+      selectedId = item.id;
+      dragging = { mode: 'whiteout', item, startX: pt.x, startY: pt.y };
+      drawAnnos();
+      return;
+    }
+
+    if (tool === 'text') {
+      pushUndo();
+      const item = {
+        id: nextId++,
+        type: 'text',
+        x: pt.x,
+        y: Math.max(2, pt.y - state.size * 0.6),
+        text: 'พิมพ์ข้อความที่นี่',
+        font: state.font,
+        size: state.size,
+        color: state.color,
+        bold: state.bold,
+        bgWhite: state.bgOn
+      };
+      getAnnos().push(item);
+      selectedId = item.id;
+      setTool('select');
+      selectedId = item.id;
+      syncPropsBar();
+      drawAnnos();
+      updateButtons();
+      setTimeout(() => { $('prop-text').focus(); $('prop-text').select(); }, 30);
+      return;
+    }
+
+    if (tool === 'draw' || tool === 'highlight') {
+      pushUndo();
+      const isHi = tool === 'highlight';
+      const item = {
+        id: nextId++,
+        type: 'path',
+        color: isHi ? '#ffdc38' : state.color,
+        width: isHi ? Math.max(14, state.size) : Math.max(1.5, Math.round(state.size / 6)),
+        alpha: isHi ? 0.42 : 1,
+        points: [pt]
+      };
+      getAnnos().push(item);
+      dragging = { mode: 'draw', item };
+      drawAnnos();
+    }
+  });
+
+  annoCanvas.addEventListener('pointermove', ev => {
+    if (!dragging) return;
+    const pt = getPoint(ev);
+    if (dragging.mode === 'move') {
+      dragging.item.x = pt.x - dragging.offsetX;
+      dragging.item.y = pt.y - dragging.offsetY;
+    } else if (dragging.mode === 'resize') {
+      dragging.item.w = Math.max(12, dragging.origW + (pt.x - dragging.startX));
+      dragging.item.h = Math.max(12, dragging.origH + (pt.y - dragging.startY));
+    } else if (dragging.mode === 'whiteout') {
+      const x = Math.min(dragging.startX, pt.x);
+      const y = Math.min(dragging.startY, pt.y);
+      dragging.item.x = x;
+      dragging.item.y = y;
+      dragging.item.w = Math.max(2, Math.abs(pt.x - dragging.startX));
+      dragging.item.h = Math.max(2, Math.abs(pt.y - dragging.startY));
+    } else if (dragging.mode === 'draw') {
+      dragging.item.points.push(pt);
+    }
+    drawAnnos();
+  });
+
+  function endDrag() {
+    if (!dragging) return;
+    if (dragging.mode === 'whiteout') {
+      if (dragging.item.w < 6 || dragging.item.h < 6) {
+        pageAnnos[currentPage] = getAnnos().filter(a => a.id !== dragging.item.id);
+        selectedId = null;
+      } else {
+        setTool('select');
+        selectedId = dragging.item.id;
+      }
+    }
+    dragging = null;
+    syncPropsBar();
+    drawAnnos();
+    updateButtons();
+  }
+  annoCanvas.addEventListener('pointerup', endDrag);
+  annoCanvas.addEventListener('pointercancel', endDrag);
+
+  // Property bindings
+  $('prop-text').addEventListener('input', e => {
+    const sel = getSelected();
+    if (sel && sel.type === 'text') { sel.text = e.target.value; drawAnnos(); }
+  });
+  $('prop-font').addEventListener('change', e => {
+    state.font = e.target.value;
+    const sel = getSelected();
+    if (sel && sel.type === 'text') { sel.font = e.target.value; drawAnnos(); }
+  });
+  $('prop-size').addEventListener('input', e => {
+    const v = Math.max(6, Math.min(120, Number(e.target.value) || 18));
+    state.size = v;
+    const sel = getSelected();
+    if (sel && sel.type === 'text') { sel.size = v; drawAnnos(); }
+  });
+  $('prop-color').addEventListener('input', e => {
+    state.color = e.target.value;
+    const sel = getSelected();
+    if (sel && sel.type === 'text') { sel.color = e.target.value; drawAnnos(); }
+  });
+  $('prop-bold').addEventListener('click', () => {
+    state.bold = !state.bold;
+    const sel = getSelected();
+    if (sel && sel.type === 'text') { sel.bold = !sel.bold; state.bold = sel.bold; drawAnnos(); }
+    $('prop-bold').classList.toggle('on', state.bold);
+  });
+  $('prop-bg-on').addEventListener('change', e => {
+    state.bgOn = e.target.checked;
+    const sel = getSelected();
+    if (sel && sel.type === 'text') { sel.bgWhite = e.target.checked; drawAnnos(); }
+  });
+  $('prop-fill').addEventListener('input', e => {
+    state.fill = e.target.value;
+    const sel = getSelected();
+    if (sel && sel.type === 'whiteout') { sel.fill = e.target.value; drawAnnos(); }
+  });
+
+  // Toolbar actions
+  document.querySelectorAll('.toolbar .tbtn[data-tool]').forEach(b => {
+    b.addEventListener('click', () => setTool(b.dataset.tool));
+  });
+  $('undo-btn').addEventListener('click', undo);
+  $('del-btn').addEventListener('click', () => {
+    if (!selectedId) return;
+    pushUndo();
+    pageAnnos[currentPage] = getAnnos().filter(a => a.id !== selectedId);
+    selectedId = null;
+    syncPropsBar();
+    drawAnnos();
+    updateButtons();
+  });
+  $('clear-page-btn').addEventListener('click', () => {
+    if (!getAnnos().length) return;
+    if (!confirm(`ล้างสิ่งที่แก้ไขทั้งหมดในหน้า ${currentPage} ใช่ไหมครับ?`)) return;
+    pushUndo();
+    pageAnnos[currentPage] = [];
+    selectedId = null;
+    syncPropsBar();
+    drawAnnos();
+    updateButtons();
+  });
+  $('open-new-btn').addEventListener('click', () => pdfInput.click());
+
+  // Image / signature insert
+  imgInput.addEventListener('change', e => {
+    const f = e.target.files[0];
+    imgInput.value = '';
+    if (!f || !pdfDoc) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        pushUndo();
+        const maxW = Math.min(180, baseWidth * 0.45);
+        const ratio = im.height / (im.width || 1);
+        const w = maxW;
+        const h = w * ratio;
+        const item = {
+          id: nextId++,
+          type: 'image',
+          x: (baseWidth - w) / 2,
+          y: (baseHeight - h) / 2,
+          w, h,
+          src: reader.result,
+          imgEl: im
+        };
+        getAnnos().push(item);
+        setTool('select');
+        selectedId = item.id;
+        syncPropsBar();
+        drawAnnos();
+        updateButtons();
+        showToast('เพิ่มรูป/ลายเซ็นแล้ว — ลากย้ายหรือย่อขยายได้');
+      };
+      im.src = reader.result;
+    };
+    reader.readAsDataURL(f);
+  });
+
+  // File open + drag-and-drop
+  pdfInput.addEventListener('change', e => {
+    if (e.target.files[0]) loadPdfFile(e.target.files[0]);
+    pdfInput.value = '';
+  });
+  ['dragenter', 'dragover'].forEach(ev => dropzone.addEventListener(ev, e => {
+    e.preventDefault(); dropzone.classList.add('drag');
+  }));
+  ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, e => {
+    e.preventDefault(); dropzone.classList.remove('drag');
+  }));
+  dropzone.addEventListener('drop', e => {
+    const f = e.dataTransfer.files[0];
+    if (f && f.type === 'application/pdf') loadPdfFile(f);
+    else showToast('กรุณาวางไฟล์ .pdf เท่านั้น');
+  });
+
+  // Page navigation & zoom
+  $('prev-page').addEventListener('click', async () => {
+    if (currentPage <= 1) return;
+    currentPage--; selectedId = null; syncPropsBar(); await renderPage();
+  });
+  $('next-page').addEventListener('click', async () => {
+    if (currentPage >= pageCount) return;
+    currentPage++; selectedId = null; syncPropsBar(); await renderPage();
+  });
+  $('zoom-in').addEventListener('click', async () => {
+    zoom = Math.min(2.5, +(zoom + 0.15).toFixed(2)); await renderPage();
+  });
+  $('zoom-out').addEventListener('click', async () => {
+    zoom = Math.max(0.4, +(zoom - 0.15).toFixed(2)); await renderPage();
+  });
+  $('zoom-fit').addEventListener('click', fitWidth);
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', e => {
+    if (!pdfDoc) return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
+      e.preventDefault(); $('del-btn').click();
+    }
+  });
+
+  // Export edited PDF preserving original vector pages + crisp Thai overlay PNG
+  exportBtn.addEventListener('click', async () => {
+    if (!rawPdfBytes || !window.PDFLib) return;
+    showLoading(true, 'กำลังสร้างไฟล์ PDF ใหม่...');
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const outDoc = await PDFLib.PDFDocument.load(rawPdfBytes);
+      const pages = outDoc.getPages();
+
+      for (let i = 0; i < pages.length; i++) {
+        const pNum = i + 1;
+        const list = pageAnnos[pNum];
+        if (!list || !list.length) continue;
+
+        const pdfPage = pages[i];
+        const { width, height } = pdfPage.getSize();
+        const exportScale = 2.5;
+        const off = document.createElement('canvas');
+        off.width = Math.round(width * exportScale);
+        off.height = Math.round(height * exportScale);
+        const octx = off.getContext('2d');
+        for (const a of list) {
+          drawSingleAnno(octx, a, exportScale, false);
+        }
+        const pngData = off.toDataURL('image/png');
+        const pngBytes = await fetch(pngData).then(r => r.arrayBuffer());
+        const pngImg = await outDoc.embedPng(pngBytes);
+        pdfPage.drawImage(pngImg, { x: 0, y: 0, width, height });
+      }
+
+      const bytes = await outDoc.save();
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('บันทึก PDF เรียบร้อย!');
+    } catch (err) {
+      console.error(err);
+      alert('เกิดข้อผิดพลาดขณะบันทึก PDF กรุณาลองใหม่อีกครั้งครับ');
+    } finally {
+      showLoading(false);
+    }
+  });
+
+  // Fullscreen toggle
+  $('kd-app-fs').addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  syncPropsBar();
+})();
+</script>
+</body>
+</html>
