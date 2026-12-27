@@ -113,6 +113,37 @@ camera.position.set(0, 4.6, 8.8); camera.lookAt(0, 1.4, 0);
 
 scene.add(new THREE.HemisphereLight('#ffffff', '#fbbf24', 1.0));
 const dl = new THREE.DirectionalLight('#fffbeb', 1.15); dl.position.set(6, 12, 8); scene.add(dl);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+if (scene.background) scene.fog = new THREE.FogExp2(scene.background, 0.018);
+/* KD_REALISM_V1 */
+try{
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  if (dl) {
+    dl.castShadow = true;
+    dl.shadow.mapSize.set(1024, 1024);
+    dl.shadow.bias = -0.0005;
+    dl.shadow.camera.near = 1;
+    dl.shadow.camera.far = 60;
+    const _d = 18;
+    dl.shadow.camera.left = -_d;
+    dl.shadow.camera.right = _d;
+    dl.shadow.camera.top = _d;
+    dl.shadow.camera.bottom = -_d;
+  }
+  const _kdSyncShadows = () => {
+    if (!scene) return;
+    scene.traverse(o => {
+      if (o.isMesh && (!o.material || !o.material.transparent)) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
+    });
+  };
+  setTimeout(_kdSyncShadows, 250);
+  setInterval(_kdSyncShadows, 2500);
+}catch(_e){}
 
 // Kitchen counter & plate
 const counter = new THREE.Mesh(new THREE.BoxGeometry(18, 1.2, 10), new THREE.MeshStandardMaterial({ color: '#b45309', roughness: 0.5 }));

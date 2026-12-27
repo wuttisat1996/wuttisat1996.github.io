@@ -125,6 +125,35 @@ camera.lookAt(0, 1.2, -10);
 
 scene.add(new THREE.HemisphereLight('#ffffff', '#38bdf8', 0.95));
 const dir = new THREE.DirectionalLight('#fffbeb', 1.1);
+
+/* KD_REALISM_V1 */
+try{
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  if (dir) {
+    dir.castShadow = true;
+    dir.shadow.mapSize.set(1024, 1024);
+    dir.shadow.bias = -0.0005;
+    dir.shadow.camera.near = 1;
+    dir.shadow.camera.far = 60;
+    const _d = 18;
+    dir.shadow.camera.left = -_d;
+    dir.shadow.camera.right = _d;
+    dir.shadow.camera.top = _d;
+    dir.shadow.camera.bottom = -_d;
+  }
+  const _kdSyncShadows = () => {
+    if (!scene) return;
+    scene.traverse(o => {
+      if (o.isMesh && (!o.material || !o.material.transparent)) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
+    });
+  };
+  setTimeout(_kdSyncShadows, 250);
+  setInterval(_kdSyncShadows, 2500);
+}catch(_e){}
 dir.position.set(8, 16, 10); scene.add(dir);
 
 // Rainbow 3-Lane Highway

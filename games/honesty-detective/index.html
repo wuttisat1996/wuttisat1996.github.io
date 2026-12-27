@@ -109,6 +109,37 @@ camera.position.set(0, 6.2, 12.2); camera.lookAt(0, 1.5, 0);
 
 scene.add(new THREE.HemisphereLight('#ffffff', '#60a5fa', 1.0));
 const dl = new THREE.DirectionalLight('#fffbeb', 1.1); dl.position.set(8, 14, 9); scene.add(dl);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+if (scene.background) scene.fog = new THREE.FogExp2(scene.background, 0.016);
+/* KD_REALISM_V1 */
+try{
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  if (dl) {
+    dl.castShadow = true;
+    dl.shadow.mapSize.set(1024, 1024);
+    dl.shadow.bias = -0.0005;
+    dl.shadow.camera.near = 1;
+    dl.shadow.camera.far = 60;
+    const _d = 18;
+    dl.shadow.camera.left = -_d;
+    dl.shadow.camera.right = _d;
+    dl.shadow.camera.top = _d;
+    dl.shadow.camera.bottom = -_d;
+  }
+  const _kdSyncShadows = () => {
+    if (!scene) return;
+    scene.traverse(o => {
+      if (o.isMesh && (!o.material || !o.material.transparent)) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
+    });
+  };
+  setTimeout(_kdSyncShadows, 250);
+  setInterval(_kdSyncShadows, 2500);
+}catch(_e){}
 
 const floor = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 9.2, 1.2, 32), new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.4 }));
 floor.position.y = -0.6; scene.add(floor);

@@ -106,6 +106,37 @@ camera.position.set(0, 8.2, 8.5); camera.lookAt(0, 0, 0);
 
 scene.add(new THREE.HemisphereLight('#bae6fd', '#0f172a', 1.0));
 const dl = new THREE.DirectionalLight('#ffffff', 1.1); dl.position.set(6, 14, 8); scene.add(dl);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+if (scene.background) scene.fog = new THREE.FogExp2(scene.background, 0.015);
+/* KD_REALISM_V1 */
+try{
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  if (dl) {
+    dl.castShadow = true;
+    dl.shadow.mapSize.set(1024, 1024);
+    dl.shadow.bias = -0.0005;
+    dl.shadow.camera.near = 1;
+    dl.shadow.camera.far = 60;
+    const _d = 18;
+    dl.shadow.camera.left = -_d;
+    dl.shadow.camera.right = _d;
+    dl.shadow.camera.top = _d;
+    dl.shadow.camera.bottom = -_d;
+  }
+  const _kdSyncShadows = () => {
+    if (!scene) return;
+    scene.traverse(o => {
+      if (o.isMesh && (!o.material || !o.material.transparent)) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
+    });
+  };
+  setTimeout(_kdSyncShadows, 250);
+  setInterval(_kdSyncShadows, 2500);
+}catch(_e){}
 
 const boardGrp = new THREE.Group(); scene.add(boardGrp);
 const toW = (gx, gz) => [(gx - 1.5) * 1.9, (gz - 1.5) * 1.9];

@@ -173,6 +173,35 @@ updateCam();
 
 scene.add(new THREE.HemisphereLight('#ffffff', '#6ee7b7', 1.25));
 const sun = new THREE.DirectionalLight('#fffbeb', 1.25);
+if (scene.background && !scene.fog) scene.fog = new THREE.FogExp2(scene.background, 0.012);
+/* KD_REALISM_V1 */
+try{
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  if (sun) {
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.bias = -0.0005;
+    sun.shadow.camera.near = 1;
+    sun.shadow.camera.far = 60;
+    const _d = 18;
+    sun.shadow.camera.left = -_d;
+    sun.shadow.camera.right = _d;
+    sun.shadow.camera.top = _d;
+    sun.shadow.camera.bottom = -_d;
+  }
+  const _kdSyncShadows = () => {
+    if (!scene) return;
+    scene.traverse(o => {
+      if (o.isMesh && (!o.material || !o.material.transparent)) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
+    });
+  };
+  setTimeout(_kdSyncShadows, 250);
+  setInterval(_kdSyncShadows, 2500);
+}catch(_e){}
 sun.position.set(16, 28, 18); scene.add(sun);
 
 // Fluffy Clouds

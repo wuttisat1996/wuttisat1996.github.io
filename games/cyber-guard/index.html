@@ -156,6 +156,35 @@ updateCam();
 
 scene.add(new THREE.HemisphereLight('#7dd3fc', '#0f172a', 0.95));
 const dirL = new THREE.DirectionalLight('#ffffff', 1.25);
+
+/* KD_REALISM_V1 */
+try{
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  if (dirL) {
+    dirL.castShadow = true;
+    dirL.shadow.mapSize.set(1024, 1024);
+    dirL.shadow.bias = -0.0005;
+    dirL.shadow.camera.near = 1;
+    dirL.shadow.camera.far = 60;
+    const _d = 18;
+    dirL.shadow.camera.left = -_d;
+    dirL.shadow.camera.right = _d;
+    dirL.shadow.camera.top = _d;
+    dirL.shadow.camera.bottom = -_d;
+  }
+  const _kdSyncShadows = () => {
+    if (!scene) return;
+    scene.traverse(o => {
+      if (o.isMesh && (!o.material || !o.material.transparent)) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
+    });
+  };
+  setTimeout(_kdSyncShadows, 250);
+  setInterval(_kdSyncShadows, 2500);
+}catch(_e){}
 dirL.position.set(12, 24, 14); scene.add(dirL);
 const rimL = new THREE.PointLight('#38bdf8', 2.2, 35);
 rimL.position.set(-10, 6, -8); scene.add(rimL);
