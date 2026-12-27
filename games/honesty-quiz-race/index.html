@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%8F%83%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -61,6 +61,7 @@ html,body{height:100%;overflow:hidden;background:#87ceeb;font-family:Sarabun,san
 
 <script type="module">
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const $=id=>document.getElementById(id);
 const QS=[
@@ -153,9 +154,48 @@ for(let i=0;i<10;i++){
   const sq=new THREE.Mesh(new THREE.BoxGeometry(0.88,0.72,0.58),new THREE.MeshStandardMaterial({color:i%2===0?'#ffffff':'#111111'}));
   sq.position.set(-4+i*0.89,5.6,FINISH_Z);scene.add(sq);
 }
-// Floating Golden Trophy above finish arch
-const trophy=new THREE.Mesh(new THREE.OctahedronGeometry(0.75,0),new THREE.MeshStandardMaterial({color:'#ffd23f',metalness:0.75,roughness:0.2,emissive:'#b45309',emissiveIntensity:0.25}));
-trophy.position.set(0,7.1,FINISH_Z);trophy.castShadow=true;scene.add(trophy);
+// Floating Golden Trophy above finish arch (replaced by Blender PBR trophy.glb)
+const trophy=new THREE.Group();
+trophy.position.set(0,6.6,FINISH_Z);
+const _fallbackTrophy=new THREE.Mesh(new THREE.OctahedronGeometry(0.75,0),new THREE.MeshStandardMaterial({color:'#ffd23f',metalness:0.75,roughness:0.2,emissive:'#b45309',emissiveIntensity:0.25}));
+_fallbackTrophy.castShadow=true;trophy.add(_fallbackTrophy);scene.add(trophy);
+
+// Load Blender 5.3 PBR .glb models via GLTFLoader
+const gltfLoader=new GLTFLoader();
+const prepShadow=obj=>obj.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true;}});
+const MODEL_BASE='../../models/';
+gltfLoader.load(MODEL_BASE+'trophy.glb',gltf=>{
+  const m=gltf.scene;m.scale.setScalar(1.05);prepShadow(m);
+  trophy.remove(_fallbackTrophy);trophy.add(m);
+},undefined,()=>{});
+gltfLoader.load(MODEL_BASE+'finish_arch.glb',gltf=>{
+  const arch=gltf.scene;arch.position.set(0,0,FINISH_Z);prepShadow(arch);
+  scene.add(arch);
+},undefined,()=>{});
+gltfLoader.load(MODEL_BASE+'tree_stylized.glb',gltf=>{
+  const proto=gltf.scene;prepShadow(proto);
+  for(let z=6;z>=-58;z-=9){
+    [-9.2,9.2].forEach((x,si)=>{
+      const t=proto.clone(true);
+      const sc=0.95+((Math.abs(z)+si)%3)*0.14;
+      t.scale.setScalar(sc);
+      t.rotation.y=(z*0.7+si*1.8);
+      t.position.set(x+(si===0?-0.6:0.6),0,z);
+      scene.add(t);
+    });
+  }
+},undefined,()=>{});
+gltfLoader.load(MODEL_BASE+'stadium_light.glb',gltf=>{
+  const proto=gltf.scene;prepShadow(proto);
+  [-12,-34,-54].forEach(z=>{
+    [-6.2,6.2].forEach((x,si)=>{
+      const p=proto.clone(true);
+      p.position.set(x,0,z);
+      p.rotation.y=si===0?Math.PI/2:-Math.PI/2;
+      scene.add(p);
+    });
+  });
+},undefined,()=>{});
 
 // Trees along both sides of the track
 const trunkMat=new THREE.MeshStandardMaterial({color:'#7c5333',roughness:0.95});
