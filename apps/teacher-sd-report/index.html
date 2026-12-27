@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="คำนวณค่าเฉลี่ย x̄, ส่วนเบี่ยงเบนมาตรฐาน S.D., CV, ร้อยละผ่านเกณฑ์ และสร้างข้อความสรุปผลสัมฤทธิ์สำหรับรายงาน PA / SAR พร้อมคัดลอกและพิมพ์ PDF">
+<meta property="og:title" content="วิเคราะห์ผลสัมฤทธิ์ x̄ / S.D. / % ผ่าน — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>วิเคราะห์ผลสัมฤทธิ์ x̄ / S.D. / % ผ่าน — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-weight='bold' fill='%23ffd23f'%3ES.D.%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1d1b2e;--muted:#635f78;--sun:#ffd23f;--sun-soft:#fff3c4;--coral:#e2492d;--ok:#16a34a;--border:#e9dfc4;--shadow:0 10px 26px rgba(29,27,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-l{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap}
+.brand b{display:block;color:var(--sun);font-size:15px}
+.brand span{font-size:11px;color:#d6d3e6}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:16px 14px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input,textarea{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:14px;background:#fffaf0;color:var(--ink)}
+textarea{min-height:130px;font-family:ui-monospace,monospace}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--sun-soft);border:1px solid #f0da8a;border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--ink)}
+.stat span{font-size:12px;color:#5a4d20;font-weight:700}
+.summary{background:#fffaf0;border:1.5px solid var(--border);border-radius:12px;padding:14px;line-height:1.75;font-size:14.5px;white-space:pre-wrap}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:8px 16px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.btn.alt{background:#fff;border:1.5px solid var(--border);box-shadow:none}
+@media print{.top,.no-print{display:none!important}.card{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-l">
+    <a class="back" href="../../#apps">← กลับคลัง</a>
+    <div class="brand"><b>📈 วิเคราะห์ผลสัมฤทธิ์ x̄ / S.D. / % ผ่าน</b><span>คำนวณค่าสถิติและสร้างสรุปรายงาน PA / SAR</span></div>
+  </div>
+  <button class="ibtn" id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <section class="card no-print">
+    <div class="row">
+      <div><label>วิชา / รายการประเมิน</label><input id="subj" value="ศิลปะ (ดนตรี)"></div>
+      <div><label>ชั้น / ห้อง</label><input id="cls" value="ป.5"></div>
+      <div><label>คะแนนเต็ม</label><input id="full" type="number" value="100"></div>
+      <div><label>เกณฑ์ผ่าน (คะแนน)</label><input id="pass" type="number" value="50"></div>
+    </div>
+    <div style="margin-top:10px">
+      <label>วางคะแนนนักเรียน (คั่นด้วยเว้นวรรค, จุลภาค หรือขึ้นบรรทัดใหม่ จาก Excel ได้เลย)</label>
+      <textarea id="scores">78 82 65 90 54 48 72 85 91 68 74 60 88 55 79 83 70 46 95 62</textarea>
+    </div>
+    <div class="btns"><button class="btn" id="calc" type="button">⚡ คำนวณผล</button></div>
+  </section>
+  <section class="card">
+    <div class="stats" id="stats"></div>
+    <h3 style="margin:16px 0 8px">ข้อความสรุปสำหรับรายงาน PA / SAR</h3>
+    <div class="summary" id="summary"></div>
+    <div class="btns no-print">
+      <button class="btn" id="copy" type="button">📋 คัดลอกข้อความสรุป</button>
+      <button class="btn alt" onclick="window.print()" type="button">🖨 พิมพ์รายงาน PDF</button>
+    </div>
+  </section>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  function run(){
+    const arr=($('scores').value.match(/-?\d+(\.\d+)?/g)||[]).map(Number).filter(n=>!isNaN(n));
+    const n=arr.length;
+    if(!n){$('stats').innerHTML='';$('summary').textContent='กรุณากรอกคะแนนอย่างน้อย 1 ค่า';return;}
+    const full=Number($('full').value)||100, pass=Number($('pass').value)||50;
+    const sum=arr.reduce((a,b)=>a+b,0), mean=sum/n;
+    const varPop=arr.reduce((a,b)=>a+(b-mean)**2,0)/(n>1?n-1:1);
+    const sd=Math.sqrt(varPop), cv=mean?(sd/mean*100):0;
+    const max=Math.max(...arr), min=Math.min(...arr);
+    const passed=arr.filter(v=>v>=pass).length, pctPass=passed/n*100, pctMean=mean/full*100;
+    const cards=[
+      ['N (จำนวนคน)',n],
+      ['x̄ (ค่าเฉลี่ย)',mean.toFixed(2)],
+      ['S.D.',sd.toFixed(2)],
+      ['C.V. (%)',cv.toFixed(2)+'%'],
+      ['ร้อยละเฉลี่ย',pctMean.toFixed(2)+'%'],
+      ['ผ่านเกณฑ์',`${passed}/${n} (${pctPass.toFixed(1)}%)`],
+      ['สูงสุด / ต่ำสุด',`${max} / ${min}`]
+    ];
+    $('stats').innerHTML=cards.map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+    $('summary').textContent=`ผลการประเมินผลสัมฤทธิ์ทางการเรียน วิชา${$('subj').value||'-'} ระดับชั้น${$('cls').value||'-'} จากจำนวนนักเรียนทั้งหมด ${n} คน (คะแนนเต็ม ${full} คะแนน เกณฑ์ผ่าน ${pass} คะแนน) พบว่านักเรียนมีคะแนนเฉลี่ย (x̄) เท่ากับ ${mean.toFixed(2)} คะแนน คิดเป็นร้อยละ ${pctMean.toFixed(2)} ส่วนเบี่ยงเบนมาตรฐาน (S.D.) เท่ากับ ${sd.toFixed(2)} (C.V. = ${cv.toFixed(2)}%) คะแนนสูงสุด ${max} คะแนน คะแนนต่ำสุด ${min} คะแนน โดยมีนักเรียนผ่านเกณฑ์จำนวน ${passed} คน คิดเป็นร้อยละ ${pctPass.toFixed(2)} และไม่ผ่านเกณฑ์ ${n-passed} คน`;
+  }
+  $('calc').onclick=run;
+  ['scores','full','pass','subj','cls'].forEach(id=>$(id).addEventListener('input',run));
+  $('copy').onclick=()=>{navigator.clipboard.writeText($('summary').textContent).then(()=>{$('copy').textContent='✓ คัดลอกแล้ว!';setTimeout(()=>$('copy').textContent='📋 คัดลอกข้อความสรุป',1500);});};
+  $('kd-app-fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();});
+  run();
+})();
+</script>
+</body>
+</html>

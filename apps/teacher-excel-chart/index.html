@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="แปลงข้อมูลตาราง Excel/CSV เป็นกราฟแท่ง กราฟวงกลม กราฟเส้น สวยงาม พร้อมดาวน์โหลด PNG หรือพิมพ์รายงาน PDF ได้ทันที">
+<meta property="og:title" content="Excel/CSV → กราฟรายงาน PDF — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>Excel/CSV → กราฟรายงาน PDF — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Crect x='14' y='34' width='9' height='18' rx='2' fill='%23ffd23f'/%3E%3Crect x='27' y='22' width='9' height='30' rx='2' fill='%23e2492d'/%3E%3Crect x='40' y='14' width='9' height='38' rx='2' fill='%2322c55e'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1d1b2e;--muted:#635f78;--sun:#ffd23f;--sun-soft:#fff3c4;--coral:#e2492d;--border:#e9dfc4;--shadow:0 10px 26px rgba(29,27,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-l{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap}
+.brand b{display:block;color:var(--sun);font-size:15px}
+.brand span{font-size:11px;color:#d6d3e6}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 14px;display:grid;grid-template-columns:360px 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+h2{margin:0 0 10px;font-size:17px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:14px;background:#fffaf0;color:var(--ink)}
+textarea{min-height:190px;font-family:ui-monospace,monospace;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.btn.alt{background:#fff;border:1.5px solid var(--border);box-shadow:none}
+.chart-box{position:relative;min-height:360px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+@media print{.top,.controls{display:none!important}.wrap{display:block;max-width:100%;padding:0}.card{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-l">
+    <a class="back" href="../../#apps">← กลับคลัง</a>
+    <div class="brand"><b>📊 Excel/CSV → กราฟรายงาน PDF</b><span>วางข้อมูลแล้วสร้างกราฟแท่ง/วงกลม/เส้นทันที</span></div>
+  </div>
+  <button class="ibtn" id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <section class="card controls">
+    <h2>ข้อมูลตาราง</h2>
+    <label>หัวข้อรายงาน / กราฟ</label>
+    <input id="title" value="สรุปคะแนนเฉลี่ยรายห้อง">
+    <label>ชนิดกราฟ</label>
+    <select id="ctype">
+      <option value="bar">กราฟแท่ง (Bar)</option>
+      <option value="line">กราฟเส้น (Line)</option>
+      <option value="pie">กราฟวงกลม (Pie)</option>
+      <option value="doughnut">กราฟโดนัท (Doughnut)</option>
+    </select>
+    <label>วางข้อมูล (บรรทัดละ 1 รายการ: ชื่อ, ค่า)</label>
+    <textarea id="data">ป.1, 78.5
+ป.2, 82.0
+ป.3, 74.2
+ป.4, 86.4
+ป.5, 80.1
+ป.6, 89.3</textarea>
+    <div class="btns">
+      <label class="btn alt" for="csv" style="margin:0;cursor:pointer">📂 เปิด CSV</label>
+      <input id="csv" type="file" accept=".csv,.txt" hidden>
+      <button class="btn" id="draw" type="button">🔄 อัปเดตกราฟ</button>
+    </div>
+    <div class="btns">
+      <button class="btn alt" id="png" type="button">🖼 ดาวน์โหลด PNG</button>
+      <button class="btn alt" id="prt" type="button">🖨 พิมพ์รายงาน PDF</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2 id="rtitle" style="text-align:center;font-size:20px;margin-bottom:14px">สรุปคะแนนเฉลี่ยรายห้อง</h2>
+    <div class="chart-box"><canvas id="ch"></canvas></div>
+  </section>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const PAL=['#ffd23f','#e2492d','#1d1b2e','#22c55e','#3b82f6','#a855f7','#f97316','#14b8a6','#ec4899','#84cc16'];
+  let chart=null;
+  function parse(txt){
+    const labels=[],vals=[];
+    txt.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).forEach(line=>{
+      const parts=line.split(/[\t,]+/);
+      if(parts.length>=2){
+        const v=parseFloat(parts[1].replace(/,/g,''));
+        if(!isNaN(v)){labels.push(parts[0].trim());vals.push(v);}
+      }
+    });
+    return{labels,vals};
+  }
+  function render(){
+    const {labels,vals}=parse($('data').value);
+    const type=$('ctype').value;
+    $('rtitle').textContent=$('title').value||'กราฟรายงาน';
+    if(chart)chart.destroy();
+    chart=new Chart($('ch'),{
+      type,
+      data:{labels,datasets:[{label:$('title').value||'ค่า',data:vals,backgroundColor:labels.map((_,i)=>PAL[i%PAL.length]),borderColor:'#1d1b2e',borderWidth:type==='line'?3:1.5,tension:.25,fill:false}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:type==='pie'||type==='doughnut'}}}
+    });
+  }
+  $('draw').onclick=render;
+  $('ctype').onchange=render;
+  $('title').oninput=()=>{$('rtitle').textContent=$('title').value||'กราฟรายงาน';};
+  $('csv').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('data').value=await f.text();render();};
+  $('png').onclick=()=>{if(!chart)return;const a=document.createElement('a');a.href=chart.toBase64Image();a.download='chart-report.png';a.click();};
+  $('prt').onclick=()=>window.print();
+  $('kd-app-fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();});
+  render();
+})();
+</script>
+</body>
+</html>

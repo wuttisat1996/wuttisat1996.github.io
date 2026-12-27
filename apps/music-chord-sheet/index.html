@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="เขียนคอร์ดและเนื้อเพลงในรูปแบบ [C] [Am] [F#m] [Bb] เปลี่ยนคีย์ขึ้นลงอัตโนมัติ ซูมขึ้นโปรเจคเตอร์ และพิมพ์เป็น PDF แจกนักเรียนได้ทันที">
+<meta property="og:title" content="เขียนคอร์ดและเนื้อเพลง + เปลี่ยนคีย์ — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>เขียนคอร์ดและเนื้อเพลง + เปลี่ยนคีย์ — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='%23ffd23f'%3E%E2%99%AB%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1d1b2e;--muted:#635f78;--sun:#ffd23f;--sun-soft:#fff3c4;--coral:#e2492d;--border:#e9dfc4;--shadow:0 10px 26px rgba(29,27,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-l{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.brand b{display:block;color:var(--sun);font-size:15px}
+.brand span{font-size:11px;color:#d6d3e6}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:16px 14px;display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+input,textarea{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:9px 11px;font-size:14px;background:#fffaf0;color:var(--ink)}
+textarea{min-height:360px;line-height:1.7;margin-top:8px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.tbtn{background:#fff;border:1.5px solid var(--border);color:var(--ink);padding:6px 11px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer}
+.tbtn:hover{background:var(--sun-soft)}
+.tbtn.pri{background:var(--sun);border-color:var(--ink)}
+.sheet{line-height:1.95}
+.sline{margin-bottom:8px;white-space:pre-wrap}
+.pair{display:inline-flex;flex-direction:column;vertical-align:bottom;line-height:1.25;margin-right:2px}
+.ch{color:var(--coral);font-weight:800;font-size:.92em;min-height:1.2em}
+.ly{color:var(--ink)}
+.badge{background:var(--sun-soft);border:1px solid #f0da8a;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+@media print{.top,.editor{display:none!important}.wrap{display:block;max-width:100%}.card{border:0;box-shadow:none}.bar{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-l">
+    <a class="back" href="../../#apps">← กลับคลัง</a>
+    <div class="brand"><b>🎼 เขียนคอร์ด & เนื้อเพลง</b><span>พิมพ์ [C] [Am] [F#m] [Bb] เปลี่ยนคีย์ได้ทันที</span></div>
+  </div>
+  <button class="ibtn" id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <section class="card editor">
+    <input id="title" value="เพลงช้าง (ตัวอย่าง)" placeholder="ชื่อเพลง">
+    <textarea id="src">[C]ช้าง ช้าง [Am]ช้าง ช้าง ช้าง
+[F]น้องเคยเห็น[G]ช้างหรือเปล่[C]า
+ช้างมัน[Am]ตัวโตไม่เบา
+[F]จมูกยาวๆ [G]เรียกว่างว[C]ง
+
+[F]มีเขี้ยวใต้[G]งวงเรียกว่า[C]งา
+มีหู [Am]มีตา หาง[Dm]ยา[G7]ว[C]</textarea>
+    <p style="font-size:12px;color:var(--muted);margin:8px 0 0">เคล็ดลับ: ใส่ชื่อคอร์ดไว้ในวงเล็บเหลี่ยม เช่น <b>[C]</b>, <b>[F#m]</b>, <b>[Bb7]</b>, <b>[G/B]</b></p>
+  </section>
+  <section class="card">
+    <div class="bar">
+      <button class="tbtn" id="dn" type="button">− ครึ่งเสียง</button>
+      <span class="badge" id="step">คีย์เดิม (0)</span>
+      <button class="tbtn" id="up" type="button">+ ครึ่งเสียง</button>
+      <button class="tbtn" id="acc" type="button">♯ / ♭</button>
+      <button class="tbtn" id="zdn" type="button">A−</button>
+      <button class="tbtn" id="zup" type="button">A+</button>
+      <button class="tbtn pri" onclick="window.print()" type="button">🖨 พิมพ์ PDF</button>
+    </div>
+    <h2 id="pt" style="margin:0 0 12px;font-size:22px">เพลงช้าง (ตัวอย่าง)</h2>
+    <div class="sheet" id="sheet" style="font-size:18px"></div>
+  </section>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  const FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+  const IDX={C:0,'B#':0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,Fb:4,F:5,'E#':5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11,Cb:11};
+  let step=0,useFlat=false,fsize=18;
+  function trNote(n){
+    if(!(n in IDX))return n;
+    const ni=(IDX[n]+step%12+12)%12;
+    return (useFlat?FL:SH)[ni];
+  }
+  function trChord(ch){
+    return ch.split('/').map(p=>p.replace(/^([A-G][#b]?)/,(_,n)=>trNote(n))).join('/');
+  }
+  function render(){
+    $('pt').textContent=$('title').value||'เนื้อเพลงและคอร์ด';
+    $('step').textContent=step===0?'คีย์เดิม (0)':`เปลี่ยนคีย์ ${step>0?'+':''}${step}`;
+    $('sheet').style.fontSize=fsize+'px';
+    const lines=$('src').value.split(/\r?\n/);
+    $('sheet').innerHTML=lines.map(line=>{
+      if(!line.trim())return '<div style="height:10px"></div>';
+      if(!line.includes('['))return `<div class="sline">${line}</div>`;
+      const parts=line.split(/(\[[^\]]+\])/g);
+      let html='',i=0;
+      while(i<parts.length){
+        const cur=parts[i];
+        if(/^\[[^\]]+\]$/.test(cur)){
+          const ch=trChord(cur.slice(1,-1));
+          const ly=(i+1<parts.length&&!/^\[/.test(parts[i+1]))?parts[++i]:' ';
+          html+=`<span class="pair"><span class="ch">${ch}</span><span class="ly">${ly||' '}</span></span>`;
+        }else if(cur){
+          html+=`<span class="pair"><span class="ch"> </span><span class="ly">${cur}</span></span>`;
+        }
+        i++;
+      }
+      return `<div class="sline">${html}</div>`;
+    }).join('');
+  }
+  $('dn').onclick=()=>{step--;render();};
+  $('up').onclick=()=>{step++;render();};
+  $('acc').onclick=()=>{useFlat=!useFlat;render();};
+  $('zdn').onclick=()=>{fsize=Math.max(13,fsize-2);render();};
+  $('zup').onclick=()=>{fsize=Math.min(34,fsize+2);render();};
+  $('src').oninput=render;$('title').oninput=render;
+  $('kd-app-fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();});
+  render();
+})();
+</script>
+</body>
+</html>

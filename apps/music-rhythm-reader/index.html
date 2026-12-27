@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="แผ่นฝึกอ่านและนับจังหวะดนตรี สุ่มโน้ตตัวดำ เขบ็ต ตัวหยุด ในอัตราจังหวะ 4/4, 3/4, 2/4 พร้อมเสียงเคาะและไฮไลต์ทีละจังหวะ">
+<meta property="og:title" content="แผ่นฝึกอ่านและนับจังหวะ — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>แผ่นฝึกอ่านและนับจังหวะ — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Ccircle cx='24' cy='42' r='8' fill='%23ffd23f'/%3E%3Crect x='30' y='16' width='5' height='26' fill='%23ffd23f'/%3E%3Ccircle cx='46' cy='38' r='6' fill='%23e2492d'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1d1b2e;--muted:#635f78;--sun:#ffd23f;--sun-soft:#fff3c4;--coral:#e2492d;--border:#e9dfc4;--shadow:0 10px 26px rgba(29,27,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-l{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.brand b{display:block;color:var(--sun);font-size:15px}
+.brand span{font-size:11px;color:#d6d3e6}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:16px 14px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+select,input[type=number]{border:1.5px solid var(--border);border-radius:10px;padding:7px 10px;background:#fffaf0;color:var(--ink);font-weight:700;font-size:14px}
+.btn{background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:9px 16px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.btn.alt{background:#fff;border:1.5px solid var(--border);box-shadow:none}
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:16px}
+.beat{background:#fffaf0;border:2.5px solid var(--border);border-radius:16px;padding:18px 10px;text-align:center;transition:.1s}
+.beat.on{background:var(--sun);border-color:var(--ink);transform:scale(1.04);box-shadow:0 6px 16px rgba(255,210,63,.5)}
+.sym{font-size:48px;line-height:1.1;margin-bottom:6px}
+.lbl{font-size:14px;font-weight:800;color:var(--coral)}
+.cnt{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-l">
+    <a class="back" href="../../#apps">← กลับคลัง</a>
+    <div class="brand"><b>🥁 แผ่นฝึกอ่านและนับจังหวะ</b><span>สุ่มโน้ต + เคาะจังหวะ Web Audio พร้อมไฮไลต์</span></div>
+  </div>
+  <button class="ibtn" id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <section class="card">
+    <div class="controls">
+      <label>อัตราจังหวะ
+        <select id="sig">
+          <option value="4">4/4</option>
+          <option value="3">3/4</option>
+          <option value="2">2/4</option>
+        </select>
+      </label>
+      <label>ความเร็ว (BPM)
+        <input id="bpm" type="number" min="40" max="160" value="80" style="width:78px">
+      </label>
+      <button class="btn alt" id="gen" type="button">🎲 สุ่มจังหวะใหม่</button>
+      <button class="btn" id="play" type="button">▶ เล่นวน</button>
+      <button class="btn alt" id="stop" type="button">⏹ หยุด</button>
+    </div>
+    <div class="beats" id="beats"></div>
+    <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">คำอ่านฝึกนับ: <b>ตา</b> (ตัวดำ 1 จังหวะ) · <b>ติ-ติ</b> (เขบ็ตคู่ 2 ครั้งใน 1 จังหวะ) · <b>ชู่</b> (ตัวหยุด 1 จังหวะ)</p>
+  </section>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const PATS=[
+    {sym:'♩',lbl:'ตา (Ta)',hits:[0]},
+    {sym:'♫',lbl:'ติ-ติ (Ti-Ti)',hits:[0,0.5]},
+    {sym:'𝄽',lbl:'ชู่ (เงียบ)',hits:[]}
+  ];
+  let ac=null,timer=null,cur=0,bars=[];
+  function beep(freq=880,dur=0.07,vol=0.22){
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.type='triangle';o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+dur);
+    o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+dur);
+  }
+  function generate(){
+    const n=Number($('sig').value)||4;
+    bars=Array.from({length:n},()=>PATS[Math.floor(Math.random()*PATS.length)]);
+    if(bars.every(b=>b.hits.length===0))bars[0]=PATS[0];
+    const box=$('beats');box.innerHTML='';
+    bars.forEach((b,i)=>{
+      const d=document.createElement('div');d.className='beat';d.id='b'+i;
+      d.innerHTML=`<div class="sym">${b.sym}</div><div class="lbl">${b.lbl}</div><div class="cnt">จังหวะที่ ${i+1}</div>`;
+      box.appendChild(d);
+    });
+  }
+  function stop(){
+    clearInterval(timer);timer=null;
+    document.querySelectorAll('.beat').forEach(el=>el.classList.remove('on'));
+  }
+  function play(){
+    stop();cur=0;
+    const ms=60000/(Math.max(40,Math.min(160,Number($('bpm').value)||80)));
+    const tick=()=>{
+      document.querySelectorAll('.beat').forEach((el,i)=>el.classList.toggle('on',i===cur));
+      const b=bars[cur];
+      if(b.hits.length===1)beep(cur===0?1040:780,0.08,0.28);
+      else if(b.hits.length===2){beep(cur===0?1040:820,0.06,0.24);setTimeout(()=>beep(660,0.06,0.2),ms/2);}
+      else beep(260,0.03,0.05);
+      cur=(cur+1)%bars.length;
+    };
+    tick();timer=setInterval(tick,ms);
+  }
+  $('gen').onclick=()=>{generate();if(timer)play();};
+  $('sig').onchange=()=>{stop();generate();};
+  $('play').onclick=play;
+  $('stop').onclick=stop;
+  $('kd-app-fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();});
+  generate();
+})();
+</script>
+</body>
+</html>

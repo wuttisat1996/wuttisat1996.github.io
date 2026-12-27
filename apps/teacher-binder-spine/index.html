@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="ออกแบบฉลากสันแฟ้ม A4 กว้าง 2 นิ้ว / 3 นิ้ว และป้ายกล่องเอกสารโรงเรียน พิมพ์ตัดใส่แฟ้มได้พอดี">
+<meta property="og:title" content="สร้างฉลากสันแฟ้ม & ป้ายกล่อง — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>สร้างฉลากสันแฟ้ม & ป้ายกล่อง — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Crect x='22' y='10' width='20' height='44' rx='4' fill='%23ffd23f'/%3E%3Crect x='26' y='16' width='12' height='18' rx='2' fill='%23fffaf0'/%3E%3Ccircle cx='32' cy='44' r='4' fill='%231d1b2e'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1d1b2e;--muted:#635f78;--sun:#ffd23f;--coral:#e2492d;--border:#e9dfc4;--shadow:0 10px 26px rgba(29,27,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-l{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.brand b{display:block;color:var(--sun);font-size:15px}
+.brand span{font-size:11px;color:#d6d3e6}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 14px;display:grid;grid-template-columns:340px 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:14px;background:#fffaf0;color:var(--ink)}
+.btn{margin-top:14px;width:100%;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:10px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.sheet{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;align-items:flex-start;padding:10px;background:#f5f0e2;border-radius:14px;min-height:420px}
+.spine{
+  background:#fff;border:2px dashed #999;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  text-align:center;overflow:hidden;position:relative;height:680px;padding:0 0 18px;
+}
+.spine-band{width:100%;color:#fff;padding:16px 8px;font-weight:800;font-size:14px;letter-spacing:.5px}
+.spine-title{writing-mode:vertical-rl;transform:rotate(180deg);font-size:28px;font-weight:800;line-height:1.25;max-height:360px;padding:10px 4px}
+.spine-sub{font-size:13px;font-weight:700;color:#444;padding:0 6px}
+.spine-no{width:46px;height:46px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-top:6px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+@media print{
+  @page{size:A4 portrait;margin:8mm}
+  .top,.controls{display:none!important}
+  body{background:#fff;padding:0}
+  .wrap{display:block;max-width:100%;padding:0}
+  .card{border:0;box-shadow:none;padding:0}
+  .sheet{background:#fff;padding:0}
+  .spine{height:265mm;border:1px dashed #aaa;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-l">
+    <a class="back" href="../../#apps">← กลับคลัง</a>
+    <div class="brand"><b>🏷️ สร้างฉลากสันแฟ้ม & ป้ายกล่อง</b><span>พิมพ์ตัดใส่สันแฟ้ม 2 นิ้ว / 3 นิ้ว พอดี</span></div>
+  </div>
+  <button class="ibtn" id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <section class="card controls">
+    <h2 style="margin:0 0 8px;font-size:17px">ตั้งค่าสันแฟ้ม</h2>
+    <label>ความกว้างสันแฟ้ม</label>
+    <select id="size">
+      <option value="52mm">2 นิ้ว (~5.2 ซม.)</option>
+      <option value="72mm" selected>3 นิ้ว (~7.2 ซม.)</option>
+      <option value="90mm">กล่องเอกสาร (~9.0 ซม.)</option>
+    </select>
+    <label>ชื่อโรงเรียน / หน่วยงาน (แถบบน)</label>
+    <input id="org" value="โรงเรียนบ้านแบง">
+    <label>ชื่อแฟ้มหลัก</label>
+    <input id="title" value="คำสั่งและบันทึกข้อความ">
+    <label>ปีการศึกษา / รายละเอียดย่อย</label>
+    <input id="sub" value="ปีการศึกษา 2569">
+    <label>หมายเลขแฟ้ม</label>
+    <input id="num" value="01">
+    <label>จำนวนชิ้นต่อหน้า A4</label>
+    <select id="cnt">
+      <option value="1">1 ชิ้น</option>
+      <option value="2" selected>2 ชิ้น</option>
+      <option value="3">3 ชิ้น</option>
+    </select>
+    <label>สีธีม</label>
+    <input id="col" type="color" value="#1d1b2e" style="height:40px;padding:2px">
+    <button class="btn" onclick="window.print()" type="button">🖨 พิมพ์ A4 / บันทึก PDF</button>
+  </section>
+  <section class="card">
+    <div class="sheet" id="sheet"></div>
+  </section>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  function render(){
+    const w=$('size').value, cnt=Number($('cnt').value)||1, col=$('col').value;
+    const org=$('org').value, title=$('title').value, sub=$('sub').value, num=$('num').value;
+    const box=$('sheet');box.innerHTML='';
+    for(let i=0;i<cnt;i++){
+      const d=document.createElement('div');
+      d.className='spine';d.style.width=w;
+      d.innerHTML=`<div class="spine-band" style="background:${col}">${org}</div>
+      <div class="spine-title" style="color:${col}">${title}</div>
+      <div><div class="spine-sub">${sub}</div><div class="spine-no" style="background:${col};margin:8px auto 0">${num}</div></div>`;
+      box.appendChild(d);
+    }
+  }
+  ['size','org','title','sub','num','cnt','col'].forEach(id=>$(id).addEventListener('input',render));
+  $('kd-app-fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();});
+  render();
+})();
+</script>
+</body>
+</html>
