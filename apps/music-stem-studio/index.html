@@ -65,6 +65,7 @@ input[type=url],input[type=text]{flex:1;min-width:220px;padding:10px 14px;border
     </div>
     <input id="mx-seek" type="range" min="0" max="100" step="0.1" value="0" style="width:100%;accent-color:#1f9e8a;margin-bottom:12px" disabled>
     <div id="mx-tracks" style="display:grid;gap:9px;margin-bottom:12px"></div>
+    <div class="st" id="mx-st">กด <b>✨ โหลดเพลงตัวอย่าง 4 แทร็ก</b> หรือกด <b>📁 เลือกไฟล์</b> เพื่อใส่ไฟล์แต่ละแทร็กครับ (รองรับ MP3 / WAV / M4A / OGG)</div>
     <div class="eqgrid" style="margin:8px 0">
       <div class="eqbox"><label><span>⏱️ ความเร็วรวม</span><span id="mx-v-spd">1.00×</span></label><input id="mx-spd" type="range" min="0.5" max="1.5" step="0.05" value="1"></div>
       <div class="eqbox"><label><span>🎹 ปรับคีย์รวม</span><span id="mx-v-pit">0 st</span></label><input id="mx-pit" type="range" min="-6" max="6" step="1" value="0"></div>
@@ -226,7 +227,7 @@ function renderMx(){
   $('mx-tracks').innerHTML=mxState.map((s,i)=>`
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:2px solid #eadfc2;border-left:6px solid ${s.col};background:${s.mute?'#f8fafc':'#fffaf0'}">
       <div style="min-width:155px;font:600 14px Mitr,sans-serif">${s.name}<div style="font:400 11.5px Sarabun,sans-serif;color:#5c5870">${s.fileName||'ยังไม่ได้ใส่ไฟล์'}</div></div>
-      <label style="padding:5px 10px;border-radius:999px;border:1.5px solid #1d1b2e;background:#fff;font:600 12px Mitr,sans-serif;cursor:pointer">📁 เลือกไฟล์<input type="file" accept="audio/*" data-mxi="${i}" style="display:none"></label>
+      <label style="padding:5px 10px;border-radius:999px;border:1.5px solid #1d1b2e;background:#fff;font:600 12px Mitr,sans-serif;cursor:pointer">📁 เลือกไฟล์<input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" data-mxi="${i}" style="display:none"></label>
       <button type="button" data-mxm="${i}" style="padding:5px 11px;border-radius:999px;border:2px solid #1d1b2e;background:${s.mute?'#e2492d':'#fff'};color:${s.mute?'#fff':'#1d1b2e'};font:600 12px Mitr,sans-serif;cursor:pointer">${s.mute?'M (ปิดอยู่)':'M ปิด'}</button>
       <button type="button" data-mxs="${i}" style="padding:5px 11px;border-radius:999px;border:2px solid #1d1b2e;background:${s.solo?'#ffd23f':'#fff'};color:#1d1b2e;font:600 12px Mitr,sans-serif;cursor:pointer">${s.solo?'S (เดี่ยว)':'S เดี่ยว'}</button>
       <input type="range" min="0" max="1.5" step="0.05" value="${s.vol}" data-mxv="${i}" style="flex:1;min-width:90px;accent-color:${s.col}">
@@ -236,10 +237,17 @@ function renderMx(){
   $('mx-play').disabled=!hasAny;$('mx-stop').disabled=!hasAny;
   $('mx-tracks').querySelectorAll('[data-mxi]').forEach(inp=>inp.onchange=async e=>{
     const f=e.target.files?.[0];if(!f)return;
-    ensureMxAC();
     const s=mxState[+e.target.dataset.mxi];
-    s.buf=await mxAC.decodeAudioData(await f.arrayBuffer());
-    s.fileName=f.name;renderMx();
+    $('mx-st').textContent=`⏳ กำลังโหลดไฟล์ "${f.name}" ลงแทร็ก ${s.name}...`;
+    try{
+      ensureMxAC();
+      s.buf=await mxAC.decodeAudioData(await f.arrayBuffer());
+      s.fileName=f.name;
+      $('mx-st').textContent=`✅ โหลด "${f.name}" สำเร็จ! (${fmt(s.buf.duration)}) — กด ▶ เล่นพร้อมกัน ได้เลย`;
+      renderMx();
+    }catch(err){
+      $('mx-st').textContent=`⚠️ ไม่สามารถอ่านไฟล์ "${f.name}" ได้ กรุณาใช้ไฟล์ MP3 หรือ WAV ครับ (${err?.message||err})`;
+    }
   });
   $('mx-tracks').querySelectorAll('[data-mxm]').forEach(b=>b.onclick=()=>{const s=mxState[+b.dataset.mxm];s.mute=!s.mute;mxApply();renderMx();});
   $('mx-tracks').querySelectorAll('[data-mxs]').forEach(b=>b.onclick=()=>{const s=mxState[+b.dataset.mxs];s.solo=!s.solo;mxApply();renderMx();});
