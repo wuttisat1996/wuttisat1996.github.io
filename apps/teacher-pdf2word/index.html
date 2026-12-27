@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>แปลงไฟล์ PDF เป็น Word (.doc) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="ดึงข้อความจากไฟล์ PDF แปลงเป็นไฟล์ Word (.doc) แก้ไขได้ทันที ประมวลผลในเครื่อง 100% ปลอดภัย ไม่มีการอัปโหลดไฟล์ออกนอกเครื่อง — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-pdf2word/">
+<meta property="og:title" content="แปลงไฟล์ PDF เป็น Word (.doc) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="แปลงไฟล์ PDF เป็น Word (.doc) แก้ไขได้ในเครื่อง 100% ฟรีและปลอดภัย — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-pdf2word/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.55 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:20px;padding:20px;box-shadow:0 10px 24px rgba(29,27,46,.1);margin-bottom:14px}
+.drop{border:3px dashed #d98a1c;background:#fffaf0;border-radius:16px;padding:28px 16px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.ov{background:#fff6d8;border-color:#1d1b2e}
+.drop input{display:none}
+.drop b{display:block;font:600 18px Mitr,sans-serif;margin-bottom:4px}
+.safe{font:600 13px Mitr,sans-serif;color:#1f9e8a;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{padding:9px 18px;border-radius:999px;border:2px solid #1d1b2e;background:#1f9e8a;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn.yel{background:#ffd23f;color:#1d1b2e}
+.btn.alt{background:#fff6d8;color:#1d1b2e}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.st{font:600 14px Mitr,sans-serif;color:#5c5870;margin-top:10px}
+.warn{background:#fde4de;border:2px solid #e2492d;color:#991b1b;border-radius:12px;padding:10px 14px;margin-top:10px;font-size:14px}
+textarea{width:100%;min-height:300px;margin-top:10px;padding:14px;border-radius:14px;border:2px solid #eadfc2;background:#fffaf0;color:#1d1b2e;font:15.5px/1.7 Sarabun,sans-serif;resize:vertical}
+select{padding:8px 12px;border-radius:12px;border:2px solid #eadfc2;background:#fffaf0;font:600 13.5px Mitr,sans-serif}
+@media(max-width:600px){h1{font-size:18px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>📝 แปลงไฟล์ PDF เป็น Word (.doc)</h1></div>
+  <div class="card">
+    <label class="drop" id="drop">
+      <input id="file" type="file" accept="application/pdf,.pdf">
+      <b>📄 คลิกเลือกไฟล์ PDF หรือลากไฟล์มาวางที่นี่</b>
+      <span>รองรับหลายหน้า · แยกหน้าให้อัตโนมัติ · แก้ไขข้อความก่อนดาวน์โหลดได้</span>
+      <div class="safe">🔒 ปลอดภัย 100% — แปลงไฟล์ในเบราว์เซอร์ของคุณเท่านั้น ไม่มีการอัปโหลดไปเซิร์ฟเวอร์</div>
+    </label>
+    <div class="st" id="st">ยังไม่ได้เลือกไฟล์ PDF ครับ</div>
+    <div class="warn" id="warn" hidden></div>
+    <div class="row">
+      <select id="font">
+        <option value="TH SarabunPSK, Sarabun, sans-serif">ฟอนต์ Word: TH SarabunPSK</option>
+        <option value="Sarabun, sans-serif">ฟอนต์ Word: Sarabun</option>
+        <option value="Cordia New, sans-serif">ฟอนต์ Word: Cordia New</option>
+      </select>
+      <button class="btn" id="b-doc" type="button" disabled>📥 ดาวน์โหลดเป็น Word (.doc)</button>
+      <button class="btn yel" id="b-txt" type="button" disabled>📄 ดาวน์โหลด .txt</button>
+      <button class="btn alt" id="b-copy" type="button" disabled>📋 คัดลอกข้อความ</button>
+    </div>
+    <textarea id="out" placeholder="ข้อความที่ดึงได้จากไฟล์ PDF จะแสดงที่นี่ สามารถพิมพ์แก้ไขเพิ่มเติมก่อนดาวน์โหลดเป็น Word ได้เลยครับ..."></textarea>
+    <div style="font-size:12.5px;color:#5c5870;margin-top:8px">หมายเหตุ: เหมาะสำหรับไฟล์ PDF ที่มีข้อความ (Text-based) เช่น หนังสือราชการ รายงาน หรือใบงานที่บันทึกจาก Word · หากเป็น PDF จากการสแกนรูปภาพ ระบบจะไม่พบชั้นข้อความ (ต้องใช้โปรแกรม OCR)</div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+let baseName='converted-document';
+const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+
+function setReady(on){
+  $('b-doc').disabled=!on;$('b-txt').disabled=!on;$('b-copy').disabled=!on;
+}
+
+async function handleFile(f){
+  if(!f)return;
+  if(!window.pdfjsLib){$('warn').hidden=false;$('warn').textContent='ไม่สามารถโหลด PDF.js ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตครับ';return;}
+  baseName=f.name.replace(/\.pdf$/i,'')||'converted-document';
+  $('warn').hidden=true;setReady(false);
+  $('st').textContent=`⏳ กำลังอ่านไฟล์ "${f.name}" ...`;
+  try{
+    const buf=await f.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+    const pages=[];
+    let totalChars=0;
+    for(let p=1;p<=pdf.numPages;p++){
+      $('st').textContent=`⏳ กำลังแปลงหน้าที่ ${p}/${pdf.numPages} ...`;
+      const page=await pdf.getPage(p);
+      const tc=await page.getTextContent();
+      // จัดบรรทัดตามตำแหน่งแกน Y
+      const lines=[];
+      let lastY=null, curLine=[];
+      for(const it of tc.items){
+        const y=Math.round((it.transform?.[5]||0)/4);
+        if(lastY!==null && Math.abs(y-lastY)>1){
+          lines.push(curLine.join(' ').replace(/\s+/g,' ').trim());
+          curLine=[];
+        }
+        curLine.push(it.str||'');
+        lastY=y;
+      }
+      if(curLine.length)lines.push(curLine.join(' ').replace(/\s+/g,' ').trim());
+      const txt=lines.filter(Boolean).join('\n');
+      totalChars+=txt.length;
+      pages.push(pdf.numPages>1?`--- หน้าที่ ${p} ---\n${txt}`:txt);
+    }
+    const merged=pages.join('\n\n');
+    $('out').value=merged;
+    if(totalChars<5){
+      $('warn').hidden=false;
+      $('warn').textContent='⚠️ ไม่พบข้อความในไฟล์ PDF นี้ — อาจเป็นไฟล์ PDF ที่เกิดจากการสแกนรูปภาพ (ต้องใช้เครื่องมือ OCR)';
+      $('st').textContent=`อ่านครบ ${pdf.numPages} หน้า (ไม่พบข้อความ)`;
+    }else{
+      $('st').textContent=`✅ แปลงเสร็จแล้ว! ${pdf.numPages} หน้า (${totalChars.toLocaleString()} ตัวอักษร) — แก้ไขได้ด้านล่างแล้วกดดาวน์โหลดเป็น Word`;
+      setReady(true);
+    }
+  }catch(err){
+    $('warn').hidden=false;
+    $('warn').textContent='เกิดข้อผิดพลาดในการอ่านไฟล์ PDF: '+(err?.message||err);
+    $('st').textContent='แปลงไฟล์ไม่สำเร็จ';
+  }
+}
+
+function downloadWord(){
+  const font=$('font').value;
+  const text=$('out').value;
+  if(!text.trim())return;
+  const blocks=text.split(/\n{2,}/).map(p=>{
+    if(/^---\s*หน้าที่\s+\d+\s*---/.test(p.trim())){
+      const rest=p.trim().replace(/^---\s*หน้าที่\s+\d+\s*---\n?/,'');
+      return `<p style="page-break-before:always;color:#64748b;font-size:12pt"><b>${esc(p.split('\n')[0])}</b></p>`+
+        rest.split('\n').map(l=>`<p style="margin:0 0 6pt 0">${esc(l)}</p>`).join('');
+    }
+    return p.split('\n').map(l=>`<p style="margin:0 0 6pt 0">${esc(l)}</p>`).join('');
+  }).join('');
+  const html=`<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(baseName)}</title><style>body{font-family:${font};font-size:16pt;line-height:1.45;color:#000}</style></head><body>${blocks}</body></html>`;
+  const blob=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`${baseName}.doc`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  $('st').textContent=`📥 ดาวน์โหลดไฟล์ "${baseName}.doc" เรียบร้อยแล้ว! เปิดใน Microsoft Word หรือ Google Docs ได้เลย`;
+}
+
+function downloadTxt(){
+  const blob=new Blob(['\ufeff',$('out').value],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`${baseName}.txt`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+
+$('file').onchange=e=>handleFile(e.target.files?.[0]);
+$('out').oninput=()=>setReady($('out').value.trim().length>0);
+$('b-doc').onclick=downloadWord;
+$('b-txt').onclick=downloadTxt;
+$('b-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('st').textContent='📋 คัดลอกข้อความทั้งหมดแล้ว!';}catch(e){}};
+const drop=$('drop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('ov');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('ov');}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer?.files?.[0];if(f)handleFile(f);});
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
