@@ -481,7 +481,7 @@ footer a{color:#2b261d;text-decoration:none;display:block;padding:2px 0}footer a
   <a class="logo" href="#home"><i>♪</i><span>คลังสื่อครูโดฟเดฟ</span></a>
  </div>
  <nav class="menu">
-  <a href="#home" data-p="home">หน้าแรก</a><a href="#games" data-p="games">เกม</a><a href="#apps" data-p="apps">แอพ & เครื่องมือ</a><a href="#ex" data-p="ex">แบบทดสอบ</a><a href="#profile" data-p="profile">ประวัติ</a><a href="#links" data-p="links">ลิงก์ที่เกี่ยวข้อง</a>
+  <a href="#home" data-p="home">หน้าแรก</a><a href="#games" data-p="games">เกม</a><a href="#apps" data-p="apps">แอปพลิเคชัน</a><a href="#ex" data-p="ex">แบบทดสอบ</a><a href="#profile" data-p="profile">ประวัติ</a><a href="#links" data-p="links">ลิงก์ที่เกี่ยวข้อง</a>
  </nav>
 </div></header>
 
@@ -544,7 +544,7 @@ footer a{color:#2b261d;text-decoration:none;display:block;padding:2px 0}footer a
 </div></section>
 
 <section class="page" id="p-apps"><div class="wrap">
- <div class="sh"><h2>แอพดนตรี & เครื่องมือช่วยครู</h2></div>
+ <div class="sh"><h2>แอปพลิเคชัน</h2></div>
  <div id="fav-apps" hidden style="margin-bottom:12px;background:var(--card);border:2px solid #f59e0b;border-radius:14px;padding:10px 14px">
   <div style="font:600 14px Mitr,sans-serif;color:#b45309;margin-bottom:8px">⭐ แอพที่คุณปักหมุดไว้</div>
   <div id="fav-list" style="display:flex;flex-wrap:wrap;gap:8px"></div>
@@ -989,6 +989,20 @@ const SETS=[
   {q:"จะเข้ มีกี่สาย",a:"3 สาย",o:["2 สาย","4 สาย","5 สาย"]},
   {q:"เครื่องดนตรีใดทำหน้าที่นำวงในวงเครื่องสายไทย",a:"ซอด้วง",o:["ซออู้","จะเข้","ฉิ่ง"]},
   {q:"พิธีไหว้ครูดนตรีไทย นิยมจัดในวันใด",a:"วันพฤหัสบดี",o:["วันจันทร์","วันเสาร์","วันอาทิตย์"]}
+ ]},
+ {id:"tempo",t:"ความเร็ว & อัตราจังหวะ",lv:"ป.4 – ม.3",c:"#e2492d",ic:"⏱",d:"อัตราจังหวะ 2/4, 3/4, 4/4, 6/8 และคำบอกความเร็ว",make:()=>[
+  {q:"เพลงมาร์ช (March) นิยมใช้อัตราจังหวะใด",a:"2/4",o:["3/4","5/4","6/8"]},
+  {q:"เพลงวอลทซ์ (Waltz) นิยมใช้อัตราจังหวะใด",a:"3/4",o:["2/4","4/4","2/2"]},
+  {q:"อัตราจังหวะ 4/4 มีชื่อเรียกอีกอย่างว่าอะไร",a:"Common Time (C)",o:["Cut Time","Waltz Time","Triple Time"]},
+  {q:"อัตราจังหวะ 6/8 จัดเป็นอัตราจังหวะประเภทใด",a:"จังหวะผสม (Compound)",o:["จังหวะธรรมดา (Simple)","จังหวะไม่สม่ำเสมอ","จังหวะอิสระ"]},
+  {q:"คำว่า Largo หมายถึงความเร็วระดับใด",a:"ช้ามาก กว้างขวาง",o:["เร็วมาก","ปานกลาง","ค่อยๆ เร็วขึ้น"]},
+  {q:"คำว่า Andante หมายถึงความเร็วระดับใด",a:"ช้าปานกลาง (จังหวะเดิน)",o:["เร็วมาก","ช้าที่สุด","เร็วร่าเริง"]},
+  {q:"คำว่า Moderato หมายถึงความเร็วระดับใด",a:"ปานกลาง",o:["ช้ามาก","เร็วมาก","ค่อยๆ ช้าลง"]},
+  {q:"คำว่า Presto หมายถึงความเร็วระดับใด",a:"เร็วมาก",o:["ช้ามาก","ปานกลาง","ค่อยๆ เบาลง"]},
+  {q:"คำว่า Accelerando (accel.) หมายถึงอะไร",a:"ค่อยๆ เร็วขึ้น",o:["ค่อยๆ ช้าลง","ค่อยๆ ดังขึ้น","หยุดเล่น"]},
+  {q:"คำว่า Ritardando (rit.) หมายถึงอะไร",a:"ค่อยๆ ช้าลง",o:["ค่อยๆ เร็วขึ้น","ดังขึ้น","เสียงสั้น"]},
+  {q:"BPM ย่อมาจากอะไร",a:"Beats Per Minute (ครั้งต่อนาที)",o:["Bass Pitch Music","Beats Per Measure","Bar Pulse Mode"]},
+  {q:"หากเมโทรนอมตั้งไว้ที่ 60 BPM แสดงว่า 1 วินาทีมีกี่จังหวะ",a:"1 จังหวะ",o:["2 จังหวะ","4 จังหวะ","½ จังหวะ"]}
  ]},
  {id:"west",t:"เครื่องดนตรีสากล",c:"#0f8fb3",ic:"♪",d:"เครื่องดนตรีในวงออร์เคสตรา",make:()=>[
   {q:"ทรัมเป็ต อยู่ในกลุ่มเครื่องดนตรีใด",a:"เครื่องลมทองเหลือง",o:["เครื่องลมไม้","เครื่องสาย","เครื่องกระทบ"]},
@@ -2070,7 +2084,7 @@ document.getElementById('help-btn')?.addEventListener('click',()=>{
 })();
 
 (()=>{
- const ORDER=['val','thainote','interval','earpitch','dynamic','sort','thai','west','staff','rhythm','piano'];
+ const ORDER=['val','thainote','interval','earpitch','dynamic','tempo','sort','thai','west','staff','rhythm','piano'];
  const exGrid=document.getElementById('ex-cards');
  const qzGrid=document.getElementById('qz-sets');
  const exPick=document.getElementById('ex-pick');
