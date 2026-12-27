@@ -127,7 +127,8 @@ section{padding:64px 0}
 .gfeat-wrap{margin:0 0 32px;display:grid;gap:20px}
 .gfeat-wrap h3.gfsub{font-size:22px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .lnkgrid{display:grid;grid-template-columns:1fr;gap:12px}
-.lnkcard{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--c,#0f8fb3);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.lnkcard{position:relative;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 20px;display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.lnkcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,#0f8fb3)}
 .lnkcard:hover{transform:translateX(4px);border-color:var(--c,#0f8fb3)}
 .lnkcard:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .lnkic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--c,#0f8fb3);color:#fff;font-style:normal;font-size:22px;flex:none}
