@@ -80,6 +80,7 @@ button:active,a.btn:active{transform:scale(.96);transition:transform .08s ease}
 
 <script type="module">
 import * as THREE from 'three';
+import { GLTFLoader as _KD_GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/loaders/GLTFLoader.js';
 
 const $ = id => document.getElementById(id);
 let soundOn = true, AC = null;
@@ -123,6 +124,26 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
 
 const scene = new THREE.Scene();
+/* KD_BLENDER_GLB_V1 */
+try{
+  const _kdLoader = new _KD_GLTFLoader();
+  _kdLoader.load('../../models/music_note_gold.glb', gltf => {
+    const _m = gltf.scene;
+    _m.position.set(0, 5.2, -18);
+    _m.scale.setScalar(1.4);
+    _m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    scene.add(_m);
+    const _baseY = 5.2;
+    const _t0 = performance.now();
+    const _kdTick = () => {
+      const _t = (performance.now() - _t0) / 1000;
+      _m.rotation.y = _t * 1.8;
+      _m.position.y = _baseY + Math.sin(_t * 2.2) * 0.28;
+      requestAnimationFrame(_kdTick);
+    };
+    _kdTick();
+  }, undefined, () => {});
+}catch(_e){}
 scene.background = new THREE.Color('#60a5fa');
 scene.fog = new THREE.Fog('#93c5fd', 24, 92);
 
