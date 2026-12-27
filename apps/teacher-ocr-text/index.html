@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ดึงข้อความจากรูปภาพ OCR (ไทย-อังกฤษ) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="แปลงรูปภาพเอกสารหรือหน้าสแกนเป็นข้อความภาษาไทยและอังกฤษด้วย Tesseract.js ในเบราว์เซอร์ คัดลอกหรือบันทึกเป็น Word (.doc) ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-ocr-text/">
+<meta property="og:title" content="ดึงข้อความจากรูปภาพ OCR (ไทย-อังกฤษ) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="สแกนข้อความจากรูปภาพเป็นตัวอักษรไทย/อังกฤษแล้วส่งออก Word ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-ocr-text/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.55 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:920px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:20px;padding:20px;box-shadow:0 10px 24px rgba(29,27,46,.1)}
+.drop{border:3px dashed #d98a1c;background:#fffaf0;border-radius:16px;padding:24px;text-align:center;cursor:pointer;display:block}
+.drop input{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+select{padding:8px 12px;border-radius:12px;border:2px solid #eadfc2;background:#fffaf0;font:600 13.5px Mitr,sans-serif}
+.btn{padding:9px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#1f9e8a;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn.yel{background:#ffd23f;color:#1d1b2e}
+.btn.alt{background:#fff6d8;color:#1d1b2e}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pbar{height:12px;border-radius:999px;background:#eadfc2;overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;width:0%;background:#1f9e8a;transition:width .2s}
+.st{font:600 14px Mitr,sans-serif;color:#5c5870;margin-top:8px}
+textarea{width:100%;min-height:260px;margin-top:10px;padding:14px;border-radius:14px;border:2px solid #eadfc2;background:#fffaf0;font:15.5px/1.7 Sarabun,sans-serif;resize:vertical}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🔍 ดึงข้อความจากรูปภาพ OCR (ไทย-อังกฤษ)</h1></div>
+  <div class="card">
+    <label class="drop">
+      <input id="file" type="file" accept="image/*">
+      <b style="font:600 17px Mitr,sans-serif;display:block">🖼️ คลิกเลือกรูปเอกสารหรือหน้าสแกน</b>
+      <span style="font-size:13.5px;color:#1f9e8a;font-weight:600">🔒 ประมวลผล OCR ในเครื่อง 100% (ครั้งแรกจะโหลดชุดภาษาไทยสักครู่)</span>
+    </label>
+    <div class="row">
+      <select id="lang">
+        <option value="tha+eng" selected>ภาษาไทย + อังกฤษ</option>
+        <option value="tha">ภาษาไทยอย่างเดียว</option>
+        <option value="eng">ภาษาอังกฤษอย่างเดียว</option>
+      </select>
+      <button class="btn" id="b-run" type="button" disabled>🔍 เริ่มอ่านข้อความ</button>
+      <button class="btn yel" id="b-doc" type="button" disabled>📥 บันทึกเป็น Word (.doc)</button>
+      <button class="btn alt" id="b-copy" type="button" disabled>📋 คัดลอก</button>
+    </div>
+    <div class="pbar"><i id="bar"></i></div>
+    <div class="st" id="st">ยังไม่ได้เลือกรูปภาพครับ</div>
+    <textarea id="out" placeholder="ข้อความที่อ่านได้จากรูปภาพจะแสดงที่นี่..."></textarea>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let file=null;
+const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+$('file').onchange=e=>{file=e.target.files?.[0]||null;$('b-run').disabled=!file;if(file)$('st').textContent=`เลือกรูป: ${file.name} — กด "เริ่มอ่านข้อความ"`;};
+$('b-run').onclick=async()=>{
+  if(!file||!window.Tesseract)return;
+  $('b-run').disabled=true;$('bar').style.width='5%';
+  $('st').textContent='⏳ กำลังเตรียมระบบ OCR...';
+  try{
+    const res=await Tesseract.recognize(file,$('lang').value,{
+      logger:m=>{
+        if(m.status==='recognizing text'){
+          const pct=Math.round((m.progress||0)*100);
+          $('bar').style.width=pct+'%';
+          $('st').textContent=`⏳ กำลังอ่านข้อความ ${pct}%...`;
+        }
+      }
+    });
+    $('out').value=(res.data?.text||'').trim();
+    $('bar').style.width='100%';
+    $('b-doc').disabled=false;$('b-copy').disabled=false;
+    $('st').textContent=`✅ อ่านข้อความเสร็จแล้ว (${$('out').value.length.toLocaleString()} ตัวอักษร)`;
+  }catch(err){
+    $('st').textContent='เกิดข้อผิดพลาด: '+(err?.message||err);
+  }
+  $('b-run').disabled=false;
+};
+$('b-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('st').textContent='📋 คัดลอกแล้ว!';}catch(e){}};
+$('b-doc').onclick=()=>{
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:"TH SarabunPSK",Sarabun,sans-serif;font-size:16pt;line-height:1.45}</style></head><body>${$('out').value.split('\n').map(l=>`<p>${esc(l)}</p>`).join('')}</body></html>`;
+  const blob=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ocr-result.doc';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
