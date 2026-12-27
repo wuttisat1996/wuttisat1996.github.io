@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ใส่ลายน้ำ / ประทับตรา "สำเนาถูกต้อง" | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="ใส่ลายน้ำข้อความเอียงเช่น สำเนาถูกต้อง หรือใช้สำหรับสมัครงาน บนรูปภาพและเอกสาร ปลอดภัย 100% ประมวลผลในเครื่อง ดาวน์โหลดเป็น PNG ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-watermark/">
+<meta property="og:title" content="ใส่ลายน้ำ / ประทับตรา สำเนาถูกต้อง | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ใส่ลายน้ำเอกสารและสำเนาบัตรในเครื่อง 100% ปลอดภัย ไม่มีการอัปโหลดไฟล์ออกนอกเครื่อง — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-watermark/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1d1b2e}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:20px;padding:20px;box-shadow:0 10px 24px rgba(29,27,46,.1);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+label{display:block;font:600 13px Mitr,sans-serif;margin-bottom:4px}
+input[type=text],input[type=color],input[type=range],select{width:100%;padding:7px 10px;border-radius:10px;border:2px solid #eadfc2;background:#fffaf0;font:14.5px Sarabun,sans-serif}
+input[type=color]{height:40px;padding:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{padding:9px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#1f9e8a;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn.yel{background:#ffd23f;color:#1d1b2e}
+.btn.alt{background:#fff6d8;color:#1d1b2e}
+.preview{background:#f1f5f9;border:2px dashed #94a3b8;border-radius:14px;padding:12px;text-align:center;min-height:220px;display:flex;align-items:center;justify-content:center}
+canvas{max-width:100%;height:auto;border-radius:8px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+@media(max-width:600px){h1{font-size:18px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🛡️ ใส่ลายน้ำ / ประทับตรา "สำเนาถูกต้อง"</h1></div>
+  <div class="card">
+    <div style="font:600 13.5px Mitr,sans-serif;color:#1f9e8a;margin-bottom:8px">🔒 ปลอดภัย 100% — รูปภาพถูกประมวลผลในเครื่องของคุณเท่านั้น ไม่มีการอัปโหลดไปเซิร์ฟเวอร์</div>
+    <input id="file" type="file" accept="image/*" style="padding:8px;border:2px dashed #1d1b2e;border-radius:12px;width:100%;background:#fffaf0;cursor:pointer">
+    <div class="grid">
+      <div><label>ข้อความลายน้ำ</label><input id="txt" type="text" value="สำเนาถูกต้อง · ใช้สำหรับงานราชการเท่านั้น"></div>
+      <div><label>สีข้อความ</label><input id="col" type="color" value="#1e3a8a"></div>
+      <div><label>ขนาดตัวอักษร (<span id="sz-l">36</span>px)</label><input id="sz" type="range" min="16" max="90" value="36"></div>
+      <div><label>ความเข้ม (<span id="op-l">38</span>%)</label><input id="op" type="range" min="10" max="95" value="38"></div>
+      <div><label>มุมเอียง (<span id="ag-l">-28</span>°)</label><input id="ag" type="range" min="-60" max="60" value="-28"></div>
+      <div><label>รูปแบบ</label><select id="mode"><option value="single">เส้นคาดกลางภาพ</option><option value="tile" selected>ลายน้ำเต็มหน้า</option></select></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="b-dl" type="button">📥 ดาวน์โหลดรูป PNG</button>
+      <button class="btn alt" id="b-demo" type="button">ลองดูตัวอย่าง</button>
+    </div>
+  </div>
+  <div class="card preview">
+    <canvas id="cv" width="820" height="480"></canvas>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'), ctx=cv.getContext('2d');
+let img=null;
+
+function drawDemo(){
+  cv.width=820;cv.height=480;
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,820,480);
+  ctx.strokeStyle='#cbd5e1';ctx.lineWidth=6;ctx.strokeRect(20,20,780,440);
+  ctx.fillStyle='#e2e8f0';ctx.fillRect(60,70,180,210);
+  ctx.fillStyle='#475569';ctx.font='600 26px Sarabun,sans-serif';ctx.fillText('ตัวอย่างสำเนาเอกสาร',280,115);
+  ctx.fillStyle='#94a3b8';ctx.fillRect(280,145,440,18);ctx.fillRect(280,185,360,18);ctx.fillRect(280,225,400,18);
+  ctx.fillRect(60,320,660,16);ctx.fillRect(60,356,580,16);
+}
+
+function render(){
+  $('sz-l').textContent=$('sz').value;
+  $('op-l').textContent=$('op').value;
+  $('ag-l').textContent=$('ag').value;
+  if(img){cv.width=img.width;cv.height=img.height;ctx.drawImage(img,0,0);}
+  else drawDemo();
+
+  const text=$('txt').value.trim()||'สำเนาถูกต้อง';
+  const sz=+$('sz').value, op=+$('op').value/100, ang=(+$('ag').value)*Math.PI/180;
+  const scale=img?Math.max(1,img.width/820):1;
+  ctx.save();
+  ctx.globalAlpha=op;
+  ctx.fillStyle=$('col').value;
+  ctx.font=`700 ${Math.round(sz*scale)}px Mitr, Sarabun, sans-serif`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  if($('mode').value==='single'){
+    ctx.translate(cv.width/2,cv.height/2);
+    ctx.rotate(ang);
+    ctx.fillText(text,0,0);
+  }else{
+    const stepX=Math.max(260,text.length*sz*0.65)*scale;
+    const stepY=Math.max(120,sz*3.2)*scale;
+    ctx.translate(cv.width/2,cv.height/2);
+    ctx.rotate(ang);
+    const lim=Math.max(cv.width,cv.height)*1.3;
+    for(let y=-lim;y<=lim;y+=stepY){
+      for(let x=-lim;x<=lim;x+=stepX){
+        ctx.fillText(text,x,y);
+      }
+    }
+  }
+  ctx.restore();
+}
+
+$('file').onchange=e=>{
+  const f=e.target.files?.[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const im=new Image();
+    im.onload=()=>{img=im;render();};
+    im.src=ev.target.result;
+  };
+  reader.readAsDataURL(f);
+};
+['txt','col','sz','op','ag','mode'].forEach(id=>$(id).addEventListener('input',render));
+$('b-demo').onclick=()=>{img=null;$('file').value='';render();};
+$('b-dl').onclick=()=>{
+  const a=document.createElement('a');
+  a.download='watermarked-document.png';
+  a.href=cv.toDataURL('image/png');a.click();
+};
+render();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>

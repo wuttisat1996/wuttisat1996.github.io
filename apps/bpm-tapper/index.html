@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>แอพเคาะหาความเร็วเพลง (BPM Tapper) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="แตะปุ่มหรือกด Spacebar ตามจังหวะเพลงเพื่อหาค่า BPM เฉลี่ย พร้อมชื่อระดับความเร็วดนตรี Largo Andante Moderato Allegro Presto — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/bpm-tapper/">
+<meta property="og:title" content="แอพเคาะหาความเร็วเพลง (BPM Tapper) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เคาะหาความเร็วเพลง BPM แบบเรียลไทม์ พร้อมบอกระดับความเร็วและเสียงคลิก — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/bpm-tapper/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:680px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1d1b2e}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:24px;padding:24px;box-shadow:0 10px 28px rgba(29,27,46,.12);text-align:center}
+.bpm{font:600 clamp(68px,18vw,120px)/1 Mitr,sans-serif;color:#1d1b2e;font-variant-numeric:tabular-nums}
+.unit{font:600 18px Mitr,sans-serif;color:#e2492d;margin-bottom:6px}
+.mark{display:inline-block;padding:4px 16px;border-radius:999px;background:#fff6d8;border:2px solid #eadfc2;font:600 15px Mitr,sans-serif;color:#1d1b2e;margin-bottom:18px}
+.tap{width:min(240px,72vw);height:min(240px,72vw);border-radius:50%;border:6px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 28px Mitr,sans-serif;cursor:pointer;box-shadow:0 12px 0 #d98a1c;transition:transform .06s,box-shadow .06s;user-select:none;touch-action:manipulation;margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.tap small{font:600 13px Sarabun,sans-serif;color:#5c5870}
+.tap:active,.tap.hit{transform:translateY(8px);box-shadow:0 4px 0 #d98a1c;background:#fde047}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:8px}
+.btn{padding:9px 18px;border-radius:999px;border:2px solid #1d1b2e;background:#fff6d8;color:#1d1b2e;font:600 14px Mitr,sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:#1f9e8a;color:#fff}
+.info{margin-top:12px;font-size:13.5px;color:#5c5870}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🥁 แอพเคาะหาความเร็วเพลง (BPM Tapper)</h1></div>
+  <div class="card">
+    <div class="bpm" id="bpm">--</div>
+    <div class="unit">BPM (ครั้ง/นาที)</div>
+    <div class="mark" id="mark">แตะปุ่มด้านล่างตามจังหวะเพลง</div>
+    <button type="button" class="tap" id="tap"><span>TAP</span><small>หรือกด Spacebar</small></button>
+    <div class="row">
+      <button type="button" class="btn" id="b-rst">↺ เริ่มนับใหม่</button>
+      <a class="btn pri" href="../metronome/index.html">⏱️ เปิดเมโทรนอม</a>
+      <label style="display:inline-flex;align-items:center;gap:6px;font:600 13.5px Sarabun,sans-serif;cursor:pointer"><input id="snd" type="checkbox"> เสียงคลิก</label>
+    </div>
+    <div class="info" id="info">นับไปแล้ว 0 ครั้ง</div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let taps=[], AC=null;
+function tempoName(b){
+  if(b<60)return 'Largo (ช้ามาก)';
+  if(b<76)return 'Adagio (ช้าสบาย)';
+  if(b<108)return 'Andante (ปานกลางค่อนข้างช้า)';
+  if(b<120)return 'Moderato (ปานกลาง)';
+  if(b<156)return 'Allegro (เร็วสนุก)';
+  if(b<176)return 'Vivace (เร็วกระฉับกระเฉง)';
+  return 'Presto (เร็วมาก)';
+}
+function clickSnd(){
+  if(!$('snd').checked)return;
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+    o.type='triangle';o.frequency.value=920;
+    g.gain.setValueAtTime(0.001,t);g.gain.exponentialRampToValueAtTime(0.2,t+0.005);g.gain.exponentialRampToValueAtTime(0.001,t+0.06);
+    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+0.07);
+  }catch(e){}
+}
+function doTap(){
+  const now=performance.now();
+  if(taps.length && now-taps[taps.length-1]>2800) taps=[];
+  taps.push(now);
+  if(taps.length>12) taps.shift();
+  clickSnd();
+  $('tap').classList.add('hit');setTimeout(()=>$('tap').classList.remove('hit'),90);
+  if(taps.length>=2){
+    let sum=0;for(let i=1;i<taps.length;i++)sum+=taps[i]-taps[i-1];
+    const bpm=Math.round(60000/(sum/(taps.length-1)));
+    $('bpm').textContent=bpm;
+    $('mark').textContent=tempoName(bpm);
+  }else{
+    $('bpm').textContent='--';
+    $('mark').textContent='แตะต่ออีก 1–2 ครั้งเพื่อคำนวณ BPM';
+  }
+  $('info').textContent=`นับไปแล้ว ${taps.length} ครั้ง`;
+}
+$('tap').addEventListener('pointerdown',e=>{e.preventDefault();doTap();});
+$('b-rst').onclick=()=>{taps=[];$('bpm').textContent='--';$('mark').textContent='แตะปุ่มด้านล่างตามจังหวะเพลง';$('info').textContent='นับไปแล้ว 0 ครั้ง';};
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();doTap();}});
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
