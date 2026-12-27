@@ -1654,17 +1654,23 @@ document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>
  const monthKey="m-"+y+"-"+String(m).padStart(2,"0");
  const ns="wuttisat1996-krudovedave";
  let isNewVisit=true;
- try{
-  if(sessionStorage.getItem("kd_vis_day")===dayKey)isNewVisit=false;
-  else sessionStorage.setItem("kd_vis_day",dayKey);
- }catch(_){}
- const act=isNewVisit?"hit":"get";
- const fmt=n=>typeof n==="number"?n.toLocaleString("th-TH"):"-";
+ try{if(sessionStorage.getItem("kd_vis_day")===dayKey)isNewVisit=false;}catch(_){}
+ const fmt=n=>typeof n==="number"?n.toLocaleString("th-TH"):"0";
  const upd=(id,key)=>{
+  const act=isNewVisit?"hit":"get";
+  const el=$q(id);if(!el)return;
   fetch(`https://abacus.jasoncameron.dev/${act}/${ns}/${key}`)
-   .then(r=>r.ok?r.json():null)
-   .then(j=>{if(j&&typeof j.value==="number")$q(id).textContent=fmt(j.value);})
-   .catch(()=>{});
+   .then(r=>{
+    if(r.status===404&&act==="get")return fetch(`https://abacus.jasoncameron.dev/hit/${ns}/${key}`).then(r2=>r2.ok?r2.json():null);
+    return r.ok?r.json():null;
+   })
+   .then(j=>{
+    if(j&&typeof j.value==="number"){
+     el.textContent=fmt(j.value);
+     if(isNewVisit){try{sessionStorage.setItem("kd_vis_day",dayKey);}catch(_){}}
+    }else{el.textContent="—";}
+   })
+   .catch(()=>{el.textContent="—";});
  };
  upd("vs-day",dayKey);upd("vs-week",weekKey);upd("vs-month",monthKey);
 
@@ -2092,9 +2098,13 @@ document.getElementById('help-btn')?.addEventListener('click',()=>{
  const qzPick=document.getElementById('qz-pick');
  if(!exGrid||!qzGrid)return;
  let merging=false;
+ const qzClones=[...qzGrid.children].map(el=>el.cloneNode(true));
  function mergeCards(){
   if(merging)return;merging=true;
-  const all=[...exGrid.children,...qzGrid.children];
+  const byKey=new Map();
+  [...exGrid.children].forEach(el=>{const k=el.dataset.ex||el.dataset.id;if(k)byKey.set(k,el);});
+  qzClones.forEach(el=>{const k=el.dataset.id;if(k&&!byKey.has(k))byKey.set(k,el.cloneNode(true));});
+  const all=[...byKey.values()];
   if(!all.length){merging=false;return;}
   const keyOf=el=>el.dataset.ex||el.dataset.id||"";
   all.sort((a,b)=>{
@@ -2123,7 +2133,7 @@ document.getElementById('help-btn')?.addEventListener('click',()=>{
  // Also re-show unified grid on hash/menu nav
  addEventListener('hashchange',()=>{const p=(location.hash||'').slice(1);if(p==='ex'||p==='quiz'){exPick.hidden=false;}});
  // Observe ex-cards re-renders (e.g. after completing an exercise) to keep merged order
- const mo=new MutationObserver(()=>{if(qzGrid.children.length)mergeCards();});
+ const mo=new MutationObserver(()=>mergeCards());
  mo.observe(exGrid,{childList:true});
  mergeCards();
 })();
