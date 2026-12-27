@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สร้างใบสรุปจัดซื้อ / ใบเสนอราคา PDF | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เพิ่มรายการ-จำนวน-ราคา คำนวณยอดรวมและแปลงจำนวนเงินเป็นตัวหนังสือไทยให้อัตโนมัติ พร้อมพิมพ์ PDF — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-invoice-quote/">
+<meta property="og:title" content="สร้างใบสรุปจัดซื้อ / ใบเสนอราคา PDF | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="สรุปรายการจัดซื้อและใบเสนอราคาพร้อมพิมพ์ PDF — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-invoice-quote/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.ctrl{background:#fff;border:3px solid #1d1b2e;border-radius:18px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.btn{padding:8px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#1f9e8a;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn.yel{background:#ffd23f;color:#1d1b2e}
+.paper{background:#fff;border:2px solid #000;border-radius:8px;padding:28px 34px;color:#000}
+.paper h2{text-align:center;font:700 22px Sarabun,sans-serif;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1.5px solid #000;padding:7px 9px}
+th{background:#f1f5f9;text-align:center}
+td input{width:100%;border:0;font:15px Sarabun,sans-serif;background:transparent}
+.num{text-align:right}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.paper{border:0;padding:10mm 14mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🧾 ใบสรุปจัดซื้อ / ใบเสนอราคา PDF</h1></div>
+  <div class="ctrl no-print">
+    <button class="btn" id="b-add" type="button">➕ เพิ่มรายการ</button>
+    <button class="btn yel" id="b-print" type="button">🖨️ พิมพ์ / บันทึก PDF</button>
+  </div>
+  <div class="paper">
+    <h2><input id="title" value="ใบสรุปรายการจัดซื้อวัสดุอุปกรณ์" style="width:100%;border:0;text-align:center;font:700 22px Sarabun,sans-serif"></h2>
+    <div style="text-align:center;font-size:15px">หน่วยงาน: <input id="org" value="โรงเรียนบ้านแบง" style="border:0;border-bottom:1px dotted #000;width:220px;font:15px Sarabun,sans-serif"> &nbsp; วันที่: <input id="dt" style="border:0;border-bottom:1px dotted #000;width:180px;font:15px Sarabun,sans-serif"></div>
+    <table>
+      <thead><tr><th style="width:8%">ที่</th><th>รายการ</th><th style="width:14%">จำนวน</th><th style="width:18%">ราคา/หน่วย</th><th style="width:18%">รวมเงิน</th><th class="no-print" style="width:8%">ลบ</th></tr></thead>
+      <tbody id="tb"></tbody>
+      <tfoot>
+        <tr><td colspan="4"><b>รวมทั้งสิ้น (ตัวอักษร):</b> <span id="btxt"></span></td><td class="num"><b id="tot">0.00</b></td><td class="no-print"></td></tr>
+      </tfoot>
+    </table>
+    <div style="text-align:right;margin-top:34px">(ลงชื่อ).............................................. ผู้จัดทำ<br>(นายวุฒิศาสตร์ เทพอินแดง)</div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('dt').value=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+const NUM=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'], POS=['','สิบ','ร้อย','พัน','หมื่น','แสน','ล้าน'];
+function intTh(n){if(n===0)return '';const s=String(Math.floor(n));if(s.length>7)return intTh(Math.floor(n/1e6))+'ล้าน'+intTh(n%1e6);let o='';for(let i=0;i<s.length;i++){const d=+s[i],p=s.length-i-1;if(!d)continue;o+=p===1&&d===1?'สิบ':p===1&&d===2?'ยี่สิบ':p===0&&d===1&&s.length>1?'เอ็ด':NUM[d]+POS[p];}return o;}
+const btext=v=>{const n=Math.max(0,v||0),f=n.toFixed(2).split('.'),b=+f[0],st=+f[1];return (b?intTh(b)+'บาท':'ศูนย์บาท')+(st?intTh(st)+'สตางค์':'ถ้วน');};
+let rows=[{n:'กระดาษ A4 (รีม)',q:2,p:125},{n:'ปากกาไวท์บอร์ด',q:6,p:35},{n:'แฟ้มเอกสาร',q:5,p:40}];
+function render(){
+  $('tb').innerHTML=rows.map((r,i)=>`<tr><td style="text-align:center">${i+1}</td><td><input value="${r.n}" data-k="n" data-i="${i}"></td><td><input class="num" type="number" value="${r.q}" data-k="q" data-i="${i}"></td><td><input class="num" type="number" value="${r.p}" data-k="p" data-i="${i}"></td><td class="num">${(r.q*r.p).toLocaleString('th-TH',{minimumFractionDigits:2})}</td><td class="no-print" style="text-align:center"><button type="button" data-d="${i}" style="border:0;background:none;color:#e2492d;cursor:pointer;font-weight:700">✕</button></td></tr>`).join('');
+  const sum=rows.reduce((a,r)=>a+(r.q*r.p),0);
+  $('tot').textContent=sum.toLocaleString('th-TH',{minimumFractionDigits:2});
+  $('btxt').textContent=btext(sum);
+  $('tb').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{const i=+inp.dataset.i,k=inp.dataset.k;rows[i][k]=k==='n'?inp.value:+inp.value||0;const sum2=rows.reduce((a,r)=>a+(r.q*r.p),0);$('tot').textContent=sum2.toLocaleString('th-TH',{minimumFractionDigits:2});$('btxt').textContent=btext(sum2);inp.closest('tr').children[4].textContent=(rows[i].q*rows[i].p).toLocaleString('th-TH',{minimumFractionDigits:2});});
+  $('tb').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.d,1);render();});
+}
+$('b-add').onclick=()=>{rows.push({n:'รายการใหม่',q:1,p:0});render();};
+$('b-print').onclick=()=>window.print();render();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>

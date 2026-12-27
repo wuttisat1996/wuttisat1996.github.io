@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สร้างปฏิทินงาน / กำหนดส่งงานรายเดือน PDF | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เลือกเดือนและปี พ.ศ. พิมพ์โน้ตกิจกรรมลงแต่ละวัน บันทึกอัตโนมัติในเครื่อง และพิมพ์ติดบอร์ดห้องเรียนเป็น PDF — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-calendar-term/">
+<meta property="og:title" content="สร้างปฏิทินงาน / กำหนดส่งงานรายเดือน PDF | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="สร้างปฏิทินกิจกรรมและกำหนดส่งงานรายเดือน พิมพ์ PDF ติดบอร์ดห้องเรียน — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-calendar-term/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.45 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:1040px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.ctrl{background:#fff;border:3px solid #1d1b2e;border-radius:18px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+select,input{padding:8px 12px;border-radius:10px;border:2px solid #eadfc2;background:#fffaf0;font:600 14px Mitr,sans-serif}
+.btn{padding:8px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;font:600 14px Mitr,sans-serif;cursor:pointer}
+.paper{background:#fff;border:3px solid #1d1b2e;border-radius:16px;padding:16px;overflow-x:auto}
+.paper h2{text-align:center;font:600 24px Mitr,sans-serif;margin-bottom:10px;color:#1d1b2e}
+table{width:100%;border-collapse:collapse;min-width:660px;table-layout:fixed}
+th{background:#1d1b2e;color:#ffd23f;padding:8px;font:600 14px Mitr,sans-serif;border:1.5px solid #1d1b2e}
+td{border:1.5px solid #1d1b2e;vertical-align:top;height:86px;padding:5px;background:#fff}
+td.dim{background:#f8fafc}
+td .dn{font:600 13px Mitr,sans-serif;color:#e2492d}
+td div[contenteditable]{min-height:54px;font-size:12.5px;outline:none;margin-top:2px}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.paper{border:0;padding:4mm}td{height:76px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>📅 ปฏิทินงาน / กำหนดส่งงานรายเดือน PDF</h1></div>
+  <div class="ctrl no-print">
+    <select id="mo"></select>
+    <input id="yr" type="number" value="2569" min="2550" max="2600" style="width:94px;text-align:center">
+    <input id="title" value="ปฏิทินกิจกรรมและกำหนดส่งงาน" style="flex:1;min-width:190px">
+    <button class="btn" id="b-print" type="button">🖨️ พิมพ์ติดบอร์ด / PDF</button>
+  </div>
+  <div class="paper">
+    <h2 id="hdr"></h2>
+    <table>
+      <thead><tr><th>อาทิตย์</th><th>จันทร์</th><th>อังคาร</th><th>พุธ</th><th>พฤหัสบดี</th><th>ศุกร์</th><th>เสาร์</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const MONTHS=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+MONTHS.forEach((m,i)=>{$('mo').innerHTML+=`<option value="${i}"${i===new Date().getMonth()?' selected':''}>${m}</option>`;});
+$('yr').value=new Date().getFullYear()+543;
+function render(){
+  const m=+$('mo').value, be=+$('yr').value, ce=be-543;
+  $('hdr').textContent=`${$('title').value} — ${MONTHS[m]} พ.ศ. ${be}`;
+  const first=new Date(ce,m,1).getDay(), days=new Date(ce,m+1,0).getDate();
+  const key=`kd_cal_${ce}_${m}`;
+  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+  let h='', d=1;
+  for(let r=0;r<6;r++){
+    if(d>days)break;
+    h+='<tr>';
+    for(let c=0;c<7;c++){
+      if((r===0&&c<first)||d>days)h+='<td class="dim"></td>';
+      else{const cur=d++;h+=`<td><span class="dn">${cur}</span><div contenteditable="true" data-d="${cur}">${saved[cur]||''}</div></td>`;}
+    }
+    h+='</tr>';
+  }
+  $('tb').innerHTML=h;
+  $('tb').querySelectorAll('[data-d]').forEach(el=>el.oninput=()=>{
+    saved[el.dataset.d]=el.innerHTML;
+    try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
+  });
+}
+['mo','yr','title'].forEach(k=>$(k).addEventListener('input',render));
+$('b-print').onclick=()=>window.print();render();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
