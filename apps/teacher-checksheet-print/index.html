@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="สร้างใบเช็กชื่อและตารางติดตามส่งงานนักเรียน A4 แนวนอน เลือกจำนวนช่อง 10/15/20/30 วัน พร้อมพิมพ์ติดแฟ้มได้ทันที">
+<meta property="og:title" content="ใบเช็กชื่อ / ติดตามงาน A4 — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>ใบเช็กชื่อ / ติดตามงาน A4 — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Crect x='12' y='12' width='40' height='40' rx='6' fill='%23fffaf0'/%3E%3Cpath d='M20 26h24M20 36h24M20 46h16' stroke='%231d1b2e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1d1b2e;--muted:#635f78;--sun:#ffd23f;--border:#e9dfc4;--shadow:0 10px 26px rgba(29,27,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-l{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.brand b{display:block;color:var(--sun);font-size:15px}
+.brand span{font-size:11px;color:#d6d3e6}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:16px 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:14px;background:#fffaf0;color:var(--ink)}
+textarea{min-height:90px;margin-top:4px}
+.btn{margin-top:10px;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:9px 16px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.sheet-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}
+th,td{border:1px solid #333;padding:4px 5px;text-align:center}
+td.nm{text-align:left;white-space:nowrap;padding:4px 8px;min-width:155px}
+th{background:#f3f4f6}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  .top,.controls{display:none!important}
+  body{background:#fff;padding:0}
+  .wrap{max-width:100%;padding:0}
+  .card{border:0;box-shadow:none;padding:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-l">
+    <a class="back" href="../../#apps">← กลับคลัง</a>
+    <div class="brand"><b>📋 ใบเช็กชื่อ / ติดตามงาน A4</b><span>จัดตารางแนวนอนพร้อมพิมพ์ติดแฟ้มทันที</span></div>
+  </div>
+  <button class="ibtn" id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <section class="card controls">
+    <div class="row">
+      <div><label>หัวตาราง</label><input id="title" value="แบบบันทึกเวลาเรียน / ส่งงานประจำเดือน"></div>
+      <div><label>วิชา / ชั้นเรียน</label><input id="sub" value="วิชาดนตรี ชั้น ป.5 โรงเรียนบ้านแบง"></div>
+      <div><label>จำนวนช่องเช็ก</label>
+        <select id="cols">
+          <option value="10">10 ช่อง</option>
+          <option value="15">15 ช่อง</option>
+          <option value="20" selected>20 ช่อง (1 เดือน)</option>
+          <option value="30">30 ช่อง</option>
+        </select>
+      </div>
+    </div>
+    <label style="margin-top:8px">รายชื่อนักเรียน (บรรทัดละ 1 ชื่อ)</label>
+    <textarea id="names">เด็กชายสมชาย ใจดี
+เด็กหญิงมานี รักเรียน
+เด็กชายปิติ พากเพียร
+เด็กหญิงชูใจ สุขสันต์
+เด็กชายวีระ กล้าหาญ</textarea>
+    <button class="btn" onclick="window.print()" type="button">🖨 พิมพ์ A4 แนวนอน (PDF)</button>
+  </section>
+  <section class="card sheet-wrap">
+    <h2 id="ht" style="text-align:center;margin:0 0 2px;font-size:18px"></h2>
+    <p id="hs" style="text-align:center;margin:0 0 10px;font-size:13px;color:#333"></p>
+    <table id="tbl"></table>
+  </section>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  function render(){
+    const cols=Number($('cols').value)||20;
+    const names=$('names').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    $('ht').textContent=$('title').value;
+    $('hs').textContent=$('sub').value;
+    let th=`<thead><tr><th style="width:36px">ที่</th><th>ชื่อ - สกุล</th>`;
+    for(let i=1;i<=cols;i++)th+=`<th>${i}</th>`;
+    th+=`<th style="width:52px">รวม</th></tr></thead><tbody>`;
+    const tb=names.map((n,idx)=>`<tr><td>${idx+1}</td><td class="nm">${n}</td>${'<td></td>'.repeat(cols)}<td></td></tr>`).join('');
+    $('tbl').innerHTML=th+tb+'</tbody>';
+  }
+  ['title','sub','cols','names'].forEach(id=>$(id).addEventListener('input',render));
+  $('kd-app-fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();});
+  render();
+})();
+</script>
+</body>
+</html>

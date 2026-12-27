@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="แปลงโน้ตเพลงไทย (ด ร ม ฟ ซ ล ท) ↔ โน้ตสากล (C D E F G A B) ↔ ตัวเลข (1 2 3 4 5 6 7) พร้อมกดฟังเสียงเมโลดี้ได้ทันที">
+<meta property="og:title" content="แปลงโน้ตไทย ↔ สากล ↔ ตัวเลข — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>แปลงโน้ตไทย ↔ สากล ↔ ตัวเลข — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' font-weight='bold' fill='%23ffd23f'%3E%E0%B8%94=C%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1d1b2e;--muted:#635f78;--sun:#ffd23f;--sun-soft:#fff3c4;--coral:#e2492d;--border:#e9dfc4;--shadow:0 10px 26px rgba(29,27,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button,textarea{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-l{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.brand b{display:block;color:var(--sun);font-size:15px}
+.brand span{font-size:11px;color:#d6d3e6}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+textarea{width:100%;min-height:92px;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;font-size:18px;font-weight:700;background:#fffaf0;color:var(--ink);line-height:1.6}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.btn.alt{background:#fff;border:1.5px solid var(--border);box-shadow:none}
+.ref{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.ref div{background:var(--sun-soft);border:1px solid #f0da8a;border-radius:10px;padding:8px 4px;font-size:13px;font-weight:800}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-l">
+    <a class="back" href="../../#apps">← กลับคลัง</a>
+    <div class="brand"><b>🎵 แปลงโน้ตไทย ↔ สากล ↔ ตัวเลข</b><span>แปลงทั้งเพลงและกดฟังเสียงเมโลดี้ได้ทันที</span></div>
+  </div>
+  <button class="ibtn" id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <section class="card">
+    <div class="ref">
+      <div>ด = C = 1</div><div>ร = D = 2</div><div>ม = E = 3</div><div>ฟ = F = 4</div><div>ซ = G = 5</div><div>ล = A = 6</div><div>ท = B = 7</div>
+    </div>
+  </section>
+  <section class="card">
+    <label>วางโน้ตต้นฉบับ (พิมพ์ได้ทั้งไทย, สากล หรือตัวเลข คั่นด้วยเว้นวรรค)</label>
+    <textarea id="src">ด ร ม ด  ด ร ม ด  ม ฟ ซ  ม ฟ ซ</textarea>
+    <div class="btns">
+      <button class="btn" id="play" type="button">▶ เล่นฟังเสียง</button>
+      <button class="btn alt" id="stop" type="button">⏹ หยุด</button>
+    </div>
+  </section>
+  <section class="card">
+    <label>โน้ตไทย</label><textarea id="o-th" readonly></textarea>
+    <label style="margin-top:10px">โน้ตสากล (C major)</label><textarea id="o-en" readonly></textarea>
+    <label style="margin-top:10px">โน้ตตัวเลข (1–7)</label><textarea id="o-num" readonly></textarea>
+  </section>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const TH=['ด','ร','ม','ฟ','ซ','ล','ท'];
+  const EN=['C','D','E','F','G','A','B'];
+  const NM=['1','2','3','4','5','6','7'];
+  const FQ=[261.63,293.66,329.63,349.23,392.00,440.00,493.88];
+  let ac=null,timers=[];
+  function idx(tok){
+    const u=tok.trim().toUpperCase();
+    let i=TH.indexOf(u);if(i>=0)return i;
+    i=EN.indexOf(u);if(i>=0)return i;
+    i=NM.indexOf(u);if(i>=0)return i;
+    return -1;
+  }
+  function convert(){
+    const raw=$('src').value;
+    const conv=arr=>raw.replace(/[ดรมฟซลทA-Ga-g1-7]/g,m=>{const i=idx(m);return i>=0?arr[i]:m;});
+    $('o-th').value=conv(TH);$('o-en').value=conv(EN);$('o-num').value=conv(NM);
+  }
+  function stop(){timers.forEach(clearTimeout);timers=[];}
+  function play(){
+    stop();ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    const toks=$('src').value.match(/[ดรมฟซลทA-Ga-g1-7]/g)||[];
+    toks.forEach((t,k)=>{
+      const i=idx(t);if(i<0)return;
+      const tid=setTimeout(()=>{
+        const o=ac.createOscillator(),g=ac.createGain();
+        o.type='triangle';o.frequency.value=FQ[i];
+        g.gain.setValueAtTime(0.24,ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.32);
+        o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.34);
+      },k*340);
+      timers.push(tid);
+    });
+  }
+  $('src').oninput=convert;$('play').onclick=play;$('stop').onclick=stop;
+  $('kd-app-fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();});
+  convert();
+})();
+</script>
+</body>
+</html>

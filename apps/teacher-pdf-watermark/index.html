@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="ใส่ลายน้ำข้อความภาษาไทยเฉียงโปร่งแสงลงทุกหน้าของไฟล์ PDF เช่น สำเนาถูกต้อง ลับเฉพาะ หรือชื่อโรงเรียน แล้วบันทึกเป็นไฟล์ PDF ใหม่ฟรีในเบราว์เซอร์">
+<meta property="og:title" content="ใส่ลายน้ำลง PDF — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>ใส่ลายน้ำลง PDF — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Crect x='14' y='10' width='36' height='44' rx='5' fill='%23fffaf0'/%3E%3Cpath d='M20 40L44 20' stroke='%23e2492d' stroke-width='5' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1d1b2e;--muted:#635f78;--sun:#ffd23f;--coral:#e2492d;--border:#e9dfc4;--shadow:0 10px 26px rgba(29,27,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-l{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.brand b{display:block;color:var(--sun);font-size:15px}
+.brand span{font-size:11px;color:#d6d3e6}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 4px}
+input[type=text],input[type=number],select{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:9px 11px;font-size:14px;background:#fffaf0;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:#fff3c4;border:1px solid #f0da8a;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.preview{margin:16px 0;height:200px;background:#fff;border:2px dashed var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.preview span{font-weight:800;white-space:nowrap;user-select:none}
+.btn{width:100%;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:12px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-l">
+    <a class="back" href="../../#apps">← กลับคลัง</a>
+    <div class="brand"><b>🖋️ ใส่ลายน้ำลง PDF</b><span>ประทับข้อความไทยโปร่งแสงทับทุกหน้า PDF</span></div>
+  </div>
+  <button class="ibtn" id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <section class="card">
+    <label>เลือกไฟล์ PDF</label>
+    <input id="file" type="file" accept="application/pdf,.pdf">
+    <label>ข้อความลายน้ำ</label>
+    <input id="txt" type="text" value="สำเนาถูกต้อง">
+    <div class="presets">
+      <button class="chip" type="button" data-t="สำเนาถูกต้อง">สำเนาถูกต้อง</button>
+      <button class="chip" type="button" data-t="ลับเฉพาะ">ลับเฉพาะ</button>
+      <button class="chip" type="button" data-t="ฉบับร่าง (DRAFT)">ฉบับร่าง (DRAFT)</button>
+      <button class="chip" type="button" data-t="โรงเรียนบ้านแบง">โรงเรียนบ้านแบง</button>
+      <button class="chip" type="button" data-t="ใช้เฉพาะราชการเท่านั้น">ใช้เฉพาะราชการเท่านั้น</button>
+    </div>
+    <div class="row">
+      <div><label>ขนาดตัวอักษร</label><input id="size" type="number" min="16" max="140" value="56"></div>
+      <div><label>ความโปร่งแสง (%)</label><input id="alpha" type="number" min="5" max="80" value="25"></div>
+      <div><label>มุมเอียง (องศา)</label><input id="angle" type="number" min="-80" max="80" value="-32"></div>
+      <div><label>สีลายน้ำ</label><input id="col" type="color" value="#e2492d" style="width:100%;height:40px;border:1.5px solid var(--border);border-radius:10px;padding:2px"></div>
+    </div>
+    <label><input id="repeat" type="checkbox" checked> วางลายน้ำเต็มหน้าแบบตารางซ้ำ (ป้องกันการครอบตัด)</label>
+    <div class="preview"><span id="prev">สำเนาถูกต้อง</span></div>
+    <button class="btn" id="go" type="button" disabled>⬇ ใส่ลายน้ำและบันทึก PDF</button>
+    <p id="status" style="margin:10px 0 0;font-size:13px;color:var(--muted);text-align:center"></p>
+  </section>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  let raw=null,fname='watermarked.pdf';
+  function updPrev(){
+    const s=$('prev');
+    s.textContent=$('txt').value||'ลายน้ำ';
+    s.style.color=$('col').value;
+    s.style.opacity=(Number($('alpha').value)||25)/100;
+    s.style.fontSize=Math.min(64,Math.max(16,(Number($('size').value)||56)*0.75))+'px';
+    s.style.transform=`rotate(${Number($('angle').value)||-32}deg)`;
+  }
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('txt').value=b.dataset.t;updPrev();});
+  ['txt','size','alpha','angle','col'].forEach(id=>$(id).addEventListener('input',updPrev));
+  $('file').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    raw=new Uint8Array(await f.arrayBuffer());
+    fname=f.name.replace(/\.pdf$/i,'')+'-watermark.pdf';
+    $('go').disabled=false;
+    $('status').textContent=`พร้อมประมวลผล: ${f.name}`;
+  });
+  $('go').onclick=async()=>{
+    if(!raw||!window.PDFLib)return;
+    $('go').disabled=true;$('status').textContent='กำลังประทับลายน้ำ...';
+    try{
+      if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+      const doc=await PDFLib.PDFDocument.load(raw);
+      const txt=$('txt').value||'สำเนาถูกต้อง';
+      const sz=Number($('size').value)||56;
+      const al=(Number($('alpha').value)||25)/100;
+      const ang=(Number($('angle').value)||-32)*Math.PI/180;
+      const col=$('col').value;
+      const rep=$('repeat').checked;
+      for(const p of doc.getPages()){
+        const {width,height}=p.getSize();
+        const c=document.createElement('canvas');c.width=Math.round(width*1.6);c.height=Math.round(height*1.6);
+        const ctx=c.getContext('2d');
+        ctx.scale(1.6,1.6);
+        ctx.fillStyle=col;ctx.globalAlpha=al;
+        ctx.font=`800 ${sz}px "Noto Sans Thai",sans-serif`;
+        ctx.textAlign='center';ctx.textBaseline='middle';
+        if(rep){
+          for(let y=height*0.18;y<height;y+=height*0.28){
+            for(let x=width*0.25;x<width;x+=width*0.5){
+              ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillText(txt,0,0);ctx.restore();
+            }
+          }
+        }else{
+          ctx.save();ctx.translate(width/2,height/2);ctx.rotate(ang);ctx.fillText(txt,0,0);ctx.restore();
+        }
+        const bytes=await fetch(c.toDataURL('image/png')).then(r=>r.arrayBuffer());
+        const img=await doc.embedPng(bytes);
+        p.drawImage(img,{x:0,y:0,width,height});
+      }
+      const b=await doc.save();
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));a.download=fname;a.click();
+      $('status').textContent='✓ บันทึก PDF พร้อมลายน้ำเรียบร้อย!';
+    }catch(err){$('status').textContent='เกิดข้อผิดพลาด: '+err.message;}
+    finally{$('go').disabled=false;}
+  };
+  $('kd-app-fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();});
+  updPrev();
+})();
+</script>
+</body>
+</html>

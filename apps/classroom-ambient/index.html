@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="เปิดเสียงบรรยากาศห้องเรียนช่วยเพิ่มสมาธิ ผสมเสียงฝนตก ลมทะเล White/Pink/Brown Noise ด้วย Web Audio พร้อมตัวตั้งเวลาปิดอัตโนมัติ">
+<meta property="og:title" content="เสียงบรรยากาศห้องเรียน / โฟกัส — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>เสียงบรรยากาศห้องเรียน / โฟกัส — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ffd23f' stroke-width='4'/%3E%3Cpath d='M26 24v16l14-8z' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1d1b2e;--muted:#635f78;--sun:#ffd23f;--coral:#e2492d;--border:#e9dfc4;--shadow:0 10px 26px rgba(29,27,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button,select{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-l{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.brand b{display:block;color:var(--sun);font-size:15px}
+.brand span{font-size:11px;color:#d6d3e6}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.ch{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.ch:last-of-type{border-bottom:0}
+.ch b{min-width:130px;font-size:15px}
+.ch input[type=range]{flex:1;accent-color:var(--coral)}
+.ch span{width:42px;text-align:right;font-weight:800;font-size:13px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:10px 18px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.btn.alt{background:#fff;border:1.5px solid var(--border);box-shadow:none}
+select{border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;background:#fffaf0;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-l">
+    <a class="back" href="../../#apps">← กลับคลัง</a>
+    <div class="brand"><b>🎧 เสียงบรรยากาศห้องเรียน / โฟกัส</b><span>ผสมเสียงฝน คลื่น ลม พัดลม พร้อมตั้งเวลาปิด</span></div>
+  </div>
+  <button class="ibtn" id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <section class="card">
+    <div class="ch"><b>🌧 เสียงฝนตก</b><input type="range" min="0" max="100" value="40" data-ch="rain"><span>40%</span></div>
+    <div class="ch"><b>🌊 คลื่นทะเล</b><input type="range" min="0" max="100" value="0" data-ch="wave"><span>0%</span></div>
+    <div class="ch"><b>🍃 เสียงลมเบาๆ</b><input type="range" min="0" max="100" value="0" data-ch="wind"><span>0%</span></div>
+    <div class="ch"><b>🌀 เสียงพัดลม (Brown)</b><input type="range" min="0" max="100" value="20" data-ch="brown"><span>20%</span></div>
+    <div class="ch"><b>📻 White Noise</b><input type="range" min="0" max="100" value="0" data-ch="white"><span>0%</span></div>
+    <div class="bar">
+      <button class="btn" id="toggle" type="button">▶ เริ่มเปิดเสียง</button>
+      <button class="btn alt" id="mute" type="button">🔇 ปิดทั้งหมด</button>
+      <select id="timer">
+        <option value="0">ไม่ตั้งเวลาปิด</option>
+        <option value="15">ปิดใน 15 นาที</option>
+        <option value="30">ปิดใน 30 นาที</option>
+        <option value="60">ปิดใน 60 นาที</option>
+      </select>
+      <span id="left" style="font-weight:800;color:var(--coral);font-size:14px"></span>
+    </div>
+  </section>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  let ac=null,nodes={},playing=false,tid=null,endAt=0;
+  function makeNoise(type){
+    const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+    let last=0;
+    for(let i=0;i<len;i++){
+      const w=Math.random()*2-1;
+      if(type==='brown'){d[i]=(last+0.02*w)/1.02;last=d[i];d[i]*=3.2;}
+      else d[i]=w*0.5;
+    }
+    const src=ac.createBufferSource();src.buffer=buf;src.loop=true;return src;
+  }
+  function start(){
+    if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    if(playing)return;
+    const cfg={rain:{t:'white',f:'bandpass',hz:1200,q:0.7},wave:{t:'brown',f:'lowpass',hz:320,q:1},wind:{t:'white',f:'bandpass',hz:480,q:1.8},brown:{t:'brown',f:'lowpass',hz:220,q:0.7},white:{t:'white',f:'lowpass',hz:4500,q:0.5}};
+    Object.entries(cfg).forEach(([k,c])=>{
+      const src=makeNoise(c.t),fil=ac.createBiquadFilter(),g=ac.createGain();
+      fil.type=c.f;fil.frequency.value=c.hz;fil.Q.value=c.q;
+      const val=Number(document.querySelector(`[data-ch="${k}"]`).value)/100;
+      g.gain.value=val*0.45;
+      src.connect(fil);fil.connect(g);g.connect(ac.destination);src.start();
+      nodes[k]={src,g};
+    });
+    playing=true;$('toggle').textContent='⏸ หยุดเสียง';
+    const min=Number($('timer').value);
+    if(min>0){endAt=Date.now()+min*60000;clearInterval(tid);tid=setInterval(()=>{const left=Math.max(0,endAt-Date.now());if(!left){stop();$('left').textContent='ครบเวลาแล้ว';}else{$('left').textContent=`เหลือ ${Math.ceil(left/60000)} นาที`;}},1000);}
+  }
+  function stop(){
+    Object.values(nodes).forEach(n=>{try{n.src.stop();}catch(e){}});
+    nodes={};playing=false;clearInterval(tid);$('left').textContent='';$('toggle').textContent='▶ เริ่มเปิดเสียง';
+  }
+  document.querySelectorAll('[data-ch]').forEach(el=>el.addEventListener('input',()=>{
+    el.nextElementSibling.textContent=el.value+'%';
+    if(nodes[el.dataset.ch])nodes[el.dataset.ch].g.gain.value=(Number(el.value)/100)*0.45;
+  }));
+  $('toggle').onclick=()=>playing?stop():start();
+  $('mute').onclick=()=>{document.querySelectorAll('[data-ch]').forEach(el=>{el.value=0;el.nextElementSibling.textContent='0%';if(nodes[el.dataset.ch])nodes[el.dataset.ch].g.gain.value=0;});};
+  $('kd-app-fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();});
+})();
+</script>
+</body>
+</html>

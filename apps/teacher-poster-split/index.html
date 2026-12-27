@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="ตัดแบ่งรูปภาพเป็นโปสเตอร์ต่อแผ่น A4 (2×2, 3×3, 2×3, 4×2) พร้อมพิมพ์เป็น PDF นำไปต่อกันติดบอร์ดขนาดใหญ่ในห้องเรียน">
+<meta property="og:title" content="แบ่งรูปเป็นโปสเตอร์ต่อแผ่น A4 — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>แบ่งรูปเป็นโปสเตอร์ต่อแผ่น A4 — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Crect x='14' y='14' width='16' height='16' rx='2' fill='%23ffd23f'/%3E%3Crect x='34' y='14' width='16' height='16' rx='2' fill='%23e2492d'/%3E%3Crect x='14' y='34' width='16' height='16' rx='2' fill='%23fffaf0'/%3E%3Crect x='34' y='34' width='16' height='16' rx='2' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1d1b2e;--muted:#635f78;--sun:#ffd23f;--coral:#e2492d;--border:#e9dfc4;--shadow:0 10px 26px rgba(29,27,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-l{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.brand b{display:block;color:var(--sun);font-size:15px}
+.brand span{font-size:11px;color:#d6d3e6}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:14px;background:#fffaf0;color:var(--ink)}
+.preview{margin:16px 0;text-align:center;background:#f5f0e2;border-radius:14px;padding:14px}
+canvas{max-width:100%;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.btn{width:100%;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:12px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.btn:disabled{opacity:.45}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-l">
+    <a class="back" href="../../#apps">← กลับคลัง</a>
+    <div class="brand"><b>✂️ แบ่งรูปเป็นโปสเตอร์ต่อแผ่น A4</b><span>หั่นภาพเป็นตาราง 2×2 / 3×3 เพื่อพิมพ์ติดบอร์ดใหญ่</span></div>
+  </div>
+  <button class="ibtn" id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <section class="card">
+    <label>เลือกรูปภาพ (JPG / PNG / WebP)</label>
+    <input id="file" type="file" accept="image/*">
+    <div class="row">
+      <div><label>จำนวนคอลัมน์ (แนวนอน)</label><input id="cols" type="number" min="1" max="6" value="2"></div>
+      <div><label>จำนวนแถว (แนวตั้ง)</label><input id="rows" type="number" min="1" max="6" value="2"></div>
+      <div><label>แนวกระดาษ A4</label>
+        <select id="ori">
+          <option value="p">แนวตั้ง (Portrait)</option>
+          <option value="l">แนวนอน (Landscape)</option>
+        </select>
+      </div>
+    </div>
+    <div class="preview"><canvas id="pv" width="480" height="300"></canvas></div>
+    <button class="btn" id="go" type="button" disabled>⬇ สร้างไฟล์ PDF ต่อแผ่น</button>
+  </section>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  let img=null;
+  function drawPv(){
+    const c=$('pv'),ctx=c.getContext('2d');
+    if(!img){ctx.fillStyle='#eee4c8';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#635f78';ctx.font='700 18px "Noto Sans Thai",sans-serif';ctx.textAlign='center';ctx.fillText('เลือกรูปภาพเพื่อดูแนวตัด',c.width/2,c.height/2);return;}
+    const maxW=680,scale=Math.min(1,maxW/img.width);
+    c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+    ctx.drawImage(img,0,0,c.width,c.height);
+    const cols=Math.max(1,Number($('cols').value)||2),rows=Math.max(1,Number($('rows').value)||2);
+    ctx.strokeStyle='#e2492d';ctx.lineWidth=3;ctx.setLineDash([8,6]);
+    for(let i=1;i<cols;i++){const x=c.width*i/cols;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,c.height);ctx.stroke();}
+    for(let j=1;j<rows;j++){const y=c.height*j/rows;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(c.width,y);ctx.stroke();}
+    ctx.setLineDash([]);
+    ctx.font='800 18px "Noto Sans Thai",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    let n=1;
+    for(let r=0;r<rows;r++)for(let col=0;col<cols;col++){
+      const cx=c.width*(col+0.5)/cols,cy=c.height*(r+0.5)/rows;
+      ctx.fillStyle='rgba(29,27,46,.65)';ctx.beginPath();ctx.arc(cx,cy,18,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#ffd23f';ctx.fillText(n++,cx,cy+1);
+    }
+  }
+  $('file').onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const im=new Image();im.onload=()=>{img=im;$('go').disabled=false;drawPv();};im.src=URL.createObjectURL(f);
+  };
+  ['cols','rows'].forEach(id=>$(id).addEventListener('input',drawPv));
+  $('go').onclick=async()=>{
+    if(!img||!window.PDFLib)return;
+    $('go').disabled=true;$('go').textContent='กำลังสร้าง PDF...';
+    try{
+      const cols=Math.max(1,Number($('cols').value)||2),rows=Math.max(1,Number($('rows').value)||2);
+      const pw=$('ori').value==='p'?595.28:841.89, ph=$('ori').value==='p'?841.89:595.28;
+      const doc=await PDFLib.PDFDocument.create();
+      const tw=img.width/cols, th=img.height/rows;
+      for(let r=0;r<rows;r++)for(let col=0;col<cols;col++){
+        const c=document.createElement('canvas');c.width=Math.round(tw);c.height=Math.round(th);
+        c.getContext('2d').drawImage(img,col*tw,r*th,tw,th,0,0,c.width,c.height);
+        const bytes=await fetch(c.toDataURL('image/jpeg',0.92)).then(x=>x.arrayBuffer());
+        const emb=await doc.embedJpg(bytes);
+        const p=doc.addPage([pw,ph]);
+        const pad=18,aw=pw-pad*2,ah=ph-pad*2;
+        const sc=Math.min(aw/tw,ah/th);
+        const dw=tw*sc,dh=th*sc;
+        p.drawImage(emb,{x:(pw-dw)/2,y:(ph-dh)/2,width:dw,height:dh});
+      }
+      const b=await doc.save();
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));a.download=`poster-${cols}x${rows}.pdf`;a.click();
+    }finally{$('go').disabled=false;$('go').textContent='⬇ สร้างไฟล์ PDF ต่อแผ่น';}
+  };
+  $('kd-app-fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();});
+  drawPv();
+})();
+</script>
+</body>
+</html>

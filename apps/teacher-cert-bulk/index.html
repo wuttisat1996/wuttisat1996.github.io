@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="สร้างเกียรติบัตรจำนวนมากจากรายชื่อนักเรียนทีเดียว เลือกกรอบ 3 สไตล์ แล้วกดพิมพ์เป็น PDF แยกหน้าละ 1 ใบได้ทันที">
+<meta property="og:title" content="สร้างเกียรติบัตรกลุ่มจากรายชื่อ — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>สร้างเกียรติบัตรกลุ่มจากรายชื่อ — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Crect x='10' y='16' width='44' height='32' rx='4' fill='%23fffaf0' stroke='%23ffd23f' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23e2492d'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1d1b2e;--muted:#635f78;--sun:#ffd23f;--coral:#e2492d;--border:#e9dfc4;--shadow:0 10px 26px rgba(29,27,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Sarabun",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-l{display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.brand b{display:block;color:var(--sun);font-size:15px}
+.brand span{font-size:11px;color:#d6d3e6}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:16px 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 4px}
+input,select,textarea{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;font-size:14px;background:#fffaf0;color:var(--ink)}
+textarea{min-height:110px}
+.btn{margin-top:12px;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:10px 18px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.cert{background:#fff;margin:0 auto 18px;padding:40px 44px;text-align:center;position:relative;max-width:900px;aspect-ratio:1.414/1;display:flex;flex-direction:column;justify-content:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.cert.gold{border:14px double #b8860b;background:linear-gradient(180deg,#fffef9,#fff9e6)}
+.cert.navy{border:12px solid #1d1b2e;outline:4px solid #ffd23f;outline-offset:-20px}
+.cert.coral{border:12px solid #e2492d;border-radius:18px;background:#fffaf5}
+.cert h2{margin:0;font-size:26px;color:#1d1b2e}
+.cert .nm{font-size:40px;font-weight:800;color:#b8860b;margin:10px 0}
+.cert.navy .nm{color:#1d1b2e}
+.cert.coral .nm{color:#e2492d}
+.sig{margin-top:26px;font-size:15px}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  .top,.controls{display:none!important}
+  body{background:#fff;padding:0}
+  .wrap{max-width:100%;padding:0}
+  .cert{max-width:100%;width:297mm;height:210mm;margin:0;box-shadow:none;page-break-after:always}
+  .cert:last-child{page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-l">
+    <a class="back" href="../../#apps">← กลับคลัง</a>
+    <div class="brand"><b>🎓 สร้างเกียรติบัตรกลุ่มจากรายชื่อ</b><span>วางรายชื่อทีเดียว พิมพ์แยกหน้าละ 1 ใบ</span></div>
+  </div>
+  <button class="ibtn" id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <section class="card controls">
+    <div class="row">
+      <div><label>ชื่อโรงเรียน / หน่วยงาน</label><input id="org" value="โรงเรียนบ้านแบง"></div>
+      <div><label>ข้อความรายการ / รางวัล</label><input id="desc" value="ได้เข้าร่วมกิจกรรมพัฒนาทักษะดนตรีและเทคโนโลยี ประจำปีการศึกษา 2569"></div>
+      <div><label>วันที่มอบ</label><input id="dt" value="ให้ไว้ ณ วันที่ 27 ธันวาคม พ.ศ. 2569"></div>
+      <div><label>ผู้ลงนาม</label><input id="sign" value="(นายวุฒิศาสตร์ เทพอินแดง)  ครูชำนาญการ"></div>
+      <div><label>สไตล์กรอบ</label>
+        <select id="theme">
+          <option value="gold">กรอบทองราชการ</option>
+          <option value="navy">กรมท่า–เหลืองสดใส</option>
+          <option value="coral">ส้มคอรัลโมเดิร์น</option>
+        </select>
+      </div>
+    </div>
+    <label>รายชื่อนักเรียน (บรรทัดละ 1 ชื่อ)</label>
+    <textarea id="names">เด็กชายสมชาย ใจดี
+เด็กหญิงมานี รักเรียน
+เด็กชายปิติ พากเพียร</textarea>
+    <button class="btn" onclick="window.print()" type="button">🖨 พิมพ์เกียรติบัตรทั้งหมด (PDF)</button>
+  </section>
+  <div id="list"></div>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  function render(){
+    const org=$('org').value, desc=$('desc').value, dt=$('dt').value, sign=$('sign').value, th=$('theme').value;
+    const names=$('names').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    $('list').innerHTML=names.map(n=>`<section class="cert ${th}">
+      <div style="font-size:18px;font-weight:700">${org}</div>
+      <h2>เกียรติบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า</h2>
+      <div class="nm">${n}</div>
+      <div style="font-size:19px;max-width:760px;margin:0 auto;line-height:1.6">${desc}</div>
+      <div style="font-size:16px;color:#444;margin-top:6px">${dt}</div>
+      <div class="sig"><div style="margin-bottom:6px">....................................................</div><b>${sign}</b></div>
+    </section>`).join('');
+  }
+  ['org','desc','dt','sign','theme','names'].forEach(id=>$(id).addEventListener('input',render));
+  $('kd-app-fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();});
+  render();
+})();
+</script>
+</body>
+</html>
