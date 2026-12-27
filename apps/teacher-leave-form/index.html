@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สร้างใบลาป่วย / ลากิจราชการ PDF | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="กรอกข้อมูลแล้วจัดหน้าใบลาป่วย/ลากิจ/ลาคลอดตามแบบราชการพร้อมช่องลงนาม พิมพ์เป็น PDF ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-leave-form/">
+<meta property="og:title" content="สร้างใบลาป่วย / ลากิจราชการ PDF | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="สร้างใบลาป่วย/ลากิจราชการพร้อมพิมพ์ PDF ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-leave-form/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.55 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:1100px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.layout{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:#fff;border:3px solid #1d1b2e;border-radius:20px;padding:16px;box-shadow:0 10px 24px rgba(29,27,46,.1)}
+label{display:block;font:600 13px Mitr,sans-serif;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:7px 10px;border-radius:10px;border:2px solid #eadfc2;background:#fffaf0;font:14.5px Sarabun,sans-serif}
+.btn{margin-top:12px;width:100%;padding:10px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;font:600 14.5px Mitr,sans-serif;cursor:pointer}
+.paper{background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:40px 46px;color:#000;font:16px/1.85 Sarabun,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.1)}
+.paper h2{text-align:center;font:700 24px Sarabun,sans-serif;margin-bottom:12px}
+.right{text-align:right}
+.ind{text-indent:2cm;margin-top:8px;text-align:justify}
+.sign{margin-top:34px;margin-left:52%;text-align:center}
+.order{margin-top:36px;border-top:1.5px dashed #94a3b8;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:15px}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.layout{display:block}.paper{border:0;box-shadow:none;padding:14mm 18mm}}
+@media(max-width:860px){.layout,.order{grid-template-columns:1fr}.paper{padding:22px}.sign{margin-left:15%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>📝 สร้างใบลาป่วย / ลากิจราชการ PDF</h1></div>
+  <div class="layout">
+    <div class="panel no-print">
+      <label>ประเภทการลา</label><select id="type"><option>ลาป่วย</option><option>ลากิจส่วนตัว</option><option>ลาคลอดบุตร</option></select>
+      <label>เขียนที่</label><input id="place" value="โรงเรียนบ้านแบง">
+      <label>วันที่</label><input id="dt">
+      <label>เรียน</label><input id="to" value="ผู้อำนวยการโรงเรียนบ้านแบง">
+      <label>ชื่อ-สกุล</label><input id="name" value="นายวุฒิศาสตร์ เทพอินแดง">
+      <label>ตำแหน่ง / สังกัด</label><input id="pos" value="ครูชำนาญการ โรงเรียนบ้านแบง">
+      <label>ตั้งแต่วันที่</label><input id="from" value="...">
+      <label>ถึงวันที่</label><input id="until" value="...">
+      <label>รวมจำนวน (วัน)</label><input id="days" value="1">
+      <label>เหตุผล</label><input id="reason" value="มีอาการป่วยไข้หวัด">
+      <label>ติดต่อได้ที่ (เบอร์โทร/ที่อยู่)</label><input id="tel" value="08x-xxx-xxxx">
+      <button class="btn" id="b-print" type="button">🖨️ พิมพ์ใบลา / บันทึก PDF</button>
+    </div>
+    <div class="paper">
+      <h2>แบบใบ<span id="o-type">ลาป่วย</span></h2>
+      <div class="right">เขียนที่ <span id="o-place"></span><br>วันที่ <span id="o-dt"></span></div>
+      <div style="margin-top:10px"><b>เรื่อง</b> &nbsp;ขอ<span id="o-type2">ลาป่วย</span></div>
+      <div><b>เรียน</b> &nbsp;<span id="o-to"></span></div>
+      <div class="ind">ข้าพเจ้า <b id="o-name"></b> ตำแหน่ง <span id="o-pos"></span> ขอ<span id="o-type3">ลาป่วย</span>เนื่องจาก <span id="o-reason"></span> ตั้งแต่วันที่ <span id="o-from"></span> ถึงวันที่ <span id="o-until"></span> มีกำหนด <b id="o-days"></b> วัน ในระหว่างลาจะติดต่อข้าพเจ้าได้ที่ <span id="o-tel"></span></div>
+      <div class="ind">จึงเรียนมาเพื่อโปรดพิจารณาอนุญาต</div>
+      <div class="sign">ขอแสดงความนับถือ<br><br>(ลงชื่อ)..............................................<br>(<span id="o-name2"></span>)</div>
+      <div class="order">
+        <div><b>ความเห็นผู้บังคับบัญชา</b><br>☐ เห็นควรอนุญาต &nbsp; ☐ ไม่เห็นควรอนุญาต<br><br>(ลงชื่อ)...................................<br>วันที่ ......./......./.......</div>
+        <div><b>คำสั่ง</b><br>☐ อนุญาต &nbsp; ☐ ไม่อนุญาต<br><br>(ลงชื่อ)...................................<br>ผู้อำนวยการโรงเรียน</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('dt').value=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+const KEYS=['type','place','dt','to','name','pos','from','until','days','reason','tel'];
+function sync(){
+  KEYS.forEach(k=>{const el=$('o-'+k);if(el)el.textContent=$(k).value;});
+  $('o-type2').textContent=$('type').value;$('o-type3').textContent=$('type').value;$('o-name2').textContent=$('name').value;
+}
+KEYS.forEach(k=>$(k).addEventListener('input',sync));
+$('b-print').onclick=()=>window.print();sync();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>

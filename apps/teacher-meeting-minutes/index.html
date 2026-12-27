@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สร้างรายงานการประชุม PDF | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="กรอกหัวข้อ วันเวลา ผู้เข้าร่วม วาระที่ 1-5 และมติที่ประชุม จัดหน้ารายงานการประชุมเรียบร้อยพร้อมพิมพ์ PDF ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-meeting-minutes/">
+<meta property="og:title" content="สร้างรายงานการประชุม PDF | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="จัดหน้ารายงานการประชุมโรงเรียนพร้อมพิมพ์เป็น PDF ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-meeting-minutes/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.55 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:1100px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.layout{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:#fff;border:3px solid #1d1b2e;border-radius:20px;padding:16px;box-shadow:0 10px 24px rgba(29,27,46,.1)}
+label{display:block;font:600 12.5px Mitr,sans-serif;margin:8px 0 3px}
+input,textarea{width:100%;padding:7px 10px;border-radius:10px;border:2px solid #eadfc2;background:#fffaf0;font:14px/1.45 Sarabun,sans-serif}
+textarea{min-height:58px;resize:vertical}
+.btn{margin-top:12px;width:100%;padding:10px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;font:600 14.5px Mitr,sans-serif;cursor:pointer}
+.paper{background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:34px 42px;color:#000;font:15px/1.75 Sarabun,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.1)}
+.paper h2{text-align:center;font:700 22px Sarabun,sans-serif}
+.sec{margin-top:10px}.sec b{display:block;font-weight:700}.sec div{white-space:pre-wrap;padding-left:16px}
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;margin-top:34px}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.layout{display:block}.paper{border:0;box-shadow:none;padding:12mm 16mm}}
+@media(max-width:860px){.layout,.signs{grid-template-columns:1fr}.paper{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>📋 สร้างรายงานการประชุม PDF</h1></div>
+  <div class="layout">
+    <div class="panel no-print">
+      <label>ชื่อการประชุม</label><input id="title" value="รายงานการประชุมคณะครู ครั้งที่ 1/2569">
+      <label>วันที่ / เวลา</label><input id="dt" value="วันที่ 27 ธันวาคม 2569 เวลา 15.30–16.30 น.">
+      <label>สถานที่</label><input id="place" value="ห้องประชุมโรงเรียนบ้านแบง">
+      <label>ผู้เข้าร่วมประชุม</label><textarea id="att">ผู้อำนวยการโรงเรียนและคณะครูทั้งหมด 15 ท่าน</textarea>
+      <label>วาระที่ 1 เรื่องที่ประธานแจ้งให้ทราบ</label><textarea id="a1">- แจ้งกำหนดการจัดกิจกรรมเปิดบ้านวิชาการ</textarea>
+      <label>วาระที่ 2 เรื่องรับรองรายงานการประชุม</label><textarea id="a2">- ที่ประชุมรับรองรายงานการประชุมครั้งที่ผ่านมา</textarea>
+      <label>วาระที่ 3 เรื่องสืบเนื่อง / เพื่อพิจารณา</label><textarea id="a3">- พิจารณาตารางสอนและเวรประจำวัน</textarea>
+      <label>วาระที่ 4 เรื่องอื่นๆ & มติที่ประชุม</label><textarea id="a4">- มอบหมายงานฝ่ายวิชาการดำเนินการตามแผน</textarea>
+      <label>ผู้จดรายงาน</label><input id="sec" value="นายวุฒิศาสตร์ เทพอินแดง">
+      <button class="btn" id="b-print" type="button">🖨️ พิมพ์รายงาน / บันทึก PDF</button>
+    </div>
+    <div class="paper">
+      <h2 id="o-title"></h2>
+      <div style="text-align:center;margin-bottom:12px"><span id="o-dt"></span><br>ณ <span id="o-place"></span></div>
+      <div class="sec"><b>ผู้เข้าร่วมประชุม</b><div id="o-att"></div></div>
+      <div class="sec"><b>วาระที่ 1 เรื่องที่ประธานแจ้งให้ทราบ</b><div id="o-a1"></div></div>
+      <div class="sec"><b>วาระที่ 2 เรื่องรับรองรายงานการประชุม</b><div id="o-a2"></div></div>
+      <div class="sec"><b>วาระที่ 3 เรื่องสืบเนื่อง / เพื่อพิจารณา</b><div id="o-a3"></div></div>
+      <div class="sec"><b>วาระที่ 4 เรื่องอื่นๆ & มติที่ประชุม</b><div id="o-a4"></div></div>
+      <div class="signs">
+        <div>(ลงชื่อ)...................................<br>(<span id="o-sec"></span>)<br>ผู้จดรายงานการประชุม</div>
+        <div>(ลงชื่อ)...................................<br>(...................................)<br>ประธานที่ประชุม</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id), K=['title','dt','place','att','a1','a2','a3','a4','sec'];
+function sync(){K.forEach(k=>$('o-'+k).textContent=$(k).value);}
+K.forEach(k=>$(k).addEventListener('input',sync));$('b-print').onclick=()=>window.print();sync();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สร้างป้ายชื่อนักเรียน / ป้ายตั้งโต๊ะสอบ PDF | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="วางรายชื่อนักเรียนแล้วจัดป้ายชื่อเรียงสวยงาม 8 ป้ายต่อหน้า A4 พร้อมเส้นประสำหรับตัดแจก — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-name-tags/">
+<meta property="og:title" content="สร้างป้ายชื่อนักเรียน / ป้ายตั้งโต๊ะสอบ PDF | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="สร้างป้ายชื่อนักเรียน A4 พร้อมเส้นประสำหรับตัดแจก — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-name-tags/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.ctrl{background:#fff;border:3px solid #1d1b2e;border-radius:20px;padding:16px;margin-bottom:14px}
+textarea,input{width:100%;padding:8px 12px;border-radius:10px;border:2px solid #eadfc2;background:#fffaf0;font:15px Sarabun,sans-serif}
+textarea{min-height:110px;margin:8px 0}
+.btn{padding:9px 18px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;font:600 14px Mitr,sans-serif;cursor:pointer;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tag{border:2.5px dashed #1d1b2e;border-radius:12px;background:#fff;padding:24px 12px;text-align:center;page-break-inside:avoid}
+.tag small{display:block;font:600 13px Mitr,sans-serif;color:#e2492d;margin-bottom:4px}
+.tag b{display:block;font:600 24px Mitr,sans-serif;color:#1d1b2e}
+@media print{.no-print{display:none!important}body{background:#fff;padding:8mm}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🏷️ สร้างป้ายชื่อนักเรียน / ป้ายตั้งโต๊ะสอบ</h1></div>
+  <div class="ctrl no-print">
+    <input id="sub" value="ชั้นประถมศึกษาปีที่ 6 · โรงเรียนบ้านแบง" placeholder="ข้อความหัวป้าย (เช่น ชั้น/ห้องสอบ)">
+    <textarea id="names">1. ด.ช.กิตติศักดิ์ สมบัติ
+2. ด.ญ.นลินี รัตนพล
+3. ด.ช.ณัฐพล ใจดี
+4. ด.ญ.พิมพ์ชนก แสงทอง
+5. ด.ช.ธนกฤต ศรีสุข
+6. ด.ญ.กัญญารัตน์ วงศ์ดี
+7. ด.ช.ภานุวัฒน์ พันธ์มี
+8. ด.ญ.ชญาภา คำใส</textarea>
+    <button class="btn" id="b-gen" type="button">🔄 อัปเดตป้ายชื่อ</button>
+    <button class="btn" id="b-print" type="button" style="background:#1f9e8a;color:#fff">🖨️ พิมพ์ป้ายชื่อ / PDF</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function render(){
+  const sub=$('sub').value;
+  const list=$('names').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  $('grid').innerHTML=list.map(n=>`<div class="tag"><small>${sub}</small><b>${n.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}</b></div>`).join('');
+}
+$('b-gen').onclick=render;$('sub').oninput=render;$('names').oninput=render;$('b-print').onclick=()=>window.print();render();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>

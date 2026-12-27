@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สร้างปกรายงาน / ปกโครงการ / ปก วPA A4 | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เลือกกรอบปกสวยๆ 4 สไตล์ ใส่ชื่อเรื่อง หน่วยงาน ปีการศึกษา และชื่อผู้จัดทำ พิมพ์ปก A4 เป็น PDF ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-project-cover/">
+<meta property="og:title" content="สร้างปกรายงาน / ปกโครงการ / ปก วPA A4 | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="สร้างปกรายงาน A4 สวยเรียบร้อยพร้อมพิมพ์ PDF — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-project-cover/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.layout{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:#fff;border:3px solid #1d1b2e;border-radius:20px;padding:16px;box-shadow:0 10px 24px rgba(29,27,46,.1)}
+label{display:block;font:600 13px Mitr,sans-serif;margin:8px 0 3px}
+input,select{width:100%;padding:8px 10px;border-radius:10px;border:2px solid #eadfc2;background:#fffaf0;font:14.5px Sarabun,sans-serif}
+.btn{margin-top:12px;width:100%;padding:10px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;font:600 14.5px Mitr,sans-serif;cursor:pointer}
+.cover{aspect-ratio:210/297;background:#fff;border:12px solid var(--c,#1d1b2e);outline:4px solid var(--a,#ffd23f);outline-offset:-18px;padding:60px 42px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.cover .badge{display:inline-block;margin:0 auto;padding:6px 20px;border-radius:999px;background:var(--c,#1d1b2e);color:var(--a,#ffd23f);font:600 16px Mitr,sans-serif}
+.cover h2{font:600 clamp(24px,3.6vw,38px)/1.3 Mitr,sans-serif;color:var(--c,#1d1b2e);margin:14px 0}
+.cover .sub{font:600 18px Sarabun,sans-serif;color:#475569}
+.cover .bot{font:600 17px/1.8 Sarabun,sans-serif;color:#1d1b2e}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.layout{display:block}.cover{box-shadow:none;height:100vh;width:100vw}}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.cover{padding:36px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>📕 สร้างปกรายงาน / ปกโครงการ / ปก วPA A4</h1></div>
+  <div class="layout">
+    <div class="panel no-print">
+      <label>สไตล์กรอบปก</label>
+      <select id="theme">
+        <option value="#1d1b2e,#ffd23f">ทอง-หมึกเข้ม (สุภาพ/วPA)</option>
+        <option value="#0f766e,#34d399">เขียวมรกต (สดใส/โครงการ)</option>
+        <option value="#1e3a8a,#93c5fd">น้ำเงินราชการ</option>
+        <option value="#7c2d12,#fbbf24">น้ำตาลทอง (ไทย/วัฒนธรรม)</option>
+      </select>
+      <label>ป้ายหัวเรื่อง</label><input id="badge" value="รายงานผลการดำเนินงาน">
+      <label>ชื่อเรื่อง / โครงการ</label><input id="title" value="โครงการส่งเสริมทักษะดนตรีและสื่อดิจิทัลเพื่อการเรียนรู้">
+      <label>คำอธิบายรอง</label><input id="sub" value="ประจำปีการศึกษา 2569">
+      <label>ชื่อผู้จัดทำ</label><input id="author" value="นายวุฒิศาสตร์ เทพอินแดง">
+      <label>ตำแหน่ง</label><input id="pos" value="ครูชำนาญการ">
+      <label>โรงเรียน / หน่วยงาน</label><input id="org" value="โรงเรียนบ้านแบง สพป.หนองคาย เขต 2">
+      <button class="btn" id="b-print" type="button">🖨️ พิมพ์ปก A4 / บันทึก PDF</button>
+    </div>
+    <div class="cover" id="cv">
+      <div><span class="badge" id="o-badge"></span></div>
+      <div><h2 id="o-title"></h2><div class="sub" id="o-sub"></div></div>
+      <div class="bot">
+        <div>จัดทำโดย</div>
+        <b id="o-author" style="font-size:20px"></b><br>
+        <span id="o-pos"></span><br>
+        <span id="o-org" style="font-weight:700"></span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id), K=['badge','title','sub','author','pos','org'];
+function sync(){
+  const [c,a]=$('theme').value.split(',');
+  $('cv').style.setProperty('--c',c);$('cv').style.setProperty('--a',a);
+  K.forEach(k=>$('o-'+k).textContent=$(k).value);
+}
+[...K,'theme'].forEach(k=>$(k).addEventListener('input',sync));$('b-print').onclick=()=>window.print();sync();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
