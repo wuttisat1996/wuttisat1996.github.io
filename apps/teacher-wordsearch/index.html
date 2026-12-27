@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สร้างใบงานค้นหาคำ (Word Search) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="กรอกคำศัพท์ภาษาอังกฤษหรือไทย ระบบสุ่มวางในตารางค้นหาคำ Word Search พร้อมพิมพ์ใบงานแจกนักเรียนและหน้าเฉลยไฮไลต์คำอัตโนมัติ — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-wordsearch/">
+<meta property="og:title" content="สร้างใบงานค้นหาคำ (Word Search) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="สร้างใบงานค้นหาคำ Word Search พร้อมเฉลยแยกหน้า พิมพ์ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-wordsearch/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:920px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#1d1b2e}
+.card,.sheet{background:#fff;border:3px solid #1d1b2e;border-radius:20px;padding:20px;box-shadow:0 8px 22px rgba(29,27,46,.1);margin-bottom:16px}
+label{display:block;font:600 14px Mitr,sans-serif;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;padding:9px 12px;border-radius:12px;border:2px solid #eadfc2;background:#fffaf0;font:15px Sarabun,sans-serif}
+textarea{min-height:100px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.btn{padding:9px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#1f9e8a;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn.yel{background:#ffd23f;color:#1d1b2e}
+.btn.alt{background:#fff6d8;color:#1d1b2e}
+.sheet h2{font:600 22px Mitr,sans-serif;text-align:center;margin-bottom:4px}
+.smeta{text-align:center;font-size:13.5px;color:#5c5870;margin-bottom:12px}
+.ws{display:grid;gap:3px;max-width:460px;margin:0 auto}
+.cell{aspect-ratio:1/1;border:1.5px solid #cbd5e1;border-radius:5px;display:flex;align-items:center;justify-content:center;font:700 16px Mitr,Sarabun,sans-serif;color:#1d1b2e;background:#fff}
+.cell.ans{background:#ffd23f;border-color:#1d1b2e;color:#1d1b2e}
+.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.wp{padding:4px 12px;border-radius:999px;background:#fff6d8;border:1.5px solid #eadfc2;font:600 14px Mitr,sans-serif}
+.anskey{page-break-before:always}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.sheet{border:0;box-shadow:none;padding:8px 0}}
+@media(max-width:600px){.cell{font-size:13px}h1{font-size:18px}.card,.sheet{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🔎 สร้างใบงานค้นหาคำ (Word Search)</h1></div>
+  <div class="card no-print">
+    <label for="title">หัวข้อใบงาน</label>
+    <input id="title" type="text" value="Music Word Search">
+    <label for="words" style="margin-top:10px">รายการคำศัพท์ (บรรทัดละ 1 คำ)</label>
+    <textarea id="words">PIANO
+GUITAR
+DRUMS
+VIOLIN
+FLUTE
+CHORD
+SCALE
+TEMPO</textarea>
+    <div class="row">
+      <select id="sz" style="width:auto"><option value="10">ตาราง 10×10</option><option value="12" selected>ตาราง 12×12</option></select>
+      <button class="btn" id="b-gen" type="button">🔀 สุ่มสร้างใบงาน</button>
+      <button class="btn yel" id="b-print" type="button">🖨️ พิมพ์ใบงาน + เฉลย</button>
+      <button class="btn alt" id="b-eng" type="button">ตัวอย่าง: ผลไม้</button>
+    </div>
+  </div>
+  <div id="out"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ALPHA='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const DIRS=[[0,1],[1,0],[1,1]];
+const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+
+function build(){
+  const title=$('title').value.trim()||'Word Search';
+  const sz=+$('sz').value;
+  const words=$('words').value.split('\n').map(s=>s.trim().toUpperCase().replace(/\s+/g,'')).filter(w=>w.length>=2&&w.length<=sz);
+  const grid=Array.from({length:sz},()=>Array(sz).fill(''));
+  const mark=Array.from({length:sz},()=>Array(sz).fill(false));
+  const placed=[];
+  words.forEach(w=>{
+    for(let t=0;t<120;t++){
+      const [dr,dc]=DIRS[Math.floor(Math.random()*DIRS.length)];
+      const r0=Math.floor(Math.random()*sz), c0=Math.floor(Math.random()*sz);
+      const rEnd=r0+dr*(w.length-1), cEnd=c0+dc*(w.length-1);
+      if(rEnd<0||rEnd>=sz||cEnd<0||cEnd>=sz)continue;
+      let ok=true;
+      for(let i=0;i<w.length;i++){
+        const ch=grid[r0+dr*i][c0+dc*i];
+        if(ch&&ch!==w[i]){ok=false;break;}
+      }
+      if(!ok)continue;
+      for(let i=0;i<w.length;i++){grid[r0+dr*i][c0+dc*i]=w[i];mark[r0+dr*i][c0+dc*i]=true;}
+      placed.push(w);break;
+    }
+  });
+  for(let r=0;r<sz;r++)for(let c=0;c<sz;c++)if(!grid[r][c])grid[r][c]=ALPHA[Math.floor(Math.random()*ALPHA.length)];
+  const renderGrid=showAns=>`<div class="ws" style="grid-template-columns:repeat(${sz},1fr)">${grid.flatMap((row,r)=>row.map((ch,c)=>`<div class="cell${showAns&&mark[r][c]?' ans':''}">${esc(ch)}</div>`)).join('')}</div>`;
+  $('out').innerHTML=`
+    <div class="sheet">
+      <h2>${esc(title)}</h2>
+      <div class="smeta">ชื่อ-สกุล ........................................................... ชั้น .......... เลขที่ ......</div>
+      ${renderGrid(false)}
+      <div class="wlist">${placed.map(w=>`<span class="wp">${esc(w)}</span>`).join('')}</div>
+    </div>
+    <div class="sheet anskey">
+      <h2>เฉลย: ${esc(title)}</h2>
+      <div class="smeta">สำหรับครูผู้สอนตรวจคำตอบ</div>
+      ${renderGrid(true)}
+    </div>`;
+}
+$('b-gen').onclick=build;
+$('b-print').onclick=()=>window.print();
+$('b-eng').onclick=()=>{$('title').value='Fruits Word Search';$('words').value='APPLE\nBANANA\nMANGO\nORANGE\nGRAPE\nLEMON\nPAPAYA\nMELON';build();};
+build();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
