@@ -431,6 +431,43 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
   .vst b{font-size:15.5px}
 }
 .badge-new{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:999px;background:#ef4444;color:#fff;font:600 11px/1.4 Mitr,sans-serif;margin-left:6px;vertical-align:middle}
+/* ===== Minimal Apps View ===== */
+#p-apps .a-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+#p-apps .a-view-toggle{display:inline-flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:none}
+#p-apps .a-view-btn{border:0;background:transparent;color:var(--mute);padding:6px 12px;border-radius:999px;font:600 13px Mitr,sans-serif;cursor:pointer;white-space:nowrap;transition:.15s}
+#p-apps .a-view-btn.on{background:var(--ink);color:#ffd23f}
+#p-apps .ggrph{cursor:pointer;user-select:none;padding:6px 4px;border-radius:12px;transition:background .15s}
+#p-apps .ggrph:hover{background:rgba(29,27,46,.04)}
+#p-apps .ggrph .grp-chev{font-size:12px;color:var(--mute);margin-left:6px;transition:transform .2s}
+#p-apps .ggrp.collapsed .ggrph .grp-chev{transform:rotate(-90deg)}
+#p-apps .ggrp.collapsed .ggrid,#p-apps .ggrp.collapsed .grp-more{display:none!important}
+#p-apps .grp-more{display:flex;justify-content:center;margin-top:12px}
+#p-apps .grp-more button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:7px 18px;border-radius:999px;font:600 13.5px Mitr,sans-serif;cursor:pointer;transition:.15s}
+#p-apps .grp-more button:hover{border-color:var(--ink);background:#fff3c4}
+#p-apps.apps-min .ggrid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}
+#p-apps.apps-min .gcard{border-width:1.5px;border-radius:14px;box-shadow:0 2px 8px rgba(29,27,46,.04);transition:transform .12s,border-color .15s,box-shadow .15s}
+#p-apps.apps-min .gcard:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:0 6px 16px rgba(29,27,46,.09)}
+#p-apps.apps-min .gbody{padding:11px 12px;gap:8px}
+#p-apps.apps-min .gtop,#p-apps.apps-min .gcard p{display:none}
+#p-apps.apps-min .gcard h4{font-size:14.5px;line-height:1.35;margin:0;padding-right:26px}
+#p-apps.apps-min .badge-new{font-size:9.5px;padding:0 6px;margin-left:4px}
+#p-apps.apps-min .gacts{margin-top:2px;gap:5px}
+#p-apps.apps-min .gplay{padding:5px 10px;font-size:12.5px;border-radius:999px;border-width:1.5px}
+#p-apps.apps-min .gteach{padding:5px 8px;font-size:11.5px;border-radius:999px;opacity:.65}
+#p-apps.apps-min .gcard:hover .gteach{opacity:1}
+#p-apps.apps-min .ggrp{margin-bottom:22px}
+#p-apps.apps-min .ggrph{margin-bottom:10px}
+#p-apps.apps-min .ggrph h3{font-size:18.5px}
+#p-apps.apps-min .ggrph i{width:34px;height:34px;font-size:17px;border-radius:10px}
+@media(max-width:600px){
+ #p-apps.apps-min .ggrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #p-apps.apps-min .gbody{padding:9px 10px;gap:6px}
+ #p-apps.apps-min .gcard h4{font-size:13px;padding-right:22px}
+ #p-apps.apps-min .gacts{flex-wrap:nowrap}
+ #p-apps.apps-min .gplay{flex:1;justify-content:center;padding:5px 6px;font-size:11.5px}
+ #p-apps.apps-min .gteach[data-acp]{display:none}
+ #p-apps.apps-min .gteach[data-aqr]{padding:5px 6px;font-size:10.5px}
+}
 .share-btn{font:600 14px Mitr,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;transition:.15s}
 .share-btn:hover{background:var(--acc);color:#fff}
 /* KD_WOW_FX_V1 */
@@ -557,7 +594,7 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
  <div id="g-list"></div>
 </div></section>
 
-<section class="page" id="p-apps"><div class="wrap">
+<section class="page apps-min" id="p-apps"><div class="wrap">
  <div class="sh"><h2>แอพดนตรี & เครื่องมือช่วยครู</h2><span>104 แอพ · เปิดใช้งานฟรีในเบราว์เซอร์ ใช้ได้ทั้งคอมและมือถือ</span></div>
  <details style="margin-bottom:12px;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font:500 14px/1.6 Sarabun,sans-serif">
   <summary style="cursor:pointer;font:600 14.5px Mitr,sans-serif;color:var(--ink)">💡 วิธีใช้งานด่วนสำหรับผู้ใช้งานครั้งแรก (คลิกเพื่อดู)</summary>
@@ -571,8 +608,12 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
   <div style="font:600 14px Mitr,sans-serif;color:#b45309;margin-bottom:8px">⭐ แอพที่คุณปักหมุดไว้</div>
   <div id="fav-list" style="display:flex;flex-wrap:wrap;gap:8px"></div>
  </div>
- <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
-  <input id="a-search" type="search" placeholder="🔍 ค้นหาแอพ เช่น QR, PDF, กีตาร์, เช็คชื่อ, เกรด..." style="flex:1;min-width:210px;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Sarabun,sans-serif">
+ <div class="a-toolbar">
+  <input id="a-search" type="search" placeholder="🔍 ค้นหาแอพ เช่น QR, PDF, กีตาร์, เช็คชื่อ, เกรด..." style="flex:1;min-width:200px;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Sarabun,sans-serif">
+  <div class="a-view-toggle" role="group" aria-label="มุมมองการ์ดแอพ">
+   <button type="button" class="a-view-btn on" data-av="min">◻️ มินิมอล</button>
+   <button type="button" class="a-view-btn" data-av="full">▤ รายละเอียด</button>
+  </div>
  </div>
  <div class="gtabs" id="a-tabs" role="tablist" style="margin-bottom:14px">
   <button type="button" class="gtab all on" data-ac="all">ทั้งหมด (104)</button>
@@ -1749,20 +1790,77 @@ const CAT_MAP={
 };
 function filterApps(){
  const q=(document.getElementById('a-search')?.value||'').trim().toLowerCase();
+ const limitMode=curAC==='all'&&!q;
  document.querySelectorAll('#p-apps .ggrp').forEach(grp=>{
-  let vis=0;
-  grp.querySelectorAll('.gcard').forEach(c=>{
+  let vis=0,shown=0;
+  const expanded=grp.dataset.expanded==='1';
+  const cards=[...grp.querySelectorAll('.gcard')];
+  cards.forEach(c=>{
    const slug=c.querySelector('[data-aqr]')?.dataset.aqr||'';
    const cat=CAT_MAP[slug]||'music';
    const okCat=curAC==='all'||curAC===cat;
    const okQ=!q||c.textContent.toLowerCase().includes(q);
-   const show=okCat&&okQ;
+   const match=okCat&&okQ;
+   if(match)vis++;
+   const show=match&&(!limitMode||expanded||shown<12);
    c.style.display=show?'':'none';
-   if(show)vis++;
+   if(show)shown++;
   });
   grp.style.display=vis?'':'none';
+  let more=grp.querySelector('.grp-more');
+  if(limitMode&&vis>12){
+   if(!more){
+    more=document.createElement('div');
+    more.className='grp-more';
+    more.innerHTML='<button type="button"></button>';
+    more.querySelector('button').onclick=()=>{grp.dataset.expanded=grp.dataset.expanded==='1'?'0':'1';filterApps();};
+    grp.appendChild(more);
+   }
+   const btn=more.querySelector('button');
+   btn.textContent=expanded?'ย่อรายการ ▴':`ดูเพิ่มเติมอีก ${vis-12} แอพ ▾`;
+   more.style.display='flex';
+  }else if(more){
+   more.style.display='none';
+  }
  });
 }
+(()=>{
+ const pApps=document.getElementById('p-apps');
+ if(!pApps)return;
+ const saved=localStorage.getItem('kd_apps_view');
+ if(saved==='full'){
+  pApps.classList.remove('apps-min');
+  pApps.querySelectorAll('.a-view-btn').forEach(b=>b.classList.toggle('on',b.dataset.av==='full'));
+ }
+ pApps.querySelectorAll('.a-view-btn').forEach(b=>b.addEventListener('click',()=>{
+  const isMin=b.dataset.av==='min';
+  pApps.classList.toggle('apps-min',isMin);
+  pApps.querySelectorAll('.a-view-btn').forEach(x=>x.classList.toggle('on',x===b));
+  localStorage.setItem('kd_apps_view',isMin?'min':'full');
+ }));
+ const counts={all:0,music:0,doc:0,class:0,act:0};
+ pApps.querySelectorAll('.gcard').forEach(c=>{
+  const slug=c.querySelector('[data-aqr]')?.dataset.aqr||'';
+  const cat=CAT_MAP[slug]||'music';
+  counts.all++;
+  if(counts[cat]!==undefined)counts[cat]++;
+ });
+ const labels={all:'ทั้งหมด',music:'♪ ดนตรี',doc:'📄 PDF / รูป / ลิงก์',class:'🏫 จัดการชั้นเรียน',act:'🎲 สื่อ / กิจกรรม'};
+ pApps.querySelectorAll('#a-tabs .gtab').forEach(tb=>{
+  const k=tb.dataset.ac;
+  if(labels[k]&&counts[k]!==undefined)tb.textContent=`${labels[k]} (${counts[k]})`;
+ });
+ pApps.querySelectorAll('.ggrph').forEach(h=>{
+  if(!h.querySelector('.grp-chev')){
+   const chev=document.createElement('span');
+   chev.className='grp-chev';chev.textContent='▾';
+   h.appendChild(chev);
+  }
+  h.title='คลิกเพื่อย่อ/ขยายหมวดนี้';
+  h.addEventListener('click',()=>h.closest('.ggrp')?.classList.toggle('collapsed'));
+ });
+ filterApps();
+})();
 document.getElementById('a-search')?.addEventListener('input',filterApps);
 // ระบบรายการโปรด (ปักหมุดแอพที่ใช้บ่อย)
 let favs=[];try{favs=JSON.parse(localStorage.getItem('kd-app-favs')||'[]')}catch(_){}
