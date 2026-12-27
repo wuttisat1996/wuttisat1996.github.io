@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เกมทายเสียงคอร์ด (Chord Ear Quiz) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="ฝึกหูฟังดนตรี กดฟังเสียงคอร์ดแล้วทายว่าเป็น Major, Minor, Diminished หรือ Dominant 7th พร้อมคะแนนสะสม — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/chord-quiz/">
+<meta property="og:title" content="เกมทายเสียงคอร์ด (Chord Ear Quiz) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ฟังเสียงคอร์ดจริงแล้วทายชนิดคอร์ด Major / Minor / Dim / 7th — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/chord-quiz/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#dff5ef 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:740px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:24px;box-shadow:0 10px 28px rgba(29,27,46,.1);text-align:center}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.sp{padding:6px 14px;border-radius:999px;background:#fff6d8;border:2px solid #eadfc2;font:600 14px Mitr,sans-serif}
+.btn{padding:11px 22px;border-radius:999px;border:2px solid #1d1b2e;background:#1d1b2e;color:#ffd23f;font:600 16px Mitr,sans-serif;cursor:pointer;margin:4px}
+.btn.next{background:#1f9e8a;color:#fff}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.opt{padding:18px 12px;border-radius:16px;border:2.5px solid #1d1b2e;background:#fffaf0;color:#1d1b2e;font:600 17px Mitr,sans-serif;cursor:pointer;transition:.12s}
+.opt:hover:not(:disabled){background:#ffd23f}
+.opt.ok{background:#dff5ef;border-color:#1f9e8a;color:#0f766e}
+.opt.no{background:#fde4de;border-color:#e2492d;color:#991b1b}
+.fb{min-height:28px;margin-top:14px;font:600 17px Mitr,sans-serif}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🎶 เกมทายเสียงคอร์ด (Chord Ear Quiz)</h1></div>
+  <div class="card">
+    <div class="stats">
+      <span class="sp">✅ ถูก: <b id="sc-ok">0</b></span>
+      <span class="sp">🎯 ทั้งหมด: <b id="sc-tot">0</b></span>
+      <span class="sp">📊 แม่นยำ: <b id="sc-pct">0%</b></span>
+    </div>
+    <div>
+      <button class="btn" id="b-hear" type="button">🔊 ฟังเสียงคอร์ด</button>
+      <button class="btn next" id="b-next" type="button">▶ ข้อถัดไป</button>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb">กด <b>🔊 ฟังเสียงคอร์ด</b> แล้วทายว่าเป็นคอร์ดชนิดใด</div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const TYPES=[
+  {id:'maj',name:'Major (เมเจอร์)',sub:'สว่าง สดใส',iv:[0,4,7]},
+  {id:'min',name:'Minor (ไมเนอร์)',sub:'เศร้า ละมุน',iv:[0,3,7]},
+  {id:'dim',name:'Diminished (ดิมินิช)',sub:'ตึงเครียด ลึกลับ',iv:[0,3,6]},
+  {id:'dom7',name:'Dominant 7th (เซเว่น)',sub:'ชวนส่งเข้าคอร์ดต่อไป',iv:[0,4,7,10]}
+];
+let AC=null, cur=TYPES[0], root=60, ok=0, tot=0, answered=false;
+function hear(){
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime;
+    cur.iv.forEach((semi,i)=>{
+      const f=440*Math.pow(2,(root+semi-69)/12);
+      const o=AC.createOscillator(),g=AC.createGain();
+      o.type='triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(.001,t+i*.03);g.gain.exponentialRampToValueAtTime(.14,t+i*.03+.02);g.gain.exponentialRampToValueAtTime(.001,t+1.15);
+      o.connect(g).connect(AC.destination);o.start(t+i*.03);o.stop(t+1.2);
+    });
+  }catch(e){}
+}
+function newQ(){
+  root=55+Math.floor(Math.random()*12);
+  cur=TYPES[Math.floor(Math.random()*TYPES.length)];
+  answered=false;$('fb').textContent='ฟังแล้วลองทายดูว่าเป็นคอร์ดชนิดไหนครับ';
+  $('opts').innerHTML=TYPES.map(t=>`<button type="button" class="opt" data-id="${t.id}">${t.name}<br><small style="color:#5c5870;font-weight:500">${t.sub}</small></button>`).join('');
+  hear();
+}
+function upd(){$('sc-ok').textContent=ok;$('sc-tot').textContent=tot;$('sc-pct').textContent=tot?Math.round((ok/tot)*100)+'%':'0%';}
+$('b-hear').onclick=hear;$('b-next').onclick=newQ;
+$('opts').onclick=e=>{
+  const b=e.target.closest('[data-id]');if(!b||answered)return;
+  answered=true;tot++;
+  document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.id===cur.id)x.classList.add('ok');});
+  if(b.dataset.id===cur.id){ok++;$('fb').textContent=`🎉 ถูกต้อง! คอร์ด ${cur.name}`;}
+  else{b.classList.add('no');$('fb').textContent=`ยังไม่ถูกครับ คำตอบคือ ${cur.name}`;}
+  upd();
+};
+newQ();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
