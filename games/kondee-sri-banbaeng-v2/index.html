@@ -112,6 +112,7 @@
 <script src="arcade.js"></script>
 <script type="module">
 import * as THREE from 'three';
+import { RoomEnvironment as _KD_RoomEnv } from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader as _KD_GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/loaders/GLTFLoader.js';
 const { DAYS, STRONG, LVN, BANK, MG_BANK, DEFAULT_LOOK, RANKS_3D, COS_3D, CANTEEN_MENU } = window.KD_DATA;
 
@@ -234,10 +235,13 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
 
 const scene = new THREE.Scene();
+/* KD_IBL_V1 */
+try{ const _kdPmrem = new THREE.PMREMGenerator(renderer); scene.environment = _kdPmrem.fromScene(new _KD_RoomEnv(), 0.04).texture; }catch(_e){}
+
 /* KD_BLENDER_GLB_V1 */
 try{
   const _kdLoader = new _KD_GLTFLoader();
-  _kdLoader.load('../../models/school_monument.glb', gltf => {
+  _kdLoader.load('../../models/school_monument.glb?v=2', gltf => {
     const _m = gltf.scene;
     _m.position.set(0, 0, -14);
     _m.scale.setScalar(1.1);

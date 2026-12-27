@@ -78,6 +78,7 @@ button:active,a.btn:active{transform:scale(.96);transition:transform .08s ease}
 
 <script type="module">
 import * as THREE from 'three';
+import { RoomEnvironment as _KD_RoomEnv } from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader as _KD_GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/loaders/GLTFLoader.js';
 const $ = id => document.getElementById(id);
 let soundOn = true, AC = null;
@@ -108,10 +109,13 @@ const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 const scene = new THREE.Scene();
+/* KD_IBL_V1 */
+try{ const _kdPmrem = new THREE.PMREMGenerator(renderer); scene.environment = _kdPmrem.fromScene(new _KD_RoomEnv(), 0.04).texture; }catch(_e){}
+
 /* KD_BLENDER_GLB_V1 */
 try{
   const _kdLoader = new _KD_GLTFLoader();
-  _kdLoader.load('../../models/robot_hero.glb', gltf => {
+  _kdLoader.load('../../models/robot_hero.glb?v=2', gltf => {
     const _m = gltf.scene;
     _m.position.set(0, 3.6, -7);
     _m.scale.setScalar(1.15);

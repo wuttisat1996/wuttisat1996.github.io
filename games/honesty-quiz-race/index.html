@@ -61,6 +61,7 @@ html,body{height:100%;overflow:hidden;background:#87ceeb;font-family:Sarabun,san
 
 <script type="module">
 import * as THREE from 'three';
+import { RoomEnvironment as _KD_RoomEnv } from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const $=id=>document.getElementById(id);
@@ -87,6 +88,9 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.12;
 
 const scene=new THREE.Scene();
+/* KD_IBL_V1 */
+try{ const _kdPmrem = new THREE.PMREMGenerator(renderer); scene.environment = _kdPmrem.fromScene(new _KD_RoomEnv(), 0.04).texture; }catch(_e){}
+
 scene.background=new THREE.Color('#9bd8ff');
 scene.fog=new THREE.FogExp2('#9bd8ff',0.011);
 
@@ -164,15 +168,15 @@ _fallbackTrophy.castShadow=true;trophy.add(_fallbackTrophy);scene.add(trophy);
 const gltfLoader=new GLTFLoader();
 const prepShadow=obj=>obj.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true;}});
 const MODEL_BASE='../../models/';
-gltfLoader.load(MODEL_BASE+'trophy.glb',gltf=>{
+gltfLoader.load(MODEL_BASE+'trophy.glb?v=2',gltf=>{
   const m=gltf.scene;m.scale.setScalar(1.05);prepShadow(m);
   trophy.remove(_fallbackTrophy);trophy.add(m);
 },undefined,()=>{});
-gltfLoader.load(MODEL_BASE+'finish_arch.glb',gltf=>{
+gltfLoader.load(MODEL_BASE+'finish_arch.glb?v=2',gltf=>{
   const arch=gltf.scene;arch.position.set(0,0,FINISH_Z);prepShadow(arch);
   scene.add(arch);
 },undefined,()=>{});
-gltfLoader.load(MODEL_BASE+'tree_stylized.glb',gltf=>{
+gltfLoader.load(MODEL_BASE+'tree_stylized.glb?v=2',gltf=>{
   const proto=gltf.scene;prepShadow(proto);
   for(let z=6;z>=-58;z-=9){
     [-9.2,9.2].forEach((x,si)=>{
@@ -185,7 +189,7 @@ gltfLoader.load(MODEL_BASE+'tree_stylized.glb',gltf=>{
     });
   }
 },undefined,()=>{});
-gltfLoader.load(MODEL_BASE+'stadium_light.glb',gltf=>{
+gltfLoader.load(MODEL_BASE+'stadium_light.glb?v=2',gltf=>{
   const proto=gltf.scene;prepShadow(proto);
   [-12,-34,-54].forEach(z=>{
     [-6.2,6.2].forEach((x,si)=>{
