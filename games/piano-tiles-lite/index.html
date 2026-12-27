@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>คีย์โน้ตสายฟ้า (Piano Tiles Melody) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมดนตรีแตะคีย์เปียโนตามลำดับโน้ตเพลงดัง Twinkle Twinkle, Ode to Joy, Mary Had a Little Lamb — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/games/piano-tiles-lite/">
+<meta property="og:title" content="คีย์โน้ตสายฟ้า (Piano Tiles Melody) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="แตะคีย์ตามจังหวะเพลงจริง ฝึกหูและสายตา วิชาดนตรี — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#dff5ef 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:14px 14px 72px;display:flex;align-items:center;justify-content:center}
+.wrap{max-width:560px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.back{padding:6px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#0f766e}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:16px;box-shadow:0 10px 26px rgba(29,27,46,.14);text-align:center}
+.songs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
+.sbtn{padding:6px 12px;border-radius:999px;border:2px solid #eadfc2;background:#fff6d8;font:600 13px Mitr,sans-serif;cursor:pointer}
+.sbtn.on{background:#1d1b2e;border-color:#1d1b2e;color:#ffd23f}
+.hud{display:flex;justify-content:space-between;font:600 14px Mitr,sans-serif;margin-bottom:10px}
+.queue{display:grid;grid-template-rows:repeat(4,56px);gap:6px;background:#1d1b2e;padding:10px;border-radius:16px;margin-bottom:10px}
+.qrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cell{border-radius:10px;background:rgba(255,255,255,.07)}
+.cell.tile{background:#ffd23f;color:#1d1b2e;font:600 18px Mitr,sans-serif;display:flex;align-items:center;justify-content:center}
+.cell.tile.cur{background:#1f9e8a;color:#fff;box-shadow:0 0 0 3px #ffd23f}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.k{height:76px;border-radius:14px;border:3px solid #1d1b2e;background:#fffaf0;font:600 18px Mitr,sans-serif;cursor:pointer;transition:.06s}
+.k:active{background:#ffd23f;transform:translateY(3px)}
+.k.err{background:#fde4de;border-color:#e2492d}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#games">← คลังเกม</a>
+    <h1>🎹 คีย์โน้ตสายฟ้า</h1>
+    <button type="button" class="back" id="kd-fs" style="cursor:pointer">⛶ เต็มจอ</button>
+  </div>
+  <div class="card">
+    <div class="songs" id="songs">
+      <button type="button" class="sbtn on" data-s="twinkle">Twinkle Twinkle</button>
+      <button type="button" class="sbtn" data-s="mary">Mary Had a Little Lamb</button>
+      <button type="button" class="sbtn" data-s="ode">Ode to Joy</button>
+    </div>
+    <div class="hud">
+      <span>ความคืบหน้า: <b id="prog">0/0</b></span>
+      <span>คะแนน: <b id="sc">0</b></span>
+      <span>คอมโบ: <b id="cb">0</b></span>
+    </div>
+    <div class="queue" id="queue"></div>
+    <div class="keys" id="keys">
+      <button type="button" class="k" data-l="0">C<br><small style="font-size:11px;color:#5c5870">ด (A)</small></button>
+      <button type="button" class="k" data-l="1">D / E<br><small style="font-size:11px;color:#5c5870">ร/ม (S)</small></button>
+      <button type="button" class="k" data-l="2">F / G<br><small style="font-size:11px;color:#5c5870">ฟ/ซ (D)</small></button>
+      <button type="button" class="k" data-l="3">A<br><small style="font-size:11px;color:#5c5870">ล (F)</small></button>
+    </div>
+    <div id="fb" style="margin-top:10px;font:600 14.5px Mitr,sans-serif;min-height:22px;color:#0f766e">แตะปุ่มที่ตรงกับโน้ตแถวล่างสุด (หรือกด A S D F)</div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const FREQ={C:261.63,D:293.66,E:329.63,F:349.23,G:392.00,A:440.00};
+const LANE={C:0,D:1,E:1,F:2,G:2,A:3};
+const SONGS={
+  twinkle:['C','C','G','G','A','A','G','F','F','E','E','D','D','C'],
+  mary:['E','D','C','D','E','E','E','D','D','D','E','G','G'],
+  ode:['E','E','F','G','G','F','E','D','C','C','D','E','E','D','D']
+};
+let curKey='twinkle', seq=SONGS.twinkle, idx=0, score=0, combo=0, AC=null;
+function playNote(n){
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+    o.type='triangle';o.frequency.value=FREQ[n]*2;
+    g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.36);
+    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.38);
+  }catch(e){}
+}
+function render(){
+  $('prog').textContent=`${idx}/${seq.length}`;
+  $('sc').textContent=score;$('cb').textContent=combo;
+  let rows='';
+  for(let r=3;r>=0;r--){
+    const ni=idx+r;
+    const note=ni<seq.length?seq[ni]:null;
+    const ln=note!==null?LANE[note]:-1;
+    rows+=`<div class="qrow">${[0,1,2,3].map(c=>`<div class="cell${c===ln?' tile'+(r===0?' cur':''):''}">${c===ln?note:''}</div>`).join('')}</div>`;
+  }
+  $('queue').innerHTML=rows;
+}
+function hit(lane,btn){
+  if(idx>=seq.length)return;
+  const note=seq[idx];
+  if(LANE[note]===lane){
+    playNote(note);idx++;combo++;score+=10+combo*2;
+    if(idx>=seq.length){
+      try{localStorage.setItem('kd-pt-t',String(score));}catch(e){}
+      $('fb').textContent=`🎉 เล่นจบเพลงแล้ว! คะแนนรวม ${score}`;
+    }else{$('fb').textContent=`♪ เยี่ยมมาก! (${note})`;}
+    render();
+  }else{
+    combo=0;
+    if(btn){btn.classList.add('err');setTimeout(()=>btn.classList.remove('err'),180);}
+    $('fb').textContent='❌ ผิดคีย์ ลองดูโน้ตแถวล่างสุดครับ';
+    $('cb').textContent=0;
+  }
+}
+$('keys').onclick=e=>{const b=e.target.closest('[data-l]');if(b)hit(+b.dataset.l,b);};
+addEventListener('keydown',e=>{const m={a:0,s:1,d:2,f:3}[e.key.toLowerCase()];if(m!==undefined&&!e.repeat)hit(m,document.querySelector(`.k[data-l="${m}"]`));});
+$('songs').onclick=e=>{
+  const b=e.target.closest('[data-s]');if(!b)return;
+  curKey=b.dataset.s;seq=SONGS[curKey];idx=0;score=0;combo=0;
+  document.querySelectorAll('.sbtn').forEach(x=>x.classList.toggle('on',x===b));
+  $('fb').textContent='แตะปุ่มที่ตรงกับโน้ตแถวล่างสุด (หรือกด A S D F)';
+  render();
+};
+$('kd-fs').onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};
+render();
+</script>
+</body>
+</html>

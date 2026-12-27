@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>นักช็อปฉลาด วางแผนงบ | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมวิชาการงานอาชีพ ฝึกเลือกซื้อของใช้ให้ครบรายการและไม่เกินงบประมาณ — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/games/market-budget/">
+<meta property="og:title" content="นักช็อปฉลาด วางแผนงบ | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ฝึกวางแผนการเงินและเลือกซื้อของอย่างคุ้มค่า วิชาการงานอาชีพ — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fde68a 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:14px 14px 72px;display:flex;align-items:center;justify-content:center}
+.wrap{max-width:820px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.back{padding:6px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#b45309}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:18px;box-shadow:0 10px 26px rgba(29,27,46,.14)}
+.hud{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:#fff6d8;border:2px solid #eadfc2;border-radius:14px;padding:10px 14px;margin-bottom:14px;font:600 15px Mitr,sans-serif}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.it{border:2px solid #eadfc2;border-radius:16px;padding:12px;text-align:center;background:#fffaf0;cursor:pointer;transition:.12s}
+.it:hover{border-color:#1d1b2e;transform:translateY(-2px)}
+.it.sel{background:#dff5ef;border-color:#1f9e8a}
+.it .ic{font-size:32px;display:block}
+.it b{display:block;font:600 15px Mitr,sans-serif;margin:4px 0}
+.it span{font:600 14px Mitr,sans-serif;color:#d98a1c}
+.btn{padding:10px 22px;border-radius:999px;border:2px solid #1d1b2e;background:#1f9e8a;color:#fff;font:600 15px Mitr,sans-serif;cursor:pointer;margin-top:14px}
+.btn.alt{background:#ffd23f;color:#1d1b2e}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#games">← คลังเกม</a>
+    <h1>🛒 นักช็อปฉลาด วางแผนงบ</h1>
+    <button type="button" class="back" id="kd-fs" style="cursor:pointer">⛶ เต็มจอ</button>
+  </div>
+  <div class="card">
+    <div class="hud">
+      <span>ภารกิจที่ <b id="lv">1</b>/3</span>
+      <span>งบประมาณ: <b id="bud">100</b> บาท</span>
+      <span>ใช้ไปแล้ว: <b id="spent">0</b> บาท</span>
+    </div>
+    <p id="goal" style="font:600 16px Mitr,sans-serif;margin-bottom:12px;text-align:center;color:#1d1b2e"></p>
+    <div class="items" id="items"></div>
+    <div style="text-align:center">
+      <button type="button" class="btn" id="b-check">✅ คิดเงิน & ตรวจภารกิจ</button>
+      <div id="fb" style="margin-top:10px;font:600 15px Mitr,sans-serif;min-height:24px"></div>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const LEVELS=[
+  {bud:100,need:3,goal:'เลือกซื้อวัตถุดิบทำ "ข้าวไข่เจียว" อย่างน้อย 3 อย่าง (ต้องไม่เกิน 100 บาท)',items:[
+    ['🥚','ไข่ไก่ 4 ฟอง',25,true],['🍚','ข้าวสาร 1 ถุง',35,true],['🫙','น้ำปลาขวดเล็ก',20,true],
+    ['🥤','น้ำอัดลมขวดใหญ่',45,false],['🎮','สติกเกอร์เกม',50,false],['🌿','ต้นหอมผักชี',10,true]
+  ]},
+  {bud:120,need:3,goal:'เลือกซื้อ "อุปกรณ์ทำความสะอาดห้องเรียน" ให้ครบ 3 อย่าง (ไม่เกิน 120 บาท)',items:[
+    ['🧹','ไม้กวาดดอกหญ้า',40,true],['🪣','ถังน้ำพลาสติก',35,true],['🧻','ผ้าขี้ริ้ว 2 ผืน',25,true],
+    ['🍭','ลูกอมถุงใหญ่',40,false],['🪀','ลูกข่างของเล่น',55,false],['🧴','น้ำยาถูพื้นเล็ก',30,true]
+  ]},
+  {bud:150,need:4,goal:'เลือกซื้อ "อุปกรณ์การเรียนจำเป็น" อย่างน้อย 4 อย่าง (ไม่เกิน 150 บาท)',items:[
+    ['✏️','ดินสอ 2B (2 แท่ง)',20,true],['📓','สมุดบันทึก 2 เล่ม',30,true],['📏','ไม้บรรทัด',15,true],
+    ['🧼','ยางลบ',10,true],['🎒','พวงกุญแจตุ๊กตา',75,false],['✂️','กรรไกรนักเรียน',35,true]
+  ]}
+];
+let lv=0, sel=new Set(), totalScore=0;
+function render(){
+  if(lv>=LEVELS.length){
+    try{localStorage.setItem('kd-mb-t',String(totalScore));}catch(e){}
+    document.querySelector('.card').innerHTML=`<div style="text-align:center;padding:18px"><h2 style="font:600 28px Mitr,sans-serif;color:#1f9e8a">🎉 ยอดเยี่ยม! นักช็อปมือโปร!</h2><p style="margin:10px 0;font-size:17px">คุณผ่านครบทั้ง 3 ภารกิจ · คะแนนรวม <b>${totalScore}</b></p><button class="btn alt" onclick="location.reload()">↻ เล่นอีกครั้ง</button></div>`;
+    return;
+  }
+  const L=LEVELS[lv];sel.clear();
+  $('lv').textContent=lv+1;$('bud').textContent=L.bud;$('spent').textContent=0;$('goal').textContent=L.goal;$('fb').textContent='';
+  $('items').innerHTML=L.items.map((x,i)=>`<button type="button" class="it" data-i="${i}"><span class="ic">${x[0]}</span><b>${x[1]}</b><span>${x[2]} บาท</span></button>`).join('');
+  $('items').querySelectorAll('.it').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    if(sel.has(i))sel.delete(i);else sel.add(i);
+    b.classList.toggle('sel',sel.has(i));
+    let sum=0;sel.forEach(idx=>sum+=L.items[idx][2]);
+    $('spent').textContent=sum;
+    $('spent').style.color=sum>L.bud?'#e2492d':'#1f9e8a';
+  });
+}
+$('b-check').onclick=()=>{
+  const L=LEVELS[lv];
+  let sum=0, good=0, bad=0;
+  sel.forEach(idx=>{sum+=L.items[idx][2];if(L.items[idx][3])good++;else bad++;});
+  if(sum>L.bud){$('fb').textContent=`⚠️ งบเกินไป ${sum-L.bud} บาท ลองเอาของที่ไม่จำเป็นออกครับ`;return;}
+  if(bad>0){$('fb').textContent='💡 มีของที่ไม่ตรงกับภารกิจปนอยู่ ลองเลือกใหม่นะครับ';return;}
+  if(good<L.need){$('fb').textContent=`📦 ยังเลือกของจำเป็นไม่ครบ (${good}/${L.need} อย่าง)`;return;}
+  const saved=L.bud-sum;
+  totalScore+=100+saved;
+  $('fb').textContent=`✅ ผ่านภารกิจ! เหลือเงินออม ${saved} บาท!`;
+  setTimeout(()=>{lv++;render();},1100);
+};
+$('kd-fs').onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};
+render();
+</script>
+</body>
+</html>

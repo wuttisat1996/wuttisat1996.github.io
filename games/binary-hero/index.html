@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ฮีโร่เลขฐานสอง (Binary Hero) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมวิชาคอมพิวเตอร์ กดสวิตช์บิต 1/0 แปลงเลขฐานสิบเป็นฐานสอง 10 ด่าน — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/games/binary-hero/">
+<meta property="og:title" content="ฮีโร่เลขฐานสอง (Binary Hero) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ฝึกแปลงเลขฐานสองแบบสนุกๆ กดสวิตช์บิต 0/1 แข่งเวลา — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%) fixed;color:#fff;font:15px/1.5 Sarabun,sans-serif;padding:14px 14px 72px;display:flex;align-items:center;justify-content:center}
+.wrap{max-width:780px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.back{padding:6px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#ffd23f}
+.card{background:#162238;border:3px solid #ffd23f;border-radius:22px;padding:22px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.target{font:600 clamp(44px,11vw,78px)/1 Mitr,sans-serif;color:#ffd23f;margin:8px 0}
+.cur{font:600 18px Mitr,sans-serif;color:#93c5fd;margin-bottom:16px}
+.bits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:520px;margin:0 auto 16px}
+.bit{border:2.5px solid #475569;border-radius:14px;padding:14px 4px;background:#0f172a;color:#94a3b8;font:600 28px Mitr,sans-serif;cursor:pointer;transition:.12s}
+.bit small{display:block;font:600 12px Mitr,sans-serif;color:#64748b;margin-top:4px}
+.bit.on{background:#ffd23f;border-color:#fff;color:#1d1b2e;transform:translateY(-3px)}
+.bit.on small{color:#1d1b2e}
+.btn{padding:10px 22px;border-radius:999px;border:2px solid #1d1b2e;background:#1f9e8a;color:#fff;font:600 15px Mitr,sans-serif;cursor:pointer}
+@media(max-width:480px){.bits{gap:5px}.bit{font-size:22px;padding:10px 2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#games">← คลังเกม</a>
+    <h1>💻 ฮีโร่เลขฐานสอง (Binary Hero)</h1>
+    <button type="button" class="back" id="kd-fs" style="cursor:pointer">⛶ เต็มจอ</button>
+  </div>
+  <div class="card" id="card">
+    <div style="display:flex;justify-content:space-between;font:600 14px Mitr,sans-serif;color:#cbd5e1">
+      <span>ด่าน <b id="lv">1</b>/8</span>
+      <span>คะแนน <b id="sc">0</b></span>
+    </div>
+    <div style="margin-top:10px;color:#cbd5e1">กดสวิตช์บิต <b>1 / 0</b> ให้ผลรวมเท่ากับเลขฐานสิบนี้</div>
+    <div class="target" id="tgt">5</div>
+    <div class="cur">ผลรวมปัจจุบัน: <b id="sum">0</b> &nbsp;|&nbsp; เลขฐานสอง: <code id="bin">000000</code></div>
+    <div class="bits" id="bits"></div>
+    <div id="fb" style="min-height:26px;font:600 15px Mitr,sans-serif;color:#4ade80;margin-top:8px"></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const VALS=[32,16,8,4,2,1];
+const TARGETS=[5,9,12,18,27,35,42,59];
+let lv=0, score=0, state=[0,0,0,0,0,0];
+function beep(f=660){try{const ac=new(window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.14,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.15);}catch(e){}}
+function render(){
+  if(lv>=TARGETS.length){
+    try{localStorage.setItem('kd-bh-t',String(score));}catch(e){}
+    $('card').innerHTML=`<h2 style="font:600 30px Mitr,sans-serif;color:#ffd23f">🎉 สำเร็จครบทั้ง 8 ด่าน!</h2><p style="margin:10px 0;font-size:18px">คะแนนรวม: <b>${score}</b></p><button class="btn" onclick="location.reload()">↻ เล่นอีกครั้ง</button>`;
+    return;
+  }
+  const tgt=TARGETS[lv];
+  $('lv').textContent=lv+1;$('sc').textContent=score;$('tgt').textContent=tgt;
+  const sum=state.reduce((a,b,i)=>a+(b?VALS[i]:0),0);
+  $('sum').textContent=sum;
+  $('bin').textContent=state.join('');
+  $('bits').innerHTML=VALS.map((v,i)=>`<button type="button" class="bit${state[i]?' on':''}" data-i="${i}">${state[i]}<small>${v}</small></button>`).join('');
+  $('bits').querySelectorAll('.bit').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;state[i]=state[i]?0:1;beep(state[i]?523+i*60:260);
+    const ns=state.reduce((a,x,idx)=>a+(x?VALS[idx]:0),0);
+    render();
+    if(ns===tgt){
+      score+=100;beep(880);
+      $('fb').textContent=`✅ ถูกต้อง! ${tgt} = ${state.join('')}`;
+      setTimeout(()=>{lv++;state=[0,0,0,0,0,0];$('fb').textContent='';render();},750);
+    }
+  });
+}
+$('kd-fs').onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};
+render();
+</script>
+</body>
+</html>
