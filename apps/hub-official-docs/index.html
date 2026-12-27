@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b2e">
+<meta name="description" content="บันทึกข้อความ ใบลา รายงานประชุม ปกรายงาน/วPA ซองจดหมาย สันแฟ้ม ใบสำคัญรับเงิน และใบจัดซื้อ">
+<meta property="og:title" content="ศูนย์เอกสารราชการ & แบบฟอร์ม — คลังสื่อครูโดฟเดฟ">
+<meta property="og:type" content="website">
+<title>ศูนย์เอกสารราชการ & แบบฟอร์ม — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1b2e'/%3E%3Crect x='14' y='14' width='36' height='36' rx='8' fill='%23ffd23f'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='26'%3E%F0%9F%93%9D%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:#fffaf0;color:#1d1b2e;font-family:"Noto Sans Thai",system-ui,sans-serif;overflow:hidden}
+.app{display:flex;flex-direction:column;height:100dvh;height:100vh}
+.top{background:#1d1b2e;color:#fff;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.top-l{display:flex;align-items:center;gap:8px;min-width:0}
+.back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;padding:6px 10px;border-radius:10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.title{font-size:14.5px;font-weight:800;color:#ffd23f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-r{display:flex;gap:6px;flex:none}
+.ibtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs{background:#fff3c4;border-bottom:2px solid #e9dfc4;padding:7px 10px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;flex:none}
+.htab{border:1.5px solid #e2c97a;background:#fff;color:#1d1b2e;padding:6px 13px;border-radius:999px;font:700 13px "Noto Sans Thai",sans-serif;cursor:pointer;white-space:nowrap;flex:none;transition:.12s}
+.htab:hover{border-color:#1d1b2e}
+.htab.on{background:#1d1b2e;color:#ffd23f;border-color:#1d1b2e}
+iframe{flex:1;width:100%;border:0;background:#fffaf0}
+@media(max-width:600px){.open-sep span{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-l">
+      <a class="back" href="../../#apps">← คลัง</a>
+      <div class="title">📝 ศูนย์เอกสารราชการ & แบบฟอร์ม</div>
+    </div>
+    <div class="top-r">
+      <a class="ibtn open-sep" id="open-sep" href="../teacher-memo-gen/index.html" target="_blank" rel="noopener" title="เปิดแอพนี้แยกหน้าต่าง">↗ <span>เปิดแยก</span></a>
+      <button class="ibtn" id="kd-app-fs" type="button" title="เต็มจอ">⛶</button>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="ศูนย์เอกสารราชการ & แบบฟอร์ม">
+    <button type="button" class="htab on" data-slug="teacher-memo-gen">บันทึกข้อความ</button>
+    <button type="button" class="htab" data-slug="teacher-leave-form">ใบลา</button>
+    <button type="button" class="htab" data-slug="teacher-meeting-minutes">รายงานประชุม</button>
+    <button type="button" class="htab" data-slug="teacher-project-cover">ปกรายงาน/วPA</button>
+    <button type="button" class="htab" data-slug="teacher-envelope">ซองจดหมาย</button>
+    <button type="button" class="htab" data-slug="teacher-binder-spine">สันแฟ้ม A4</button>
+    <button type="button" class="htab" data-slug="teacher-letter-num">ใบสำคัญรับเงิน</button>
+    <button type="button" class="htab" data-slug="teacher-invoice-quote">ใบจัดซื้อ/เสนอราคา</button>
+  </nav>
+  <iframe id="frame" title="ศูนย์เอกสารราชการ & แบบฟอร์ม" src="../teacher-memo-gen/index.html" allow="camera; microphone; clipboard-write; fullscreen"></iframe>
+</div>
+<script>
+(()=>{
+  const tabs=[...document.querySelectorAll('.htab')];
+  const frame=document.getElementById('frame');
+  const sep=document.getElementById('open-sep');
+  function select(slug,updateHash){
+    const btn=tabs.find(b=>b.dataset.slug===slug)||tabs[0];
+    if(!btn)return;
+    const s=btn.dataset.slug;
+    tabs.forEach(b=>b.classList.toggle('on',b===btn));
+    frame.src='../'+s+'/index.html';
+    sep.href='../'+s+'/index.html';
+    btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+    if(updateHash)history.replaceState(null,'','#'+s);
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>select(b.dataset.slug,true)));
+  const initHash=location.hash.replace('#','');
+  if(initHash&&tabs.some(b=>b.dataset.slug===initHash))select(initHash,false);
+  document.getElementById('kd-app-fs').addEventListener('click',()=>{
+    document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();
+  });
+})();
+</script>
+</body>
+</html>
