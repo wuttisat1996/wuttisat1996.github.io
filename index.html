@@ -434,6 +434,12 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
 .hub-card{border-color:#d9a61e!important;background:linear-gradient(180deg,#fffef8,#fff6d6)!important}
 .hub-pill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;background:#1d1b2e;color:#ffd23f;font:600 10.5px/1.4 Mitr,sans-serif;margin-left:5px;vertical-align:middle}
 #p-apps.apps-min .hub-card{border-width:2px!important}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:10000;background:#1d1b2e;color:#ffd23f;padding:8px 16px;border-radius:999px;font:700 13.5px Mitr,sans-serif;text-decoration:none;border:2px solid #ffd23f}
+.skip-link:focus{left:12px}
+#p-games .gcard p{display:none!important}
+#p-games .gbody{gap:8px}
+.in-hub-note{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 8px;border-radius:999px;background:#fff3c4;border:1px solid #e2c97a;color:#5a4d20;font:600 11px/1.4 Mitr,sans-serif;text-decoration:none;width:fit-content}
+.in-hub-note:hover{border-color:#1d1b2e;color:#1d1b2e}
 /* ===== Minimal Apps View ===== */
 #p-apps .a-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 #p-apps .a-view-toggle{display:inline-flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:none}
@@ -485,6 +491,7 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
 </style>
 </head>
 <body>
+<a class="skip-link" href="#p-home">ข้ามไปยังเนื้อหาหลัก</a>
 <header class="top"><div class="wrap">
  <div class="top-bar">
   <a class="logo" href="#home"><i>♪</i><span>คลังสื่อครูโดฟเดฟ</span></a>
@@ -1805,6 +1812,7 @@ const CAT_MAP={
  'teacher-grade':'class','teacher-attendance':'class','teacher-seat':'class','teacher-routine':'class','teacher-saving':'class','teacher-bmi':'class','teacher-eval':'class','teacher-rubric':'class','teacher-csv-clean':'class','teacher-work-check':'class','teacher-score-stats':'class','teacher-idcard':'class','teacher-cert':'class','teacher-quiz-gen':'class','teacher-timetable':'class','teacher-duty':'class','teacher-homeroom':'class','teacher-ai-prompt':'class','teacher-todo':'class',
  'teacher-wheel':'act','teacher-timer':'act','teacher-noise':'act','teacher-tts':'act','teacher-random-num':'act','teacher-points':'act','live-quiz':'act','teacher-whiteboard':'act','teacher-flashcard':'act','teacher-exam-timer':'act','teacher-group-maker':'act','teacher-matching-gen':'act','classroom-hub':'act','teacher-bingo':'act','teacher-jeopardy':'act','teacher-wordsearch':'act','teacher-reading-wpm':'act','teacher-poll':'act'
 };
+const HUB_TITLES={"hub-pdf":"ชุดเครื่องมือ PDF","hub-image":"ชุดรูปภาพ & สแกน","hub-official-docs":"รวมแบบฟอร์ม & เอกสาร","hub-grades":"ชุดคะแนน & สถิติ","hub-cards-certs":"รวมบัตร & เกียรติบัตร","hub-class-control":"ชุดจับเวลา & บรรยากาศ","hub-random":"รวมสุ่ม & แบ่งกลุ่ม","hub-chords":"สตูดิโอคอร์ด & เนื้อเพลง","hub-music-practice":"ห้องฝึกฟัง & อ่านโน้ต","hub-tuner-beat":"ชุดตั้งสาย & จังหวะ"};
 const CHILD_TO_HUB={"teacher-pdf-merge":"hub-pdf","teacher-pdf-split":"hub-pdf","teacher-pdf-organizer":"hub-pdf","teacher-pdf-editor":"hub-pdf","teacher-pdf-redact":"hub-pdf","teacher-pdf-watermark":"hub-pdf","teacher-pdf-pagenum":"hub-pdf","teacher-pdf-rotate":"hub-pdf","teacher-pdf-compress":"hub-pdf","teacher-pdf2img":"hub-pdf","teacher-pdf2word":"hub-pdf","teacher-doc-scanner":"hub-image","teacher-img2pdf":"hub-image","teacher-img-resize":"hub-image","teacher-bg-remove":"hub-image","teacher-watermark":"hub-image","teacher-poster-split":"hub-image","teacher-ocr-text":"hub-image","teacher-memo-gen":"hub-official-docs","teacher-leave-form":"hub-official-docs","teacher-meeting-minutes":"hub-official-docs","teacher-project-cover":"hub-official-docs","teacher-envelope":"hub-official-docs","teacher-binder-spine":"hub-official-docs","teacher-letter-num":"hub-official-docs","teacher-invoice-quote":"hub-official-docs","teacher-grade":"hub-grades","teacher-sd-report":"hub-grades","teacher-score-stats":"hub-grades","teacher-excel-chart":"hub-grades","teacher-csv-clean":"hub-grades","teacher-rubric":"hub-grades","teacher-cert":"hub-cards-certs","teacher-cert-bulk":"hub-cards-certs","teacher-idcard":"hub-cards-certs","teacher-id-pair":"hub-cards-certs","teacher-name-tags":"hub-cards-certs","teacher-wifi-poster":"hub-cards-certs","teacher-timer":"hub-class-control","teacher-exam-timer":"hub-class-control","teacher-noise":"hub-class-control","classroom-ambient":"hub-class-control","teacher-tts":"hub-class-control","teacher-wheel":"hub-random","teacher-random-num":"hub-random","teacher-group-maker":"hub-random","guitar-chords":"hub-chords","ukulele-chords":"hub-chords","piano-chords":"hub-chords","chord-transposer":"hub-chords","music-chord-sheet":"hub-chords","ear-training":"hub-music-practice","interval-trainer":"hub-music-practice","chord-quiz":"hub-music-practice","note-reader":"hub-music-practice","music-rhythm-reader":"hub-music-practice","music-note-converter":"hub-music-practice","guitar-tuner":"hub-tuner-beat","music-pitch-pipe":"hub-tuner-beat","metronome":"hub-tuner-beat","bpm-tapper":"hub-tuner-beat","drum-beats":"hub-tuner-beat"};
 function filterApps(){
  const q=(document.getElementById('a-search')?.value||'').trim().toLowerCase();
@@ -1822,7 +1830,7 @@ function filterApps(){
    if(match)vis++;
    const show=match&&(!limitMode||expanded||shown<12);
    c.style.display=show?'':'none';
-   if(show)shown++;
+   if(show){shown++;if(q&&inHub&&!c.querySelector('.in-hub-note')){const nm=HUB_TITLES[inHub]||'ชุดรวม';const lk=document.createElement('a');lk.className='in-hub-note';lk.href='apps/'+inHub+'/index.html#'+slug;lk.target='_blank';lk.rel='noopener';lk.textContent='อยู่ใน '+nm+' ↗';const h4=c.querySelector('h4');if(h4)h4.after(lk);}else if(!q){c.querySelector('.in-hub-note')?.remove();}}
   });
   grp.style.display=vis?'':'none';
   let more=grp.querySelector('.grp-more');

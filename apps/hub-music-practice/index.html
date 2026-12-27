@@ -24,6 +24,7 @@ html,body{margin:0;padding:0;height:100%;background:#fffaf0;color:#1d1b2e;font-f
 .htab{border:1.5px solid #e2c97a;background:#fff;color:#1d1b2e;padding:6px 13px;border-radius:999px;font:700 13px "Noto Sans Thai",sans-serif;cursor:pointer;white-space:nowrap;flex:none;transition:.12s}
 .htab:hover{border-color:#1d1b2e}
 .htab.on{background:#1d1b2e;color:#ffd23f;border-color:#1d1b2e}
+.loadbar{height:3px;width:0;background:linear-gradient(90deg,#ffd23f,#e2492d);transition:width .25s ease,opacity .2s;flex:none;opacity:0}.loadbar.on{width:75%;opacity:1}.loadbar.done{width:100%;opacity:0}
 iframe{flex:1;width:100%;border:0;background:#fffaf0}
 @media(max-width:600px){.open-sep span{display:none}}
 </style>
@@ -48,6 +49,7 @@ iframe{flex:1;width:100%;border:0;background:#fffaf0}
     <button type="button" class="htab" data-slug="music-rhythm-reader">อ่านจังหวะ</button>
     <button type="button" class="htab" data-slug="music-note-converter">แปลงโน้ตไทย–สากล</button>
   </nav>
+  <div class="loadbar" id="loadbar"></div>
   <iframe id="frame" title="ห้องฝึกฟัง อ่านโน้ต & จังหวะ" src="../ear-training/index.html" allow="camera; microphone; clipboard-write; fullscreen"></iframe>
 </div>
 <script>
@@ -55,7 +57,9 @@ iframe{flex:1;width:100%;border:0;background:#fffaf0}
   const tabs=[...document.querySelectorAll('.htab')];
   const frame=document.getElementById('frame');
   const sep=document.getElementById('open-sep');
+  const lb=document.getElementById('loadbar');
   frame.addEventListener('load',()=>{
+    if(lb){lb.className='loadbar done';setTimeout(()=>lb.className='loadbar',220);}
     try{
       const doc=frame.contentDocument;
       if(!doc||doc.getElementById('kd-hub-clean'))return;
@@ -70,6 +74,7 @@ iframe{flex:1;width:100%;border:0;background:#fffaf0}
     if(!btn)return;
     const s=btn.dataset.slug;
     tabs.forEach(b=>b.classList.toggle('on',b===btn));
+    if(lb){lb.className='loadbar on';}
     frame.src='../'+s+'/index.html';
     sep.href='../'+s+'/index.html';
     btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
