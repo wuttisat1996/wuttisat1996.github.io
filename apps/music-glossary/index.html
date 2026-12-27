@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>คลังคำศัพท์ & สัญลักษณ์ดนตรีไทย-สากล | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="พจนานุกรมคำศัพท์และสัญลักษณ์ดนตรีไทย-สากลที่ออกสอบบ่อย Tempo, Dynamics, Clef, เครื่องดนตรีไทย พร้อมค้นหาไว — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/music-glossary/">
+<meta property="og:title" content="คลังคำศัพท์ & สัญลักษณ์ดนตรีไทย-สากล | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ค้นหาศัพท์ดนตรีไทย-สากลที่สำคัญได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/music-glossary/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#dff5ef 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+input[type=search]{width:100%;padding:11px 16px;border-radius:999px;border:2.5px solid #1d1b2e;background:#fff;font:600 15px Sarabun,sans-serif;margin-bottom:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tab{padding:7px 14px;border-radius:999px;border:2px solid #eadfc2;background:#fff;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.tab.on{background:#1d1b2e;border-color:#1d1b2e;color:#ffd23f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:#fff;border:2px solid #1d1b2e;border-top:5px solid #1f9e8a;border-radius:16px;padding:14px 16px;box-shadow:0 4px 12px rgba(29,27,46,.08)}
+.card b{display:block;font:600 18px Mitr,sans-serif;color:#1d1b2e}
+.card span.cat{display:inline-block;padding:2px 9px;border-radius:999px;background:#fff6d8;font:600 11.5px Mitr,sans-serif;color:#b45309;margin:4px 0 6px}
+.card p{font-size:14.5px;color:#475569}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>📚 คลังคำศัพท์ & สัญลักษณ์ดนตรีไทย-สากล</h1></div>
+  <input id="q" type="search" placeholder="🔍 ค้นหาคำศัพท์ เช่น Allegro, ff, กุญแจซอล, ขลุ่ย...">
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab on" data-c="all">ทั้งหมด</button>
+    <button type="button" class="tab" data-c="Tempo">ความเร็ว (Tempo)</button>
+    <button type="button" class="tab" data-c="Dynamic">ความดัง (Dynamic)</button>
+    <button type="button" class="tab" data-c="Symbol">สัญลักษณ์</button>
+    <button type="button" class="tab" data-c="Thai">ดนตรีไทย</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const TERMS=[
+  ['Largo','Tempo','ช้ามาก กว้างขวาง (ประมาณ 40–60 BPM)'],
+  ['Adagio','Tempo','ช้า สบายๆ นุ่มนวล (66–76 BPM)'],
+  ['Andante','Tempo','ช้าปานกลางเหมือนจังหวะเดิน (76–108 BPM)'],
+  ['Moderato','Tempo','ความเร็วปานกลาง (108–120 BPM)'],
+  ['Allegro','Tempo','เร็ว สดใส ร่าเริง (120–156 BPM)'],
+  ['Presto','Tempo','เร็วมาก ตื่นเต้น (168–200 BPM)'],
+  ['pp (Pianissimo)','Dynamic','เบามาก'],
+  ['p (Piano)','Dynamic','เบา'],
+  ['mp (Mezzo-piano)','Dynamic','เบาปานกลาง'],
+  ['mf (Mezzo-forte)','Dynamic','ดังปานกลาง'],
+  ['f (Forte)','Dynamic','ดัง'],
+  ['ff (Fortissimo)','Dynamic','ดังมาก'],
+  ['Crescendo (<)','Dynamic','ค่อยๆ ดังขึ้น'],
+  ['Decrescendo (>)','Dynamic','ค่อยๆ เบาลง'],
+  ['𝄞 กุญแจซอล (Treble Clef)','Symbol','ใช้บันทึกโน้ตเสียงสูง หัวกุญแจพันรอบเส้นที่ 2 (G)'],
+  ['𝄢 กุญแจฟา (Bass Clef)','Symbol','ใช้บันทึกโน้ตเสียงต่ำ ระหว่างจุด 2 จุดคือเส้นที่ 4 (F)'],
+  ['♯ ชาร์ป (Sharp)','Symbol','ทำให้ระดับเสียงสูงขึ้นครึ่งเสียง'],
+  ['♭ แฟลต (Flat)','Symbol','ทำให้ระดับเสียงต่ำลงครึ่งเสียง'],
+  ['♮ เนเชอรัล (Natural)','Symbol','ยกเลิกเครื่องหมายชาร์ปหรือแฟลต กลับสู่เสียงปกติ'],
+  ['ขลุ่ยเพียงออ','Thai','เครื่องเป่าไม้ไทย นิยมเรียนในโรงเรียน ให้เสียง ด ตรงกับ Bb สากล'],
+  ['ระนาดเอก','Thai','เครื่องตีทำทำนองหลักของวงปี่พาทย์ มี 21–22 ลูก'],
+  ['ฆ้องวงใหญ่','Thai','เครื่องตีทำทำนองหลักของวงดนตรีไทย มี 16 ลูก'],
+  ['จะเข้','Thai','เครื่องดีดทำทำนอง 3 สาย วางเล่นบนพื้น'],
+  ['ฉิ่ง','Thai','เครื่องตีกำกับจังหวะ 2 ฝา ให้เสียง "ฉิ่ง-ฉับ"']
+];
+let cat='all';
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const list=TERMS.filter(([t,c,d])=>(cat==='all'||c===cat)&&(!q||(t+' '+d).toLowerCase().includes(q)));
+  document.getElementById('grid').innerHTML=list.map(([t,c,d])=>`<div class="card"><b>${t}</b><span class="cat">${c}</span><p>${d}</p></div>`).join('')||'<p style="text-align:center;grid-column:1/-1;color:#5c5870">ไม่พบคำศัพท์ที่ค้นหาครับ</p>';
+}
+document.getElementById('q').oninput=render;
+document.getElementById('tabs').onclick=e=>{
+  const b=e.target.closest('[data-c]');if(!b)return;
+  cat=b.dataset.c;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render();
+};
+render();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
