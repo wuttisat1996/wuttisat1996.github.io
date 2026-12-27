@@ -346,5 +346,24 @@ function showTeacher(){
 }
 addEventListener('hashchange',showTeacher);showTeacher();
 </script>
+<script>
+/* KD_HIT_MECH_V1 */
+(()=>{
+  let streak=0;
+  document.addEventListener('click',e=>{
+    const opt=e.target.closest('.opt');if(!opt)return;
+    setTimeout(()=>{
+      const fb=document.getElementById('fb')?.textContent||'';
+      if(fb.includes('✅')){
+        streak++;
+        if(streak>=3){
+          const pill=document.getElementById('fb');
+          if(pill)pill.textContent+=` · 🔥 TURBO ×${streak}!`;
+        }
+      }else if(fb.includes('❌')){streak=0;}
+    },30);
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE = 'krudovedave-v88';
+const CACHE = 'krudovedave-v89';
 const CORE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {

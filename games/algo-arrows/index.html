@@ -31,6 +31,8 @@ body{margin:0;background:#fffdf5;color:#2b261d;font-family:Sarabun,sans-serif;pa
 @keyframes kdBurst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(.2);opacity:0}}
 .card,.grid{animation:kdPop .28s ease}
 .kd-conf{position:fixed;left:50%;top:42%;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:9999;animation:kdBurst .65s ease-out forwards}
+/* KD_HIT_MECH_V1 */
+#kd-par{display:inline-block;margin:8px 0 0;padding:4px 12px;border-radius:999px;background:#fffbe6;border:1.5px solid #f0dfa0;font:600 13px Mitr,sans-serif}
 </style>
 </head>
 <body>
@@ -171,6 +173,20 @@ body{margin:0;background:#fffdf5;color:#2b261d;font-family:Sarabun,sans-serif;pa
     b.textContent='🏆 สูงสุด: '+best;
   }
   updBest();setInterval(updBest,2000);
+})();
+</script>
+<script>
+(()=>{
+  const PAR={1:6,2:8,3:8,4:8};
+  let el=document.getElementById('kd-par');
+  if(!el){el=document.createElement('div');el.id='kd-par';document.querySelector('.queue')?.after(el);}
+  setInterval(()=>{
+    const lv=Number(document.getElementById('lv')?.textContent||1);
+    const used=document.querySelectorAll('#queue span').length;
+    const par=PAR[lv]||8;
+    const stars=used===0?'⭐⭐⭐':used<=par?'⭐⭐⭐':used<=par+2?'⭐⭐':'⭐';
+    el.textContent=`คำสั่ง: ${used} / เป้าหมาย ${par} ก้าว · ${stars}`;
+  },250);
 })();
 </script>
 </body>

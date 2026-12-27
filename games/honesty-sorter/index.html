@@ -33,6 +33,10 @@ body{margin:0;background:#fffdf5;color:#2b261d;font-family:Sarabun,sans-serif;mi
 @keyframes kdBurst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(.2);opacity:0}}
 .card,.grid{animation:kdPop .28s ease}
 .kd-conf{position:fixed;left:50%;top:42%;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:9999;animation:kdBurst .65s ease-out forwards}
+/* KD_HIT_MECH_V1 */
+.card.swipe-l{transform:translateX(-48px) rotate(-5deg);opacity:.4;transition:.16s}
+.card.swipe-r{transform:translateX(48px) rotate(5deg);opacity:.4;transition:.16s}
+.fever{box-shadow:0 0 0 3px #ffd23f,0 0 24px rgba(255,210,63,.55)!important}
 </style>
 </head>
 <body>
@@ -166,6 +170,21 @@ body{margin:0;background:#fffdf5;color:#2b261d;font-family:Sarabun,sans-serif;mi
     b.textContent='🏆 สูงสุด: '+best;
   }
   updBest();setInterval(updBest,2000);
+})();
+</script>
+<script>
+(()=>{
+  const card=()=>document.querySelector('.card');
+  addEventListener('keydown',e=>{
+    const btns=document.getElementById('btns');
+    if(!btns||btns.style.display==='none')return;
+    if(e.key==='ArrowLeft'){card()?.classList.add('swipe-l');setTimeout(()=>card()?.classList.remove('swipe-l'),160);document.querySelector('[data-a="1"]')?.click();}
+    else if(e.key==='ArrowRight'){card()?.classList.add('swipe-r');setTimeout(()=>card()?.classList.remove('swipe-r'),160);document.querySelector('[data-a="0"]')?.click();}
+  });
+  setInterval(()=>{
+    const cb=Number(document.getElementById('cb')?.textContent||0);
+    card()?.classList.toggle('fever',cb>=5);
+  },200);
 })();
 </script>
 </body>
