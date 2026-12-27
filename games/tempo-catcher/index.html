@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd23f">
+<meta name="description" content="เกมดนตรี: กดเคาะให้ตรงจังหวะเมโทรนอมตาม BPM เพื่อเก็บ Perfect, Good และทำคอมโบ">
+<meta property="og:title" content="จับจังหวะโน้ตตามเมโทรนอม — คลังสื่อครูโดฟเดฟ">
+<title>จับจังหวะโน้ตตามเมโทรนอม — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd23f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34'%3E%F0%9F%A5%81%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffdf5;color:#2b261d;font-family:Sarabun,sans-serif;min-height:100vh;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.top{background:#ffd23f;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #f0c93a}
+.top a,.top button{background:#fff;border:1.5px solid #e5b822;color:#2b261d;border-radius:10px;padding:6px 12px;font:600 13px Mitr,sans-serif;text-decoration:none;cursor:pointer}
+.top h1{margin:0;font:600 16px Mitr,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:22px 14px;text-align:center}
+.hud{display:flex;gap:8px;margin-bottom:16px}
+.pill{flex:1;background:#fff;border:2px solid #f0dfa0;border-radius:12px;padding:8px;font:600 14px Mitr,sans-serif}
+.ring-box{position:relative;width:210px;height:210px;margin:20px auto;display:grid;place-items:center}
+.target{position:absolute;width:120px;height:120px;border-radius:50%;border:6px solid #e5b822;background:#fffbe6}
+.pulse{position:absolute;width:190px;height:190px;border-radius:50%;border:5px solid #e2492d;pointer-events:none}
+.tap{position:relative;z-index:2;width:106px;height:106px;border-radius:50%;border:0;background:#ffd23f;color:#2b261d;font:600 20px Mitr,sans-serif;cursor:pointer;box-shadow:0 5px 0 #d9a61e}
+.tap:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a61e}
+.fb{min-height:30px;font:700 22px Mitr,sans-serif;margin:8px 0 14px}
+select,.start{border:2px solid #e5b822;border-radius:999px;padding:9px 18px;font:600 15px Mitr,sans-serif;background:#fff;color:#2b261d;cursor:pointer}
+.start{background:#ffd23f}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../../#games">← คลังเกม</a>
+  <h1>🥁 จับจังหวะเมโทรนอม</h1>
+  <button id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <div class="hud">
+    <div class="pill">คะแนน: <span id="sc">0</span></div>
+    <div class="pill">คอมโบ: <span id="cb">0</span></div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+    <select id="bpm"><option value="70">ช้า (70 BPM)</option><option value="90" selected>กลาง (90 BPM)</option><option value="115">เร็ว (115 BPM)</option></select>
+    <button class="start" id="go" type="button">▶ เริ่ม</button>
+  </div>
+  <div class="ring-box">
+    <div class="target"></div>
+    <div class="pulse" id="pulse"></div>
+    <button class="tap" id="tap" type="button">เคาะ!</button>
+  </div>
+  <div class="fb" id="fb">กด “เริ่ม” แล้วเคาะเมื่อวงสีส้มตรงวงเหลือง</div>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  let ac=null,on=false,sc=0,cb=0,beatMs=666,t0=0,raf=null,lastBeat=-1;
+  const beep=(f,d=.07,v=.22)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(_){}};
+  function save(s){try{const k='kd-tc-t';const a=JSON.parse(localStorage.getItem(k)||'[]');a.push({s,t:Date.now()});localStorage.setItem(k,JSON.stringify(a.slice(-30)));}catch(_){}}
+  function loop(){
+    if(!on)return;
+    const elapsed=performance.now()-t0;
+    const beatIdx=Math.floor(elapsed/beatMs);
+    const frac=(elapsed%beatMs)/beatMs;
+    if(beatIdx>lastBeat){lastBeat=beatIdx;beep(beatIdx%4===0?980:660,.06,.2);}
+    const sz=200-frac*95;
+    const p=$('pulse');p.style.width=sz+'px';p.style.height=sz+'px';p.style.opacity=0.35+frac*0.65;
+    raf=requestAnimationFrame(loop);
+  }
+  function hit(){
+    if(!on)return;
+    const elapsed=performance.now()-t0;
+    const frac=(elapsed%beatMs)/beatMs;
+    const err=Math.min(frac,1-frac)*beatMs;
+    if(err<=95){cb++;sc+=20;$('fb').style.color='#16a34a';$('fb').textContent='✨ PERFECT! +20';beep(1180,.08,.18);}
+    else if(err<=180){cb++;sc+=10;$('fb').style.color='#d97706';$('fb').textContent='👍 GOOD! +10';beep(820,.08,.14);}
+    else{cb=0;$('fb').style.color='#dc2626';$('fb').textContent='MISS!';}
+    $('sc').textContent=sc;$('cb').textContent=cb;
+  }
+  $('tap').onclick=hit;
+  window.addEventListener('keydown',e=>{if(e.code==='Space'&&on){e.preventDefault();hit();}});
+  $('go').onclick=()=>{
+    if(on){on=false;cancelAnimationFrame(raf);$('go').textContent='▶ เริ่ม';save(sc);return;}
+    sc=0;cb=0;$('sc').textContent=0;$('cb').textContent=0;
+    beatMs=60000/Number($('bpm').value);t0=performance.now();lastBeat=-1;on=true;
+    $('go').textContent='⏹ หยุด';$('fb').textContent='เคาะให้ตรงจังหวะ!';loop();
+  };
+  $('kd-app-fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();};
+})();
+</script>
+</body>
+</html>

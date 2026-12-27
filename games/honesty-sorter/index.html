@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd23f">
+<meta name="description" content="เกมต้านทุจริตศึกษา: คัดแยกพฤติกรรมซื่อสัตย์ vs ทุจริตให้เร็วและแม่นยำ ทำคอมโบเก็บคะแนนสูงสุด">
+<meta property="og:title" content="คัดแยกถูก–ผิด (ซื่อสัตย์ vs ทุจริต) — คลังสื่อครูโดฟเดฟ">
+<title>คัดแยกถูก–ผิด (ซื่อสัตย์ vs ทุจริต) — คลังสื่อครูโดฟเดฟ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd23f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34'%3E%E2%9A%96%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffdf5;color:#2b261d;font-family:Sarabun,sans-serif;min-height:100vh;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.top{background:#ffd23f;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #f0c93a}
+.top a,.top button{background:#fff;border:1.5px solid #e5b822;color:#2b261d;border-radius:10px;padding:6px 12px;font:600 13px Mitr,sans-serif;text-decoration:none;cursor:pointer}
+.top h1{margin:0;font:600 16px Mitr,sans-serif}
+.wrap{max-width:600px;margin:0 auto;padding:18px 14px;text-align:center}
+.hud{display:flex;justify-content:space-between;gap:8px;margin-bottom:14px}
+.pill{flex:1;background:#fff;border:2px solid #f0dfa0;border-radius:12px;padding:8px;font:600 14px Mitr,sans-serif}
+.card{background:#fff;border:2.5px solid #f0dfa0;border-radius:22px;padding:34px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 8px 24px rgba(180,130,0,.1);margin-bottom:16px}
+.ico{font-size:48px;margin-bottom:10px}
+.txt{font:600 22px/1.4 Mitr,sans-serif}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{border:0;border-radius:16px;padding:18px 10px;font:600 18px Mitr,sans-serif;color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.btn:active{transform:translateY(2px)}
+.good{background:#16a34a}.bad{background:#e2492d}
+.fb{min-height:28px;margin:12px 0 0;font:700 16px Sarabun,sans-serif}
+.start{background:#ffd23f;color:#2b261d;border:2px solid #e5b822;border-radius:999px;padding:12px 28px;font:600 18px Mitr,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../../#games">← คลังเกม</a>
+  <h1>⚖️ คัดแยกถูก–ผิด</h1>
+  <button id="kd-app-fs" type="button">⛶</button>
+</header>
+<main class="wrap">
+  <div class="hud">
+    <div class="pill">คะแนน: <span id="sc">0</span></div>
+    <div class="pill">คอมโบ: <span id="cb">0</span></div>
+    <div class="pill">เหลือ: <span id="tm">45</span> วิ</div>
+  </div>
+  <div id="play-area">
+    <div class="card">
+      <div class="ico" id="ico">⚖️</div>
+      <div class="txt" id="txt">พร้อมคัดแยกพฤติกรรมซื่อสัตย์ vs ทุจริตหรือยัง?</div>
+    </div>
+    <div class="btns" id="btns" style="display:none">
+      <button class="btn good" data-a="1" type="button">✅ ซื่อสัตย์</button>
+      <button class="btn bad" data-a="0" type="button">🚫 ทุจริต</button>
+    </div>
+    <button class="start" id="go" type="button">▶ เริ่มเล่น</button>
+    <p class="fb" id="fb"></p>
+  </div>
+</main>
+<script>
+(()=>{
+  const Q=[
+    ['💵','เก็บกระเป๋าตังค์ได้แล้วส่งคืนครูทันที',1],
+    ['📝','แอบดูคำตอบเพื่อนระหว่างสอบ',0],
+    ['🧹','ทำเวรทำความสะอาดห้องตามหน้าที่',1],
+    ['💰','หยิบเงินกองกลางห้องไปซื้อขนมกินเอง',0],
+    ['🤝','ต่อแถวรอซื้ออาหารตามลำดับไม่แซงคิว',1],
+    ['📋','เซ็นชื่อให้เพื่อนที่ขาดเรียน',0],
+    ['🎁','รับเงินเพื่อให้เพื่อนได้เป็นหัวหน้าห้อง',0],
+    ['📚','คืนหนังสือห้องสมุดตรงเวลา',1],
+    ['🗣️','ยอมรับความผิดเมื่อทำของโรงเรียนเสียหาย',1],
+    ['💻','ลอกงานจากอินเทอร์เน็ตแล้วบอกว่าเป็นงานตัวเอง',0],
+    ['⏰','มาโรงเรียนตรงเวลาและเข้าแถวครบ',1],
+    ['🧾','เขียนราคาของแพงเกินจริงในใบเบิกเงิน',0],
+    ['🍎','แบ่งขนมและอุปกรณ์การเรียนให้เพื่อนอย่างยุติธรรม',1],
+    ['🤫','แอบลบคะแนนผิดในสมุดครู',0],
+    ['♻️','ช่วยโรงเรียนประหยัดไฟปิดพัดลมก่อนกลับบ้าน',1],
+    ['🏷️','แอบเปลี่ยนป้ายราคาสินค้าในสหกรณ์',0]
+  ];
+  const $=id=>document.getElementById(id);
+  let ac=null,sc=0,cb=0,tm=45,tid=null,cur=null,deck=[];
+  const beep=(f,d=.12)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.value=.2;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(_){}};
+  function next(){if(!deck.length)deck=[...Q].sort(()=>Math.random()-.5);cur=deck.pop();$('ico').textContent=cur[0];$('txt').textContent=cur[1];}
+  function save(score){try{const k='kd-hs-t';const arr=JSON.parse(localStorage.getItem(k)||'[]');arr.push({s:score,t:Date.now()});localStorage.setItem(k,JSON.stringify(arr.slice(-30)));}catch(_){}}
+  function end(){clearInterval(tid);$('btns').style.display='none';$('go').style.display='inline-block';$('go').textContent='🔄 เล่นอีกครั้ง';$('ico').textContent='🏆';$('txt').textContent=`หมดเวลา! ได้ ${sc} คะแนน`;save(sc);}
+  function start(){sc=0;cb=0;tm=45;deck=[];$('sc').textContent=0;$('cb').textContent=0;$('tm').textContent=tm;$('fb').textContent='';$('go').style.display='none';$('btns').style.display='grid';next();clearInterval(tid);tid=setInterval(()=>{tm--;$('tm').textContent=tm;if(tm<=0)end();},1000);}
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+    if(!cur)return;
+    const ok=Number(b.dataset.a)===cur[2];
+    if(ok){cb++;sc+=10+Math.min(cb,5)*2;$('fb').style.color='#16a34a';$('fb').textContent=`ถูกต้อง! +${10+Math.min(cb,5)*2}`;beep(740,.1);}
+    else{cb=0;tm=Math.max(0,tm-2);$('fb').style.color='#e2492d';$('fb').textContent='ยังไม่ถูก! (-2 วิ)';beep(240,.18);}
+    $('sc').textContent=sc;$('cb').textContent=cb;$('tm').textContent=tm;
+    if(tm<=0)end();else next();
+  });
+  $('go').onclick=start;
+  $('kd-app-fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();};
+})();
+</script>
+</body>
+</html>
