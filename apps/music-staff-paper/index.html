@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>กระดาษบรรทัด 5 เส้นพร้อมพิมพ์ PDF | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="สร้างและพิมพ์กระดาษโน้ตดนตรีบรรทัด 5 เส้น เลือกกุญแจซอล กุญแจฟา หรือแบบเปล่า และปรับจำนวนบรรทัดต่อหน้าได้ — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/music-staff-paper/">
+<meta property="og:title" content="กระดาษบรรทัด 5 เส้นพร้อมพิมพ์ PDF | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="พิมพ์กระดาษบรรทัด 5 เส้นสำหรับสอนดนตรีเป็น PDF ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/music-staff-paper/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:920px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.ctrl{background:#fff;border:3px solid #1d1b2e;border-radius:18px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+input,select{padding:8px 12px;border-radius:10px;border:2px solid #eadfc2;background:#fffaf0;font:600 14px Sarabun,sans-serif}
+.btn{padding:9px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;color:#1d1b2e;font:600 14px Mitr,sans-serif;cursor:pointer}
+.paper{background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:28px 34px;box-shadow:0 10px 26px rgba(0,0,0,.1)}
+.paper h2{text-align:center;font:600 20px Mitr,sans-serif;margin-bottom:4px}
+.meta{text-align:center;font-size:13.5px;color:#5c5870;margin-bottom:16px}
+.staff{margin:24px 0}
+@media print{.no-print{display:none!important}body{background:#fff;padding:0}.paper{border:0;box-shadow:none;padding:12mm 14mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🎼 กระดาษบรรทัด 5 เส้นพร้อมพิมพ์ PDF</h1></div>
+  <div class="ctrl no-print">
+    <input id="title" type="text" value="ใบงานฝึกเขียนโน้ตดนตรี" style="flex:1;min-width:180px">
+    <select id="clef"><option value="treble">กุญแจซอล (𝄞)</option><option value="bass">กุญแจฟา (𝄢)</option><option value="none">เปล่า (ไม่มีกุญแจ)</option></select>
+    <select id="rows"><option value="6">6 บรรทัด</option><option value="8" selected>8 บรรทัด</option><option value="10">10 บรรทัด</option></select>
+    <button class="btn" id="b-print" type="button">🖨️ พิมพ์ / บันทึก PDF</button>
+  </div>
+  <div class="paper">
+    <h2 id="o-t">ใบงานฝึกเขียนโน้ตดนตรี</h2>
+    <div class="meta">ชื่อ-สกุล ........................................................... ชั้น .......... เลขที่ ...... &nbsp;|&nbsp; วันที่ ....................</div>
+    <div id="staves"></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function render(){
+  $('o-t').textContent=$('title').value;
+  const clef=$('clef').value, n=+$('rows').value;
+  const sym=clef==='treble'?'𝄞':clef==='bass'?'𝄢':'';
+  const ySym=clef==='treble'?44:34;
+  let h='';
+  for(let i=0;i<n;i++){
+    const lines=[10,20,30,40,50].map(y=>`<line x1="0" y1="${y}" x2="720" y2="${y}" stroke="#1d1b2e" stroke-width="1.2"/>`).join('');
+    const c=sym?`<text x="10" y="${ySym}" font-size="${clef==='treble'?50:38}" font-family="'Noto Music','Segoe UI Symbol',serif" fill="#1d1b2e">${sym}</text>`:'';
+    h+=`<svg class="staff" viewBox="0 0 720 60" width="100%">${lines}${c}<line x1="720" y1="10" x2="720" y2="50" stroke="#1d1b2e" stroke-width="2"/></svg>`;
+  }
+  $('staves').innerHTML=h;
+}
+['title','clef','rows'].forEach(k=>$(k).addEventListener('input',render));
+$('b-print').onclick=()=>window.print();
+render();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ลบพื้นหลังสีขาวเป็น PNG โปร่งใส | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="ลบพื้นหลังสีขาวออกจากรูปภาพ โลโก้ หรือลายเซ็น ให้เป็น PNG โปร่งใส ปรับความไวได้ ประมวลผลในเครื่อง 100% — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-bg-remove/">
+<meta property="og:title" content="ลบพื้นหลังสีขาวเป็น PNG โปร่งใส | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ทำรูปโลโก้และลายเซ็นพื้นหลังโปร่งใสในเครื่อง 100% — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-bg-remove/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:860px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:20px;padding:20px;box-shadow:0 10px 24px rgba(29,27,46,.1);margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.btn{padding:9px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#1f9e8a;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.45}
+.prev{border:2px dashed #94a3b8;border-radius:14px;padding:14px;background:repeating-conic-gradient(#e2e8f0 0% 25%,#fff 0% 50%) 50%/20px 20px;text-align:center}
+canvas{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🪄 ลบพื้นหลังสีขาวเป็น PNG โปร่งใส</h1></div>
+  <div class="card">
+    <input id="file" type="file" accept="image/*" style="width:100%;padding:10px;border:2px dashed #1d1b2e;border-radius:12px;background:#fffaf0;cursor:pointer">
+    <div class="row">
+      <label style="font:600 14px Mitr,sans-serif">ระดับการลบสีขาว (<span id="thl">220</span>) <input id="th" type="range" min="150" max="252" value="220"></label>
+      <button class="btn" id="b-dl" type="button" disabled>📥 ดาวน์โหลด PNG โปร่งใส</button>
+    </div>
+  </div>
+  <div class="card prev"><canvas id="cv" width="600" height="220"></canvas></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), cv=$('cv'), ctx=cv.getContext('2d');
+let img=null;
+function render(){
+  $('thl').textContent=$('th').value;
+  if(!img)return;
+  cv.width=img.width;cv.height=img.height;
+  ctx.drawImage(img,0,0);
+  const d=ctx.getImageData(0,0,cv.width,cv.height), px=d.data, th=+$('th').value;
+  for(let i=0;i<px.length;i+=4){
+    if(px[i]>=th&&px[i+1]>=th&&px[i+2]>=th)px[i+3]=0;
+  }
+  ctx.putImageData(d,0,0);
+}
+$('file').onchange=e=>{
+  const f=e.target.files?.[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{const im=new Image();im.onload=()=>{img=im;$('b-dl').disabled=false;render();};im.src=ev.target.result;};
+  r.readAsDataURL(f);
+};
+$('th').oninput=render;
+$('b-dl').onclick=()=>{const a=document.createElement('a');a.download='transparent-image.png';a.href=cv.toDataURL('image/png');a.click();};
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
