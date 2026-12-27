@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Music Practice & Stem Mixer Studio | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="สตูดิโอฝึกซ้อมดนตรี 2 โหมด: โหมด YouTube ปรับความเร็วและวนลูป A-B Repeat และโหมดไฟล์เสียงในเครื่อง ปรับคีย์ ปรับความเร็ว ตัดเสียงร้อง L-R และปรับ EQ 4 ย่าน — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/music-stem-studio/">
+<meta property="og:title" content="Music Practice & Stem Mixer Studio | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="ฝึกแกะเพลง ปรับความเร็ว ปรับคีย์ ลดเสียงร้อง และตั้งลูป A-B Repeat ได้ในหน้าเดียว — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/music-stem-studio/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 14px Mitr,sans-serif;cursor:pointer}
+.tab.on{background:#1d1b2e;color:#ffd23f}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:22px;padding:20px;box-shadow:0 10px 26px rgba(29,27,46,.12);margin-bottom:14px}
+.panel{display:none}.panel.on{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input[type=url],input[type=text]{flex:1;min-width:220px;padding:10px 14px;border-radius:12px;border:2px solid #eadfc2;background:#fffaf0;font:15px Sarabun,sans-serif}
+.btn{padding:9px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#1f9e8a;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+.btn.yel{background:#ffd23f;color:#1d1b2e}
+.btn.alt{background:#fff6d8;color:#1d1b2e}
+.btn.cor{background:#e2492d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ytbox{aspect-ratio:16/9;background:#1d1b2e;border-radius:16px;overflow:hidden;border:2px solid #1d1b2e;margin-bottom:12px}
+.ytbox iframe,.ytbox #yt-player{width:100%;height:100%;border:0}
+.drop{border:3px dashed #d98a1c;background:#fffaf0;border-radius:16px;padding:22px;text-align:center;cursor:pointer;display:block;margin-bottom:14px}
+.drop input{display:none}
+.eqgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:14px 0}
+.eqbox{background:#fffaf0;border:2px solid #eadfc2;border-radius:14px;padding:12px}
+.eqbox label{display:flex;justify-content:space-between;font:600 13.5px Mitr,sans-serif;margin-bottom:6px}
+.eqbox input[type=range]{width:100%;accent-color:#1d1b2e}
+.note{background:#fff6d8;border:2px solid #eadfc2;border-radius:14px;padding:12px 14px;font-size:13.5px;color:#5c5870;margin-top:12px}
+.note a{color:#e2492d;font-weight:700;text-decoration:none}
+.st{font:600 13.5px Mitr,sans-serif;color:#5c5870;margin-top:6px}
+@media(max-width:600px){h1{font-size:18px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🎚️ Music Practice & Stem Mixer Studio</h1></div>
+  <div class="tabs">
+    <button type="button" class="tab on" data-t="local">🎧 โหมดไฟล์เสียง (MP3/WAV · ปรับคีย์ + ตัดเสียงร้อง + EQ)</button>
+    <button type="button" class="tab" data-t="yt">▶️ โหมดลิงก์ YouTube (ความเร็ว + ลูป A–B)</button>
+  </div>
+
+  <div class="card panel on" id="p-local">
+    <label class="drop">
+      <input id="afile" type="file" accept="audio/*">
+      <b style="font:600 17px Mitr,sans-serif;display:block">🎵 คลิกเลือกไฟล์เพลงจากเครื่อง (MP3 / WAV / M4A)</b>
+      <span style="font-size:13.5px;color:#1f9e8a;font-weight:600">🔒 ประมวลผลในเครื่อง 100% ปลอดภัย ไม่อัปโหลดไฟล์ไปเซิร์ฟเวอร์</span>
+    </label>
+    <div class="row">
+      <button type="button" class="btn" id="a-play" disabled>▶ เล่นเพลง</button>
+      <button type="button" class="btn cor" id="a-stop" disabled>■ หยุด</button>
+      <button type="button" class="btn alt" id="a-rst">↺ รีเซ็ตค่าทั้งหมด</button>
+      <span id="a-time" style="font:600 14px Mitr,sans-serif;margin-left:auto">00:00 / 00:00</span>
+    </div>
+    <input id="a-seek" type="range" min="0" max="100" step="0.1" value="0" style="width:100%;accent-color:#e2492d;margin-bottom:8px" disabled>
+
+    <div class="eqgrid">
+      <div class="eqbox">
+        <label><span>🎤 ลดเสียงนักร้อง (L−R)</span><span id="v-voc">0%</span></label>
+        <input id="s-voc" type="range" min="0" max="100" value="0">
+      </div>
+      <div class="eqbox">
+        <label><span>🎹 ปรับคีย์ (Pitch)</span><span id="v-pit">0 st</span></label>
+        <input id="s-pit" type="range" min="-6" max="6" step="1" value="0">
+      </div>
+      <div class="eqbox">
+        <label><span>⏱️ ความเร็ว (Speed)</span><span id="v-spd">1.00×</span></label>
+        <input id="s-spd" type="range" min="0.5" max="1.5" step="0.05" value="1">
+      </div>
+      <div class="eqbox">
+        <label><span>🎸 เบส (Bass 80Hz)</span><span id="v-b">0 dB</span></label>
+        <input id="s-b" type="range" min="-15" max="12" value="0">
+      </div>
+      <div class="eqbox">
+        <label><span>🥁 กลอง/แรงกระแทก (250Hz)</span><span id="v-d">0 dB</span></label>
+        <input id="s-d" type="range" min="-15" max="12" value="0">
+      </div>
+      <div class="eqbox">
+        <label><span>🗣️ ย่านเสียงร้อง (1.2kHz)</span><span id="v-m">0 dB</span></label>
+        <input id="s-m" type="range" min="-15" max="12" value="0">
+      </div>
+      <div class="eqbox">
+        <label><span>🎸 กีตาร์/คีย์บอร์ด (4.2kHz)</span><span id="v-h">0 dB</span></label>
+        <input id="s-h" type="range" min="-15" max="12" value="0">
+      </div>
+    </div>
+    <div class="st" id="a-st">เลือกไฟล์เพลง MP3/WAV เพื่อเริ่มปรับเสียงครับ</div>
+    <div class="note">💡 <b>ต้องการแยกเสียง กีตาร์ / เบส / กลอง / คีย์บอร์ด / ร้อง ด้วย AI แบบละเอียด?</b> สามารถใช้เว็บฟรีอย่าง <a href="https://vocalremover.org/th/" target="_blank" rel="noopener">VocalRemover.org</a> หรือ <a href="https://moises.ai/" target="_blank" rel="noopener">Moises.ai</a> แยกเป็นไฟล์แล้วนำกลับมาเปิดซ้อมปรับคีย์/ความเร็วที่นี่ได้เลยครับ</div>
+  </div>
+
+  <div class="card panel" id="p-yt">
+    <div class="row">
+      <input id="yt-url" type="url" placeholder="วางลิงก์ YouTube เช่น https://www.youtube.com/watch?v=...">
+      <button type="button" class="btn" id="yt-load">▶ โหลดวิดีโอ</button>
+    </div>
+    <div class="ytbox"><div id="yt-player"></div></div>
+    <div class="row">
+      <span style="font:600 13.5px Mitr,sans-serif">ความเร็ว:</span>
+      <button type="button" class="btn alt ysp" data-r="0.5">0.5×</button>
+      <button type="button" class="btn alt ysp" data-r="0.75">0.75×</button>
+      <button type="button" class="btn yel ysp" data-r="1">1.0×</button>
+      <button type="button" class="btn alt ysp" data-r="1.25">1.25×</button>
+      <button type="button" class="btn alt ysp" data-r="1.5">1.5×</button>
+    </div>
+    <div class="row">
+      <button type="button" class="btn alt" id="ab-a">ตั้งจุด A</button>
+      <button type="button" class="btn alt" id="ab-b">ตั้งจุด B</button>
+      <button type="button" class="btn alt" id="ab-clr">ล้างลูป A–B</button>
+      <span id="ab-st" style="font:600 13.5px Mitr,sans-serif;color:#5c5870">ยังไม่ได้ตั้งจุดวนลูป</span>
+    </div>
+    <div class="note">ℹ️ YouTube API อนุญาตให้ควบคุม <b>ความเร็ว (0.5×–1.5×)</b> และ <b>วนลูป A–B</b> บนตัวเล่นได้ แต่ไม่อนุญาตให้เว็บภายนอกดึงเสียงมาแยกแทร็กหรือปรับคีย์โดยตรง หากต้องการปรับคีย์/ตัดเสียงร้อง แนะนำสลับไปใช้แท็บ <b>🎧 โหมดไฟล์เสียง</b> ครับ</div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+// Tabs
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $('p-local').classList.toggle('on',t.dataset.t==='local');
+  $('p-yt').classList.toggle('on',t.dataset.t==='yt');
+});
+
+// === LOCAL AUDIO ENGINE (Web Audio API) ===
+let AC=null, audioBuf=null, src=null, playing=false, startAt=0, offset=0, raf=null;
+let fBass,fDrum,fMid,fHigh,dryG,karaokeG,masterG;
+
+function fmt(s){s=Math.max(0,Math.floor(s||0));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
+function ensureAC(){
+  if(AC)return;
+  AC=new(window.AudioContext||window.webkitAudioContext)();
+  fBass=AC.createBiquadFilter();fBass.type='lowshelf';fBass.frequency.value=80;
+  fDrum=AC.createBiquadFilter();fDrum.type='peaking';fDrum.frequency.value=250;fDrum.Q.value=1.2;
+  fMid=AC.createBiquadFilter();fMid.type='peaking';fMid.frequency.value=1200;fMid.Q.value=1.1;
+  fHigh=AC.createBiquadFilter();fHigh.type='highshelf';fHigh.frequency.value=4200;
+  dryG=AC.createGain();karaokeG=AC.createGain();masterG=AC.createGain();
+  fBass.connect(fDrum).connect(fMid).connect(fHigh);
+  fHigh.connect(dryG).connect(masterG);
+  // Stereo Center Cancel (L - R)
+  const split=AC.createChannelSplitter(2), inv=AC.createGain(), merge=AC.createChannelMerger(2);
+  inv.gain.value=-1;
+  fHigh.connect(split);
+  split.connect(merge,0,0);
+  split.connect(inv,1);inv.connect(merge,0,0);
+  split.connect(merge,0,1);
+  inv.connect(merge,0,1);
+  merge.connect(karaokeG).connect(masterG);
+  masterG.connect(AC.destination);
+  applyParams();
+}
+
+function applyParams(){
+  const voc=+$('s-voc').value/100;
+  const pit=+$('s-pit').value;
+  const spd=+$('s-spd').value;
+  $('v-voc').textContent=Math.round(voc*100)+'%';
+  $('v-pit').textContent=(pit>0?'+':'')+pit+' st';
+  $('v-spd').textContent=spd.toFixed(2)+'×';
+  $('v-b').textContent=$('s-b').value+' dB';
+  $('v-d').textContent=$('s-d').value+' dB';
+  $('v-m').textContent=$('s-m').value+' dB';
+  $('v-h').textContent=$('s-h').value+' dB';
+  if(!AC)return;
+  dryG.gain.value=1-voc;
+  karaokeG.gain.value=voc*0.95;
+  fBass.gain.value=+$('s-b').value;
+  fDrum.gain.value=+$('s-d').value;
+  fMid.gain.value=+$('s-m').value;
+  fHigh.gain.value=+$('s-h').value;
+  if(src){
+    src.playbackRate.value=spd;
+    if(src.detune)src.detune.value=pit*100;
+  }
+}
+
+function stopSrc(){
+  if(src){try{src.onended=null;src.stop();}catch(e){}src=null;}
+  playing=false;if(raf)cancelAnimationFrame(raf);
+  $('a-play').textContent='▶ เล่นเพลง';
+}
+
+function playFrom(pos){
+  if(!audioBuf)return;
+  ensureAC();if(AC.state==='suspended')AC.resume();
+  stopSrc();
+  offset=Math.max(0,Math.min(audioBuf.duration,pos));
+  src=AC.createBufferSource();
+  src.buffer=audioBuf;
+  src.connect(fBass);
+  applyParams();
+  startAt=AC.currentTime;
+  playing=true;
+  src.onended=()=>{if(playing){playing=false;offset=0;$('a-play').textContent='▶ เล่นเพลง';}};
+  src.start(0,offset);
+  $('a-play').textContent='⏸ พัก';
+  const tick=()=>{
+    if(!playing)return;
+    const cur=offset+(AC.currentTime-startAt)*src.playbackRate.value;
+    $('a-seek').value=cur;
+    $('a-time').textContent=`${fmt(cur)} / ${fmt(audioBuf.duration)}`;
+    raf=requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+$('afile').onchange=async e=>{
+  const f=e.target.files?.[0];if(!f)return;
+  $('a-st').textContent=`⏳ กำลังโหลดไฟล์ "${f.name}"...`;
+  stopSrc();ensureAC();
+  try{
+    const buf=await f.arrayBuffer();
+    audioBuf=await AC.decodeAudioData(buf);
+    offset=0;
+    $('a-seek').max=audioBuf.duration;$('a-seek').value=0;$('a-seek').disabled=false;
+    $('a-play').disabled=false;$('a-stop').disabled=false;
+    $('a-time').textContent=`00:00 / ${fmt(audioBuf.duration)}`;
+    $('a-st').textContent=`✅ พร้อมใช้งาน: ${f.name} (${fmt(audioBuf.duration)})`;
+  }catch(err){
+    $('a-st').textContent='ไม่สามารถอ่านไฟล์เสียงนี้ได้ กรุณาลองไฟล์ MP3 หรือ WAV';
+  }
+};
+$('a-play').onclick=()=>{
+  if(!audioBuf)return;
+  if(playing){offset+=(AC.currentTime-startAt)*(src?.playbackRate.value||1);stopSrc();}
+  else playFrom(offset);
+};
+$('a-stop').onclick=()=>{stopSrc();offset=0;$('a-seek').value=0;if(audioBuf)$('a-time').textContent=`00:00 / ${fmt(audioBuf.duration)}`;};
+$('a-seek').oninput=e=>{const v=+e.target.value;if(playing)playFrom(v);else{offset=v;if(audioBuf)$('a-time').textContent=`${fmt(v)} / ${fmt(audioBuf.duration)}`;}};
+['s-voc','s-pit','s-spd','s-b','s-d','s-m','s-h'].forEach(id=>$(id).addEventListener('input',applyParams));
+$('a-rst').onclick=()=>{
+  $('s-voc').value=0;$('s-pit').value=0;$('s-spd').value=1;
+  $('s-b').value=0;$('s-d').value=0;$('s-m').value=0;$('s-h').value=0;
+  applyParams();
+};
+
+// === YOUTUBE PRACTICE PLAYER ===
+let ytPlayer=null, ytReady=false, ptA=null, ptB=null, abTimer=null;
+function ytId(url){
+  const m=String(url).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+  return m?m[1]:null;
+}
+window.onYouTubeIframeAPIReady=()=>{ytReady=true;};
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+$('yt-load').onclick=()=>{
+  const id=ytId($('yt-url').value.trim());
+  if(!id){$('ab-st').textContent='⚠️ ลิงก์ YouTube ไม่ถูกต้องครับ';return;}
+  if(!ytReady){$('yt-player').outerHTML=`<iframe id="yt-player" src="https://www.youtube.com/embed/${id}?enablejsapi=1" allowfullscreen></iframe>`;return;}
+  if(ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById(id);
+  else ytPlayer=new YT.Player('yt-player',{videoId:id,playerVars:{playsinline:1}});
+  ptA=null;ptB=null;$('ab-st').textContent='โหลดวิดีโอแล้ว ปรับความเร็วหรือตั้งลูป A–B ได้เลย';
+};
+document.querySelectorAll('.ysp').forEach(b=>b.onclick=()=>{
+  const r=+b.dataset.r;
+  if(ytPlayer&&ytPlayer.setPlaybackRate)ytPlayer.setPlaybackRate(r);
+  document.querySelectorAll('.ysp').forEach(x=>{x.classList.toggle('yel',x===b);x.classList.toggle('alt',x!==b);});
+});
+$('ab-a').onclick=()=>{if(ytPlayer&&ytPlayer.getCurrentTime){ptA=ytPlayer.getCurrentTime();updAB();}};
+$('ab-b').onclick=()=>{if(ytPlayer&&ytPlayer.getCurrentTime){ptB=ytPlayer.getCurrentTime();updAB();}};
+$('ab-clr').onclick=()=>{ptA=null;ptB=null;if(abTimer){clearInterval(abTimer);abTimer=null;}$('ab-st').textContent='ล้างลูป A–B แล้ว';};
+function updAB(){
+  if(abTimer){clearInterval(abTimer);abTimer=null;}
+  $('ab-st').textContent=`A: ${ptA!==null?fmt(ptA):'--'}  →  B: ${ptB!==null?fmt(ptB):'--'}`;
+  if(ptA!==null&&ptB!==null&&ptB>ptA){
+    abTimer=setInterval(()=>{
+      if(ytPlayer&&ytPlayer.getCurrentTime&&ytPlayer.getCurrentTime()>=ptB)ytPlayer.seekTo(ptA,true);
+    },250);
+  }
+}
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
