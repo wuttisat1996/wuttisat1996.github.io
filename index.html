@@ -481,7 +481,7 @@ footer a{color:#2b261d;text-decoration:none;display:block;padding:2px 0}footer a
   <a class="logo" href="#home"><i>♪</i><span>คลังสื่อครูโดฟเดฟ</span></a>
  </div>
  <nav class="menu">
-  <a href="#home" data-p="home">หน้าแรก</a><a href="#games" data-p="games">เกม</a><a href="#apps" data-p="apps">แอพ & เครื่องมือ</a><a href="#ex" data-p="ex">แบบฝึก</a><a href="#quiz" data-p="quiz">แบบทดสอบ</a><a href="#profile" data-p="profile">ประวัติ</a><a href="#links" data-p="links">ลิงก์ที่เกี่ยวข้อง</a>
+  <a href="#home" data-p="home">หน้าแรก</a><a href="#games" data-p="games">เกม</a><a href="#apps" data-p="apps">แอพ & เครื่องมือ</a><a href="#ex" data-p="ex">แบบฝึก & แบบทดสอบ</a><a href="#profile" data-p="profile">ประวัติ</a><a href="#links" data-p="links">ลิงก์ที่เกี่ยวข้อง</a>
  </nav>
 </div></header>
 
@@ -797,7 +797,7 @@ const GAME_GROUPS=[
   {no:2,slug:"honesty-tycoon",t:"เกมเศรษฐีสุจริต",tag:"3D เกมเศรษฐี ★",d:"ทอยลูกเต๋าคู่ 3 มิติ สร้างแลนด์มาร์คความดี แข่งขันสะสมแต้มสุจริต"},
   {no:3,slug:"honesty-detective",t:"นักสืบสุจริต 3D",tag:"3D แยกแยะ ★",d:"วิเคราะห์ 10 คดี แยกแยะซื่อสัตย์ vs ทุจริต เก็บโล่ความดี"},
   {no:4,slug:"ladder-kondee",t:"บันไดคนดี",tag:"เกมกระดาน",d:"เกมบันไดงู เล่นเดี่ยวหรือแข่งทีม"},
-  {no:5,slug:"honesty-quiz-race",ext:"png",t:"วิ่งสู่เส้นชัยสุจริต",tag:"แข่งขัน ★",d:"วิ่งแข่งตอบคำถามความซื่อสัตย์ 10 ข้อ แข่งกับคู่แข่ง AI สู่เส้นชัย"}
+  {no:5,slug:"honesty-quiz-race",t:"วิ่งสู่เส้นชัยสุจริต",tag:"แข่งขัน ★",d:"วิ่งแข่งตอบคำถามความซื่อสัตย์ 10 ข้อ แข่งกับคู่แข่ง AI สู่เส้นชัย"}
  ]},
  {id:"career",t:"วิชาการงานอาชีพ",c:"#d98a1c",ic:"✿",items:[
   {no:5,slug:"burger-master",t:"เบอร์เกอร์มาสเตอร์ 3D",tag:"3D ทำอาหาร ★",d:"เรียงวัตถุดิบ 3 มิติตามออเดอร์แข่งเวลาให้ครบ 5 จาน"},
@@ -813,7 +813,7 @@ const GAME_GROUPS=[
   {no:10,slug:"robo-maze",t:"โรโบ้เมซ 3D",tag:"3D เขียนโค้ด ★",d:"เขียนบล็อกคำสั่งบังคับหุ่นยนต์ 3 มิติหลบกำแพงครบ 5 ด่าน"},
   {no:11,slug:"escape-computer-room",t:"หนีออกจากห้องคอม",tag:"ไขปริศนา",d:"ไขรหัสหนีห้องคอม 4–6 ด่าน"},
   {no:12,slug:"code-bot-banbaeng",t:"โค้ดบอท ภารกิจส่งของ",tag:"เขียนโค้ด",d:"เขียนโค้ดบล็อก วนซ้ำ และดีบัก"},
-  {no:13,slug:"binary-hero",ext:"png",t:"ฮีโร่เลขฐานสอง",tag:"คำนวณ ★",d:"กดสวิตช์บิต 1/0 แปลงเลขฐานสิบเป็นฐานสอง 8 ด่าน"}
+  {no:13,slug:"binary-hero",t:"ฮีโร่เลขฐานสอง",tag:"คำนวณ ★",d:"กดสวิตช์บิต 1/0 แปลงเลขฐานสิบเป็นฐานสอง 8 ด่าน"}
  ]},
  {id:"music",t:"วิชาดนตรี",c:"#1f9e8a",ic:"♪",items:[
   {no:13,slug:"melody-runner",t:"เมโลดี้ รันเนอร์ 3D",tag:"3D ดนตรี ★",d:"วิ่งเก็บโน้ตดนตรี 3 มิติบนลู่สายรุ้ง หลบสิ่งกีดขวาง และตอบคำถามดนตรี"},
@@ -821,7 +821,7 @@ const GAME_GROUPS=[
   {no:14,slug:"band-banbaeng",t:"ซูเปอร์แบนด์ชาเลนจ์",tag:"RPG ดนตรี",d:"ตามหาสมาชิกให้ครบวงดนตรี"},
   {no:15,slug:"klong-yao",t:"จังหวะฮีโร่",tag:"เกมจังหวะ",d:"เกมจังหวะ ตูม ตะ ฉิ่ง"},
   {no:16,slug:"ponglang-banbaeng",t:"ไซโลโฟน มาเอสโตร",tag:"อ่านโน้ต",d:"ตีไซโลโฟน อ่านโน้ตบรรทัด 5 เส้น"},
-  {no:17,slug:"piano-tiles-lite",ext:"png",t:"คีย์โน้ตสายฟ้า",tag:"เปียโน ★",d:"แตะคีย์เปียโนตามลำดับโน้ตเพลงดัง Twinkle, Mary, Ode to Joy"}
+  {no:17,slug:"piano-tiles-lite",t:"คีย์โน้ตสายฟ้า",tag:"เปียโน ★",d:"แตะคีย์เปียโนตามลำดับโน้ตเพลงดัง Twinkle, Mary, Ode to Joy"}
  ]}
 ];
 {
@@ -847,7 +847,7 @@ const GAME_GROUPS=[
   gl.innerHTML=shown.length?shown.map(g=>`<div class="ggrp" style="--c:${g.c}">
    <div class="ggrph"><i>${g.ic}</i><h3>${escg(g.t)}</h3><span>${g.items.length} เกม</span></div>
    <div class="ggrid">${g.items.map(x=>`<article class="gcard">
-    <a class="gthumb" href="games/${x.slug}/index.html" target="_blank" rel="noopener"><img src="img/games/${x.slug}.${x.ext||"jpg"}?v=6" alt="ภาพตัวอย่างเกม ${escg(x.t)}"></a>
+    <a class="gthumb" href="games/${x.slug}/index.html" target="_blank" rel="noopener"><img src="img/games/${x.slug}.${x.ext||"jpg"}?v=7" alt="ภาพตัวอย่างเกม ${escg(x.t)}"></a>
     <div class="gbody">
      <div class="gtop"><span class="gnum">เกมที่ ${x.no}${hasPlayed(x.slug)?" ✅":""}</span><span class="gtag">${escg(x.tag)}</span></div>
      <h4>${escg(x.t)}</h4>
@@ -1688,7 +1688,7 @@ $q("ex-quit").addEventListener("click",()=>{renderExPick();window.scrollTo(0,0)}
 renderExPick();
 
 const links=[...document.querySelectorAll(".menu a")];
-const show=()=>{let p=(location.hash||"#home").slice(1);if(p==="work"||p==="edu")p="profile";if(!document.getElementById("p-"+p))p="home";
+const show=()=>{let p=(location.hash||"#home").slice(1);if(p==="work"||p==="edu")p="profile";if(p==="quiz")p="ex";if(!document.getElementById("p-"+p))p="home";
  if(p==="ex")renderExPick();else exStop();
  document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on",e.id==="p-"+p));
  links.forEach(a=>a.getAttribute("href")==="#"+p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
