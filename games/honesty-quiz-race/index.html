@@ -168,16 +168,27 @@ _fallbackTrophy.castShadow=true;trophy.add(_fallbackTrophy);scene.add(trophy);
 const gltfLoader=new GLTFLoader();
 const prepShadow=obj=>obj.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true;}});
 const MODEL_BASE='../../models/';
-gltfLoader.load(MODEL_BASE+'trophy.glb?v=2',gltf=>{
-  const m=gltf.scene;m.scale.setScalar(1.05);prepShadow(m);
+/*KD_CC0_NORM_RACE*/
+function fitGLB(obj, targetSize, groundBottom=true){
+  const bb=new THREE.Box3().setFromObject(obj),sz=new THREE.Vector3();
+  bb.getSize(sz);const md=Math.max(sz.x,sz.y,sz.z)||1;
+  obj.scale.multiplyScalar(targetSize/md);
+  const bb2=new THREE.Box3().setFromObject(obj),ct=new THREE.Vector3();
+  bb2.getCenter(ct);
+  obj.position.x-=ct.x;obj.position.z-=ct.z;
+  if(groundBottom)obj.position.y-=bb2.min.y;else obj.position.y-=ct.y;
+  return obj;
+}
+gltfLoader.load(MODEL_BASE+'trophy.glb?v=3',gltf=>{
+  const m=gltf.scene;prepShadow(m);fitGLB(m,2.1,false);
   trophy.remove(_fallbackTrophy);trophy.add(m);
 },undefined,()=>{});
-gltfLoader.load(MODEL_BASE+'finish_arch.glb?v=2',gltf=>{
-  const arch=gltf.scene;arch.position.set(0,0,FINISH_Z);prepShadow(arch);
+gltfLoader.load(MODEL_BASE+'finish_arch.glb?v=3',gltf=>{
+  const arch=gltf.scene;prepShadow(arch);fitGLB(arch,12.5,true);arch.position.z=FINISH_Z;
   scene.add(arch);
 },undefined,()=>{});
-gltfLoader.load(MODEL_BASE+'tree_stylized.glb?v=2',gltf=>{
-  const proto=gltf.scene;prepShadow(proto);
+gltfLoader.load(MODEL_BASE+'tree_stylized.glb?v=3',gltf=>{
+  const proto=gltf.scene;prepShadow(proto);fitGLB(proto,4.2,true);
   for(let z=6;z>=-58;z-=9){
     [-9.2,9.2].forEach((x,si)=>{
       const t=proto.clone(true);
@@ -189,7 +200,7 @@ gltfLoader.load(MODEL_BASE+'tree_stylized.glb?v=2',gltf=>{
     });
   }
 },undefined,()=>{});
-gltfLoader.load(MODEL_BASE+'stadium_light.glb?v=2',gltf=>{
+gltfLoader.load(MODEL_BASE+'stadium_light.glb?v=3',gltf=>{
   const proto=gltf.scene;prepShadow(proto);
   [-12,-34,-54].forEach(z=>{
     [-6.2,6.2].forEach((x,si)=>{

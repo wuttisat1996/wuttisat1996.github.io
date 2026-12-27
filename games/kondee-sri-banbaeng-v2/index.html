@@ -241,17 +241,33 @@ try{ const _kdPmrem = new THREE.PMREMGenerator(renderer); scene.environment = _k
 /* KD_BLENDER_GLB_V1 */
 try{
   const _kdLoader = new _KD_GLTFLoader();
-  _kdLoader.load('../../models/school_monument.glb?v=2', gltf => {
+  _kdLoader.load('../../models/school_monument.glb?v=3', gltf => {
+    /*KD_CC0_NORM*/
+    const _wrap = new THREE.Group();
     const _m = gltf.scene;
-    _m.position.set(0, 0, -14);
-    _m.scale.setScalar(1.1);
     _m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    scene.add(_m);
+    
+    const _bb = new THREE.Box3().setFromObject(_m);
+    const _sz = new THREE.Vector3();
+    _bb.getSize(_sz);
+    const _maxDim = Math.max(_sz.x, _sz.y, _sz.z) || 1;
+    const _sc = 6.5 / _maxDim;
+    _m.scale.setScalar(_sc);
+    const _bb2 = new THREE.Box3().setFromObject(_m);
+    const _ct = new THREE.Vector3();
+    _bb2.getCenter(_ct);
+    _m.position.x -= _ct.x;
+    _m.position.z -= _ct.z;
+    _m.position.y -= _bb2.min.y;
+  
+    _wrap.add(_m);
+    _wrap.position.set(0, 0, -14);
+    scene.add(_wrap);
     const _baseY = 0;
     const _t0 = performance.now();
     const _kdTick = () => {
       const _t = (performance.now() - _t0) / 1000;
-      _m.rotation.y = _t * 0.25;
+      _wrap.rotation.y = _t * 0.25;
       
       requestAnimationFrame(_kdTick);
     };
