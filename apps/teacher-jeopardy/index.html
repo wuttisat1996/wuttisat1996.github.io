@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เกมตอบคำถามชิงคะแนนหน้าห้อง (Jeopardy) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="เกมตอบคำถามชิงคะแนนสไตล์ Jeopardy 4 หมวด × 4 ระดับคะแนน 100–400 เปิดขึ้นจอโปรเจกเตอร์ เฉลยและบวกคะแนนให้ทีม 1–4 ได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-jeopardy/">
+<meta property="og:title" content="เกมตอบคำถามชิงคะแนนหน้าห้อง (Jeopardy) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="เกมตอบคำถาม 4 หมวดชิงคะแนนขึ้นจอโปรเจกเตอร์ พร้อมกระดานคะแนนทีม — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-jeopardy/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#1d1b2e 0%,#2d2847 100%) fixed;color:#fff;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:1060px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif;color:#ffd23f}
+.btn{padding:8px 14px;border-radius:999px;border:2px solid #ffd23f;background:#ffd23f;color:#1d1b2e;font:600 13.5px Mitr,sans-serif;cursor:pointer}
+.btn.alt{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sc{background:rgba(255,255,255,.08);border:2px solid rgba(255,210,63,.45);border-radius:16px;padding:10px;text-align:center}
+.sc input{background:transparent;border:0;color:#fff;text-align:center;font:600 15px Mitr,sans-serif;width:100%}
+.sc b{display:block;font:600 28px Mitr,sans-serif;color:#ffd23f}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cat{background:#e2492d;border-radius:14px;padding:12px 6px;text-align:center;font:600 16px Mitr,sans-serif;border:2px solid #fff}
+.tile{background:#ffd23f;color:#1d1b2e;border:3px solid #1d1b2e;border-radius:16px;min-height:84px;font:600 28px Mitr,sans-serif;cursor:pointer;box-shadow:0 6px 0 #b45309;transition:.12s}
+.tile:hover:not(:disabled){transform:translateY(-2px)}
+.tile:disabled{background:rgba(255,255,255,.08);color:rgba(255,255,255,.25);border-color:rgba(255,255,255,.15);box-shadow:none;cursor:default}
+.modal{position:fixed;inset:0;z-index:999;background:rgba(15,13,26,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:#fffaf0;color:#1d1b2e;border:4px solid #ffd23f;border-radius:24px;max-width:680px;width:100%;padding:26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.mbox .tag{display:inline-block;padding:4px 14px;border-radius:999px;background:#1d1b2e;color:#ffd23f;font:600 14px Mitr,sans-serif;margin-bottom:12px}
+.mbox .q{font:600 clamp(22px,3.6vw,34px)/1.35 Mitr,sans-serif;margin:10px 0 18px}
+.mbox .ans{padding:14px;border-radius:16px;background:#dff5ef;border:2px solid #1f9e8a;color:#0f766e;font:600 24px Mitr,sans-serif;margin-bottom:16px}
+.tbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.tbtn{padding:8px 14px;border-radius:12px;border:2px solid #1d1b2e;background:#1f9e8a;color:#fff;font:600 14px Mitr,sans-serif;cursor:pointer}
+@media(max-width:640px){.scores{grid-template-columns:repeat(2,1fr)}.board{gap:6px}.cat{font-size:12.5px;padding:8px 4px}.tile{min-height:62px;font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../#apps">← คลังแอพ</a>
+    <h1>🏆 เกมตอบคำถามชิงคะแนน (Jeopardy)</h1>
+    <button class="btn alt" id="b-reset" type="button">↺ เริ่มเกมใหม่</button>
+  </div>
+  <div class="scores" id="scores"></div>
+  <div class="board" id="board"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const DATA=[
+  {cat:'🎵 ดนตรีพื้นฐาน',items:[
+    [100,'โน้ตตัวกลมมีกี่จังหวะ?','4 จังหวะ'],
+    [200,'โน้ตดนตรีสากลมีกี่ชื่อหลัก?','7 ชื่อ (C D E F G A B)'],
+    [300,'เครื่องหมายชาร์ป (#) ทำให้เสียงเป็นอย่างไร?','สูงขึ้นครึ่งเสียง'],
+    [400,'กุญแจซอลใช้เรียกอีกชื่อว่าอะไร?','Treble Clef (กุญแจประจำหลักซอล)']
+  ]},
+  {cat:'🪈 ดนตรีไทย',items:[
+    [100,'ขลุ่ยไทยที่นิยมเรียนในโรงเรียนคือขลุ่ยอะไร?','ขลุ่ยเพียงออ'],
+    [200,'โน้ตไทยมีกี่เสียงหลัก?','7 เสียง (ด ร ม ฟ ซ ล ท)'],
+    [300,'เครื่องดนตรีใดจัดเป็นเครื่องตีทำทำนอง?','ระนาดเอก / ฆ้องวง'],
+    [400,'ขลุ่ยเพียงออให้เสียง "ด" ตรงกับโน้ตสากลใด?','เสียง Bb (บีแฟลต)']
+  ]},
+  {cat:'💻 เทคโนโลยี',items:[
+    [100,'อุปกรณ์ใดใช้คลิกเลือกคำสั่งบนหน้าจอคอมพิวเตอร์?','เมาส์ (Mouse)'],
+    [200,'รหัสผ่านที่ดีควรเป็นอย่างไร?','ยาว คาดเดายาก และไม่บอกผู้อื่น'],
+    [300,'QR Code ย่อมาจากอะไร?','Quick Response Code'],
+    [400,'การหลอกเอาข้อมูลส่วนตัวผ่านลิงก์ปลอมเรียกว่าอะไร?','ฟิชชิ่ง (Phishing)']
+  ]},
+  {cat:'🌟 คนดีศรีโรงเรียน',items:[
+    [100,'เจอเงินตกอยู่ที่สนามโรงเรียน ควรทำอย่างไร?','นำไปแจ้งคุณครูเพื่อตามหาเจ้าของ'],
+    [200,'การเข้าคิวซื้ออาหารแสดงถึงคุณธรรมใด?','ความมีระเบียบวินัย / เคารพสิทธิผู้อื่น'],
+    [300,'ใช้ไฟและพัดลมในห้องเรียนเสร็จแล้วควรทำอย่างไร?','ปิดสวิตช์ทุกครั้งเพื่อประหยัดพลังงาน'],
+    [400,'คำว่า "จิตสาธารณะ" หมายถึงอะไร?','การช่วยเหลือส่วนรวมด้วยความเต็มใจ']
+  ]}
+];
+let scores=[0,0,0,0], names=['ทีม 1','ทีม 2','ทีม 3','ทีม 4'], used={};
+
+function chime(ok=true){
+  try{
+    const ac=new(window.AudioContext||window.webkitAudioContext)();
+    (ok?[523.25,659.25,783.99]:[330,262]).forEach((f,i)=>{
+      const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*0.08;
+      o.type='triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(0.001,t);g.gain.exponentialRampToValueAtTime(0.18,t+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+0.25);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+0.28);
+    });
+  }catch(e){}
+}
+
+function renderScores(){
+  $('scores').innerHTML=names.map((n,i)=>`<div class="sc"><input value="${n}" data-ni="${i}"><b>${scores[i]}</b></div>`).join('');
+  $('scores').querySelectorAll('input').forEach(inp=>inp.oninput=e=>{names[+e.target.dataset.ni]=e.target.value;});
+}
+
+function renderBoard(){
+  let h=DATA.map(c=>`<div class="cat">${c.cat}</div>`).join('');
+  for(let r=0;r<4;r++){
+    for(let c=0;c<4;c++){
+      const key=`${c}-${r}`, pts=DATA[c].items[r][0];
+      h+=`<button type="button" class="tile" data-c="${c}" data-r="${r}" ${used[key]?'disabled':''}>${used[key]?'✓':pts}</button>`;
+    }
+  }
+  $('board').innerHTML=h;
+}
+
+$('board').onclick=e=>{
+  const b=e.target.closest('.tile');if(!b||b.disabled)return;
+  const c=+b.dataset.c, r=+b.dataset.r, key=`${c}-${r}`;
+  const [pts,q,ans]=DATA[c].items[r];
+  const m=document.createElement('div');
+  m.className='modal';
+  m.innerHTML=`<div class="mbox">
+    <span class="tag">${DATA[c].cat} · ${pts} คะแนน</span>
+    <div class="q">${q}</div>
+    <div id="ans-box" class="ans" hidden>${ans}</div>
+    <div style="margin-bottom:14px"><button type="button" class="btn" id="b-show">👀 เฉลยคำตอบ</button></div>
+    <div style="font:600 13.5px Mitr,sans-serif;color:#5c5870;margin-bottom:6px">เลือกทีมที่ตอบถูกเพื่อบวก ${pts} คะแนน</div>
+    <div class="tbtns">${names.map((n,i)=>`<button type="button" class="tbtn" data-ti="${i}">+ ${pts} (${n})</button>`).join('')}</div>
+    <button type="button" class="btn alt" id="b-close" style="color:#1d1b2e;border-color:#1d1b2e">ปิด (ไม่มีทีมถูก)</button>
+  </div>`;
+  document.body.appendChild(m);
+  m.querySelector('#b-show').onclick=()=>{m.querySelector('#ans-box').hidden=false;chime(true);};
+  m.querySelector('#b-close').onclick=()=>{used[key]=true;m.remove();renderBoard();};
+  m.querySelectorAll('[data-ti]').forEach(tb=>tb.onclick=()=>{
+    scores[+tb.dataset.ti]+=pts;used[key]=true;chime(true);m.remove();renderScores();renderBoard();
+  });
+};
+
+$('b-reset').onclick=()=>{scores=[0,0,0,0];used={};renderScores();renderBoard();};
+renderScores();renderBoard();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
