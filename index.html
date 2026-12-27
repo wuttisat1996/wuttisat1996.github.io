@@ -846,7 +846,7 @@ const GAME_GROUPS=[
   gl.innerHTML=shown.length?shown.map(g=>`<div class="ggrp" style="--c:${g.c}">
    <div class="ggrph"><i>${g.ic}</i><h3>${escg(g.t)}</h3><span>${g.items.length} เกม</span></div>
    <div class="ggrid">${g.items.map(x=>`<article class="gcard">
-    <a class="gthumb" href="games/${x.slug}/index.html" target="_blank" rel="noopener"><img src="img/games/${x.slug}.${x.ext||"jpg"}?v=8" alt="ภาพตัวอย่างเกม ${escg(x.t)}"></a>
+    <a class="gthumb" href="games/${x.slug}/index.html" target="_blank" rel="noopener"><img src="img/games/${x.slug}.${x.ext||"jpg"}?v=9" alt="ภาพตัวอย่างเกม ${escg(x.t)}"></a>
     <div class="gbody">
      <div class="gtop"><span class="gnum">เกมที่ ${x.no}${hasPlayed(x.slug)?" ✅":""}</span><span class="gtag">${escg(x.tag)}</span></div>
      <h4>${escg(x.t)}</h4>
@@ -1636,8 +1636,8 @@ addEventListener("hashchange",show);show();
  const isDark=()=>root.dataset.theme==="dark"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);
  const syncTheme=()=>{const d=isDark();tb.innerHTML=d?'☀️ <span>โหมดสว่าง</span>':'🌙 <span>โหมดมืด</span>';tb.setAttribute("aria-pressed",d)};
  try{const saved=localStorage.getItem("theme");if(saved==="light"||saved==="dark")root.dataset.theme=saved}catch(_){}
- syncTheme();
- tb.addEventListener("click",()=>{const next=isDark()?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("theme",next)}catch(_){}syncTheme()});
+ if(tb){syncTheme();tb?.addEventListener("click",()=>{const next=isDark()?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("theme",next)}catch(_){}syncTheme()});}
+ tb?.addEventListener("click",()=>{const next=isDark()?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("theme",next)}catch(_){}syncTheme()});
 }
 document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.v);b.textContent="คัดลอกแล้ว ✓"}catch(e){b.textContent="กดค้างที่อีเมลเพื่อคัดลอก"}setTimeout(()=>b.textContent="คัดลอก",2000)}));
 {
