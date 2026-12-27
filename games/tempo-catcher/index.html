@@ -87,5 +87,37 @@ select,.start{border:2px solid #e5b822;border-radius:999px;padding:9px 18px;font
   $('kd-app-fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();};
 })();
 </script>
+
+<script>
+(()=>{
+  function showTeacher(){
+    if(location.hash!=='#teacher')return;
+    const old=document.getElementById('kd-teacher-panel');if(old)old.remove();
+    let arr=[];try{arr=JSON.parse(localStorage.getItem('kd-tc-t')||'[]');}catch(_){}
+    const max=arr.length?Math.max(...arr.map(x=>x.s||0)):0;
+    const avg=arr.length?(arr.reduce((a,x)=>a+(x.s||0),0)/arr.length).toFixed(1):0;
+    const rows=arr.slice().reverse().slice(0,20).map((x,i)=>`<tr><td>${i+1}</td><td><b>${x.s}</b></td><td>${new Date(x.t).toLocaleString('th-TH')}</td></tr>`).join('')||'<tr><td colspan="3" style="text-align:center;color:#78716c;padding:16px">ยังไม่มีประวัติการเล่นในเครื่องนี้</td></tr>';
+    const d=document.createElement('div');d.id='kd-teacher-panel';
+    d.style='position:fixed;inset:0;z-index:999;background:rgba(255,253,245,.97);padding:20px;overflow:auto;font-family:Sarabun,sans-serif;color:#2b261d';
+    d.innerHTML=`<div style="max-width:640px;margin:0 auto;background:#fff;border:2px solid #f0dfa0;border-radius:18px;padding:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+        <h2 style="margin:0;font:600 20px Mitr,sans-serif">📊 สรุปสำหรับครู: จับจังหวะเมโทรนอม</h2>
+        <button id="kt-x" type="button" style="background:#ffd23f;border:1.5px solid #e5b822;border-radius:10px;padding:6px 14px;font:600 13px Mitr,sans-serif;cursor:pointer">ปิด</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;text-align:center">
+        <div style="background:#fffbe6;border:1.5px solid #f0dfa0;border-radius:12px;padding:10px"><b style="font:700 22px Mitr,sans-serif">${arr.length}</b><div style="font-size:12px">ครั้งที่เล่น</div></div>
+        <div style="background:#fffbe6;border:1.5px solid #f0dfa0;border-radius:12px;padding:10px"><b style="font:700 22px Mitr,sans-serif">${max}</b><div style="font-size:12px">คะแนนสูงสุด</div></div>
+        <div style="background:#fffbe6;border:1.5px solid #f0dfa0;border-radius:12px;padding:10px"><b style="font:700 22px Mitr,sans-serif">${avg}</b><div style="font-size:12px">เฉลี่ย</div></div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#fffbe6"><th style="padding:8px;border:1px solid #f0dfa0">#</th><th style="padding:8px;border:1px solid #f0dfa0">คะแนน/ด่าน</th><th style="padding:8px;border:1px solid #f0dfa0">เวลา</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+    d.querySelectorAll('td').forEach(td=>td.style='padding:7px 8px;border:1px solid #f0dfa0;text-align:center');
+    d.querySelector('#kt-x').onclick=()=>{d.remove();history.replaceState(null,'',location.pathname);};
+    document.body.appendChild(d);
+  }
+  addEventListener('hashchange',showTeacher);
+  showTeacher();
+})();
+</script>
 </body>
 </html>

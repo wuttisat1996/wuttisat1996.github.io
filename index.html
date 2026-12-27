@@ -804,7 +804,7 @@ const GAME_GROUPS=[
   {no:6,slug:"farm-sukjai",t:"แฮปปี้ฟาร์ม",tag:"RPG ทำฟาร์ม",d:"ทำฟาร์มและฝึกทำบัญชี"},
   {no:7,slug:"kitchen-banbaeng",t:"เชฟตัวน้อย",tag:"ทำอาหาร",d:"ทำอาหารแข่งเวลา ฝึกทอนเงิน"},
   {no:8,slug:"fix-banbaeng",t:"ช่างมือโปร",tag:"งานช่าง",d:"ซ่อมของใช้ ใช้เครื่องมืออย่างปลอดภัย"},
-  {no:9,slug:"market-budget",ext:"png",t:"นักช็อปฉลาด วางแผนงบ",tag:"การเงิน ★",d:"เลือกซื้อของใช้ให้ครบรายการโดยไม่เกินงบประมาณ ฝึกออมและวางแผน"}
+  {no:9,slug:"market-budget",t:"นักช็อปฉลาด วางแผนงบ",tag:"การเงิน ★",d:"เลือกซื้อของใช้ให้ครบรายการโดยไม่เกินงบประมาณ ฝึกออมและวางแผน"}
  ]},
  {id:"comp",t:"วิชาคอมพิวเตอร์ / วิทยาการคำนวณ",c:"#2f7dd1",ic:"⌘",items:[
   {no:9,slug:"cyber-guard",t:"ไซเบอร์การ์ด",tag:"3D Tower ★",d:"วางป้อม 3 มิติป้องกันเซิร์ฟเวอร์และตอบคำถามวิทยาการคำนวณ"},
@@ -846,7 +846,7 @@ const GAME_GROUPS=[
   gl.innerHTML=shown.length?shown.map(g=>`<div class="ggrp" style="--c:${g.c}">
    <div class="ggrph"><i>${g.ic}</i><h3>${escg(g.t)}</h3><span>${g.items.length} เกม</span></div>
    <div class="ggrid">${g.items.map(x=>`<article class="gcard">
-    <a class="gthumb" href="games/${x.slug}/index.html" target="_blank" rel="noopener"><img src="img/games/${x.slug}.${x.ext||"jpg"}?v=7" alt="ภาพตัวอย่างเกม ${escg(x.t)}"></a>
+    <a class="gthumb" href="games/${x.slug}/index.html" target="_blank" rel="noopener"><img src="img/games/${x.slug}.${x.ext||"jpg"}?v=8" alt="ภาพตัวอย่างเกม ${escg(x.t)}"></a>
     <div class="gbody">
      <div class="gtop"><span class="gnum">เกมที่ ${x.no}${hasPlayed(x.slug)?" ✅":""}</span><span class="gtag">${escg(x.tag)}</span></div>
      <h4>${escg(x.t)}</h4>
