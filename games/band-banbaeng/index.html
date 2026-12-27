@@ -142,6 +142,13 @@ body.kd-fs-on .box,:fullscreen .box{height:100%!important;min-height:0!important
 
 /* KD_2D_POLISH_V1 */
 canvas{image-rendering:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.18))}
+
+/* KD_JUICE_V1 */
+button:active,a.btn:active{transform:scale(.96);transition:transform .08s ease}
+@keyframes kdJuicePop{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--jx),var(--jy)) scale(.2);opacity:0}}
+.kd-jpart{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:99999;animation:kdJuicePop .55s ease-out forwards}
+#kd-juice-hud{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:8px;background:rgba(255,253,245,.94);color:#2b261d;border:1.5px solid #e5b822;border-radius:999px;padding:4px 12px;font:600 12px Mitr,Sarabun,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:opacity .2s}
+#kd-juice-hud.show{opacity:1}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -938,6 +945,42 @@ body.kd-fs-on .hud,:fullscreen .hud{padding-right:108px}
  doc.addEventListener('webkitfullscreenchange',onChg);
  doc.addEventListener('msfullscreenchange',onChg);
  sync();
+})();
+</script>
+
+<script>
+/* KD_JUICE_V1 */
+(()=>{
+  const COLS=['#ffd23f','#16a34a','#e2492d','#2563eb','#a855f7'];
+  let streak=0, lastTap=0, hideT=null;
+  let hud=document.createElement('div');
+  hud.id='kd-juice-hud';
+  hud.textContent='♪ จับจังหวะให้แม่น เพื่อคอมโบสูงสุด';
+  document.body.appendChild(hud);
+  function burst(x,y,n=7){
+    for(let i=0;i<n;i++){
+      const p=document.createElement('span');p.className='kd-jpart';
+      const a=Math.random()*Math.PI*2, d=28+Math.random()*58;
+      p.style.left=x+'px';p.style.top=y+'px';
+      p.style.background=COLS[i%COLS.length];
+      p.style.setProperty('--jx',Math.round(Math.cos(a)*d)+'px');
+      p.style.setProperty('--jy',Math.round(Math.sin(a)*d-18)+'px');
+      document.body.appendChild(p);setTimeout(()=>p.remove(),580);
+    }
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(!e.target.closest('button'))return;
+    try{navigator.vibrate?.(10);}catch(_){}
+    const now=Date.now();
+    streak=(now-lastTap<1800)?streak+1:1;
+    lastTap=now;
+    burst(e.clientX,e.clientY,streak>=5?12:6);
+    if(streak>=5){
+      hud.textContent='🔥 คอมโบ ×'+streak+'!';
+      hud.classList.add('show');
+      clearTimeout(hideT);hideT=setTimeout(()=>hud.classList.remove('show'),1400);
+    }
+  },{passive:true});
 })();
 </script>
 </body>
