@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ศูนย์ควบคุมห้องเรียนหน้าเดียว (Classroom Hub) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="รวมเครื่องมือสอนหน้าห้อง 5 อย่างในหน้าเดียว: นาฬิกาจับเวลา วงล้อสุ่มชื่อ กระดานคะแนน ไวท์บอร์ด และตัววัดเสียง ขึ้นโปรเจกเตอร์สลับแท็บได้ทันที — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/classroom-hub/">
+<meta property="og:title" content="ศูนย์ควบคุมห้องเรียนหน้าเดียว (Classroom Hub) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="โหมดโปรเจกเตอร์รวม 5 เครื่องมือห้องเรียนไว้ในหน้าเดียว สลับใช้งานได้ทันที — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/classroom-hub/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1d1b2e;color:#fff;font:14px/1.4 Sarabun,sans-serif;overflow:hidden}
+.hub{display:flex;flex-direction:column;height:100dvh}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1d1b2e;border-bottom:2px solid #ffd23f;flex:none;overflow-x:auto;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.back{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font:600 13px Mitr,sans-serif;white-space:nowrap}
+.brand{flex:none;font:600 15px Mitr,sans-serif;color:#ffd23f;white-space:nowrap;padding-right:4px}
+.tabs{display:flex;gap:6px;flex:1;min-width:0;justify-content:center}
+.tab{flex:none;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#e2e8f0;font:600 13.5px Mitr,sans-serif;cursor:pointer;white-space:nowrap;transition:.14s}
+.tab:hover{background:rgba(255,255,255,.16);color:#fff}
+.tab.on{background:#ffd23f;border-color:#ffd23f;color:#1d1b2e}
+.clock{flex:none;font:600 14px Mitr,sans-serif;color:#ffd23f;background:rgba(255,255,255,.1);padding:5px 11px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fsbtn{flex:none;padding:6px 12px;border-radius:999px;border:1.5px solid #ffd23f;background:transparent;color:#ffd23f;font:600 13px Mitr,sans-serif;cursor:pointer;white-space:nowrap}
+.fsbtn:hover{background:#ffd23f;color:#1d1b2e}
+.stage{position:relative;flex:1;background:#fffaf0;overflow:hidden}
+.pane{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fffaf0}
+.pane.on{display:block}
+@media(max-width:760px){.brand,.clock{display:none}.tabs{justify-content:flex-start}.tab{padding:6px 11px;font-size:12.5px}}
+</style>
+</head>
+<body>
+<div class="hub">
+  <header class="bar">
+    <a class="back" href="../../#home">← หน้าแรก</a>
+    <span class="brand">🎛️ ห้องเรียนหน้าเดียว</span>
+    <nav class="tabs" id="tabs" role="tablist">
+      <button type="button" class="tab on" data-k="timer">⏱️ จับเวลา</button>
+      <button type="button" class="tab" data-k="wheel">🎡 สุ่มชื่อ</button>
+      <button type="button" class="tab" data-k="points">🏆 คะแนนกลุ่ม</button>
+      <button type="button" class="tab" data-k="board">✏️ ไวท์บอร์ด</button>
+      <button type="button" class="tab" data-k="noise">🔊 วัดเสียง</button>
+    </nav>
+    <span class="clock" id="clk">--:--</span>
+    <button type="button" class="fsbtn" id="kd-app-fs">⛶ เต็มจอ</button>
+  </header>
+  <main class="stage" id="stage"></main>
+</div>
+<script>
+const TOOLS={
+  timer:'../teacher-timer/index.html',
+  wheel:'../teacher-wheel/index.html',
+  points:'../teacher-points/index.html',
+  board:'../teacher-whiteboard/index.html',
+  noise:'../teacher-noise/index.html'
+};
+const frames={};
+const stage=document.getElementById('stage');
+function show(k){
+  if(!TOOLS[k])return;
+  if(!frames[k]){
+    const f=document.createElement('iframe');
+    f.className='pane';
+    f.src=TOOLS[k];
+    f.allow='microphone';
+    f.title=k;
+    stage.appendChild(f);
+    frames[k]=f;
+  }
+  Object.entries(frames).forEach(([id,el])=>el.classList.toggle('on',id===k));
+  document.querySelectorAll('#tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+}
+document.getElementById('tabs').onclick=e=>{
+  const b=e.target.closest('[data-k]');
+  if(b)show(b.dataset.k);
+};
+function tick(){
+  const d=new Date();
+  document.getElementById('clk').textContent=d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+tick();setInterval(tick,1000);
+const fb=document.getElementById('kd-app-fs');
+if(fb){
+  fb.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};
+  document.addEventListener('fullscreenchange',()=>{fb.textContent=document.fullscreenElement?'✕ ออก':'⛶ เต็มจอ';});
+}
+show('timer');
+</script>
+</body>
+</html>
