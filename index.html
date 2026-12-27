@@ -598,7 +598,7 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
 </div></section>
 
 <section class="page apps-min" id="p-apps"><div class="wrap">
- <div class="sh"><h2>แอพดนตรี & เครื่องมือช่วยครู</h2><span>104 แอพ · เปิดใช้งานฟรีในเบราว์เซอร์ ใช้ได้ทั้งคอมและมือถือ</span></div>
+ <div class="sh"><h2>แอพดนตรี & เครื่องมือช่วยครู</h2><span>104 แอพ (จัดรวมเป็น 10 ชุด + 42 แอพเดี่ยว) · เปิดใช้งานฟรีในเบราว์เซอร์</span></div>
  <details style="margin-bottom:12px;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font:500 14px/1.6 Sarabun,sans-serif">
   <summary style="cursor:pointer;font:600 14.5px Mitr,sans-serif;color:var(--ink)">💡 วิธีใช้งานด่วนสำหรับผู้ใช้งานครั้งแรก (คลิกเพื่อดู)</summary>
   <ul style="margin:8px 0 2px 18px">
@@ -607,6 +607,10 @@ footer a{color:#d8d2e6;text-decoration:none;display:block;padding:2px 0}footer a
    <li><b>ปลอดภัย 100%:</b> แอพจัดการ PDF รูปภาพ และรายชื่อนักเรียนทำงานในเครื่องของคุณทั้งหมด ไม่มีการอัปโหลดไฟล์ขึ้นเซิร์ฟเวอร์</li>
   </ul>
  </details>
+ <div id="recent-apps" hidden style="margin-bottom:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:9px 14px">
+  <div style="font:600 13.5px Mitr,sans-serif;color:var(--mute);margin-bottom:7px">🕒 เปิดใช้ล่าสุด</div>
+  <div id="recent-list" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+ </div>
  <div id="fav-apps" hidden style="margin-bottom:12px;background:var(--card);border:2px solid #f59e0b;border-radius:14px;padding:10px 14px">
   <div style="font:600 14px Mitr,sans-serif;color:#b45309;margin-bottom:8px">⭐ แอพที่คุณปักหมุดไว้</div>
   <div id="fav-list" style="display:flex;flex-wrap:wrap;gap:8px"></div>
@@ -1880,6 +1884,33 @@ pApps.querySelectorAll('.ggrph').forEach(h=>{
   h.addEventListener('click',()=>h.closest('.ggrp')?.classList.toggle('collapsed'));
  });
  filterApps();
+})();
+(()=>{
+ const KEY='kd_recent_apps';
+ const box=document.getElementById('recent-apps');
+ const listEl=document.getElementById('recent-list');
+ if(!box||!listEl)return;
+ function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+ function render(){
+  const items=load();
+  if(!items.length){box.hidden=true;return;}
+  box.hidden=false;
+  listEl.innerHTML=items.map(it=>`<a href="${it.href}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;background:#fffaf0;border:1.5px solid #e9dfc4;color:#1d1b2e;font:600 12.5px Mitr,sans-serif;text-decoration:none">${it.title}</a>`).join('');
+ }
+ document.getElementById('p-apps')?.addEventListener('click',e=>{
+  const a=e.target.closest('a.gplay');
+  if(!a)return;
+  const card=a.closest('.gcard');
+  const title=(card?.querySelector('h4')?.childNodes[0]?.textContent||card?.querySelector('h4')?.textContent||'').trim();
+  const href=a.getAttribute('href');
+  if(!title||!href)return;
+  let items=load().filter(x=>x.href!==href);
+  items.unshift({title,href});
+  items=items.slice(0,5);
+  try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}
+  render();
+ });
+ render();
 })();
 document.getElementById('a-search')?.addEventListener('input',filterApps);
 // ระบบรายการโปรด (ปักหมุดแอพที่ใช้บ่อย)

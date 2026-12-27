@@ -54,6 +54,16 @@ iframe{flex:1;width:100%;border:0;background:#fffaf0}
   const tabs=[...document.querySelectorAll('.htab')];
   const frame=document.getElementById('frame');
   const sep=document.getElementById('open-sep');
+  frame.addEventListener('load',()=>{
+    try{
+      const doc=frame.contentDocument;
+      if(!doc||doc.getElementById('kd-hub-clean'))return;
+      const st=doc.createElement('style');
+      st.id='kd-hub-clean';
+      st.textContent='.topbar,.top,#kd-app-fs,.back,.back-btn,a[href="../../#apps"],a[href="../../"]{display:none!important}body{padding-top:4px!important}';
+      doc.head.appendChild(st);
+    }catch(e){}
+  });
   function select(slug,updateHash){
     const btn=tabs.find(b=>b.dataset.slug===slug)||tabs[0];
     if(!btn)return;
