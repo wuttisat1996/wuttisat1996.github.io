@@ -144,5 +144,23 @@ select,.start{border:2px solid #e5b822;border-radius:999px;padding:9px 18px;font
   });
 })();
 </script>
+
+<script>
+(()=>{
+  function updBest(){
+    let arr=[];try{arr=JSON.parse(localStorage.getItem('kd-tc-t')||'[]');}catch(_){}
+    const best=arr.length?Math.max(...arr.map(x=>x.s||0)):0;
+    let b=document.getElementById('kd-best-badge');
+    if(!b){
+      const hud=document.querySelector('.hud')||document.querySelector('main');
+      b=document.createElement('div');b.id='kd-best-badge';
+      b.style='display:inline-flex;align-items:center;gap:4px;background:#fffbe6;border:2px solid #f0dfa0;border-radius:999px;padding:4px 12px;margin:0 auto 10px;font:600 13.5px Mitr,sans-serif;color:#2b261d';
+      hud?.parentNode?.insertBefore(b,hud);
+    }
+    b.textContent='🏆 สูงสุด: '+best;
+  }
+  updBest();setInterval(updBest,2000);
+})();
+</script>
 </body>
 </html>

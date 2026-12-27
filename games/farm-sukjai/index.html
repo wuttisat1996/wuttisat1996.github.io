@@ -134,6 +134,9 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{bo
 }
 body.kd-fs-on .wrap,:fullscreen .wrap{height:100dvh!important;padding:8px!important}
 body.kd-fs-on .box,:fullscreen .box{height:100%!important;min-height:0!important}
+
+/* KD_2D_POLISH_V1 */
+canvas{image-rendering:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.18))}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
