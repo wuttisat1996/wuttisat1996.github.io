@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>วิเคราะห์คะแนนสอบ (Mean / SD / กราฟ) | คลังสื่อครูโดฟเดฟ</title>
+<meta name="description" content="วางคะแนนนักเรียนเพื่อคำนวณค่าเฉลี่ย Mean, มัธยฐาน, ส่วนเบี่ยงเบนมาตรฐาน SD, สูงสุด-ต่ำสุด และอัตราผ่านเกณฑ์พร้อมกราฟกระจายคะแนน — คลังสื่อครูโดฟเดฟ">
+<link rel="canonical" href="https://wuttisat1996.github.io/apps/teacher-score-stats/">
+<meta property="og:title" content="วิเคราะห์คะแนนสอบ (Mean / SD / กราฟ) | คลังสื่อครูโดฟเดฟ">
+<meta property="og:description" content="คำนวณสถิติคะแนนสอบ Mean, Median, SD และกราฟในคลิกเดียว — คลังสื่อครูโดฟเดฟ">
+<meta property="og:image" content="https://wuttisat1996.github.io/og-cover-v2.jpg">
+<meta property="og:url" content="https://wuttisat1996.github.io/apps/teacher-score-stats/">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%231d1b2e' font-family='sans-serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:linear-gradient(180deg,#fffaf0 0%,#fff1c4 100%) fixed;color:#1d1b2e;font:15px/1.5 Sarabun,sans-serif;padding:16px 16px 76px}
+.wrap{max-width:920px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;text-decoration:none;font:600 13.5px Mitr,sans-serif}
+h1{font:600 22px Mitr,sans-serif}
+.card{background:#fff;border:3px solid #1d1b2e;border-radius:20px;padding:20px;box-shadow:0 10px 24px rgba(29,27,46,.1);margin-bottom:14px}
+textarea{width:100%;min-height:110px;padding:12px;border-radius:12px;border:2px solid #eadfc2;background:#fffaf0;font:15px Sarabun,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+input[type=number]{width:76px;padding:6px 10px;border-radius:10px;border:2px solid #eadfc2;font:600 14px Mitr,sans-serif;text-align:center}
+.btn{padding:8px 16px;border-radius:999px;border:2px solid #1d1b2e;background:#ffd23f;font:600 14px Mitr,sans-serif;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.st{background:#fffaf0;border:2px solid #eadfc2;border-radius:14px;padding:12px;text-align:center}
+.st b{display:block;font:600 26px Mitr,sans-serif;color:#1d1b2e}
+.st span{font-size:12.5px;color:#5c5870}
+.bar-row{display:grid;grid-template-columns:80px minmax(0,1fr) 64px;gap:8px;align-items:center;margin-bottom:8px;font:600 13.5px Mitr,sans-serif}
+.bwrap{height:18px;border-radius:999px;background:#eadfc2;overflow:hidden}
+.bwrap i{display:block;height:100%;background:#1f9e8a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>📈 วิเคราะห์คะแนนสอบ (Mean / SD / กราฟ)</h1></div>
+  <div class="card">
+    <label style="font:600 14px Mitr,sans-serif;display:block;margin-bottom:6px">วางคะแนนนักเรียน (คั่นด้วยช่องว่าง, จุลภาค หรือขึ้นบรรทัดใหม่)</label>
+    <textarea id="inp">18 15 20 12 9 17 16 14 19 13 11 18 16 15 8 19 17 14</textarea>
+    <div class="row">
+      <span style="font:600 13.5px Mitr,sans-serif">คะแนนเต็ม <input id="max" type="number" value="20" min="1"></span>
+      <span style="font:600 13.5px Mitr,sans-serif">เกณฑ์ผ่าน (%) <input id="pass" type="number" value="50" min="0" max="100"></span>
+      <button class="btn" id="b-calc" type="button">📊 คำนวณสถิติ</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="stats" id="stats"></div>
+    <div style="font:600 15px Mitr,sans-serif;margin-bottom:8px">กราฟการกระจายคะแนน (ตามร้อยละ)</div>
+    <div id="hist"></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){
+  const nums=$('inp').value.split(/[\s,;]+/).map(Number).filter(n=>!isNaN(n));
+  if(!nums.length){$('stats').innerHTML='<p>กรุณาใส่คะแนนตัวเลขอย่างน้อย 1 ค่า</p>';$('hist').innerHTML='';return;}
+  const n=nums.length, sum=nums.reduce((a,b)=>a+b,0), mean=sum/n;
+  const sorted=[...nums].sort((a,b)=>a-b);
+  const med=n%2?sorted[(n-1)/2]:(sorted[n/2-1]+sorted[n/2])/2;
+  const variance=nums.reduce((a,x)=>a+Math.pow(x-mean,2),0)/n;
+  const sd=Math.sqrt(variance);
+  const mx=Math.max(1,+$('max').value||20), passCut=mx*(+$('pass').value||50)/100;
+  const passCnt=nums.filter(x=>x>=passCut).length;
+  $('stats').innerHTML=[
+    [n,'จำนวน (คน)'],[mean.toFixed(2),'ค่าเฉลี่ย (Mean)'],[med.toFixed(2),'มัธยฐาน (Median)'],
+    [sd.toFixed(2),'SD'],[sorted[n-1],'สูงสุด (Max)'],[sorted[0],'ต่ำสุด (Min)'],
+    [`${passCnt}/${n}`,`ผ่านเกณฑ์ (${Math.round(passCnt/n*100)}%)`]
+  ].map(([v,l])=>`<div class="st"><b>${v}</b><span>${l}</span></div>`).join('');
+  const bins=[['0–49%',0],['50–59%',0],['60–69%',0],['70–79%',0],['80–100%',0]];
+  nums.forEach(x=>{const p=x/mx*100;if(p<50)bins[0][1]++;else if(p<60)bins[1][1]++;else if(p<70)bins[2][1]++;else if(p<80)bins[3][1]++;else bins[4][1]++;});
+  $('hist').innerHTML=bins.map(([l,c])=>`<div class="bar-row"><span>${l}</span><div class="bwrap"><i style="width:${Math.round(c/n*100)}%"></i></div><span>${c} คน</span></div>`).join('');
+}
+$('b-calc').onclick=calc;$('inp').oninput=calc;$('max').oninput=calc;$('pass').oninput=calc;calc();
+</script>
+<button id="kd-app-fs" type="button" class="no-print" style="position:fixed;bottom:14px;right:14px;z-index:999;padding:8px 14px;border-radius:999px;border:2px solid #1d1b2e;background:#fff;color:#1d1b2e;font:600 13px Mitr,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,27,46,.2)">⛶ เต็มจอ</button>
+<script>(()=>{const b=document.getElementById('kd-app-fs');if(!b)return;b.onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'✕ ออกเต็มจอ':'⛶ เต็มจอ';});})();</script>
+</body>
+</html>
