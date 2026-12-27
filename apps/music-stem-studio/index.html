@@ -63,8 +63,17 @@ input[type=url],input[type=text]{flex:1;min-width:220px;padding:10px 14px;border
     <div class="row">
       <button type="button" class="btn" id="a-play" disabled>▶ เล่นเพลง</button>
       <button type="button" class="btn cor" id="a-stop" disabled>■ หยุด</button>
+      <button type="button" class="btn alt" id="a-mute">🔊 เสียงเปิด</button>
       <button type="button" class="btn alt" id="a-rst">↺ รีเซ็ตค่าทั้งหมด</button>
       <span id="a-time" style="font:600 14px Mitr,sans-serif;margin-left:auto">00:00 / 00:00</span>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <span style="font:600 13px Mitr,sans-serif;color:#5c5870">โหมดด่วน:</span>
+      <button type="button" class="btn alt apreset" data-p="flat">🎵 ปกติ</button>
+      <button type="button" class="btn alt apreset" data-p="novoc">🎤 ลดเสียงร้อง</button>
+      <button type="button" class="btn alt apreset" data-p="nobass">🎸 ปิดเบส/กลองต่ำ</button>
+      <button type="button" class="btn alt apreset" data-p="noguit">🎹 ลดกีตาร์/เสียงแหลม</button>
+      <button type="button" class="btn alt apreset" data-p="vocalonly">🗣️ เน้นเสียงร้อง</button>
     </div>
     <input id="a-seek" type="range" min="0" max="100" step="0.1" value="0" style="width:100%;accent-color:#e2492d;margin-bottom:8px" disabled>
 
@@ -120,6 +129,7 @@ input[type=url],input[type=text]{flex:1;min-width:220px;padding:10px 14px;border
       <button type="button" class="btn alt" id="ab-a">ตั้งจุด A</button>
       <button type="button" class="btn alt" id="ab-b">ตั้งจุด B</button>
       <button type="button" class="btn alt" id="ab-clr">ล้างลูป A–B</button>
+      <button type="button" class="btn alt" id="yt-mute">🔊 เสียงเปิด</button>
       <span id="ab-st" style="font:600 13.5px Mitr,sans-serif;color:#5c5870">ยังไม่ได้ตั้งจุดวนลูป</span>
     </div>
     <div class="note">ℹ️ YouTube API อนุญาตให้ควบคุม <b>ความเร็ว (0.5×–1.5×)</b> และ <b>วนลูป A–B</b> บนตัวเล่นได้ แต่ไม่อนุญาตให้เว็บภายนอกดึงเสียงมาแยกแทร็กหรือปรับคีย์โดยตรง หากต้องการปรับคีย์/ตัดเสียงร้อง แนะนำสลับไปใช้แท็บ <b>🎧 โหมดไฟล์เสียง</b> ครับ</div>
@@ -136,7 +146,7 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
 });
 
 // === LOCAL AUDIO ENGINE (Web Audio API) ===
-let AC=null, audioBuf=null, src=null, playing=false, startAt=0, offset=0, raf=null;
+let AC=null, audioBuf=null, src=null, playing=false, startAt=0, offset=0, raf=null, localMuted=false;
 let fBass,fDrum,fMid,fHigh,dryG,karaokeG,masterG;
 
 function fmt(s){s=Math.max(0,Math.floor(s||0));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
@@ -177,6 +187,7 @@ function applyParams(){
   if(!AC)return;
   dryG.gain.value=1-voc;
   karaokeG.gain.value=voc*0.95;
+  masterG.gain.value=localMuted?0:1;
   fBass.gain.value=+$('s-b').value;
   fDrum.gain.value=+$('s-d').value;
   fMid.gain.value=+$('s-m').value;
@@ -242,9 +253,39 @@ $('a-stop').onclick=()=>{stopSrc();offset=0;$('a-seek').value=0;if(audioBuf)$('a
 $('a-seek').oninput=e=>{const v=+e.target.value;if(playing)playFrom(v);else{offset=v;if(audioBuf)$('a-time').textContent=`${fmt(v)} / ${fmt(audioBuf.duration)}`;}};
 ['s-voc','s-pit','s-spd','s-b','s-d','s-m','s-h'].forEach(id=>$(id).addEventListener('input',applyParams));
 $('a-rst').onclick=()=>{
+  localMuted=false;$('a-mute').textContent='🔊 เสียงเปิด';
   $('s-voc').value=0;$('s-pit').value=0;$('s-spd').value=1;
   $('s-b').value=0;$('s-d').value=0;$('s-m').value=0;$('s-h').value=0;
   applyParams();
+};
+$('a-mute').onclick=()=>{
+  localMuted=!localMuted;
+  $('a-mute').textContent=localMuted?'🔇 ปิดเสียงอยู่':'🔊 เสียงเปิด';
+  $('a-mute').classList.toggle('cor',localMuted);
+  $('a-mute').classList.toggle('alt',!localMuted);
+  applyParams();
+};
+const PRESETS={
+  flat:{voc:0,b:0,d:0,m:0,h:0},
+  novoc:{voc:100,b:2,d:1,m:-10,h:0},
+  nobass:{voc:0,b:-15,d:-12,m:0,h:2},
+  noguit:{voc:0,b:1,d:0,m:-2,h:-15},
+  vocalonly:{voc:0,b:-15,d:-14,m:8,h:-12}
+};
+document.querySelectorAll('.apreset').forEach(btn=>btn.onclick=()=>{
+  const p=PRESETS[btn.dataset.p]||PRESETS.flat;
+  $('s-voc').value=p.voc;$('s-b').value=p.b;$('s-d').value=p.d;$('s-m').value=p.m;$('s-h').value=p.h;
+  applyParams();
+  $('a-st').textContent=`🎚️ ใช้โหมด "${btn.textContent.trim()}" แล้ว (ลดย่านเสียงได้จริงด้วย EQ/Stereo Cancel)`;
+});
+let ytMuted=false;
+$('yt-mute').onclick=()=>{
+  if(!ytPlayer||!ytPlayer.mute)return;
+  ytMuted=!ytMuted;
+  if(ytMuted)ytPlayer.mute();else ytPlayer.unMute();
+  $('yt-mute').textContent=ytMuted?'🔇 ปิดเสียงอยู่':'🔊 เสียงเปิด';
+  $('yt-mute').classList.toggle('cor',ytMuted);
+  $('yt-mute').classList.toggle('alt',!ytMuted);
 };
 
 // === YOUTUBE PRACTICE PLAYER ===
