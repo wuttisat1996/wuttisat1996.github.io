@@ -275,7 +275,7 @@ footer span{display:block;padding:2px 0}
 .qsetc{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:20px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:6px solid var(--c);transition:transform .15s}
 .qsetc:hover{transform:translateY(-4px)}
 .qsetc i{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--c);color:#fff;font-style:normal;font-size:26px;font-family:'Noto Music','Segoe UI Symbol',Mitr,serif;margin-bottom:4px}
-.qsetc b{font-family:Mitr;font-weight:600;font-size:21px}.qsetc span{display:none!important}.qsetc em{display:none!important}
+.qsetc b{font-family:Mitr;font-weight:600;font-size:21px}.qsetc span{display:none!important}.qsetc em{display:none!important}#ex-cards .qsetc{min-height:100%}
 .qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;color:var(--mute);font-weight:600}
 .qbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:20px}.qbar i{display:block;height:100%;background:#1f9e8a;transition:width .3s}
 .qcard,.qres{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);max-width:760px}
@@ -481,7 +481,7 @@ footer a{color:#2b261d;text-decoration:none;display:block;padding:2px 0}footer a
   <a class="logo" href="#home"><i>♪</i><span>คลังสื่อครูโดฟเดฟ</span></a>
  </div>
  <nav class="menu">
-  <a href="#home" data-p="home">หน้าแรก</a><a href="#games" data-p="games">เกม</a><a href="#apps" data-p="apps">แอพ & เครื่องมือ</a><a href="#ex" data-p="ex">แบบฝึก & แบบทดสอบ</a><a href="#profile" data-p="profile">ประวัติ</a><a href="#links" data-p="links">ลิงก์ที่เกี่ยวข้อง</a>
+  <a href="#home" data-p="home">หน้าแรก</a><a href="#games" data-p="games">เกม</a><a href="#apps" data-p="apps">แอพ & เครื่องมือ</a><a href="#ex" data-p="ex">แบบทดสอบ</a><a href="#profile" data-p="profile">ประวัติ</a><a href="#links" data-p="links">ลิงก์ที่เกี่ยวข้อง</a>
  </nav>
 </div></header>
 
@@ -686,7 +686,7 @@ footer a{color:#2b261d;text-decoration:none;display:block;padding:2px 0}footer a
 </div></section>
 
 <section class="page" id="p-ex"><div class="wrap">
- <div class="sh"><h2>แบบฝึกทักษะดนตรี</h2><span id="exn" hidden></span></div>
+ <div class="sh"><h2>แบบทดสอบ</h2><span id="exn" hidden></span></div>
  <div id="ex-pick">
   <div class="excards" id="ex-cards"></div>
   <div class="exmore" id="ex-more" hidden>
@@ -695,12 +695,12 @@ footer a{color:#2b261d;text-decoration:none;display:block;padding:2px 0}footer a
   </div>
  </div>
  <div id="ex-work" hidden>
-  <div class="qtop"><button type="button" class="qback" id="ex-quit">← เลือกแบบฝึกอื่น</button><span id="ex-stat"></span></div>
+  <div class="qtop"><button type="button" class="qback" id="ex-quit">← เลือกแบบทดสอบอื่น</button><span id="ex-stat"></span></div>
   <div class="qbar"><i id="ex-bar"></i></div>
   <div class="exbox" id="ex-stage"></div>
  </div>
- <div id="p-quiz" style="margin-top:46px">
- <div class="sh"><h2>แบบทดสอบออนไลน์</h2></div>
+ <div id="p-quiz" style="margin-top:0">
+ <div class="sh" style="display:none"><h2>แบบทดสอบออนไลน์</h2></div>
  <div id="qz-pick">
   <div class="qsets" id="qz-sets"></div>
  </div>
@@ -2067,6 +2067,50 @@ document.getElementById('help-btn')?.addEventListener('click',()=>{
     };
     ov.addEventListener('click',ev=>{if(ev.target===ov||ev.target.id==='cert-x')ov.remove();});
   });
+})();
+
+(()=>{
+ const ORDER=['val','thainote','interval','earpitch','dynamic','sort','thai','west','staff','rhythm','piano'];
+ const exGrid=document.getElementById('ex-cards');
+ const qzGrid=document.getElementById('qz-sets');
+ const exPick=document.getElementById('ex-pick');
+ const qzPick=document.getElementById('qz-pick');
+ if(!exGrid||!qzGrid)return;
+ let merging=false;
+ function mergeCards(){
+  if(merging)return;merging=true;
+  const all=[...exGrid.children,...qzGrid.children];
+  if(!all.length){merging=false;return;}
+  const keyOf=el=>el.dataset.ex||el.dataset.id||"";
+  all.sort((a,b)=>{
+   const ia=ORDER.indexOf(keyOf(a)), ib=ORDER.indexOf(keyOf(b));
+   return (ia<0?99:ia)-(ib<0?99:ib);
+  });
+  mo.disconnect();
+  all.forEach(el=>exGrid.appendChild(el));
+  qzPick.style.display="none";
+  mo.observe(exGrid,{childList:true});
+  merging=false;
+ }
+ // Delegate clicks on moved .qsetc cards inside #ex-cards back to qzGrid handler
+ exGrid.addEventListener("click",e=>{
+  const qc=e.target.closest(".qsetc");
+  if(!qc)return;
+  e.stopPropagation();
+  exPick.hidden=true;
+  // Trigger original quiz start by dispatching click on qzGrid with target replaced
+  const tmp=qc.cloneNode(true);tmp.style.display="none";qzGrid.appendChild(tmp);tmp.click();tmp.remove();
+ });
+ // When returning from quiz to picker, show unified grid again
+ const qzQuit=document.getElementById('qz-quit');
+ qzQuit?.addEventListener('click',()=>{exPick.hidden=false;qzPick.style.display='none';});
+ document.getElementById('qz-again')?.addEventListener('click',()=>{exPick.hidden=true;});
+ // Also re-show unified grid on hash/menu nav
+ addEventListener('hashchange',()=>{const p=(location.hash||'').slice(1);if(p==='ex'||p==='quiz'){exPick.hidden=false;}});
+ // Observe ex-cards re-renders (e.g. after completing an exercise) to keep merged order
+ const mo=new MutationObserver(()=>{if(qzGrid.children.length)mergeCards();});
+ mo.observe(exGrid,{childList:true});
+ mergeCards();
 })();
 </script>
 </body>
