@@ -50,11 +50,33 @@ input[type=url],input[type=text]{flex:1;min-width:220px;padding:10px 14px;border
 <div class="wrap">
   <div class="top"><a class="back" href="../../#apps">← คลังแอพ</a><h1>🎚️ Music Practice & Stem Mixer Studio</h1></div>
   <div class="tabs">
-    <button type="button" class="tab on" data-t="local">🎧 โหมดไฟล์เสียง (MP3/WAV · ปรับคีย์ + ตัดเสียงร้อง + EQ)</button>
-    <button type="button" class="tab" data-t="yt">▶️ โหมดลิงก์ YouTube (ความเร็ว + ลูป A–B)</button>
+    <button type="button" class="tab on" data-t="mixer">🎛️ มิกเซอร์แยกแทร็ก (เหมือน Moises · Mute/Solo)</button>
+    <button type="button" class="tab" data-t="local">🎧 ไฟล์เสียงเดี่ยว (MP3/WAV)</button>
+    <button type="button" class="tab" data-t="yt">▶️ ลิงก์ YouTube (ความเร็ว + ลูป A–B)</button>
   </div>
 
-  <div class="card panel on" id="p-local">
+  <div class="card panel on" id="p-mixer">
+    <div style="font:600 14.5px Mitr,sans-serif;margin-bottom:8px;color:#1d1b2e">🎛️ มิกซ์แยกชิ้นดนตรีแบบ Moises — ปิด/เปิดเสียงแต่ละชิ้นได้จริง (Mute / Solo / Volume / Speed / Pitch)</div>
+    <div class="row">
+      <button type="button" class="btn yel" id="mx-demo">✨ โหลดเพลงตัวอย่าง 4 แทร็ก (ลองกดปิดกีตาร์/กลอง/เบสได้เลย!)</button>
+      <button type="button" class="btn" id="mx-play" disabled>▶ เล่นพร้อมกัน</button>
+      <button type="button" class="btn cor" id="mx-stop" disabled>■ หยุด</button>
+      <span id="mx-time" style="font:600 14px Mitr,sans-serif;margin-left:auto">00:00 / 00:00</span>
+    </div>
+    <input id="mx-seek" type="range" min="0" max="100" step="0.1" value="0" style="width:100%;accent-color:#1f9e8a;margin-bottom:12px" disabled>
+    <div id="mx-tracks" style="display:grid;gap:9px;margin-bottom:12px"></div>
+    <div class="eqgrid" style="margin:8px 0">
+      <div class="eqbox"><label><span>⏱️ ความเร็วรวม</span><span id="mx-v-spd">1.00×</span></label><input id="mx-spd" type="range" min="0.5" max="1.5" step="0.05" value="1"></div>
+      <div class="eqbox"><label><span>🎹 ปรับคีย์รวม</span><span id="mx-v-pit">0 st</span></label><input id="mx-pit" type="range" min="-6" max="6" step="1" value="0"></div>
+    </div>
+    <div class="note">
+      <b>💡 ทำไมกดวางลิงก์ YouTube แล้วแยกเสียง AI อัตโนมัติบนเว็บนี้ไม่ได้?</b><br>
+      การแยกเสียง AI เหมือน Moises ต้องใช้เซิร์ฟเวอร์ที่มีการ์ดจอ GPU (เช่น <b>Demucs</b> / <b>Spleeter</b>) ซึ่ง GitHub Pages เป็นเว็บสถิตไม่มีเซิร์ฟเวอร์หลังบ้านครับ<br>
+      <b>วิธีใช้งานจริงที่ได้ผลเหมือน Moises 100%:</b> แยกไฟล์ด้วยเว็บฟรี (<a href="https://vocalremover.org/th/splitter-ai" target="_blank" rel="noopener">VocalRemover Splitter AI</a> หรือ <a href="https://moises.ai/" target="_blank" rel="noopener">Moises</a>) แล้วนำไฟล์แต่ละแทร็กมาใส่ด้านบนเพื่อกด <b>Mute / Solo / ปรับคีย์ / ปรับความเร็ว</b> ได้ทันที หรือกด <b>✨ โหลดเพลงตัวอย่าง 4 แทร็ก</b> เพื่อลองได้เลยครับ
+    </div>
+  </div>
+
+  <div class="card panel" id="p-local">
     <label class="drop">
       <input id="afile" type="file" accept="audio/*">
       <b style="font:600 17px Mitr,sans-serif;display:block">🎵 คลิกเลือกไฟล์เพลงจากเครื่อง (MP3 / WAV / M4A)</b>
@@ -141,9 +163,146 @@ const $=id=>document.getElementById(id);
 // Tabs
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $('p-mixer').classList.toggle('on',t.dataset.t==='mixer');
   $('p-local').classList.toggle('on',t.dataset.t==='local');
   $('p-yt').classList.toggle('on',t.dataset.t==='yt');
 });
+
+// === MULTITRACK STEM MIXER (Moises-style Mute / Solo / Vol / Pitch / Speed) ===
+const STEM_DEFS=[
+  {id:'vocals',name:'🎤 นักร้อง (Vocals)',col:'#e2492d'},
+  {id:'guitar',name:'🎸 กีตาร์ (Guitar)',col:'#d98a1c'},
+  {id:'bass',name:'🎸 เบส (Bass)',col:'#1d1b2e'},
+  {id:'drums',name:'🥁 กลอง (Drums)',col:'#1f9e8a'},
+  {id:'keys',name:'🎹 คีย์บอร์ด (Keys)',col:'#7a4fc9'}
+];
+const mxState=STEM_DEFS.map(d=>({...d,buf:null,gain:null,src:null,vol:1,mute:false,solo:false,fileName:''}));
+let mxAC=null, mxPlaying=false, mxStart=0, mxOff=0, mxDur=0, mxRaf=null;
+
+function ensureMxAC(){mxAC=mxAC||new(window.AudioContext||window.webkitAudioContext)();if(mxAC.state==='suspended')mxAC.resume();}
+function mxApply(){
+  const spd=+$('mx-spd').value, pit=+$('mx-pit').value;
+  $('mx-v-spd').textContent=spd.toFixed(2)+'×';
+  $('mx-v-pit').textContent=(pit>0?'+':'')+pit+' st';
+  const anySolo=mxState.some(s=>s.solo);
+  mxState.forEach(s=>{
+    if(s.gain)s.gain.gain.value=(s.mute||(anySolo&&!s.solo))?0:s.vol;
+    if(s.src){s.src.playbackRate.value=spd;if(s.src.detune)s.src.detune.value=pit*100;}
+  });
+}
+function mxStop(){
+  mxState.forEach(s=>{if(s.src){try{s.src.onended=null;s.src.stop();}catch(e){}s.src=null;}});
+  mxPlaying=false;if(mxRaf)cancelAnimationFrame(mxRaf);
+  $('mx-play').textContent='▶ เล่นพร้อมกัน';
+}
+function mxPlayFrom(pos){
+  const loaded=mxState.filter(s=>s.buf);
+  if(!loaded.length)return;
+  ensureMxAC();mxStop();
+  mxDur=Math.max(...loaded.map(s=>s.buf.duration));
+  $('mx-seek').max=mxDur;$('mx-seek').disabled=false;
+  mxOff=Math.max(0,Math.min(mxDur,pos));
+  mxStart=mxAC.currentTime;mxPlaying=true;
+  loaded.forEach(s=>{
+    const src=mxAC.createBufferSource(), g=mxAC.createGain();
+    src.buffer=s.buf;src.loop=true;
+    src.connect(g).connect(mxAC.destination);
+    s.src=src;s.gain=g;
+    src.start(0,mxOff%s.buf.duration);
+  });
+  mxApply();
+  $('mx-play').textContent='⏸ พัก';
+  const tick=()=>{
+    if(!mxPlaying)return;
+    const spd=+$('mx-spd').value;
+    const cur=(mxOff+(mxAC.currentTime-mxStart)*spd)%mxDur;
+    $('mx-seek').value=cur;
+    $('mx-time').textContent=`${fmt(cur)} / ${fmt(mxDur)}`;
+    mxRaf=requestAnimationFrame(tick);
+  };
+  tick();
+}
+function renderMx(){
+  $('mx-tracks').innerHTML=mxState.map((s,i)=>`
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:2px solid #eadfc2;border-left:6px solid ${s.col};background:${s.mute?'#f8fafc':'#fffaf0'}">
+      <div style="min-width:155px;font:600 14px Mitr,sans-serif">${s.name}<div style="font:400 11.5px Sarabun,sans-serif;color:#5c5870">${s.fileName||'ยังไม่ได้ใส่ไฟล์'}</div></div>
+      <label style="padding:5px 10px;border-radius:999px;border:1.5px solid #1d1b2e;background:#fff;font:600 12px Mitr,sans-serif;cursor:pointer">📁 เลือกไฟล์<input type="file" accept="audio/*" data-mxi="${i}" style="display:none"></label>
+      <button type="button" data-mxm="${i}" style="padding:5px 11px;border-radius:999px;border:2px solid #1d1b2e;background:${s.mute?'#e2492d':'#fff'};color:${s.mute?'#fff':'#1d1b2e'};font:600 12px Mitr,sans-serif;cursor:pointer">${s.mute?'M (ปิดอยู่)':'M ปิด'}</button>
+      <button type="button" data-mxs="${i}" style="padding:5px 11px;border-radius:999px;border:2px solid #1d1b2e;background:${s.solo?'#ffd23f':'#fff'};color:#1d1b2e;font:600 12px Mitr,sans-serif;cursor:pointer">${s.solo?'S (เดี่ยว)':'S เดี่ยว'}</button>
+      <input type="range" min="0" max="1.5" step="0.05" value="${s.vol}" data-mxv="${i}" style="flex:1;min-width:90px;accent-color:${s.col}">
+      <span style="min-width:38px;text-align:right;font:600 12.5px Mitr,sans-serif">${Math.round(s.vol*100)}%</span>
+    </div>`).join('');
+  const hasAny=mxState.some(s=>s.buf);
+  $('mx-play').disabled=!hasAny;$('mx-stop').disabled=!hasAny;
+  $('mx-tracks').querySelectorAll('[data-mxi]').forEach(inp=>inp.onchange=async e=>{
+    const f=e.target.files?.[0];if(!f)return;
+    ensureMxAC();
+    const s=mxState[+e.target.dataset.mxi];
+    s.buf=await mxAC.decodeAudioData(await f.arrayBuffer());
+    s.fileName=f.name;renderMx();
+  });
+  $('mx-tracks').querySelectorAll('[data-mxm]').forEach(b=>b.onclick=()=>{const s=mxState[+b.dataset.mxm];s.mute=!s.mute;mxApply();renderMx();});
+  $('mx-tracks').querySelectorAll('[data-mxs]').forEach(b=>b.onclick=()=>{const s=mxState[+b.dataset.mxs];s.solo=!s.solo;mxApply();renderMx();});
+  $('mx-tracks').querySelectorAll('[data-mxv]').forEach(r=>r.oninput=()=>{const s=mxState[+r.dataset.mxv];s.vol=+r.value;mxApply();r.nextElementSibling.textContent=Math.round(s.vol*100)+'%';});
+}
+// Synthesize 4-track playable demo (Drums, Bass, Guitar, Keys)
+function makeDemoStems(){
+  ensureMxAC();
+  const sr=mxAC.sampleRate, len=sr*4, beat=sr*0.5;
+  const mk=()=>mxAC.createBuffer(1,len,sr);
+  const dBuf=mk(), bBuf=mk(), gBuf=mk(), kBuf=mk();
+  const dd=dBuf.getChannelData(0), bd=bBuf.getChannelData(0), gd=gBuf.getChannelData(0), kd=kBuf.getChannelData(0);
+  // Drums: Kick on beats 0,2,4,6 + Snare on 1,3,5,7 + Hat every half-beat
+  for(let b=0;b<8;b++){
+    const s0=Math.floor(b*beat);
+    for(let i=0;i<sr*0.22;i++){
+      const p=s0+i;if(p>=len)break;const t=i/sr;
+      if(b%2===0) dd[p]+=Math.sin(2*Math.PI*(120*Math.exp(-t*18)+42)*t)*Math.exp(-t*12)*0.7;
+      else dd[p]+=(Math.random()*2-1)*Math.exp(-t*22)*0.35;
+    }
+    for(let h=0;h<2;h++){
+      const h0=Math.floor((b+h*0.5)*beat);
+      for(let i=0;i<sr*0.04;i++){const p=h0+i;if(p>=len)break;dd[p]+=(Math.random()*2-1)*Math.exp(-(i/sr)*80)*0.12;}
+    }
+  }
+  // Bassline: C2, G1, A1, F1
+  const bFreq=[65.41,49.00,55.00,43.65];
+  for(let c=0;c<4;c++){
+    const s0=Math.floor(c*beat*2);
+    for(let i=0;i<beat*1.9;i++){
+      const p=s0+i;if(p>=len)break;const t=i/sr;
+      bd[p]+=Math.sin(2*Math.PI*bFreq[c]*t)*Math.exp(-t*2.2)*0.45;
+    }
+  }
+  // Guitar: upbeat arpeggio pluck
+  const gChords=[[261.63,329.63,392.0],[196.0,246.94,293.66],[220.0,261.63,329.63],[174.61,220.0,261.63]];
+  for(let c=0;c<4;c++){
+    for(let n=0;n<4;n++){
+      const s0=Math.floor((c*2+n*0.5)*beat);const f=gChords[c][n%3]*2;
+      for(let i=0;i<beat*0.48;i++){const p=s0+i;if(p>=len)break;const t=i/sr;gd[p]+=(Math.sin(2*Math.PI*f*t)*0.7+Math.sin(2*Math.PI*f*2*t)*0.2)*Math.exp(-t*8)*0.24;}
+    }
+  }
+  // Keys: warm sustained pad chords
+  for(let c=0;c<4;c++){
+    const s0=Math.floor(c*beat*2);
+    for(let i=0;i<beat*2;i++){
+      const p=s0+i;if(p>=len)break;const t=i/sr;const env=Math.min(1,t*8)*Math.exp(-t*0.6);
+      kd[p]+=gChords[c].reduce((a,f)=>a+Math.sin(2*Math.PI*f*t),0)*0.08*env;
+    }
+  }
+  mxState[1].buf=gBuf;mxState[1].fileName='ตัวอย่าง: กีตาร์';
+  mxState[2].buf=bBuf;mxState[2].fileName='ตัวอย่าง: เบส';
+  mxState[3].buf=dBuf;mxState[3].fileName='ตัวอย่าง: กลอง';
+  mxState[4].buf=kBuf;mxState[4].fileName='ตัวอย่าง: คีย์บอร์ด';
+  renderMx();
+  mxPlayFrom(0);
+}
+$('mx-demo').onclick=makeDemoStems;
+$('mx-play').onclick=()=>{if(mxPlaying){mxOff=(mxOff+(mxAC.currentTime-mxStart)*(+$('mx-spd').value))%(mxDur||1);mxStop();}else mxPlayFrom(mxOff);};
+$('mx-stop').onclick=()=>{mxStop();mxOff=0;$('mx-seek').value=0;$('mx-time').textContent=`00:00 / ${fmt(mxDur)}`;};
+$('mx-seek').oninput=e=>{const v=+e.target.value;if(mxPlaying)mxPlayFrom(v);else{mxOff=v;$('mx-time').textContent=`${fmt(v)} / ${fmt(mxDur)}`;}};
+$('mx-spd').oninput=mxApply;$('mx-pit').oninput=mxApply;
+renderMx();
 
 // === LOCAL AUDIO ENGINE (Web Audio API) ===
 let AC=null, audioBuf=null, src=null, playing=false, startAt=0, offset=0, raf=null, localMuted=false;
